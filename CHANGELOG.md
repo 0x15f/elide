@@ -4,6 +4,12 @@ All notable changes to Elide. Elide is experimental: an implemented transformati
 
 ## Unreleased
 
+## 0.1.0-alpha.2
+
+### Minor
+
+- Require PHP 8.5+, expand guarded Laravel compilation and document reproducible HTTP performance evidence.
+
 ### Changed
 
 - **Breaking:** Elide now requires PHP 8.5 or later. Supported combinations are Laravel 12 on PHP 8.5 and Laravel 13 on PHP 8.5–8.6 ([support policy](docs/experiments/compatibility-expansion.md)).
