@@ -4,6 +4,12 @@ All notable changes to Elide. Elide is experimental: an implemented transformati
 
 ## Unreleased
 
+## 0.1.0-alpha.3
+
+### Patch
+
+- Add default-off controllers.lazy opt-in to defer generated controller declarations and ownership checks until first use while retaining full artifact verification; artifact format 83 requires rebuilding generated artifacts.
+
 ## 0.1.0-alpha.2
 
 ### Minor
