@@ -1,3 +1,15 @@
 <?php
+
 namespace App\ElideCompat;
-final class ScopedToken { public static int $next=0;public int $id;public function __construct(){$this->id=++self::$next;} }
+
+final class ScopedToken
+{
+    public static int $next = 0;
+
+    public int $id;
+
+    public function __construct()
+    {
+        $this->id = ++self::$next;
+    }
+}

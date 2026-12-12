@@ -2,10 +2,12 @@
 
 declare(strict_types=1);
 
-use PhpParser\{
-    Node, NodeTraverser, NodeVisitorAbstract, ParserFactory
-};
+use PhpParser\Node;
+use PhpParser\NodeTraverser;
+use PhpParser\NodeVisitorAbstract;
+use PhpParser\ParserFactory;
 use PhpParser\PrettyPrinter\Standard;
+
 $root = realpath($argv[1] ?? '') ?: throw new RuntimeException('Usage: instrument.php APP_ROOT');
 require $root.'/vendor/autoload.php';
 $directory = $root.'/.elide-ej-diagnostic';
@@ -24,17 +26,23 @@ foreach (['framework/Dispatcher.php', 'framework/BusDispatcher.php'] as $relativ
     if (($manifest['artifacts'][$relative] ?? null) !== $before) {
         throw new RuntimeException('Original artifact mismatch');
     }
-    $visitor = new class($relative, $report['injections']) extends NodeVisitorAbstract {
+    $visitor = new class($relative, $report['injections']) extends NodeVisitorAbstract
+    {
         private array $methods = [];
-        public function __construct(private string $file, private array &$injections) {
-        }
-        public function enterNode(Node $node): null {
+
+        public function __construct(private string $file, private array &$injections) {}
+
+        public function enterNode(Node $node): null
+        {
             if ($node instanceof Node\Stmt\ClassMethod) {
                 $this->methods[] = $node->name->toString();
             }
+
             return null;
         }
-        private function wrap(Node\Expr $expr, string $key, string $variable): Node\Expr {
+
+        private function wrap(Node\Expr $expr, string $key, string $variable): Node\Expr
+        {
             $this->injections[$key] = ($this->injections[$key] ?? 0) + 1;
             $slot = new Node\Expr\ArrayDimFetch(new Node\Expr\ArrayDimFetch(new Node\Expr\Variable('GLOBALS'), new Node\Scalar\String_('ej_hits')), new Node\Scalar\String_($key));
             $tick = new Node\Expr\Assign($slot, new Node\Expr\BinaryOp\Plus(new Node\Expr\BinaryOp\Coalesce(clone $slot, new Node\Scalar\Int_(0)), new Node\Scalar\Int_(1)));
@@ -43,11 +51,15 @@ foreach (['framework/Dispatcher.php', 'framework/BusDispatcher.php'] as $relativ
                 $value = new Node\Expr\FuncCall(new Node\Name\FullyQualified('get_debug_type'), [new Node\Arg($value)]);
             }
             $eligible = new Node\Expr\FuncCall(new Node\Name\FullyQualified('str_starts_with'), [new Node\Arg($value), new Node\Arg(new Node\Scalar\String_('App\\ElideEventsJobs\\'))]);
+
             return new Node\Expr\Ternary($eligible, new Node\Expr\Ternary($tick, $expr, clone $expr), clone $expr);
         }
-        public function leaveNode(Node $node): ?Node {
+
+        public function leaveNode(Node $node): ?Node
+        {
             if ($node instanceof Node\Stmt\ClassMethod) {
                 array_pop($this->methods);
+
                 return null;
             }
             $method = end($this->methods);
@@ -91,6 +103,7 @@ foreach (['framework/Dispatcher.php', 'framework/BusDispatcher.php'] as $relativ
                 && $node->dim->value === 'App\\ElideEventsJobs\\Work') {
                 return $this->wrap($node, 'jobs:traits', 'command');
             }
+
             return null;
         }
     };

@@ -1,6 +1,16 @@
 <?php
 
 declare(strict_types=1);
+use App\ElideEventsJobs\Dependency;
+use App\ElideEventsJobs\Listener;
+use App\ElideEventsJobs\Payload;
+use App\ElideEventsJobs\QueuedListener;
+use App\ElideEventsJobs\Work;
+use App\ElideEventsJobs\WorkMiddleware;
+use Elide\Compiler\Compiler;
+use Elide\Configuration;
+use Elide\Project;
+use Elide\Runtime\Artifact;
 
 $root = realpath($argv[1] ?? '') ?: throw new RuntimeException('Usage: prepare.php APP_ROOT production|diagnostic');
 $mode = $argv[2] ?? '';
@@ -9,29 +19,29 @@ if (! in_array($mode, ['production', 'diagnostic'], true)) {
 }
 require $root.'/vendor/autoload.php';
 require $root.'/app/ElideEventsJobs/Fixture.php';
-$compiler = (new ReflectionClass(\Elide\Compiler\Compiler::class))->getFileName();
+$compiler = (new ReflectionClass(Compiler::class))->getFileName();
 if (! str_starts_with($compiler, $root.'/vendor/0x15f/elide/')) {
     throw new RuntimeException('Installed compiler required');
 }
-$config = new \Elide\Configuration(
+$config = new Configuration(
     $root,
     sources: ['app/ElideEventsJobs'],
     output: '.elide-ej-'.$mode,
     classes: [
-        \App\ElideEventsJobs\Payload::class,
-        \App\ElideEventsJobs\Dependency::class,
-        \App\ElideEventsJobs\Listener::class,
-        \App\ElideEventsJobs\QueuedListener::class,
-        \App\ElideEventsJobs\Work::class,
-        \App\ElideEventsJobs\WorkMiddleware::class,
+        Payload::class,
+        Dependency::class,
+        Listener::class,
+        QueuedListener::class,
+        Work::class,
+        WorkMiddleware::class,
     ],
     passes: ['container', 'methods', 'pipelines', 'events', 'jobs'],
     intrinsics: ['framework.stock-helpers'],
 );
-\Elide\Project::load($config, false);
-$manifest = (new \Elide\Compiler\Compiler)->run($config);
+Project::load($config, false);
+$manifest = (new Compiler)->run($config);
 $directory = $root.'/.elide-ej-'.$mode;
-\Elide\Runtime\Artifact::verify($directory);
+Artifact::verify($directory);
 echo json_encode([
     'mode' => $mode,
     'artifact' => $directory,
