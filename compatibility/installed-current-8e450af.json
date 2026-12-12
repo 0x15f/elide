@@ -1,0 +1,609 @@
+{
+  "format": 1,
+  "status": "bounded_passed",
+  "package_mode": "pinned-candidate-archive",
+  "official_published_elide_dist_exercised": false,
+  "kind": "installed-candidate-extensions",
+  "source_commit": "8e450af800807a1630fc5f3cff4a1173ad226ec3",
+  "run_id": 49035413460,
+  "run_url": "https://github.com/0x15f/elide/actions/runs/49035413460",
+  "scope": "Fresh bounded installed candidate baseline + explicit opt-in controllers.lazy cold/first-use/ownership/native-production-diagnostic proof + security/controller and synchronous events/jobs follow-ups. Separate historical bodies remain unchanged. Includes authoritative classmap, real config/route caches and discovered eager/deferred fixture provider lifecycle across native/eager/lazy/diagnostic modes; route accepted2/fallback1. No broad provider compilation or daemon/session claim.",
+  "limits": [
+    "Not broad authentication/security completeness; explicit request-guard and scope resets are part of the fixture contract.",
+    "Model binding is DB-free; real database transactions/after-commit, session/CSRF and external transports remain unverified.",
+    "SyncQueue serialization and recorded enqueue intent do not establish real asynchronous or daemon lifecycle behavior.",
+    "Authoritative autoload, real config/route caches and one discovered eager/deferred fixture provider pair are exercised; arbitrary providers, preload and deployment switching retain separate gates.",
+    "Successful raw extension mode transcripts remain private; public evidence records hash/size markers and verified comparison aggregates."
+  ],
+  "privacy": {
+    "reviewer": "Independent alpha4_evidence_review",
+    "files": 390,
+    "bytes": 3266099,
+    "allowlist": "Three exact reports, three immutable baseline snapshots and 384 public logs independently cleared verbatim against digest-verified live GitHub CI artifacts. All 390 files and original ZIP digests verified; sensitive scans found no company/private local paths or credential values. Historical evidence remains separate."
+  },
+  "pairs": [
+    {
+      "id": "php85-laravel12",
+      "php": "8.5",
+      "actual_runtime": "8.5.13 /usr/bin/php8.5",
+      "framework_version": "12.77.0",
+      "framework_source_revision": "13b943329224ce9908dc72fadf34c1d4f90c07b9",
+      "scaffold_version": "v12.12.2",
+      "scaffold_source_revision": "945f4e5a9fd3695dc0ee512f497c650fb82cfbb8",
+      "package_archive_sha256": "448c2990dcfc16f6bc911e652156081f155ea18ab49d11dd4d27e92335d0932c",
+      "production_inventory_count": 110,
+      "production_inventory_sha256": "5ef1e12244dbcf00e952b5c61587b7162f35232d2dcac69d304ec9d5f6804819",
+      "dependency_lock_sha256": "04adadd00798bb6f0fbd4c438dad0d9c63ce4f42570119b0c083293bd1547e99",
+      "report": "tools/installed-integration/results/ci49035413460/php85-laravel12/report.json",
+      "report_sha256": "2eb5e9eb214f48eb3432f625781e63f5ceeaf98edd515c5b387b6ee393ef0958",
+      "baseline_report": "tools/installed-integration/results/ci49035413460/php85-laravel12/baseline-report.json",
+      "baseline_report_sha256": "5ac6735b374c3ce96dbe5514d49442cb4027b53744694a82a54449f6e7993915",
+      "public_log_count": 128,
+      "production_parity": true,
+      "diagnostic_parity": true,
+      "response_statuses": [
+        200,
+        422,
+        403,
+        500,
+        200
+      ],
+      "scoped_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "feature_counters": {
+        "container": {
+          "positive_selector": "constructor:App\\ElideProbe\\Root",
+          "eligible_count": 6,
+          "fallback_selector": "di:fallback",
+          "fallback_count": 2
+        },
+        "methods": {
+          "positive_selector": "method:methodProbe",
+          "eligible_count": 1,
+          "fallback_selector": "method:fallback",
+          "fallback_count": 1
+        },
+        "graphs": {
+          "positive_selector": "graph:succeeded",
+          "eligible_count": 1,
+          "fallback_selector": "graph:fallback",
+          "fallback_count": 1
+        },
+        "facades": {
+          "positive_selector": "facade:value",
+          "eligible_count": 7,
+          "fallback_selector": "facade:fallback",
+          "fallback_count": 1
+        },
+        "pipelines": {
+          "positive_selector": "pipeline:handle",
+          "eligible_count": 4,
+          "fallback_selector": "pipeline:fallback",
+          "fallback_count": 1
+        },
+        "controllers": {
+          "positive_selector": "route:show",
+          "eligible_count": 4,
+          "fallback_selector": "route:fallback",
+          "fallback_count": 1
+        }
+      },
+      "ci": {
+        "run_id": 49035413460,
+        "run_url": "https://github.com/0x15f/elide/actions/runs/49035413460",
+        "head_sha": "8e450af800807a1630fc5f3cff4a1173ad226ec3",
+        "job_id": 150828970128,
+        "job_name": "Installed archive / PHP 8.5 / Laravel 12.77.0",
+        "job_url": "https://github.com/0x15f/elide/actions/runs/49035413460/job/150828970128",
+        "job_conclusion": "success",
+        "artifact_id": 16643161363,
+        "artifact_name": "installed-integration-php8.5-laravel12.77.0",
+        "github_reported_artifact_digest": "sha256:217f9e2ccf77fa7252ab8403203b5b033c6d0d508cb68939e77bdbe1196dda53",
+        "checks": [
+          {
+            "name": "Reject misleading integration evidence (Python only)",
+            "conclusion": "success"
+          },
+          {
+            "name": "Lint helpers and fixture PHP stubs explicitly",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check PHP helper formatting",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify installed archive and both independent parity gates",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "extensions": {
+        "security": {
+          "status": "passed",
+          "production_parity": true,
+          "diagnostic_parity": true,
+          "summary": {
+            "status": "passed",
+            "scope": "public minimal installed application compatibility; not auth/security/throughput completeness",
+            "behavior_equal": true,
+            "behavior_sha256": "7ed9d90a9eb4453bccf285aaaf4d88da8c993d0a4ebf98c3961d032114b8f560",
+            "request_count": 15,
+            "status_counts": {
+              "200": 7,
+              "401": 2,
+              "403": 3,
+              "404": 1,
+              "422": 2
+            },
+            "accepted_controller_requests": 7,
+            "denied_or_failed_requests": 8,
+            "diagnostic_counter_totals": {
+              "controller:attributed": 3,
+              "controller:fallback": 1,
+              "controller:secure": 2,
+              "controller:submit": 2
+            },
+            "controller_accepted_and_fallback_observed": true,
+            "counter_removal_ast_exact": true
+          },
+          "production_behavior_sha256": "7ed9d90a9eb4453bccf285aaaf4d88da8c993d0a4ebf98c3961d032114b8f560",
+          "production_artifact_inventory_sha256": "bfb79b28aeb0c5d88ce5ebd74bf220ac7894579db1e81a1193103c41dda651ce",
+          "diagnostic_original_inventory_sha256": "59056aed73c0d3e06a56f537a51a4c8d4833523efe0d719217d00491b13442e8",
+          "diagnostic_derived_inventory_sha256": "40afe3fecfcb2b463c21eb98258ade2e559e6252c7e2d453c4e2e99589093e4e",
+          "original_manifest_sha256": "b3153543af4206cbe8e882a4f3a127ffdc1a1f1f7b8033ebd265d36ffd65f1b8",
+          "derived_manifest_sha256": "3090baf507b1f0ba8b89ec2d08a02bb5f3f9ae6fdb4a5889ded0313c4101cf84",
+          "baseline_snapshot_unchanged": true,
+          "baseline_artifact_unchanged": true,
+          "dependency_lock_unchanged": true
+        },
+        "events-jobs": {
+          "status": "passed",
+          "production_parity": true,
+          "diagnostic_parity": true,
+          "summary": {
+            "extension": "events-jobs",
+            "native_production_parity": true,
+            "native_diagnostic_parity": true,
+            "actual_selector_counts": {
+              "events:interfaces": 2,
+              "events:queue-policy": 8,
+              "jobs:traits": 4
+            },
+            "claim": "real synchronous queue roundtrip and recorded enqueue intent; no async worker lifecycle"
+          },
+          "production_behavior_sha256": "259f6d5bee3bc6ce77a366b0107e7c98a21b34e1d9db27d95934988e6cc36281",
+          "production_artifact_inventory_sha256": "ab795e45b8ee7c777d0c1af348f99e868ff735fca4ab53d4d7500a7e5146673c",
+          "diagnostic_original_inventory_sha256": "febd059d95136c95429d04c36e9cc1f4a9501449f114ab8743c717491e3eaeb9",
+          "diagnostic_derived_inventory_sha256": "0d944c18b87d53a5c527eeb2cf3d16a06d663a302e2cdd47e378e27d22cb1d26",
+          "original_manifest_sha256": "8f87734f9cfa0a86183417078eb7335da08379994b86d720a12ce99bf367a51d",
+          "derived_manifest_sha256": "e927b56c7f7fc6b0966773a5ec07a3cd6c474a5fd40a9c4786922a935c69ce23",
+          "baseline_snapshot_unchanged": true,
+          "baseline_artifact_unchanged": true,
+          "dependency_lock_unchanged": true
+        },
+        "cached-boot": {
+          "status": "passed",
+          "baseline_snapshot_unchanged": true,
+          "baseline_artifact_unchanged": true,
+          "dependency_lock_unchanged": true,
+          "copied_source_unchanged": true,
+          "composer_identity_unchanged_except_fixture": true,
+          "vendor_bytes_unchanged_except_fixture_and_autoload": true,
+          "artifact_cache_unchanged": true,
+          "summary": {
+            "passed": true,
+            "behavior_parity": true,
+            "cached_real_bootstrap": true,
+            "authoritative_loader": true,
+            "discovered_deferred_provider_fixture": true,
+            "controllers_lazy_declaration_activation": true,
+            "generated_branch_invocation_counter_claim": true,
+            "scope": "Controlled installed consumer fixture, not all-provider conformance or performance evidence",
+            "actual_selector_counts": {
+              "controller:show": 2,
+              "controller:fallback": 1
+            },
+            "counter_removal_ast_exact": true
+          }
+        }
+      },
+      "controllers_lazy_evidence": "Exact report.gates.controllers_lazy and report.controllers_lazy: cold declarations, owned first use, independent native/untouched production/diagnostic and new six-family positive/fallback execution."
+    },
+    {
+      "id": "php85-laravel13",
+      "php": "8.5",
+      "actual_runtime": "8.5.13 /usr/bin/php8.5",
+      "framework_version": "13.46.0",
+      "framework_source_revision": "7129f8a374a0fa604800440050edb827a3d9113e",
+      "scaffold_version": "v13.11.0",
+      "scaffold_source_revision": "06d016a364a37430eec9cbc52209adce3d7667ce",
+      "package_archive_sha256": "1ff29188748a5d21a559c244b84b10bc0a2368594ade92fad3beee3f3f0c6126",
+      "production_inventory_count": 110,
+      "production_inventory_sha256": "5ef1e12244dbcf00e952b5c61587b7162f35232d2dcac69d304ec9d5f6804819",
+      "dependency_lock_sha256": "783891823368e54c476b4a68271dd420f452d1070be158fcd701e9b15028f47c",
+      "report": "tools/installed-integration/results/ci49035413460/php85-laravel13/report.json",
+      "report_sha256": "8bdf0ea73be0f98529df575d7b1d3fb55f9a99c7b90a128fc0dba2506920b827",
+      "baseline_report": "tools/installed-integration/results/ci49035413460/php85-laravel13/baseline-report.json",
+      "baseline_report_sha256": "7c4eeadbc3328cfd92ba819f256a91cb2c79310ed41790af43791d229e78a6e8",
+      "public_log_count": 128,
+      "production_parity": true,
+      "diagnostic_parity": true,
+      "response_statuses": [
+        200,
+        422,
+        403,
+        500,
+        200
+      ],
+      "scoped_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "feature_counters": {
+        "container": {
+          "positive_selector": "constructor:App\\ElideProbe\\Root",
+          "eligible_count": 6,
+          "fallback_selector": "di:fallback",
+          "fallback_count": 2
+        },
+        "methods": {
+          "positive_selector": "method:methodProbe",
+          "eligible_count": 1,
+          "fallback_selector": "method:fallback",
+          "fallback_count": 1
+        },
+        "graphs": {
+          "positive_selector": "graph:succeeded",
+          "eligible_count": 1,
+          "fallback_selector": "graph:fallback",
+          "fallback_count": 1
+        },
+        "facades": {
+          "positive_selector": "facade:value",
+          "eligible_count": 7,
+          "fallback_selector": "facade:fallback",
+          "fallback_count": 1
+        },
+        "pipelines": {
+          "positive_selector": "pipeline:handle",
+          "eligible_count": 4,
+          "fallback_selector": "pipeline:fallback",
+          "fallback_count": 1
+        },
+        "controllers": {
+          "positive_selector": "route:show",
+          "eligible_count": 4,
+          "fallback_selector": "route:fallback",
+          "fallback_count": 1
+        }
+      },
+      "ci": {
+        "run_id": 49035413460,
+        "run_url": "https://github.com/0x15f/elide/actions/runs/49035413460",
+        "head_sha": "8e450af800807a1630fc5f3cff4a1173ad226ec3",
+        "job_id": 150828970108,
+        "job_name": "Installed archive / PHP 8.5 / Laravel 13.46.0",
+        "job_url": "https://github.com/0x15f/elide/actions/runs/49035413460/job/150828970108",
+        "job_conclusion": "success",
+        "artifact_id": 16642602373,
+        "artifact_name": "installed-integration-php8.5-laravel13.46.0",
+        "github_reported_artifact_digest": "sha256:4545f58c87c58f7aa196d5cee8efd2f1d1eeb5b776a2a8e54332592bd64a5da9",
+        "checks": [
+          {
+            "name": "Reject misleading integration evidence (Python only)",
+            "conclusion": "success"
+          },
+          {
+            "name": "Lint helpers and fixture PHP stubs explicitly",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check PHP helper formatting",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify installed archive and both independent parity gates",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "extensions": {
+        "security": {
+          "status": "passed",
+          "production_parity": true,
+          "diagnostic_parity": true,
+          "summary": {
+            "status": "passed",
+            "scope": "public minimal installed application compatibility; not auth/security/throughput completeness",
+            "behavior_equal": true,
+            "behavior_sha256": "23aff66420bb24c8f20e6655c16227490cd194d8d920a7f3a5a22c3777f99076",
+            "request_count": 15,
+            "status_counts": {
+              "200": 7,
+              "401": 2,
+              "403": 3,
+              "404": 1,
+              "422": 2
+            },
+            "accepted_controller_requests": 7,
+            "denied_or_failed_requests": 8,
+            "diagnostic_counter_totals": {
+              "controller:attributed": 3,
+              "controller:fallback": 1,
+              "controller:secure": 2,
+              "controller:submit": 2
+            },
+            "controller_accepted_and_fallback_observed": true,
+            "counter_removal_ast_exact": true
+          },
+          "production_behavior_sha256": "23aff66420bb24c8f20e6655c16227490cd194d8d920a7f3a5a22c3777f99076",
+          "production_artifact_inventory_sha256": "2eebe794912a03b59b94c3383ee9d7cabd33952596650760b941ce286759f40a",
+          "diagnostic_original_inventory_sha256": "aba45f821c4a71cc2aa48b1d0c23ca5f79d0a0573310704b595884c0dbfd9982",
+          "diagnostic_derived_inventory_sha256": "15d0c483227f0584f58df1e5407cc3f5682d41ec758800d7fa574abd4b2994c4",
+          "original_manifest_sha256": "10866d5651e6a5ca313c20d7d197285fbc0537e716cd90e8eebc2ad308e1ef5c",
+          "derived_manifest_sha256": "9050c7581bfb92bd3f5c36111f1e1ff206de5a56d007f4c7a94ab1fb1c6ce4fe",
+          "baseline_snapshot_unchanged": true,
+          "baseline_artifact_unchanged": true,
+          "dependency_lock_unchanged": true
+        },
+        "events-jobs": {
+          "status": "passed",
+          "production_parity": true,
+          "diagnostic_parity": true,
+          "summary": {
+            "extension": "events-jobs",
+            "native_production_parity": true,
+            "native_diagnostic_parity": true,
+            "actual_selector_counts": {
+              "events:interfaces": 2,
+              "events:queue-policy": 8,
+              "jobs:traits": 4
+            },
+            "claim": "real synchronous queue roundtrip and recorded enqueue intent; no async worker lifecycle"
+          },
+          "production_behavior_sha256": "259f6d5bee3bc6ce77a366b0107e7c98a21b34e1d9db27d95934988e6cc36281",
+          "production_artifact_inventory_sha256": "fd1fe8278b19266f432e58f57515bfe598b465e3766be092e2b25afdbefb5b0f",
+          "diagnostic_original_inventory_sha256": "108577055d10480ee648e5d73992a03e143c88bc3882b958a50d4f1a792ffab4",
+          "diagnostic_derived_inventory_sha256": "640d118b18d0cf059c404890609caadad8b2bdc90c6acdbb5914b8e81c230f5c",
+          "original_manifest_sha256": "e7bb49aa86d9d7dc7889c39a36006c9ba83a0cc20aab4afd5a9be2378b42003f",
+          "derived_manifest_sha256": "b3d1d8ad553e41192cf53c468089849d0bc32b61fa063b237675d6f2097c9f62",
+          "baseline_snapshot_unchanged": true,
+          "baseline_artifact_unchanged": true,
+          "dependency_lock_unchanged": true
+        },
+        "cached-boot": {
+          "status": "passed",
+          "baseline_snapshot_unchanged": true,
+          "baseline_artifact_unchanged": true,
+          "dependency_lock_unchanged": true,
+          "copied_source_unchanged": true,
+          "composer_identity_unchanged_except_fixture": true,
+          "vendor_bytes_unchanged_except_fixture_and_autoload": true,
+          "artifact_cache_unchanged": true,
+          "summary": {
+            "passed": true,
+            "behavior_parity": true,
+            "cached_real_bootstrap": true,
+            "authoritative_loader": true,
+            "discovered_deferred_provider_fixture": true,
+            "controllers_lazy_declaration_activation": true,
+            "generated_branch_invocation_counter_claim": true,
+            "scope": "Controlled installed consumer fixture, not all-provider conformance or performance evidence",
+            "actual_selector_counts": {
+              "controller:show": 2,
+              "controller:fallback": 1
+            },
+            "counter_removal_ast_exact": true
+          }
+        }
+      },
+      "controllers_lazy_evidence": "Exact report.gates.controllers_lazy and report.controllers_lazy: cold declarations, owned first use, independent native/untouched production/diagnostic and new six-family positive/fallback execution."
+    },
+    {
+      "id": "php86-laravel13",
+      "php": "8.6",
+      "actual_runtime": "8.6.0 /usr/bin/php8.6",
+      "framework_version": "13.46.0",
+      "framework_source_revision": "7129f8a374a0fa604800440050edb827a3d9113e",
+      "scaffold_version": "v13.11.0",
+      "scaffold_source_revision": "06d016a364a37430eec9cbc52209adce3d7667ce",
+      "package_archive_sha256": "448c2990dcfc16f6bc911e652156081f155ea18ab49d11dd4d27e92335d0932c",
+      "production_inventory_count": 110,
+      "production_inventory_sha256": "5ef1e12244dbcf00e952b5c61587b7162f35232d2dcac69d304ec9d5f6804819",
+      "dependency_lock_sha256": "d6ec43ada163b0b963423ac494e6f843275a10013febd58e71b2db6f8cf6dcd5",
+      "report": "tools/installed-integration/results/ci49035413460/php86-laravel13/report.json",
+      "report_sha256": "f1219a358d4feaac3b1c9391b22cbfd6269825e623e8ae3410abc39751a5556f",
+      "baseline_report": "tools/installed-integration/results/ci49035413460/php86-laravel13/baseline-report.json",
+      "baseline_report_sha256": "4370162c6312729e1840cf14d0fa1a3b0d4c3e468f8342fc1e5ed37f548f7a1d",
+      "public_log_count": 128,
+      "production_parity": true,
+      "diagnostic_parity": true,
+      "response_statuses": [
+        200,
+        422,
+        403,
+        500,
+        200
+      ],
+      "scoped_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "feature_counters": {
+        "container": {
+          "positive_selector": "constructor:App\\ElideProbe\\Root",
+          "eligible_count": 6,
+          "fallback_selector": "di:fallback",
+          "fallback_count": 2
+        },
+        "methods": {
+          "positive_selector": "method:methodProbe",
+          "eligible_count": 1,
+          "fallback_selector": "method:fallback",
+          "fallback_count": 1
+        },
+        "graphs": {
+          "positive_selector": "graph:succeeded",
+          "eligible_count": 1,
+          "fallback_selector": "graph:fallback",
+          "fallback_count": 1
+        },
+        "facades": {
+          "positive_selector": "facade:value",
+          "eligible_count": 7,
+          "fallback_selector": "facade:fallback",
+          "fallback_count": 1
+        },
+        "pipelines": {
+          "positive_selector": "pipeline:handle",
+          "eligible_count": 4,
+          "fallback_selector": "pipeline:fallback",
+          "fallback_count": 1
+        },
+        "controllers": {
+          "positive_selector": "route:show",
+          "eligible_count": 4,
+          "fallback_selector": "route:fallback",
+          "fallback_count": 1
+        }
+      },
+      "ci": {
+        "run_id": 49035413460,
+        "run_url": "https://github.com/0x15f/elide/actions/runs/49035413460",
+        "head_sha": "8e450af800807a1630fc5f3cff4a1173ad226ec3",
+        "job_id": 150828970208,
+        "job_name": "Installed archive / PHP 8.6 / Laravel 13.46.0",
+        "job_url": "https://github.com/0x15f/elide/actions/runs/49035413460/job/150828970208",
+        "job_conclusion": "success",
+        "artifact_id": 16642552572,
+        "artifact_name": "installed-integration-php8.6-laravel13.46.0",
+        "github_reported_artifact_digest": "sha256:657dcb0bc9be903e60c742c95608f403a3d308a9ba2915b68e3b3b97410a947b",
+        "checks": [
+          {
+            "name": "Reject misleading integration evidence (Python only)",
+            "conclusion": "success"
+          },
+          {
+            "name": "Lint helpers and fixture PHP stubs explicitly",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check PHP helper formatting",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify installed archive and both independent parity gates",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "extensions": {
+        "security": {
+          "status": "passed",
+          "production_parity": true,
+          "diagnostic_parity": true,
+          "summary": {
+            "status": "passed",
+            "scope": "public minimal installed application compatibility; not auth/security/throughput completeness",
+            "behavior_equal": true,
+            "behavior_sha256": "23aff66420bb24c8f20e6655c16227490cd194d8d920a7f3a5a22c3777f99076",
+            "request_count": 15,
+            "status_counts": {
+              "200": 7,
+              "401": 2,
+              "403": 3,
+              "404": 1,
+              "422": 2
+            },
+            "accepted_controller_requests": 7,
+            "denied_or_failed_requests": 8,
+            "diagnostic_counter_totals": {
+              "controller:attributed": 3,
+              "controller:fallback": 1,
+              "controller:secure": 2,
+              "controller:submit": 2
+            },
+            "controller_accepted_and_fallback_observed": true,
+            "counter_removal_ast_exact": true
+          },
+          "production_behavior_sha256": "23aff66420bb24c8f20e6655c16227490cd194d8d920a7f3a5a22c3777f99076",
+          "production_artifact_inventory_sha256": "fc2842a4f32c411b0186ee4e02d5c8cdbd3c8e1a3308a817371e2ef797b73256",
+          "diagnostic_original_inventory_sha256": "22f80fddf586d42ac00c505a3b6a36825133eaf7f493d7a7f8352d5addc95b60",
+          "diagnostic_derived_inventory_sha256": "fa866a3049c7820cfd2150a22ee2c8eacaaaa9598aa0709c1be84d2c48103177",
+          "original_manifest_sha256": "866b49c0edb16833113c0faf0c8e3df2775e7a021afe07149a2d5da5bb5cb877",
+          "derived_manifest_sha256": "c06549f8f5768778ca3d75c0c0ef170bb029a8f438f1808f7be46e9d86d19d0b",
+          "baseline_snapshot_unchanged": true,
+          "baseline_artifact_unchanged": true,
+          "dependency_lock_unchanged": true
+        },
+        "events-jobs": {
+          "status": "passed",
+          "production_parity": true,
+          "diagnostic_parity": true,
+          "summary": {
+            "extension": "events-jobs",
+            "native_production_parity": true,
+            "native_diagnostic_parity": true,
+            "actual_selector_counts": {
+              "events:interfaces": 2,
+              "events:queue-policy": 8,
+              "jobs:traits": 4
+            },
+            "claim": "real synchronous queue roundtrip and recorded enqueue intent; no async worker lifecycle"
+          },
+          "production_behavior_sha256": "259f6d5bee3bc6ce77a366b0107e7c98a21b34e1d9db27d95934988e6cc36281",
+          "production_artifact_inventory_sha256": "b01e3ea1f6c769a5556dffb9d6a711a947662ce701e818ab3e21d791d856a576",
+          "diagnostic_original_inventory_sha256": "587676b0991d9e2fff3b5d962ca6df91fd9c26730c945e04caa32181c0a93a68",
+          "diagnostic_derived_inventory_sha256": "70132660607ebcdb095b559d4756bf8ceb3d5e09ecbd9f733c1603e8c76cd119",
+          "original_manifest_sha256": "9178f0f3d1b950b559fe5a5a4d8398599743f5721476511b2840d9ece9deac8b",
+          "derived_manifest_sha256": "ff7824e229a95dfd095589afc906f2fb48cf86e3d46916d1b50ec0b6090471ec",
+          "baseline_snapshot_unchanged": true,
+          "baseline_artifact_unchanged": true,
+          "dependency_lock_unchanged": true
+        },
+        "cached-boot": {
+          "status": "passed",
+          "baseline_snapshot_unchanged": true,
+          "baseline_artifact_unchanged": true,
+          "dependency_lock_unchanged": true,
+          "copied_source_unchanged": true,
+          "composer_identity_unchanged_except_fixture": true,
+          "vendor_bytes_unchanged_except_fixture_and_autoload": true,
+          "artifact_cache_unchanged": true,
+          "summary": {
+            "passed": true,
+            "behavior_parity": true,
+            "cached_real_bootstrap": true,
+            "authoritative_loader": true,
+            "discovered_deferred_provider_fixture": true,
+            "controllers_lazy_declaration_activation": true,
+            "generated_branch_invocation_counter_claim": true,
+            "scope": "Controlled installed consumer fixture, not all-provider conformance or performance evidence",
+            "actual_selector_counts": {
+              "controller:show": 2,
+              "controller:fallback": 1
+            },
+            "counter_removal_ast_exact": true
+          }
+        }
+      },
+      "controllers_lazy_evidence": "Exact report.gates.controllers_lazy and report.controllers_lazy: cold declarations, owned first use, independent native/untouched production/diagnostic and new six-family positive/fallback execution."
+    }
+  ],
+  "required_opt_in_features": [
+    "controllers.lazy",
+    "cached-boot"
+  ]
+}

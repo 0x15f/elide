@@ -1,0 +1,7 @@
+Creating a "laravel/laravel" project at "./application"
+Ignoring the "home" config set in the root package, use the COMPOSER_HOME env var to change it.
+Installing laravel/laravel (v13.11.0)
+Plugins have been disabled.
+  - Downloading laravel/laravel (v13.11.0)
+  - Installing laravel/laravel (v13.11.0): Extracting archive
+Created project in <APP>
