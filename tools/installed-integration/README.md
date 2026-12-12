@@ -1,0 +1,103 @@
+# Experimental installed-package integration
+
+This candidate has been prepared and source-reviewed only. No PHP, Composer,
+installation, generated build or integration run has been executed. Python
+syntax has only been checked with `ast.parse`.
+
+The implementation lives in `tools/installed-integration/` and
+`.github/workflows/installed-integration.yml`. The workflow covers PHP
+8.5/Laravel 12.77.0, PHP 8.5/Laravel 13.46.0 and PHP 8.6/Laravel 13.46.0.
+It runs on relevant main pushes, pull requests and manual dispatch.
+
+## Package mode
+
+The only implemented mode is `pinned-candidate-archive`: Composer archives the
+reviewed clean checkout and installs that exact ZIP in an official
+`laravel/laravel` Composer-dist application scaffold. It does not substitute a
+VCS Composer repository or load the development checkout/vendor tree. Archive
+production-file inventory must exactly match checkout `src`, `bin` and
+`composer.json`; installed production-file hashes must match the archive.
+
+This proves the installed candidate archive path, **not** availability or
+correctness of an officially published Elide Packagist distribution.
+`published-dist` mode is explicitly deferred and not accepted by this runner.
+The scaffold's resolved stable version and source reference are recorded; an
+exact scaffold version can be supplied with `--skeleton-version`. Framework
+versions and source commits are fixed by the three-pair policy in `run.py`.
+
+Run in a fresh output directory outside the checkout:
+
+```sh
+python3 tools/installed-integration/run.py \
+  --package-root "$PWD" \
+  --output-dir /private/tmp/elide-installed-php85-laravel13-reviewed \
+  --php /opt/homebrew/opt/php@8.5/bin/php \
+  --composer /private/tmp/elide-composer-php85.phar \
+  --package-mode pinned-candidate-archive \
+  --php-version 8.5 \
+  --framework-version 13.46.0
+```
+
+Composer is always invoked through the requested PHP executable, avoiding its
+host shebang/runtime. Use a Composer phar/PHP script compatible with PHP 8.5+.
+The output directory must be fresh and outside the checkout. Dependencies,
+HOME, environment, app key, SQLite file and the scaffold are isolated there;
+the package checkout and its vendor directory are not modified.
+
+## Independent correctness gates
+
+1. Native and **uninstrumented production** probes run in separate PHP
+   processes. Full behavior transcripts must match, with installed-package
+   identity and generated artifact ownership checked. This result is retained
+   even if diagnostic preparation later fails.
+2. A separately compiled diagnostic artifact is instrumented in place.
+   Original/derived file hashes and manifest hashes are retained; full artifact
+   verification still runs. The production artifact must remain byte-for-byte
+   unchanged. Diagnostic/native behavior must match independently.
+3. Six fixed counter families must show actual specialized branch invocation
+   after all guards: DI construction, method injection, pure graphs, facades,
+   middleware Pipeline and route parameter dependency plans. The route counter
+   does not establish action-body specialization. Separate mutation/runtime controls
+   must exercise their named native fallback branches. Boot/mutation activity
+   cannot credit eligibility. Constructor override values must remain live;
+   compiled construction may support those overrides. Runtime-only Root classes
+   supply the actual DI fallback control. Method rebind and graph callback
+   controls must stop their corresponding positive branch counters.
+
+Validation currently has behavior parity coverage only; no generated validator
+branch is claimed. `assertions-design.md` describes the fixture contract and
+`instrumentation-spec.md` describes the diagnostic AST selectors. Unsupported
+required selectors fail closed; method entry or class loading cannot replace
+a missing optimized-path counter.
+
+## Evidence and limits
+
+`report.json` records source/scaffold/framework identities, archive and
+installed-file hashes, lockfile/resolved dependency versions, actual runtime,
+commands, process outcomes, behavior, phase counters, original/derived artifact
+hashes and separate production/diagnostic gates. Failed commands, spawn errors
+and timeouts retain terminal metadata. Private logs remain local; only
+path-redacted public logs and the report are uploaded by the workflow.
+
+The candidate is not performance evidence, all-Laravel conformance, a real
+FPM/Octane/queue-worker deployment check, or proof of session/CSRF, real database
+transactions, external queue drivers, config/route caches, actual PHP preload
+or overlapping coroutine safety. FormRequest authorization does not establish
+authentication guard/policy compatibility, and this fixture does not establish
+optimized event/listener execution. Proposals to cover those gaps are future
+work rather than evidence from this candidate. It intentionally uses a small controlled
+application fixture. Execution must first check that the proposed AST
+instrumentation matches generated artifacts on all supported pairs.
+
+`test_evidence.py` contains Python-only negative-gate regression tests for
+missing optimized counters, fallback-only execution, incorrect package/runtime
+identity, changed production bytes and omitted archive source files. Subprocess
+spawning is forbidden inside those tests. The workflow runs them before PHP
+installation. Initial execution evidence is pending; the workflow runs these gates before
+installing the application.
+
+Follow-up gates remain explicit: genuine authentication/policies/FormRequest
+validation, model binding and contextual attributes; events and real SyncQueue
+ordering/mutations/failure recovery; and the server, cache, database/security
+limits in the [stable release checklist](../../compatibility/release-gates.md).
+These are future extensions, not passing claims from this baseline fixture.

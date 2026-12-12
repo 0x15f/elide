@@ -1,0 +1,97 @@
+# Experimental integration gate: source-reviewed; execution evidence is required.
+# Missing positive branch selectors fail closed; native parity is a separate gate.
+name: Installed package generated integration
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'bin/**'
+      - 'composer.json'
+      - 'tools/installed-integration/**'
+      - '.github/workflows/installed-integration.yml'
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'bin/**'
+      - 'composer.json'
+      - 'tools/installed-integration/**'
+      - '.github/workflows/installed-integration.yml'
+permissions:
+  contents: read
+jobs:
+  installed-integration:
+    name: Installed archive / PHP ${{ matrix.php }} / Laravel ${{ matrix.framework }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - php: '8.5'
+            framework: '12.77.0'
+          - php: '8.5'
+            framework: '13.46.0'
+          - php: '8.6'
+            framework: '13.46.0'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject misleading integration evidence (Python only)
+        run: python3 -m unittest discover -s tools/installed-integration -p 'test_*.py' -v
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v2
+          extensions: bcmath, curl, dom, fileinfo, filter, intl, mbstring, openssl, pdo_sqlite, simplexml, sqlite3, tokenizer, xml, xmlwriter, zip
+          ini-values: opcache.enable_cli=1, opcache.file_update_protection=0
+          coverage: none
+      - name: Lint helpers and fixture PHP stubs explicitly
+        run: |
+          find tools/installed-integration -name '*.php' -print0 | xargs -0 -r -n1 php -l
+          find tools/installed-integration/fixture/app -name '*.php.stub' -print0 | xargs -0 -r -n1 php -l
+      - name: Install isolated formatting tool
+        run: |
+          mkdir -p "$RUNNER_TEMP/installed-integration-format-tools"
+          php "$(command -v composer)" --working-dir="$RUNNER_TEMP/installed-integration-format-tools" require --dev --no-scripts --no-plugins --prefer-dist --no-interaction 'laravel/pint:^1.27'
+      - name: Check PHP helper formatting
+        id: format
+        run: |
+          mapfile -d '' helpers < <(find tools/installed-integration -name '*.php' -print0)
+          "$RUNNER_TEMP/installed-integration-format-tools/vendor/bin/pint" --test --config=pint.json "${helpers[@]}" > "$RUNNER_TEMP/installed-integration-format-check.txt" 2>&1
+      - name: Retain proposed formatter diff on failure
+        if: always() && steps.format.outcome == 'failure'
+        run: |
+          mapfile -d '' helpers < <(find tools/installed-integration -name '*.php' -print0)
+          "$RUNNER_TEMP/installed-integration-format-tools/vendor/bin/pint" --config=pint.json "${helpers[@]}"
+          git diff --binary -- tools/installed-integration > "$RUNNER_TEMP/installed-integration-format.patch"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.format.outcome == 'failure'
+        with:
+          name: installed-integration-format-php${{ matrix.php }}-laravel${{ matrix.framework }}
+          path: |
+            ${{ runner.temp }}/installed-integration-format-check.txt
+            ${{ runner.temp }}/installed-integration-format.patch
+          if-no-files-found: error
+      - name: Verify installed archive and both independent parity gates
+        env:
+          REQUESTED_PHP: ${{ matrix.php }}
+          REQUESTED_FRAMEWORK: ${{ matrix.framework }}
+        run: >-
+          python3 tools/installed-integration/run.py
+          --package-root "$GITHUB_WORKSPACE"
+          --output-dir "$RUNNER_TEMP/installed-integration"
+          --php "$(command -v php)"
+          --composer "$(command -v composer)"
+          --package-mode pinned-candidate-archive
+          --php-version "$REQUESTED_PHP"
+          --framework-version "$REQUESTED_FRAMEWORK"
+      # Do not upload the scaffold, vendor tree, .env, generated source or raw logs.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: installed-integration-php${{ matrix.php }}-laravel${{ matrix.framework }}
+          path: |
+            ${{ runner.temp }}/installed-integration/report.json
+            ${{ runner.temp }}/installed-integration/public-logs
+          if-no-files-found: error

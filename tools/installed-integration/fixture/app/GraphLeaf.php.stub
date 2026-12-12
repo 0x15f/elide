@@ -1,0 +1,3 @@
+<?php
+namespace App\ElideProbe;
+final class GraphLeaf { public string $label = 'graph-leaf'; }

@@ -1,0 +1,3 @@
+<?php
+namespace App\ElideProbe;
+final class Leaf { public function __construct(public string $label = 'leaf') {} }

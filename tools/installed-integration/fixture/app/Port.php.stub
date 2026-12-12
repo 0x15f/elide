@@ -1,0 +1,3 @@
+<?php
+namespace App\ElideProbe;
+interface Port { public function value(): string; }

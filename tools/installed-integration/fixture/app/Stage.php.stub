@@ -1,0 +1,13 @@
+<?php
+namespace App\ElideProbe;
+final class Stage {
+    public function __construct(public Leaf $leaf) {}
+    public function handle($request, \Closure $next) {
+        $GLOBALS['elide_probe_trace'][] = ['middleware-before', $this->leaf->label, ProbeFacade::value()];
+        $response = $next($request);
+        $GLOBALS['elide_probe_trace'][] = ['middleware-after', $response->getStatusCode()];
+        $response->headers->set('X-Elide-Probe', 'stage');
+        return $response;
+    }
+    public function terminate($request, $response) { $GLOBALS['elide_probe_trace'][] = ['terminate', $response->getStatusCode()]; }
+}

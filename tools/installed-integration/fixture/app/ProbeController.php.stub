@@ -1,0 +1,11 @@
+<?php
+namespace App\ElideProbe;
+final class ProbeController extends \Illuminate\Routing\Controller {
+    public function show(\Illuminate\Http\Request $request, Root $root, ScopedValue $scope) {
+        $GLOBALS['elide_probe_trace'][] = ['controller', $root->value(), $scope->id];
+        if ($request->query('deny') === '1') { abort(403, 'probe-denied'); }
+        if ($request->query('error') === '1') { throw new \RuntimeException('probe-runtime-failure'); }
+        if ($request->query('invalid') === '1') { throw \Illuminate\Validation\ValidationException::withMessages(['probe' => 'probe-invalid']); }
+        return response()->json(['root' => $root->value(), 'scope' => $scope->id, 'facade' => ProbeFacade::value()]);
+    }
+}

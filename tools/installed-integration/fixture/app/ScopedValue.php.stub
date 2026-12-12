@@ -1,0 +1,3 @@
+<?php
+namespace App\ElideProbe;
+final class ScopedValue { public static int $sequence = 0; public int $id; public function __construct() { $this->id = ++self::$sequence; } }

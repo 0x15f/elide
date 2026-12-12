@@ -1,0 +1,3 @@
+<?php
+namespace App\ElideProbe;
+class Root { public function __construct(public Leaf $leaf, public Port $port) {} public function value(): array { return [$this->leaf->label, $this->port->value()]; } }

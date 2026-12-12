@@ -1,0 +1,3 @@
+<?php
+namespace App\ElideProbe;
+final class Beta implements Port { public function value(): string { return 'beta'; } public function fallbackValue(): string { return 'fallback-beta'; } }
