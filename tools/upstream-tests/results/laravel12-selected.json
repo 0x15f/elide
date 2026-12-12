@@ -1,0 +1,2271 @@
+{
+  "schema_version": 1,
+  "scope": "selected",
+  "upstream_commit": "13b943329224ce9908dc72fadf34c1d4f90c07b9",
+  "elide_commit": "9c3c3285ab82e8b161e8af1f9c77144870e890cb",
+  "upstream_tracked_diff": [],
+  "php": "8.5.13 /opt/homebrew/Cellar/php@8.5/8.5.13/bin/php",
+  "service_policy": "No preexisting databases or external services configured; environment-dependent failures and skips retained.",
+  "runs": [
+    {
+      "command": [
+        "/opt/homebrew/Cellar/php@8.5/8.5.13/bin/php",
+        "<UPSTREAM>/vendor/bin/phpunit",
+        "--configuration",
+        "<RESULTS>/container.xml",
+        "--log-junit",
+        "<RESULTS>/container-native.junit.xml",
+        "--colors=never"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "started_at_utc": "2026-12-12T17:19:34.960502+00:00",
+      "ended_at_utc": "2026-12-12T17:19:35.447850+00:00",
+      "stdout": "container-native.stdout.log",
+      "stderr": "container-native.stderr.log",
+      "suite": "container",
+      "mode": "native",
+      "junit": "container-native.junit.xml",
+      "activation_path": "container-native.activation.json",
+      "tests": 190,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "activation": {
+        "pid": 1510,
+        "mode": "native",
+        "php": "8.5.13",
+        "upstream_root": "<UPSTREAM>",
+        "artifact_manifest_sha256": "6e883c0abae63cbc033a9bfe025c2a49ed022a5e531bf1b287680919b00f0ca0",
+        "artifact_activated": false,
+        "generated_definition_count": 0,
+        "native_definition_count": 2,
+        "classes": {
+          "Illuminate\\Config\\Repository": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Config/Repository.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          },
+          "Illuminate\\Container\\Container": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Container/Container.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          },
+          "Illuminate\\Events\\Dispatcher": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Validation\\Validator": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          }
+        },
+        "method_invocations": [],
+        "validation_builtin_success_path_count": 0,
+        "validation_builtin_fallback_count": 0,
+        "instrumentation": "Isolated generated overlays only: method entries and generated helper return sites; return_null is a potential fallback signal, not a universal fallback classification.",
+        "last_error": null,
+        "coverage_limit": "Reflection proves generated class declaration; method counters prove generated method execution. Helper return-site counters retain literal/null/dynamic distinctions but do not universally prove fast-path selection. Upstream tests do not substitute Elide Generated Container/Application subclasses; Illuminate Container callback overlays may execute; unsupported paths may fall back inside generated classes."
+      },
+      "process_activation_evidence": [
+        "container-native.activation.json.pid-1510.json"
+      ],
+      "junit_case_node_count": 190,
+      "junit_aggregate": {
+        "tests": 190,
+        "assertions": 406,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "whole_class_skips": [],
+      "test_ids_sha256": "8b131ea3370c54a3afad0a5afbc3c29df1cb95c5b30dca157cd64297f936c41b",
+      "nonpassing_cases": [],
+      "raw_evidence_sha256": {
+        "stdout": "6fa1b7ca07088bcc4f8c3d6b2c7fde382e79d0bb0e0d963c1ba93f191ad068e1",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "junit": "cbbd82482b1b643a5bb5214865592aee6f9e63d62389b5f0cb075a8a303bdeae",
+        "activation_path": "398e7ef1800f1b0756174665940568bf157b636ef357037487079d0311ef36aa"
+      }
+    },
+    {
+      "command": [
+        "/opt/homebrew/Cellar/php@8.5/8.5.13/bin/php",
+        "<UPSTREAM>/vendor/bin/phpunit",
+        "--configuration",
+        "<RESULTS>/container.xml",
+        "--log-junit",
+        "<RESULTS>/container-elide.junit.xml",
+        "--colors=never"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "started_at_utc": "2026-12-12T17:19:35.450061+00:00",
+      "ended_at_utc": "2026-12-12T17:19:35.739423+00:00",
+      "stdout": "container-elide.stdout.log",
+      "stderr": "container-elide.stderr.log",
+      "suite": "container",
+      "mode": "elide",
+      "junit": "container-elide.junit.xml",
+      "activation_path": "container-elide.activation.json",
+      "tests": 190,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "activation": {
+        "pid": 1512,
+        "mode": "elide",
+        "php": "8.5.13",
+        "upstream_root": "<UPSTREAM>",
+        "artifact_manifest_sha256": "6e883c0abae63cbc033a9bfe025c2a49ed022a5e531bf1b287680919b00f0ca0",
+        "artifact_activated": true,
+        "generated_definition_count": 2,
+        "native_definition_count": 0,
+        "classes": {
+          "Illuminate\\Config\\Repository": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/ConfigRepository.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Container\\Container": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/Container.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Events\\Dispatcher": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Validation\\Validator": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          }
+        },
+        "method_invocations": {
+          "Illuminate\\Container\\Container::afterResolvingAttribute#entry": 5,
+          "Illuminate\\Container\\Container::make#entry": 369,
+          "Illuminate\\Container\\Container::resolve#entry": 437,
+          "Illuminate\\Container\\Container::getAlias#entry": 985,
+          "Illuminate\\Container\\Container::fireBeforeResolvingCallbacks#entry": 394,
+          "Illuminate\\Container\\Container::fireBeforeCallbackArray#entry": 396,
+          "Illuminate\\Container\\Container::getContextualConcrete#entry": 467,
+          "Illuminate\\Container\\Container::findInContextualBindings#entry": 483,
+          "Illuminate\\Container\\Container::getConcrete#entry": 363,
+          "Illuminate\\Container\\Container::isBuildable#entry": 395,
+          "Illuminate\\Container\\Container::build#entry": 384,
+          "Illuminate\\Container\\Container::resolveDependencies#entry": 87,
+          "Illuminate\\Container\\Container::hasParameterOverride#entry": 117,
+          "Illuminate\\Container\\Container::getLastParameterOverride#entry": 263,
+          "Illuminate\\Container\\Container::resolveClass#entry": 61,
+          "Illuminate\\Container\\Container::fireAfterResolvingAttributeCallbacks#entry": 380,
+          "Illuminate\\Container\\Container::getExtenders#entry": 383,
+          "Illuminate\\Container\\Container::isShared#entry": 394,
+          "Illuminate\\Container\\Container::getScopedTyped#entry": 244,
+          "Illuminate\\Container\\Container::fireResolvingCallbacks#entry": 344,
+          "Illuminate\\Container\\Container::getCallbacksForType#entry": 149,
+          "Illuminate\\Container\\Container::call#entry": 38,
+          "Illuminate\\Container\\Container::getClassForCallable#entry": 38,
+          "Illuminate\\Container\\Container::hasMethodBinding#entry": 18,
+          "Illuminate\\Container\\Container::when#entry": 42,
+          "Illuminate\\Container\\Container::addContextualBinding#entry": 43,
+          "Illuminate\\Container\\Container::resolvePrimitive#entry": 22,
+          "Illuminate\\Container\\Container::bindMethod#entry": 4,
+          "Illuminate\\Container\\Container::parseBindMethod#entry": 4,
+          "Illuminate\\Container\\Container::callMethodBinding#entry": 4,
+          "Illuminate\\Container\\Container::wrap#entry": 1,
+          "Illuminate\\Container\\Container::bind#entry": 133,
+          "Illuminate\\Container\\Container::dropStaleInstances#entry": 130,
+          "Illuminate\\Container\\Container::resolved#entry": 146,
+          "Illuminate\\Container\\Container::isAlias#entry": 189,
+          "Illuminate\\Container\\Container::offsetSet#entry": 9,
+          "Illuminate\\Container\\Container::extend#entry": 14,
+          "Illuminate\\Container\\Container::singleton#entry": 34,
+          "Illuminate\\Container\\Container::instance#entry": 20,
+          "Illuminate\\Container\\Container::removeAbstractAlias#entry": 41,
+          "Illuminate\\Container\\Container::bound#entry": 54,
+          "Illuminate\\Container\\Container::rebound#entry": 13,
+          "Illuminate\\Container\\Container::getReboundCallbacks#entry": 13,
+          "Illuminate\\Container\\Container::getClosure#entry": 54,
+          "Illuminate\\Container\\Container::rebinding#entry": 6,
+          "Illuminate\\Container\\Container::alias#entry": 22,
+          "Illuminate\\Container\\Container::offsetUnset#entry": 4,
+          "Illuminate\\Container\\Container::forgetExtenders#entry": 1,
+          "Illuminate\\Container\\Container::getParameterOverride#entry": 7,
+          "Illuminate\\Container\\Container::resolveVariadicClass#entry": 8,
+          "Illuminate\\Container\\Container::notInstantiable#entry": 8,
+          "Illuminate\\Container\\Container::tag#entry": 10,
+          "Illuminate\\Container\\Container::tagged#entry": 15,
+          "Illuminate\\Container\\Container::setInstance#entry": 79,
+          "Illuminate\\Container\\Container::getInstance#entry": 2,
+          "Illuminate\\Container\\Container::bindBasedOnClosureReturnTypes#entry": 3,
+          "Illuminate\\Container\\Container::bindIf#entry": 2,
+          "Illuminate\\Container\\Container::singletonIf#entry": 2,
+          "Illuminate\\Container\\Container::scoped#entry": 6,
+          "Illuminate\\Container\\Container::forgetScopedInstances#entry": 6,
+          "Illuminate\\Container\\Container::scopedIf#entry": 2,
+          "Illuminate\\Container\\Container::offsetExists#entry": 9,
+          "Illuminate\\Container\\Container::offsetGet#entry": 6,
+          "Illuminate\\Container\\Container::unresolvablePrimitive#entry": 1,
+          "Illuminate\\Container\\Container::forgetInstance#entry": 1,
+          "Illuminate\\Container\\Container::forgetInstances#entry": 1,
+          "Illuminate\\Container\\Container::getBindings#entry": 2,
+          "Illuminate\\Container\\Container::flush#entry": 3,
+          "Illuminate\\Container\\Container::resolveFromAttribute#entry": 32,
+          "Illuminate\\Container\\Container::currentlyResolving#entry": 2,
+          "Illuminate\\Container\\Container::factory#entry": 1,
+          "Illuminate\\Container\\Container::makeWith#entry": 1,
+          "Illuminate\\Container\\Container::has#entry": 3,
+          "Illuminate\\Container\\Container::get#entry": 23,
+          "Illuminate\\Container\\Container::resolveEnvironmentUsing#entry": 12,
+          "Illuminate\\Container\\Container::getConcreteBindingFromAttributes#entry": 20,
+          "Illuminate\\Container\\Container::currentEnvironmentIs#entry": 9,
+          "Illuminate\\Container\\Container::buildSelfBuildingInstance#entry": 1,
+          "Illuminate\\Container\\Container::whenHasAttribute#entry": 2,
+          "Illuminate\\Config\\Repository::__construct#entry": 8,
+          "Illuminate\\Config\\Repository::get#entry": 14,
+          "Illuminate\\Container\\Container::resolving#entry": 23,
+          "Illuminate\\Container\\Container::fireCallbackArray#entry": 200,
+          "Illuminate\\Container\\Container::fireAfterResolvingCallbacks#entry": 50,
+          "Illuminate\\Container\\Container::afterResolving#entry": 3,
+          "Illuminate\\Container\\Container::beforeResolving#entry": 2
+        },
+        "validation_builtin_success_path_count": 0,
+        "validation_builtin_fallback_count": 0,
+        "instrumentation": "Isolated generated overlays only: method entries and generated helper return sites; return_null is a potential fallback signal, not a universal fallback classification.",
+        "last_error": null,
+        "coverage_limit": "Reflection proves generated class declaration; method counters prove generated method execution. Helper return-site counters retain literal/null/dynamic distinctions but do not universally prove fast-path selection. Upstream tests do not substitute Elide Generated Container/Application subclasses; Illuminate Container callback overlays may execute; unsupported paths may fall back inside generated classes."
+      },
+      "process_activation_evidence": [
+        "container-elide.activation.json.pid-1512.json"
+      ],
+      "comparison_to_native": {
+        "same_test_ids": true,
+        "native_only_test_ids": [],
+        "elide_only_test_ids": [],
+        "new_failure_or_error_ids": [],
+        "shared_failure_or_error_ids": [],
+        "shared_failure_semantic_differences": [],
+        "same_outcomes_for_every_test_id": true,
+        "complete_process_evidence": true,
+        "same_aggregate_counts_except_assertions": true,
+        "assertion_count_delta_elide_minus_native": 0,
+        "same_whole_class_skip_names_and_counts": true,
+        "semantic_comparison_scope": "Failure/error kind, available JUnit type/message attributes and first text paragraph; full stack traces retained in nonpassing_cases. Only local path prefixes are replaced."
+      },
+      "junit_case_node_count": 190,
+      "junit_aggregate": {
+        "tests": 190,
+        "assertions": 406,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "whole_class_skips": [],
+      "test_ids_sha256": "8b131ea3370c54a3afad0a5afbc3c29df1cb95c5b30dca157cd64297f936c41b",
+      "nonpassing_cases": [],
+      "raw_evidence_sha256": {
+        "stdout": "9691c28f2fba5b40a4caaabfcb0303d22aea439dc90dc42de6cd2d782f26f309",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "junit": "fc32af840421daf17f2e05186b04bfa58bdb3c0b78e690582ad62d3803d66fe2",
+        "activation_path": "e43eb20c0f10987dcad730fb05a003652dc98e9b56a7a8741d590c2ecbdd7b5d"
+      }
+    },
+    {
+      "command": [
+        "/opt/homebrew/Cellar/php@8.5/8.5.13/bin/php",
+        "<UPSTREAM>/vendor/bin/phpunit",
+        "--configuration",
+        "<RESULTS>/pipeline.xml",
+        "--log-junit",
+        "<RESULTS>/pipeline-native.junit.xml",
+        "--colors=never"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "started_at_utc": "2026-12-12T17:19:35.742365+00:00",
+      "ended_at_utc": "2026-12-12T17:19:36.022160+00:00",
+      "stdout": "pipeline-native.stdout.log",
+      "stderr": "pipeline-native.stderr.log",
+      "suite": "pipeline",
+      "mode": "native",
+      "junit": "pipeline-native.junit.xml",
+      "activation_path": "pipeline-native.activation.json",
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "activation": {
+        "pid": 1513,
+        "mode": "native",
+        "php": "8.5.13",
+        "upstream_root": "<UPSTREAM>",
+        "artifact_manifest_sha256": "6e883c0abae63cbc033a9bfe025c2a49ed022a5e531bf1b287680919b00f0ca0",
+        "artifact_activated": false,
+        "generated_definition_count": 0,
+        "native_definition_count": 4,
+        "classes": {
+          "Illuminate\\Config\\Repository": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Config/Repository.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          },
+          "Illuminate\\Container\\Container": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Container/Container.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          },
+          "Illuminate\\Events\\Dispatcher": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Events/Dispatcher.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          },
+          "Illuminate\\Validation\\Validator": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Validation/Validator.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          }
+        },
+        "method_invocations": [],
+        "validation_builtin_success_path_count": 0,
+        "validation_builtin_fallback_count": 0,
+        "instrumentation": "Isolated generated overlays only: method entries and generated helper return sites; return_null is a potential fallback signal, not a universal fallback classification.",
+        "last_error": null,
+        "coverage_limit": "Reflection proves generated class declaration; method counters prove generated method execution. Helper return-site counters retain literal/null/dynamic distinctions but do not universally prove fast-path selection. Upstream tests do not substitute Elide Generated Container/Application subclasses; Illuminate Container callback overlays may execute; unsupported paths may fall back inside generated classes."
+      },
+      "process_activation_evidence": [
+        "pipeline-native.activation.json.pid-1513.json"
+      ],
+      "junit_case_node_count": 24,
+      "junit_aggregate": {
+        "tests": 24,
+        "assertions": 60,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "whole_class_skips": [],
+      "test_ids_sha256": "5c64bfe8beed29de032d6ae4153a10271e0144e660ef2564bff0fd2ac86db5d3",
+      "nonpassing_cases": [],
+      "raw_evidence_sha256": {
+        "stdout": "c4f7c56df31a07b496a90343d22ae9c2ddd6f0096d13f48292c2ff0ea4c1a559",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "junit": "5e7c75723e9c12782b9ec6759ab7458506099f7ea9a4380c2e88bd4ca9ef5d43",
+        "activation_path": "aa1d4029eacb3583c16d9288ab3440ad2c64dbda1465a48b65a76a1d6a3861b3"
+      }
+    },
+    {
+      "command": [
+        "/opt/homebrew/Cellar/php@8.5/8.5.13/bin/php",
+        "<UPSTREAM>/vendor/bin/phpunit",
+        "--configuration",
+        "<RESULTS>/pipeline.xml",
+        "--log-junit",
+        "<RESULTS>/pipeline-elide.junit.xml",
+        "--colors=never"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "started_at_utc": "2026-12-12T17:19:36.024040+00:00",
+      "ended_at_utc": "2026-12-12T17:19:36.310491+00:00",
+      "stdout": "pipeline-elide.stdout.log",
+      "stderr": "pipeline-elide.stderr.log",
+      "suite": "pipeline",
+      "mode": "elide",
+      "junit": "pipeline-elide.junit.xml",
+      "activation_path": "pipeline-elide.activation.json",
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "activation": {
+        "pid": 1518,
+        "mode": "elide",
+        "php": "8.5.13",
+        "upstream_root": "<UPSTREAM>",
+        "artifact_manifest_sha256": "6e883c0abae63cbc033a9bfe025c2a49ed022a5e531bf1b287680919b00f0ca0",
+        "artifact_activated": true,
+        "generated_definition_count": 4,
+        "native_definition_count": 0,
+        "classes": {
+          "Illuminate\\Config\\Repository": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/ConfigRepository.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Container\\Container": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/Container.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Events\\Dispatcher": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/Dispatcher.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Validation\\Validator": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/Validator.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          }
+        },
+        "method_invocations": {
+          "Illuminate\\Container\\Container::make#entry": 357,
+          "Illuminate\\Container\\Container::resolve#entry": 367,
+          "Illuminate\\Container\\Container::getAlias#entry": 1314,
+          "Illuminate\\Container\\Container::fireBeforeResolvingCallbacks#entry": 357,
+          "Illuminate\\Container\\Container::fireBeforeCallbackArray#entry": 357,
+          "Illuminate\\Container\\Container::getContextualConcrete#entry": 367,
+          "Illuminate\\Container\\Container::findInContextualBindings#entry": 861,
+          "Illuminate\\Container\\Container::getConcrete#entry": 144,
+          "Illuminate\\Container\\Container::isBuildable#entry": 144,
+          "Illuminate\\Container\\Container::build#entry": 144,
+          "Illuminate\\Container\\Container::fireAfterResolvingAttributeCallbacks#entry": 88,
+          "Illuminate\\Container\\Container::getExtenders#entry": 144,
+          "Illuminate\\Container\\Container::isShared#entry": 144,
+          "Illuminate\\Container\\Container::getScopedTyped#entry": 73,
+          "Illuminate\\Container\\Container::fireResolvingCallbacks#entry": 134,
+          "Illuminate\\Container\\Container::instance#entry": 90,
+          "Illuminate\\Container\\Container::removeAbstractAlias#entry": 490,
+          "Illuminate\\Container\\Container::bound#entry": 167,
+          "Illuminate\\Container\\Container::isAlias#entry": 1165,
+          "Illuminate\\Container\\Container::setInstance#entry": 5,
+          "Illuminate\\Container\\Container::singleton#entry": 950,
+          "Illuminate\\Container\\Container::bind#entry": 1030,
+          "Illuminate\\Container\\Container::dropStaleInstances#entry": 1030,
+          "Illuminate\\Container\\Container::getClosure#entry": 320,
+          "Illuminate\\Container\\Container::resolved#entry": 1070,
+          "Illuminate\\Container\\Container::scoped#entry": 10,
+          "Illuminate\\Container\\Container::resolving#entry": 10,
+          "Illuminate\\Container\\Container::extend#entry": 5,
+          "Illuminate\\Container\\Container::alias#entry": 400,
+          "Illuminate\\Container\\Container::afterResolving#entry": 50,
+          "Illuminate\\Container\\Container::getLastParameterOverride#entry": 96,
+          "Illuminate\\Container\\Container::offsetGet#entry": 170,
+          "Illuminate\\Container\\Container::resolveDependencies#entry": 15,
+          "Illuminate\\Container\\Container::hasParameterOverride#entry": 20,
+          "Illuminate\\Container\\Container::resolveClass#entry": 20,
+          "Illuminate\\Container\\Container::rebound#entry": 15,
+          "Illuminate\\Container\\Container::getReboundCallbacks#entry": 15,
+          "Illuminate\\Container\\Container::offsetSet#entry": 5,
+          "Illuminate\\Config\\Repository::__construct#entry": 6,
+          "Illuminate\\Config\\Repository::set#entry": 166,
+          "Illuminate\\Container\\Container::getInstance#entry": 81,
+          "Illuminate\\Config\\Repository::all#entry": 5,
+          "Illuminate\\Config\\Repository::get#entry": 346,
+          "Illuminate\\Config\\Repository::offsetGet#entry": 28,
+          "Illuminate\\Container\\Container::offsetExists#entry": 10,
+          "Illuminate\\Config\\Repository::offsetExists#entry": 10,
+          "Illuminate\\Config\\Repository::has#entry": 10,
+          "Illuminate\\Container\\Container::fireCallbackArray#entry": 100,
+          "Illuminate\\Container\\Container::getCallbacksForType#entry": 50,
+          "Illuminate\\Container\\Container::fireAfterResolvingCallbacks#entry": 25,
+          "Illuminate\\Container\\Container::rebinding#entry": 10,
+          "Illuminate\\Events\\Dispatcher::__construct#entry": 5,
+          "Illuminate\\Events\\Dispatcher::setQueueResolver#entry": 5,
+          "Illuminate\\Events\\Dispatcher::setTransactionManagerResolver#entry": 5,
+          "Illuminate\\Events\\Dispatcher::listen#entry": 40,
+          "Illuminate\\Container\\Container::call#entry": 40,
+          "Illuminate\\Container\\Container::getClassForCallable#entry": 40,
+          "Illuminate\\Container\\Container::hasMethodBinding#entry": 40,
+          "Illuminate\\Container\\Container::flush#entry": 5,
+          "Illuminate\\Validation\\Validator::flushState#entry": 5
+        },
+        "validation_builtin_success_path_count": 0,
+        "validation_builtin_fallback_count": 0,
+        "instrumentation": "Isolated generated overlays only: method entries and generated helper return sites; return_null is a potential fallback signal, not a universal fallback classification.",
+        "last_error": null,
+        "coverage_limit": "Reflection proves generated class declaration; method counters prove generated method execution. Helper return-site counters retain literal/null/dynamic distinctions but do not universally prove fast-path selection. Upstream tests do not substitute Elide Generated Container/Application subclasses; Illuminate Container callback overlays may execute; unsupported paths may fall back inside generated classes."
+      },
+      "process_activation_evidence": [
+        "pipeline-elide.activation.json.pid-1518.json"
+      ],
+      "comparison_to_native": {
+        "same_test_ids": true,
+        "native_only_test_ids": [],
+        "elide_only_test_ids": [],
+        "new_failure_or_error_ids": [],
+        "shared_failure_or_error_ids": [],
+        "shared_failure_semantic_differences": [],
+        "same_outcomes_for_every_test_id": true,
+        "complete_process_evidence": true,
+        "same_aggregate_counts_except_assertions": true,
+        "assertion_count_delta_elide_minus_native": 0,
+        "same_whole_class_skip_names_and_counts": true,
+        "semantic_comparison_scope": "Failure/error kind, available JUnit type/message attributes and first text paragraph; full stack traces retained in nonpassing_cases. Only local path prefixes are replaced."
+      },
+      "junit_case_node_count": 24,
+      "junit_aggregate": {
+        "tests": 24,
+        "assertions": 60,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "whole_class_skips": [],
+      "test_ids_sha256": "5c64bfe8beed29de032d6ae4153a10271e0144e660ef2564bff0fd2ac86db5d3",
+      "nonpassing_cases": [],
+      "raw_evidence_sha256": {
+        "stdout": "aef426df936cb0752abe2bea0d65382f1b6a0100d0a434d4e710b2f944181212",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "junit": "71c20d04a08358c6c40a3ab2abccdf5fbafdbc4b966367d573bcf1256c2d27be",
+        "activation_path": "b6029c61915509f774046ede3804f43d537ceec70b3819f9790dae7311ce9920"
+      }
+    },
+    {
+      "command": [
+        "/opt/homebrew/Cellar/php@8.5/8.5.13/bin/php",
+        "<UPSTREAM>/vendor/bin/phpunit",
+        "--configuration",
+        "<RESULTS>/routing.xml",
+        "--log-junit",
+        "<RESULTS>/routing-native.junit.xml",
+        "--colors=never"
+      ],
+      "exit_code": 2,
+      "timed_out": false,
+      "started_at_utc": "2026-12-12T17:19:36.312568+00:00",
+      "ended_at_utc": "2026-12-12T17:19:36.656617+00:00",
+      "stdout": "routing-native.stdout.log",
+      "stderr": "routing-native.stderr.log",
+      "suite": "routing",
+      "mode": "native",
+      "junit": "routing-native.junit.xml",
+      "activation_path": "routing-native.activation.json",
+      "tests": 339,
+      "failures": 0,
+      "errors": 20,
+      "skipped": 0,
+      "activation": {
+        "pid": 1520,
+        "mode": "native",
+        "php": "8.5.13",
+        "upstream_root": "<UPSTREAM>",
+        "artifact_manifest_sha256": "6e883c0abae63cbc033a9bfe025c2a49ed022a5e531bf1b287680919b00f0ca0",
+        "artifact_activated": false,
+        "generated_definition_count": 0,
+        "native_definition_count": 3,
+        "classes": {
+          "Illuminate\\Config\\Repository": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Config/Repository.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          },
+          "Illuminate\\Container\\Container": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Container/Container.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          },
+          "Illuminate\\Events\\Dispatcher": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Events/Dispatcher.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          },
+          "Illuminate\\Validation\\Validator": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          }
+        },
+        "method_invocations": [],
+        "validation_builtin_success_path_count": 0,
+        "validation_builtin_fallback_count": 0,
+        "instrumentation": "Isolated generated overlays only: method entries and generated helper return sites; return_null is a potential fallback signal, not a universal fallback classification.",
+        "last_error": null,
+        "coverage_limit": "Reflection proves generated class declaration; method counters prove generated method execution. Helper return-site counters retain literal/null/dynamic distinctions but do not universally prove fast-path selection. Upstream tests do not substitute Elide Generated Container/Application subclasses; Illuminate Container callback overlays may execute; unsupported paths may fall back inside generated classes."
+      },
+      "process_activation_evidence": [
+        "routing-native.activation.json.pid-1520.json"
+      ],
+      "junit_case_node_count": 339,
+      "junit_aggregate": {
+        "tests": 339,
+        "assertions": 1183,
+        "errors": 20,
+        "failures": 0,
+        "skipped": 0
+      },
+      "whole_class_skips": [],
+      "test_ids_sha256": "89060356863401816f7745904734f741b10791f1a70534df01cad12a4829a1a8",
+      "nonpassing_cases": [
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testMiddlewareFluentRegistration",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testMiddlewareFluentRegistration\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<UPSTREAM>/src/Illuminate/Container/Container.php:1411\n<UPSTREAM>/src/Illuminate/Container/Container.php:1131\n<UPSTREAM>/src/Illuminate/Container/Container.php:933\n<UPSTREAM>/src/Illuminate/Container/Container.php:864\n<UPSTREAM>/src/Illuminate/Container/Container.php:1805\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:37"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testMiddlewareAsStringableObject",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testMiddlewareAsStringableObject\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<UPSTREAM>/src/Illuminate/Container/Container.php:1411\n<UPSTREAM>/src/Illuminate/Container/Container.php:1131\n<UPSTREAM>/src/Illuminate/Container/Container.php:933\n<UPSTREAM>/src/Illuminate/Container/Container.php:864\n<UPSTREAM>/src/Illuminate/Container/Container.php:1805\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:85"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testMiddlewareAsStringableObjectOnRouteInstance",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testMiddlewareAsStringableObjectOnRouteInstance\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<UPSTREAM>/src/Illuminate/Container/Container.php:1411\n<UPSTREAM>/src/Illuminate/Container/Container.php:1131\n<UPSTREAM>/src/Illuminate/Container/Container.php:933\n<UPSTREAM>/src/Illuminate/Container/Container.php:864\n<UPSTREAM>/src/Illuminate/Container/Container.php:1805\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:103"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testMiddlewareAsArrayWithStringables",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testMiddlewareAsArrayWithStringables\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<UPSTREAM>/src/Illuminate/Container/Container.php:1411\n<UPSTREAM>/src/Illuminate/Container/Container.php:1131\n<UPSTREAM>/src/Illuminate/Container/Container.php:933\n<UPSTREAM>/src/Illuminate/Container/Container.php:864\n<UPSTREAM>/src/Illuminate/Container/Container.php:1805\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:121"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testMiddlewareAsNull",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testMiddlewareAsNull\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<UPSTREAM>/src/Illuminate/Container/Container.php:1411\n<UPSTREAM>/src/Illuminate/Container/Container.php:1131\n<UPSTREAM>/src/Illuminate/Container/Container.php:933\n<UPSTREAM>/src/Illuminate/Container/Container.php:864\n<UPSTREAM>/src/Illuminate/Container/Container.php:1805\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:131"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testWithoutMiddlewareRegistration",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testWithoutMiddlewareRegistration\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<UPSTREAM>/src/Illuminate/Container/Container.php:1411\n<UPSTREAM>/src/Illuminate/Container/Container.php:1131\n<UPSTREAM>/src/Illuminate/Container/Container.php:933\n<UPSTREAM>/src/Illuminate/Container/Container.php:864\n<UPSTREAM>/src/Illuminate/Container/Container.php:1805\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:148"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterGetRouteWithClosureAction",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testCanRegisterGetRouteWithClosureAction\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<UPSTREAM>/src/Illuminate/Container/Container.php:1411\n<UPSTREAM>/src/Illuminate/Container/Container.php:1131\n<UPSTREAM>/src/Illuminate/Container/Container.php:933\n<UPSTREAM>/src/Illuminate/Container/Container.php:864\n<UPSTREAM>/src/Illuminate/Container/Container.php:1805\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:204"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterPostRouteWithClosureAction",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testCanRegisterPostRouteWithClosureAction\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<UPSTREAM>/src/Illuminate/Container/Container.php:1411\n<UPSTREAM>/src/Illuminate/Container/Container.php:1131\n<UPSTREAM>/src/Illuminate/Container/Container.php:933\n<UPSTREAM>/src/Illuminate/Container/Container.php:864\n<UPSTREAM>/src/Illuminate/Container/Container.php:1805\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:214"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterAnyRouteWithClosureAction",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testCanRegisterAnyRouteWithClosureAction\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<UPSTREAM>/src/Illuminate/Container/Container.php:1411\n<UPSTREAM>/src/Illuminate/Container/Container.php:1131\n<UPSTREAM>/src/Illuminate/Container/Container.php:933\n<UPSTREAM>/src/Illuminate/Container/Container.php:864\n<UPSTREAM>/src/Illuminate/Container/Container.php:1805\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:224"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterMatchRouteWithClosureAction",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testCanRegisterMatchRouteWithClosureAction\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<UPSTREAM>/src/Illuminate/Container/Container.php:1411\n<UPSTREAM>/src/Illuminate/Container/Container.php:1131\n<UPSTREAM>/src/Illuminate/Container/Container.php:933\n<UPSTREAM>/src/Illuminate/Container/Container.php:864\n<UPSTREAM>/src/Illuminate/Container/Container.php:1805\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:234"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterRouteWithArrayAndClosureAction",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testCanRegisterRouteWithArrayAndClosureAction\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<UPSTREAM>/src/Illuminate/Container/Container.php:1411\n<UPSTREAM>/src/Illuminate/Container/Container.php:1131\n<UPSTREAM>/src/Illuminate/Container/Container.php:933\n<UPSTREAM>/src/Illuminate/Container/Container.php:864\n<UPSTREAM>/src/Illuminate/Container/Container.php:1805\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:244"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterRouteWithArrayAndClosureUsesAction",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testCanRegisterRouteWithArrayAndClosureUsesAction\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<UPSTREAM>/src/Illuminate/Container/Container.php:1411\n<UPSTREAM>/src/Illuminate/Container/Container.php:1131\n<UPSTREAM>/src/Illuminate/Container/Container.php:933\n<UPSTREAM>/src/Illuminate/Container/Container.php:864\n<UPSTREAM>/src/Illuminate/Container/Container.php:1805\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:254"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterGroupWithMiddleware",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testCanRegisterGroupWithMiddleware\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<UPSTREAM>/src/Illuminate/Container/Container.php:1411\n<UPSTREAM>/src/Illuminate/Container/Container.php:1131\n<UPSTREAM>/src/Illuminate/Container/Container.php:933\n<UPSTREAM>/src/Illuminate/Container/Container.php:864\n<UPSTREAM>/src/Illuminate/Container/Container.php:1805\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:313"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterGroupWithoutMiddleware",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testCanRegisterGroupWithoutMiddleware\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<UPSTREAM>/src/Illuminate/Container/Container.php:1411\n<UPSTREAM>/src/Illuminate/Container/Container.php:1131\n<UPSTREAM>/src/Illuminate/Container/Container.php:933\n<UPSTREAM>/src/Illuminate/Container/Container.php:864\n<UPSTREAM>/src/Illuminate/Container/Container.php:1805\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:325"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterGroupWithStringableMiddleware",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testCanRegisterGroupWithStringableMiddleware\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<UPSTREAM>/src/Illuminate/Container/Container.php:1411\n<UPSTREAM>/src/Illuminate/Container/Container.php:1131\n<UPSTREAM>/src/Illuminate/Container/Container.php:933\n<UPSTREAM>/src/Illuminate/Container/Container.php:864\n<UPSTREAM>/src/Illuminate/Container/Container.php:1805\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:345"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterGroupWithPrefixAndWhere",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testCanRegisterGroupWithPrefixAndWhere\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<UPSTREAM>/src/Illuminate/Container/Container.php:1411\n<UPSTREAM>/src/Illuminate/Container/Container.php:1131\n<UPSTREAM>/src/Illuminate/Container/Container.php:933\n<UPSTREAM>/src/Illuminate/Container/Container.php:864\n<UPSTREAM>/src/Illuminate/Container/Container.php:1805\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:387"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testCanOverrideGroupControllerWithClosureSyntax",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testCanOverrideGroupControllerWithClosureSyntax\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<UPSTREAM>/src/Illuminate/Container/Container.php:1411\n<UPSTREAM>/src/Illuminate/Container/Container.php:1131\n<UPSTREAM>/src/Illuminate/Container/Container.php:933\n<UPSTREAM>/src/Illuminate/Container/Container.php:864\n<UPSTREAM>/src/Illuminate/Container/Container.php:1805\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:450"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testRouteGroupingWithoutPrefix",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testRouteGroupingWithoutPrefix\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<UPSTREAM>/src/Illuminate/Container/Container.php:1411\n<UPSTREAM>/src/Illuminate/Container/Container.php:1131\n<UPSTREAM>/src/Illuminate/Container/Container.php:933\n<UPSTREAM>/src/Illuminate/Container/Container.php:864\n<UPSTREAM>/src/Illuminate/Container/Container.php:1805\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:498"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testCanSetRouteName",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testCanSetRouteName\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<UPSTREAM>/src/Illuminate/Container/Container.php:1411\n<UPSTREAM>/src/Illuminate/Container/Container.php:1131\n<UPSTREAM>/src/Illuminate/Container/Container.php:933\n<UPSTREAM>/src/Illuminate/Container/Container.php:864\n<UPSTREAM>/src/Illuminate/Container/Container.php:1805\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1252"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testCanSetRouteNameUsingNameAlias",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testCanSetRouteNameUsingNameAlias\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<UPSTREAM>/src/Illuminate/Container/Container.php:1411\n<UPSTREAM>/src/Illuminate/Container/Container.php:1131\n<UPSTREAM>/src/Illuminate/Container/Container.php:933\n<UPSTREAM>/src/Illuminate/Container/Container.php:864\n<UPSTREAM>/src/Illuminate/Container/Container.php:1805\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1262"
+            }
+          ]
+        }
+      ],
+      "raw_evidence_sha256": {
+        "stdout": "0fafaea27fa11e4db9dbe25fbd989eade537c1d1f0dc868843c7543a7ef7aeb4",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "junit": "f8a3abb920138e41534c8b25052320a219b1a759c57e21015d678ea30a015467",
+        "activation_path": "93172cc1eec6d72e35b919b25595a7d9919733dfb2040fe7b95f5cd240019a98"
+      }
+    },
+    {
+      "command": [
+        "/opt/homebrew/Cellar/php@8.5/8.5.13/bin/php",
+        "<UPSTREAM>/vendor/bin/phpunit",
+        "--configuration",
+        "<RESULTS>/routing.xml",
+        "--log-junit",
+        "<RESULTS>/routing-elide.junit.xml",
+        "--colors=never"
+      ],
+      "exit_code": 2,
+      "timed_out": false,
+      "started_at_utc": "2026-12-12T17:19:36.659980+00:00",
+      "ended_at_utc": "2026-12-12T17:19:36.998620+00:00",
+      "stdout": "routing-elide.stdout.log",
+      "stderr": "routing-elide.stderr.log",
+      "suite": "routing",
+      "mode": "elide",
+      "junit": "routing-elide.junit.xml",
+      "activation_path": "routing-elide.activation.json",
+      "tests": 339,
+      "failures": 0,
+      "errors": 20,
+      "skipped": 0,
+      "activation": {
+        "pid": 1521,
+        "mode": "elide",
+        "php": "8.5.13",
+        "upstream_root": "<UPSTREAM>",
+        "artifact_manifest_sha256": "6e883c0abae63cbc033a9bfe025c2a49ed022a5e531bf1b287680919b00f0ca0",
+        "artifact_activated": true,
+        "generated_definition_count": 3,
+        "native_definition_count": 0,
+        "classes": {
+          "Illuminate\\Config\\Repository": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/ConfigRepository.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Container\\Container": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/Container.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Events\\Dispatcher": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/Dispatcher.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Validation\\Validator": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          }
+        },
+        "method_invocations": {
+          "Illuminate\\Container\\Container::getInstance#entry": 120,
+          "Illuminate\\Container\\Container::make#entry": 434,
+          "Illuminate\\Container\\Container::resolve#entry": 436,
+          "Illuminate\\Container\\Container::getAlias#entry": 808,
+          "Illuminate\\Container\\Container::fireBeforeResolvingCallbacks#entry": 434,
+          "Illuminate\\Container\\Container::fireBeforeCallbackArray#entry": 434,
+          "Illuminate\\Container\\Container::getContextualConcrete#entry": 476,
+          "Illuminate\\Container\\Container::findInContextualBindings#entry": 598,
+          "Illuminate\\Container\\Container::getConcrete#entry": 392,
+          "Illuminate\\Container\\Container::isBuildable#entry": 392,
+          "Illuminate\\Container\\Container::build#entry": 392,
+          "Illuminate\\Container\\Container::resolveDependencies#entry": 197,
+          "Illuminate\\Container\\Container::hasParameterOverride#entry": 193,
+          "Illuminate\\Container\\Container::getLastParameterOverride#entry": 316,
+          "Illuminate\\Container\\Container::resolvePrimitive#entry": 40,
+          "Illuminate\\Container\\Container::fireAfterResolvingAttributeCallbacks#entry": 529,
+          "Illuminate\\Container\\Container::getExtenders#entry": 372,
+          "Illuminate\\Container\\Container::isShared#entry": 372,
+          "Illuminate\\Container\\Container::getScopedTyped#entry": 251,
+          "Illuminate\\Container\\Container::fireResolvingCallbacks#entry": 370,
+          "Illuminate\\Container\\Container::offsetGet#entry": 93,
+          "Illuminate\\Container\\Container::notInstantiable#entry": 20,
+          "Illuminate\\Container\\Container::bound#entry": 658,
+          "Illuminate\\Container\\Container::isAlias#entry": 845,
+          "Illuminate\\Container\\Container::resolveClass#entry": 153,
+          "Illuminate\\Events\\Dispatcher::__construct#entry": 136,
+          "Illuminate\\Container\\Container::instance#entry": 263,
+          "Illuminate\\Container\\Container::removeAbstractAlias#entry": 263,
+          "Illuminate\\Container\\Container::bind#entry": 257,
+          "Illuminate\\Container\\Container::dropStaleInstances#entry": 257,
+          "Illuminate\\Container\\Container::resolved#entry": 257,
+          "Illuminate\\Events\\Dispatcher::dispatch#entry": 644,
+          "Illuminate\\Events\\Dispatcher::parseEventAndPayload#entry": 644,
+          "Illuminate\\Events\\Dispatcher::shouldDeferEvent#entry": 644,
+          "Illuminate\\Events\\Dispatcher::invokeListeners#entry": 644,
+          "Illuminate\\Events\\Dispatcher::shouldBroadcast#entry": 644,
+          "Illuminate\\Events\\Dispatcher::getListeners#entry": 644,
+          "Illuminate\\Events\\Dispatcher::prepareListeners#entry": 644,
+          "Illuminate\\Events\\Dispatcher::getWildcardListeners#entry": 352,
+          "Illuminate\\Events\\Dispatcher::addInterfaceListeners#entry": 644,
+          "Illuminate\\Container\\Container::rebound#entry": 24,
+          "Illuminate\\Container\\Container::getReboundCallbacks#entry": 24,
+          "Illuminate\\Container\\Container::getCallbacksForType#entry": 3,
+          "Illuminate\\Container\\Container::getClosure#entry": 2,
+          "Illuminate\\Container\\Container::singleton#entry": 1,
+          "Illuminate\\Container\\Container::resolveFromAttribute#entry": 1,
+          "Illuminate\\Config\\Repository::__construct#entry": 1,
+          "Illuminate\\Config\\Repository::get#entry": 1,
+          "Illuminate\\Container\\Container::afterResolvingAttribute#entry": 1,
+          "Illuminate\\Events\\Dispatcher::listen#entry": 4,
+          "Illuminate\\Events\\Dispatcher::makeListener#entry": 6
+        },
+        "validation_builtin_success_path_count": 0,
+        "validation_builtin_fallback_count": 0,
+        "instrumentation": "Isolated generated overlays only: method entries and generated helper return sites; return_null is a potential fallback signal, not a universal fallback classification.",
+        "last_error": null,
+        "coverage_limit": "Reflection proves generated class declaration; method counters prove generated method execution. Helper return-site counters retain literal/null/dynamic distinctions but do not universally prove fast-path selection. Upstream tests do not substitute Elide Generated Container/Application subclasses; Illuminate Container callback overlays may execute; unsupported paths may fall back inside generated classes."
+      },
+      "process_activation_evidence": [
+        "routing-elide.activation.json.pid-1521.json"
+      ],
+      "comparison_to_native": {
+        "same_test_ids": true,
+        "native_only_test_ids": [],
+        "elide_only_test_ids": [],
+        "new_failure_or_error_ids": [],
+        "shared_failure_or_error_ids": [
+          "Illuminate.Tests.Routing.RouteRegistrarTest::testCanOverrideGroupControllerWithClosureSyntax",
+          "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterAnyRouteWithClosureAction",
+          "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterGetRouteWithClosureAction",
+          "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterGroupWithMiddleware",
+          "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterGroupWithPrefixAndWhere",
+          "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterGroupWithStringableMiddleware",
+          "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterGroupWithoutMiddleware",
+          "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterMatchRouteWithClosureAction",
+          "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterPostRouteWithClosureAction",
+          "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterRouteWithArrayAndClosureAction",
+          "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterRouteWithArrayAndClosureUsesAction",
+          "Illuminate.Tests.Routing.RouteRegistrarTest::testCanSetRouteName",
+          "Illuminate.Tests.Routing.RouteRegistrarTest::testCanSetRouteNameUsingNameAlias",
+          "Illuminate.Tests.Routing.RouteRegistrarTest::testMiddlewareAsArrayWithStringables",
+          "Illuminate.Tests.Routing.RouteRegistrarTest::testMiddlewareAsNull",
+          "Illuminate.Tests.Routing.RouteRegistrarTest::testMiddlewareAsStringableObject",
+          "Illuminate.Tests.Routing.RouteRegistrarTest::testMiddlewareAsStringableObjectOnRouteInstance",
+          "Illuminate.Tests.Routing.RouteRegistrarTest::testMiddlewareFluentRegistration",
+          "Illuminate.Tests.Routing.RouteRegistrarTest::testRouteGroupingWithoutPrefix",
+          "Illuminate.Tests.Routing.RouteRegistrarTest::testWithoutMiddlewareRegistration"
+        ],
+        "shared_failure_semantic_differences": [],
+        "same_outcomes_for_every_test_id": true,
+        "complete_process_evidence": true,
+        "same_aggregate_counts_except_assertions": true,
+        "assertion_count_delta_elide_minus_native": 0,
+        "same_whole_class_skip_names_and_counts": true,
+        "semantic_comparison_scope": "Failure/error kind, available JUnit type/message attributes and first text paragraph; full stack traces retained in nonpassing_cases. Only local path prefixes are replaced."
+      },
+      "junit_case_node_count": 339,
+      "junit_aggregate": {
+        "tests": 339,
+        "assertions": 1183,
+        "errors": 20,
+        "failures": 0,
+        "skipped": 0
+      },
+      "whole_class_skips": [],
+      "test_ids_sha256": "89060356863401816f7745904734f741b10791f1a70534df01cad12a4829a1a8",
+      "nonpassing_cases": [
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testMiddlewareFluentRegistration",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testMiddlewareFluentRegistration\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<RESULTS>/artifact/.elide/framework/Container.php:1225\n<RESULTS>/artifact/.elide/framework/Container.php:1005\n<RESULTS>/artifact/.elide/framework/Container.php:835\n<RESULTS>/artifact/.elide/framework/Container.php:775\n<RESULTS>/artifact/.elide/framework/Container.php:1600\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:37"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testMiddlewareAsStringableObject",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testMiddlewareAsStringableObject\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<RESULTS>/artifact/.elide/framework/Container.php:1225\n<RESULTS>/artifact/.elide/framework/Container.php:1005\n<RESULTS>/artifact/.elide/framework/Container.php:835\n<RESULTS>/artifact/.elide/framework/Container.php:775\n<RESULTS>/artifact/.elide/framework/Container.php:1600\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:85"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testMiddlewareAsStringableObjectOnRouteInstance",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testMiddlewareAsStringableObjectOnRouteInstance\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<RESULTS>/artifact/.elide/framework/Container.php:1225\n<RESULTS>/artifact/.elide/framework/Container.php:1005\n<RESULTS>/artifact/.elide/framework/Container.php:835\n<RESULTS>/artifact/.elide/framework/Container.php:775\n<RESULTS>/artifact/.elide/framework/Container.php:1600\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:103"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testMiddlewareAsArrayWithStringables",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testMiddlewareAsArrayWithStringables\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<RESULTS>/artifact/.elide/framework/Container.php:1225\n<RESULTS>/artifact/.elide/framework/Container.php:1005\n<RESULTS>/artifact/.elide/framework/Container.php:835\n<RESULTS>/artifact/.elide/framework/Container.php:775\n<RESULTS>/artifact/.elide/framework/Container.php:1600\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:121"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testMiddlewareAsNull",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testMiddlewareAsNull\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<RESULTS>/artifact/.elide/framework/Container.php:1225\n<RESULTS>/artifact/.elide/framework/Container.php:1005\n<RESULTS>/artifact/.elide/framework/Container.php:835\n<RESULTS>/artifact/.elide/framework/Container.php:775\n<RESULTS>/artifact/.elide/framework/Container.php:1600\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:131"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testWithoutMiddlewareRegistration",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testWithoutMiddlewareRegistration\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<RESULTS>/artifact/.elide/framework/Container.php:1225\n<RESULTS>/artifact/.elide/framework/Container.php:1005\n<RESULTS>/artifact/.elide/framework/Container.php:835\n<RESULTS>/artifact/.elide/framework/Container.php:775\n<RESULTS>/artifact/.elide/framework/Container.php:1600\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:148"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterGetRouteWithClosureAction",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testCanRegisterGetRouteWithClosureAction\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<RESULTS>/artifact/.elide/framework/Container.php:1225\n<RESULTS>/artifact/.elide/framework/Container.php:1005\n<RESULTS>/artifact/.elide/framework/Container.php:835\n<RESULTS>/artifact/.elide/framework/Container.php:775\n<RESULTS>/artifact/.elide/framework/Container.php:1600\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:204"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterPostRouteWithClosureAction",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testCanRegisterPostRouteWithClosureAction\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<RESULTS>/artifact/.elide/framework/Container.php:1225\n<RESULTS>/artifact/.elide/framework/Container.php:1005\n<RESULTS>/artifact/.elide/framework/Container.php:835\n<RESULTS>/artifact/.elide/framework/Container.php:775\n<RESULTS>/artifact/.elide/framework/Container.php:1600\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:214"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterAnyRouteWithClosureAction",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testCanRegisterAnyRouteWithClosureAction\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<RESULTS>/artifact/.elide/framework/Container.php:1225\n<RESULTS>/artifact/.elide/framework/Container.php:1005\n<RESULTS>/artifact/.elide/framework/Container.php:835\n<RESULTS>/artifact/.elide/framework/Container.php:775\n<RESULTS>/artifact/.elide/framework/Container.php:1600\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:224"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterMatchRouteWithClosureAction",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testCanRegisterMatchRouteWithClosureAction\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<RESULTS>/artifact/.elide/framework/Container.php:1225\n<RESULTS>/artifact/.elide/framework/Container.php:1005\n<RESULTS>/artifact/.elide/framework/Container.php:835\n<RESULTS>/artifact/.elide/framework/Container.php:775\n<RESULTS>/artifact/.elide/framework/Container.php:1600\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:234"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterRouteWithArrayAndClosureAction",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testCanRegisterRouteWithArrayAndClosureAction\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<RESULTS>/artifact/.elide/framework/Container.php:1225\n<RESULTS>/artifact/.elide/framework/Container.php:1005\n<RESULTS>/artifact/.elide/framework/Container.php:835\n<RESULTS>/artifact/.elide/framework/Container.php:775\n<RESULTS>/artifact/.elide/framework/Container.php:1600\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:244"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterRouteWithArrayAndClosureUsesAction",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testCanRegisterRouteWithArrayAndClosureUsesAction\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<RESULTS>/artifact/.elide/framework/Container.php:1225\n<RESULTS>/artifact/.elide/framework/Container.php:1005\n<RESULTS>/artifact/.elide/framework/Container.php:835\n<RESULTS>/artifact/.elide/framework/Container.php:775\n<RESULTS>/artifact/.elide/framework/Container.php:1600\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:254"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterGroupWithMiddleware",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testCanRegisterGroupWithMiddleware\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<RESULTS>/artifact/.elide/framework/Container.php:1225\n<RESULTS>/artifact/.elide/framework/Container.php:1005\n<RESULTS>/artifact/.elide/framework/Container.php:835\n<RESULTS>/artifact/.elide/framework/Container.php:775\n<RESULTS>/artifact/.elide/framework/Container.php:1600\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:313"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterGroupWithoutMiddleware",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testCanRegisterGroupWithoutMiddleware\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<RESULTS>/artifact/.elide/framework/Container.php:1225\n<RESULTS>/artifact/.elide/framework/Container.php:1005\n<RESULTS>/artifact/.elide/framework/Container.php:835\n<RESULTS>/artifact/.elide/framework/Container.php:775\n<RESULTS>/artifact/.elide/framework/Container.php:1600\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:325"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterGroupWithStringableMiddleware",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testCanRegisterGroupWithStringableMiddleware\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<RESULTS>/artifact/.elide/framework/Container.php:1225\n<RESULTS>/artifact/.elide/framework/Container.php:1005\n<RESULTS>/artifact/.elide/framework/Container.php:835\n<RESULTS>/artifact/.elide/framework/Container.php:775\n<RESULTS>/artifact/.elide/framework/Container.php:1600\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:345"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testCanRegisterGroupWithPrefixAndWhere",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testCanRegisterGroupWithPrefixAndWhere\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<RESULTS>/artifact/.elide/framework/Container.php:1225\n<RESULTS>/artifact/.elide/framework/Container.php:1005\n<RESULTS>/artifact/.elide/framework/Container.php:835\n<RESULTS>/artifact/.elide/framework/Container.php:775\n<RESULTS>/artifact/.elide/framework/Container.php:1600\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:387"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testCanOverrideGroupControllerWithClosureSyntax",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testCanOverrideGroupControllerWithClosureSyntax\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<RESULTS>/artifact/.elide/framework/Container.php:1225\n<RESULTS>/artifact/.elide/framework/Container.php:1005\n<RESULTS>/artifact/.elide/framework/Container.php:835\n<RESULTS>/artifact/.elide/framework/Container.php:775\n<RESULTS>/artifact/.elide/framework/Container.php:1600\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:450"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testRouteGroupingWithoutPrefix",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testRouteGroupingWithoutPrefix\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<RESULTS>/artifact/.elide/framework/Container.php:1225\n<RESULTS>/artifact/.elide/framework/Container.php:1005\n<RESULTS>/artifact/.elide/framework/Container.php:835\n<RESULTS>/artifact/.elide/framework/Container.php:775\n<RESULTS>/artifact/.elide/framework/Container.php:1600\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:498"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testCanSetRouteName",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testCanSetRouteName\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<RESULTS>/artifact/.elide/framework/Container.php:1225\n<RESULTS>/artifact/.elide/framework/Container.php:1005\n<RESULTS>/artifact/.elide/framework/Container.php:835\n<RESULTS>/artifact/.elide/framework/Container.php:775\n<RESULTS>/artifact/.elide/framework/Container.php:1600\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1252"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Routing.RouteRegistrarTest::testCanSetRouteNameUsingNameAlias",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Routing\\RouteRegistrarTest::testCanSetRouteNameUsingNameAlias\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Routing\\Contracts\\CallableDispatcher] is not instantiable.\n\n<RESULTS>/artifact/.elide/framework/Container.php:1225\n<RESULTS>/artifact/.elide/framework/Container.php:1005\n<RESULTS>/artifact/.elide/framework/Container.php:835\n<RESULTS>/artifact/.elide/framework/Container.php:775\n<RESULTS>/artifact/.elide/framework/Container.php:1600\n<UPSTREAM>/src/Illuminate/Routing/Route.php:243\n<UPSTREAM>/src/Illuminate/Routing/Route.php:214\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1578\n<UPSTREAM>/tests/Routing/RouteRegistrarTest.php:1262"
+            }
+          ]
+        }
+      ],
+      "raw_evidence_sha256": {
+        "stdout": "22b38caa520954e8cc93b288f1bb4a8969c2478b18e2d5e2177cadeadf616886",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "junit": "fa9ee680b8302137f0c3df00f3a2af8903152006f53ecfc8222cbb668a8f9890",
+        "activation_path": "15ca1ca81947b788969d298fe52b105e0cdc3dd8d58a7978b54b3b4bb3146102"
+      }
+    },
+    {
+      "command": [
+        "/opt/homebrew/Cellar/php@8.5/8.5.13/bin/php",
+        "<UPSTREAM>/vendor/bin/phpunit",
+        "--configuration",
+        "<RESULTS>/validation.xml",
+        "--log-junit",
+        "<RESULTS>/validation-native.junit.xml",
+        "--colors=never"
+      ],
+      "exit_code": 2,
+      "timed_out": false,
+      "started_at_utc": "2026-12-12T17:19:37.002844+00:00",
+      "ended_at_utc": "2026-12-12T17:19:37.982786+00:00",
+      "stdout": "validation-native.stdout.log",
+      "stderr": "validation-native.stderr.log",
+      "suite": "validation",
+      "mode": "native",
+      "junit": "validation-native.junit.xml",
+      "activation_path": "validation-native.activation.json",
+      "tests": 1263,
+      "failures": 4,
+      "errors": 2,
+      "skipped": 0,
+      "activation": {
+        "pid": 1537,
+        "mode": "native",
+        "php": "8.5.13",
+        "upstream_root": "<UPSTREAM>",
+        "artifact_manifest_sha256": "6e883c0abae63cbc033a9bfe025c2a49ed022a5e531bf1b287680919b00f0ca0",
+        "artifact_activated": false,
+        "generated_definition_count": 0,
+        "native_definition_count": 2,
+        "classes": {
+          "Illuminate\\Config\\Repository": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Container\\Container": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Container/Container.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          },
+          "Illuminate\\Events\\Dispatcher": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Validation\\Validator": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Validation/Validator.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          }
+        },
+        "method_invocations": [],
+        "validation_builtin_success_path_count": 0,
+        "validation_builtin_fallback_count": 0,
+        "instrumentation": "Isolated generated overlays only: method entries and generated helper return sites; return_null is a potential fallback signal, not a universal fallback classification.",
+        "last_error": null,
+        "coverage_limit": "Reflection proves generated class declaration; method counters prove generated method execution. Helper return-site counters retain literal/null/dynamic distinctions but do not universally prove fast-path selection. Upstream tests do not substitute Elide Generated Container/Application subclasses; Illuminate Container callback overlays may execute; unsupported paths may fall back inside generated classes."
+      },
+      "process_activation_evidence": [
+        "validation-native.activation.json.pid-1537.json"
+      ],
+      "junit_case_node_count": 1263,
+      "junit_aggregate": {
+        "tests": 1263,
+        "assertions": 4342,
+        "errors": 2,
+        "failures": 4,
+        "skipped": 0
+      },
+      "whole_class_skips": [],
+      "test_ids_sha256": "94de5b046d3516fea1b1ef0a131296a8c58a4119a5669b3078db7da71b17e9cf",
+      "nonpassing_cases": [
+        {
+          "id": "Illuminate.Tests.Validation.ValidationEmailRuleTest::testValidateMxRecord",
+          "outcome": "failure",
+          "details": [
+            {
+              "kind": "failure",
+              "message": null,
+              "text": "Illuminate\\Tests\\Validation\\ValidationEmailRuleTest::testValidateMxRecord\nExpected email input taylor@laravel.com to pass.\nFailed asserting that false is identical to true.\n\n<UPSTREAM>/tests/Validation/ValidationEmailRuleTest.php:133\n<UPSTREAM>/tests/Validation/ValidationEmailRuleTest.php:150\n<UPSTREAM>/tests/Validation/ValidationEmailRuleTest.php:209"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Validation.ValidationPasswordRuleTest::testUncompromised",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Validation\\ValidationPasswordRuleTest::testUncompromised\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Contracts\\Debug\\ExceptionHandler] is not instantiable.\n\n<UPSTREAM>/src/Illuminate/Container/Container.php:1411\n<UPSTREAM>/src/Illuminate/Container/Container.php:1131\n<UPSTREAM>/src/Illuminate/Container/Container.php:933\n<UPSTREAM>/src/Illuminate/Container/Container.php:864\n<UPSTREAM>/src/Illuminate/Foundation/helpers.php:138\n<UPSTREAM>/src/Illuminate/Foundation/helpers.php:729\n<UPSTREAM>/src/Illuminate/Validation/NotPwnedVerifier.php:92\n<UPSTREAM>/src/Illuminate/Validation/NotPwnedVerifier.php:54\n<UPSTREAM>/src/Illuminate/Validation/Rules/Password.php:379\n<UPSTREAM>/src/Illuminate/Validation/Validator.php:964\n<UPSTREAM>/src/Illuminate/Validation/Validator.php:732\n<UPSTREAM>/src/Illuminate/Validation/Validator.php:495\n<UPSTREAM>/tests/Validation/ValidationPasswordRuleTest.php:520\n<UPSTREAM>/tests/Validation/ValidationPasswordRuleTest.php:508\n<UPSTREAM>/tests/Validation/ValidationPasswordRuleTest.php:119"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Validation.ValidationPasswordRuleTest::testMessagesOrder",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Validation\\ValidationPasswordRuleTest::testMessagesOrder\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Contracts\\Debug\\ExceptionHandler] is not instantiable.\n\n<UPSTREAM>/src/Illuminate/Container/Container.php:1411\n<UPSTREAM>/src/Illuminate/Container/Container.php:1131\n<UPSTREAM>/src/Illuminate/Container/Container.php:933\n<UPSTREAM>/src/Illuminate/Container/Container.php:864\n<UPSTREAM>/src/Illuminate/Foundation/helpers.php:138\n<UPSTREAM>/src/Illuminate/Foundation/helpers.php:729\n<UPSTREAM>/src/Illuminate/Validation/NotPwnedVerifier.php:92\n<UPSTREAM>/src/Illuminate/Validation/NotPwnedVerifier.php:54\n<UPSTREAM>/src/Illuminate/Validation/Rules/Password.php:379\n<UPSTREAM>/src/Illuminate/Validation/Validator.php:964\n<UPSTREAM>/src/Illuminate/Validation/Validator.php:732\n<UPSTREAM>/src/Illuminate/Validation/Validator.php:495\n<UPSTREAM>/tests/Validation/ValidationPasswordRuleTest.php:520\n<UPSTREAM>/tests/Validation/ValidationPasswordRuleTest.php:508\n<UPSTREAM>/tests/Validation/ValidationPasswordRuleTest.php:204"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Validation.ValidationValidatorTest::testValidateActiveUrl with data set \"Google Without Subdomain\"",
+          "outcome": "failure",
+          "details": [
+            {
+              "kind": "failure",
+              "message": null,
+              "text": "Illuminate\\Tests\\Validation\\ValidationValidatorTest::testValidateActiveUrl with data set \"Google Without Subdomain\"\nFailed asserting that false matches expected true.\n\n<UPSTREAM>/tests/Validation/ValidationValidatorTest.php:5430"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Validation.ValidationValidatorTest::testValidateActiveUrl with data set \"Google With Subdomain\"",
+          "outcome": "failure",
+          "details": [
+            {
+              "kind": "failure",
+              "message": null,
+              "text": "Illuminate\\Tests\\Validation\\ValidationValidatorTest::testValidateActiveUrl with data set \"Google With Subdomain\"\nFailed asserting that false matches expected true.\n\n<UPSTREAM>/tests/Validation/ValidationValidatorTest.php:5430"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Validation.ValidationValidatorTest::testValidateActiveUrl with data set \"Google With Subdomain About Page\"",
+          "outcome": "failure",
+          "details": [
+            {
+              "kind": "failure",
+              "message": null,
+              "text": "Illuminate\\Tests\\Validation\\ValidationValidatorTest::testValidateActiveUrl with data set \"Google With Subdomain About Page\"\nFailed asserting that false matches expected true.\n\n<UPSTREAM>/tests/Validation/ValidationValidatorTest.php:5430"
+            }
+          ]
+        }
+      ],
+      "raw_evidence_sha256": {
+        "stdout": "cb2331e336b1b66565175675759589f909e546acc2278285a13dc392f679ce29",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "junit": "b199d5e18dd79171b13ac715c0867a176a0229e7e2cf30fa7f8dcaed533df312",
+        "activation_path": "df572f857d2c2960c6d30488b5875bea6fe5e75594d499eec4570a79869194f2"
+      }
+    },
+    {
+      "command": [
+        "/opt/homebrew/Cellar/php@8.5/8.5.13/bin/php",
+        "<UPSTREAM>/vendor/bin/phpunit",
+        "--configuration",
+        "<RESULTS>/validation.xml",
+        "--log-junit",
+        "<RESULTS>/validation-elide.junit.xml",
+        "--colors=never"
+      ],
+      "exit_code": 2,
+      "timed_out": false,
+      "started_at_utc": "2026-12-12T17:19:37.991312+00:00",
+      "ended_at_utc": "2026-12-12T17:19:38.862036+00:00",
+      "stdout": "validation-elide.stdout.log",
+      "stderr": "validation-elide.stderr.log",
+      "suite": "validation",
+      "mode": "elide",
+      "junit": "validation-elide.junit.xml",
+      "activation_path": "validation-elide.activation.json",
+      "tests": 1263,
+      "failures": 4,
+      "errors": 2,
+      "skipped": 0,
+      "activation": {
+        "pid": 1581,
+        "mode": "elide",
+        "php": "8.5.13",
+        "upstream_root": "<UPSTREAM>",
+        "artifact_manifest_sha256": "6e883c0abae63cbc033a9bfe025c2a49ed022a5e531bf1b287680919b00f0ca0",
+        "artifact_activated": true,
+        "generated_definition_count": 2,
+        "native_definition_count": 0,
+        "classes": {
+          "Illuminate\\Config\\Repository": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Container\\Container": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/Container.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Events\\Dispatcher": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Validation\\Validator": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/Validator.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          }
+        },
+        "method_invocations": {
+          "Illuminate\\Validation\\Validator::__construct#entry": 3500,
+          "Illuminate\\Validation\\Validator::parseData#entry": 4612,
+          "Illuminate\\Validation\\Validator::setRules#entry": 3553,
+          "Illuminate\\Validation\\Validator::encodeAttributeWithPlaceholder#entry": 5073,
+          "Illuminate\\Validation\\Validator::addRules#entry": 3591,
+          "Illuminate\\Validation\\Validator::addFailure#entry": 1706,
+          "Illuminate\\Validation\\Validator::passes#entry": 3553,
+          "Illuminate\\Validation\\Validator::__elide_builtinSuccess#entry": 3553,
+          "Illuminate\\Validation\\Validator::__elide_builtinSuccess#return_false": 3517,
+          "Illuminate\\Validation\\Validator::shouldBeExcluded#entry": 13334,
+          "Illuminate\\Validation\\Validator::validateAttribute#entry": 5079,
+          "Illuminate\\Validation\\Validator::dependsOnOtherFields#entry": 6721,
+          "Illuminate\\Validation\\Validator::getValue#entry": 11321,
+          "Illuminate\\Validation\\Validator::isValidatable#entry": 5061,
+          "Illuminate\\Validation\\Validator::presentOrRuleIsImplicit#entry": 4989,
+          "Illuminate\\Validation\\Validator::isImplicit#entry": 5248,
+          "Illuminate\\Validation\\Validator::shouldStopValidating#entry": 5023,
+          "Illuminate\\Validation\\Validator::replacePlaceholderInString#entry": 9263,
+          "Illuminate\\Validation\\Validator::hasRule#entry": 26017,
+          "Illuminate\\Validation\\Validator::getRule#entry": 26353,
+          "Illuminate\\Validation\\Validator::passesOptionalCheck#entry": 4889,
+          "Illuminate\\Validation\\Validator::isNotNullIfMarkedAsNullable#entry": 4885,
+          "Illuminate\\Validation\\Validator::hasNotFailedPreviousRuleIfPresenceRule#entry": 4838,
+          "Illuminate\\Validation\\Validator::getPrimaryAttribute#entry": 3669,
+          "Illuminate\\Validation\\Validator::messages#entry": 1360,
+          "Illuminate\\Container\\Container::getInstance#entry": 1263,
+          "Illuminate\\Container\\Container::bind#entry": 968,
+          "Illuminate\\Container\\Container::dropStaleInstances#entry": 968,
+          "Illuminate\\Container\\Container::resolved#entry": 968,
+          "Illuminate\\Container\\Container::isAlias#entry": 1343,
+          "Illuminate\\Container\\Container::singleton#entry": 726,
+          "Illuminate\\Container\\Container::make#entry": 1655,
+          "Illuminate\\Container\\Container::resolve#entry": 1655,
+          "Illuminate\\Container\\Container::getAlias#entry": 3084,
+          "Illuminate\\Container\\Container::fireBeforeResolvingCallbacks#entry": 1655,
+          "Illuminate\\Container\\Container::fireBeforeCallbackArray#entry": 1655,
+          "Illuminate\\Container\\Container::getContextualConcrete#entry": 1655,
+          "Illuminate\\Container\\Container::findInContextualBindings#entry": 1657,
+          "Illuminate\\Container\\Container::getConcrete#entry": 1431,
+          "Illuminate\\Container\\Container::isBuildable#entry": 1431,
+          "Illuminate\\Container\\Container::build#entry": 1431,
+          "Illuminate\\Container\\Container::getLastParameterOverride#entry": 1269,
+          "Illuminate\\Container\\Container::getExtenders#entry": 1429,
+          "Illuminate\\Container\\Container::isShared#entry": 1429,
+          "Illuminate\\Container\\Container::fireResolvingCallbacks#entry": 1429,
+          "Illuminate\\Validation\\Validator::validateUsingCustomRule#entry": 667,
+          "Illuminate\\Container\\Container::offsetGet#entry": 629,
+          "Illuminate\\Container\\Container::offsetExists#entry": 201,
+          "Illuminate\\Container\\Container::bound#entry": 375,
+          "Illuminate\\Validation\\Validator::setContainer#entry": 610,
+          "Illuminate\\Validation\\Validator::addExtensions#entry": 1834,
+          "Illuminate\\Validation\\Validator::addImplicitExtensions#entry": 611,
+          "Illuminate\\Validation\\Validator::addDependentExtensions#entry": 611,
+          "Illuminate\\Validation\\Validator::addReplacers#entry": 611,
+          "Illuminate\\Validation\\Validator::setFallbackMessages#entry": 613,
+          "Illuminate\\Container\\Container::resolveDependencies#entry": 408,
+          "Illuminate\\Container\\Container::fireAfterResolvingAttributeCallbacks#entry": 410,
+          "Illuminate\\Container\\Container::getScopedTyped#entry": 408,
+          "Illuminate\\Validation\\Validator::getTranslator#entry": 60,
+          "Illuminate\\Container\\Container::setInstance#entry": 248,
+          "Illuminate\\Validation\\Validator::replacePlaceholders#entry": 161,
+          "Illuminate\\Validation\\Validator::__elide_builtinSuccess#return_true": 36,
+          "Illuminate\\Validation\\Validator::fails#entry": 896,
+          "Illuminate\\Validation\\Validator::errors#entry": 147,
+          "Illuminate\\Validation\\Validator::replaceDotInParameters#entry": 828,
+          "Illuminate\\Validation\\Validator::getExplicitKeys#entry": 828,
+          "Illuminate\\Validation\\Validator::getException#entry": 1,
+          "Illuminate\\Validation\\Validator::excludeAttribute#entry": 51,
+          "Illuminate\\Validation\\Validator::removeAttribute#entry": 56,
+          "Illuminate\\Validation\\Validator::validated#entry": 75,
+          "Illuminate\\Validation\\Validator::getRules#entry": 107,
+          "Illuminate\\Validation\\Validator::getData#entry": 114,
+          "Illuminate\\Container\\Container::instance#entry": 24,
+          "Illuminate\\Container\\Container::removeAbstractAlias#entry": 24,
+          "Illuminate\\Container\\Container::hasParameterOverride#entry": 125,
+          "Illuminate\\Container\\Container::getParameterOverride#entry": 123,
+          "Illuminate\\Validation\\Validator::setPresenceVerifier#entry": 34,
+          "Illuminate\\Validation\\Validator::setData#entry": 43,
+          "Illuminate\\Validation\\Validator::getPresenceVerifier#entry": 66,
+          "Illuminate\\Validation\\Validator::__call#entry": 11,
+          "Illuminate\\Validation\\Validator::callExtension#entry": 11,
+          "Illuminate\\Validation\\Validator::getMessageBag#entry": 16,
+          "Illuminate\\Container\\Container::offsetUnset#entry": 1,
+          "Illuminate\\Validation\\Validator::after#entry": 122,
+          "Illuminate\\Container\\Container::resolveClass#entry": 2,
+          "Illuminate\\Container\\Container::notInstantiable#entry": 2,
+          "Illuminate\\Validation\\Validator::appendRules#entry": 4,
+          "Illuminate\\Validation\\Validator::getRulesWithoutPlaceholders#entry": 4,
+          "Illuminate\\Validation\\Validator::decodeAttributeWithPlaceholder#entry": 3,
+          "Illuminate\\Validation\\Validator::sometimes#entry": 42,
+          "Illuminate\\Validation\\Validator::dataForSometimesIteration#entry": 54,
+          "Illuminate\\Validation\\Validator::replaceAsterisksInParameters#entry": 143,
+          "Illuminate\\Validation\\Validator::replaceDotPlaceholderInParameters#entry": 377,
+          "Illuminate\\Validation\\Validator::failed#entry": 21,
+          "Illuminate\\Validation\\Validator::validate#entry": 9,
+          "Illuminate\\Validation\\Validator::addReplacer#entry": 4,
+          "Illuminate\\Validation\\Validator::addCustomAttributes#entry": 2,
+          "Illuminate\\Validation\\Validator::setAttributeNames#entry": 9,
+          "Illuminate\\Validation\\Validator::addExtension#entry": 10,
+          "Illuminate\\Validation\\Validator::addCustomValues#entry": 2,
+          "Illuminate\\Validation\\Validator::setValueNames#entry": 1,
+          "Illuminate\\Validation\\Validator::setException#entry": 2,
+          "Illuminate\\Validation\\Validator::callClassBasedExtension#entry": 2,
+          "Illuminate\\Validation\\Validator::addImplicitExtension#entry": 1,
+          "Illuminate\\Validation\\Validator::addDependentExtension#entry": 1,
+          "Illuminate\\Validation\\Validator::invalid#entry": 6,
+          "Illuminate\\Validation\\Validator::attributesThatHaveMessages#entry": 11,
+          "Illuminate\\Validation\\Validator::valid#entry": 5,
+          "Illuminate\\Validation\\Validator::stopOnFirstFailure#entry": 1,
+          "Illuminate\\Validation\\Validator::ensureExponentWithinAllowedRangeUsing#entry": 1,
+          "Illuminate\\Validation\\Validator::whenFails#entry": 3,
+          "Illuminate\\Validation\\Validator::whenPasses#entry": 3
+        },
+        "validation_builtin_success_path_count": 36,
+        "validation_builtin_fallback_count": 3517,
+        "instrumentation": "Isolated generated overlays only: method entries and generated helper return sites; return_null is a potential fallback signal, not a universal fallback classification.",
+        "last_error": null,
+        "coverage_limit": "Reflection proves generated class declaration; method counters prove generated method execution. Helper return-site counters retain literal/null/dynamic distinctions but do not universally prove fast-path selection. Upstream tests do not substitute Elide Generated Container/Application subclasses; Illuminate Container callback overlays may execute; unsupported paths may fall back inside generated classes."
+      },
+      "process_activation_evidence": [
+        "validation-elide.activation.json.pid-1581.json"
+      ],
+      "comparison_to_native": {
+        "same_test_ids": true,
+        "native_only_test_ids": [],
+        "elide_only_test_ids": [],
+        "new_failure_or_error_ids": [],
+        "shared_failure_or_error_ids": [
+          "Illuminate.Tests.Validation.ValidationEmailRuleTest::testValidateMxRecord",
+          "Illuminate.Tests.Validation.ValidationPasswordRuleTest::testMessagesOrder",
+          "Illuminate.Tests.Validation.ValidationPasswordRuleTest::testUncompromised",
+          "Illuminate.Tests.Validation.ValidationValidatorTest::testValidateActiveUrl with data set \"Google With Subdomain About Page\"",
+          "Illuminate.Tests.Validation.ValidationValidatorTest::testValidateActiveUrl with data set \"Google With Subdomain\"",
+          "Illuminate.Tests.Validation.ValidationValidatorTest::testValidateActiveUrl with data set \"Google Without Subdomain\""
+        ],
+        "shared_failure_semantic_differences": [],
+        "same_outcomes_for_every_test_id": true,
+        "complete_process_evidence": true,
+        "same_aggregate_counts_except_assertions": true,
+        "assertion_count_delta_elide_minus_native": 0,
+        "same_whole_class_skip_names_and_counts": true,
+        "semantic_comparison_scope": "Failure/error kind, available JUnit type/message attributes and first text paragraph; full stack traces retained in nonpassing_cases. Only local path prefixes are replaced."
+      },
+      "junit_case_node_count": 1263,
+      "junit_aggregate": {
+        "tests": 1263,
+        "assertions": 4342,
+        "errors": 2,
+        "failures": 4,
+        "skipped": 0
+      },
+      "whole_class_skips": [],
+      "test_ids_sha256": "94de5b046d3516fea1b1ef0a131296a8c58a4119a5669b3078db7da71b17e9cf",
+      "nonpassing_cases": [
+        {
+          "id": "Illuminate.Tests.Validation.ValidationEmailRuleTest::testValidateMxRecord",
+          "outcome": "failure",
+          "details": [
+            {
+              "kind": "failure",
+              "message": null,
+              "text": "Illuminate\\Tests\\Validation\\ValidationEmailRuleTest::testValidateMxRecord\nExpected email input taylor@laravel.com to pass.\nFailed asserting that false is identical to true.\n\n<UPSTREAM>/tests/Validation/ValidationEmailRuleTest.php:133\n<UPSTREAM>/tests/Validation/ValidationEmailRuleTest.php:150\n<UPSTREAM>/tests/Validation/ValidationEmailRuleTest.php:209"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Validation.ValidationPasswordRuleTest::testUncompromised",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Validation\\ValidationPasswordRuleTest::testUncompromised\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Contracts\\Debug\\ExceptionHandler] is not instantiable.\n\n<RESULTS>/artifact/.elide/framework/Container.php:1225\n<RESULTS>/artifact/.elide/framework/Container.php:1005\n<RESULTS>/artifact/.elide/framework/Container.php:835\n<RESULTS>/artifact/.elide/framework/Container.php:775\n<UPSTREAM>/src/Illuminate/Foundation/helpers.php:138\n<UPSTREAM>/src/Illuminate/Foundation/helpers.php:729\n<UPSTREAM>/src/Illuminate/Validation/NotPwnedVerifier.php:92\n<UPSTREAM>/src/Illuminate/Validation/NotPwnedVerifier.php:54\n<UPSTREAM>/src/Illuminate/Validation/Rules/Password.php:379\n<RESULTS>/artifact/.elide/framework/Validator.php:875\n<RESULTS>/artifact/.elide/framework/Validator.php:560\n<RESULTS>/artifact/.elide/framework/Validator.php:357\n<UPSTREAM>/tests/Validation/ValidationPasswordRuleTest.php:520\n<UPSTREAM>/tests/Validation/ValidationPasswordRuleTest.php:508\n<UPSTREAM>/tests/Validation/ValidationPasswordRuleTest.php:119"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Validation.ValidationPasswordRuleTest::testMessagesOrder",
+          "outcome": "error",
+          "details": [
+            {
+              "kind": "error",
+              "message": null,
+              "text": "Illuminate\\Tests\\Validation\\ValidationPasswordRuleTest::testMessagesOrder\nIlluminate\\Contracts\\Container\\BindingResolutionException: Target [Illuminate\\Contracts\\Debug\\ExceptionHandler] is not instantiable.\n\n<RESULTS>/artifact/.elide/framework/Container.php:1225\n<RESULTS>/artifact/.elide/framework/Container.php:1005\n<RESULTS>/artifact/.elide/framework/Container.php:835\n<RESULTS>/artifact/.elide/framework/Container.php:775\n<UPSTREAM>/src/Illuminate/Foundation/helpers.php:138\n<UPSTREAM>/src/Illuminate/Foundation/helpers.php:729\n<UPSTREAM>/src/Illuminate/Validation/NotPwnedVerifier.php:92\n<UPSTREAM>/src/Illuminate/Validation/NotPwnedVerifier.php:54\n<UPSTREAM>/src/Illuminate/Validation/Rules/Password.php:379\n<RESULTS>/artifact/.elide/framework/Validator.php:875\n<RESULTS>/artifact/.elide/framework/Validator.php:560\n<RESULTS>/artifact/.elide/framework/Validator.php:357\n<UPSTREAM>/tests/Validation/ValidationPasswordRuleTest.php:520\n<UPSTREAM>/tests/Validation/ValidationPasswordRuleTest.php:508\n<UPSTREAM>/tests/Validation/ValidationPasswordRuleTest.php:204"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Validation.ValidationValidatorTest::testValidateActiveUrl with data set \"Google Without Subdomain\"",
+          "outcome": "failure",
+          "details": [
+            {
+              "kind": "failure",
+              "message": null,
+              "text": "Illuminate\\Tests\\Validation\\ValidationValidatorTest::testValidateActiveUrl with data set \"Google Without Subdomain\"\nFailed asserting that false matches expected true.\n\n<UPSTREAM>/tests/Validation/ValidationValidatorTest.php:5430"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Validation.ValidationValidatorTest::testValidateActiveUrl with data set \"Google With Subdomain\"",
+          "outcome": "failure",
+          "details": [
+            {
+              "kind": "failure",
+              "message": null,
+              "text": "Illuminate\\Tests\\Validation\\ValidationValidatorTest::testValidateActiveUrl with data set \"Google With Subdomain\"\nFailed asserting that false matches expected true.\n\n<UPSTREAM>/tests/Validation/ValidationValidatorTest.php:5430"
+            }
+          ]
+        },
+        {
+          "id": "Illuminate.Tests.Validation.ValidationValidatorTest::testValidateActiveUrl with data set \"Google With Subdomain About Page\"",
+          "outcome": "failure",
+          "details": [
+            {
+              "kind": "failure",
+              "message": null,
+              "text": "Illuminate\\Tests\\Validation\\ValidationValidatorTest::testValidateActiveUrl with data set \"Google With Subdomain About Page\"\nFailed asserting that false matches expected true.\n\n<UPSTREAM>/tests/Validation/ValidationValidatorTest.php:5430"
+            }
+          ]
+        }
+      ],
+      "raw_evidence_sha256": {
+        "stdout": "d2ff06334b6f7ef28ea9f4e3379332a9cb851b23f86ee14cca991ed262de7541",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "junit": "7eaf2065338b179836c0125515d1e7ed31d5840d41ed8afb0ba27840173b46fe",
+        "activation_path": "31e6548169f89b4982740da0b03c61c82c4ad8b5d4dfb9d3e4fdbc2c5bcf4906"
+      }
+    },
+    {
+      "command": [
+        "/opt/homebrew/Cellar/php@8.5/8.5.13/bin/php",
+        "<UPSTREAM>/vendor/bin/phpunit",
+        "--configuration",
+        "<RESULTS>/support.xml",
+        "--log-junit",
+        "<RESULTS>/support-native.junit.xml",
+        "--colors=never"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "started_at_utc": "2026-12-12T17:19:38.875852+00:00",
+      "ended_at_utc": "2026-12-12T17:19:42.764409+00:00",
+      "stdout": "support-native.stdout.log",
+      "stderr": "support-native.stderr.log",
+      "suite": "support",
+      "mode": "native",
+      "junit": "support-native.junit.xml",
+      "activation_path": "support-native.activation.json",
+      "tests": 2069,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "activation": {
+        "pid": 1607,
+        "mode": "native",
+        "php": "8.5.13",
+        "upstream_root": "<UPSTREAM>",
+        "artifact_manifest_sha256": "6e883c0abae63cbc033a9bfe025c2a49ed022a5e531bf1b287680919b00f0ca0",
+        "artifact_activated": false,
+        "generated_definition_count": 0,
+        "native_definition_count": 4,
+        "classes": {
+          "Illuminate\\Config\\Repository": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Config/Repository.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          },
+          "Illuminate\\Container\\Container": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Container/Container.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          },
+          "Illuminate\\Events\\Dispatcher": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Events/Dispatcher.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          },
+          "Illuminate\\Validation\\Validator": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Validation/Validator.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          }
+        },
+        "method_invocations": [],
+        "validation_builtin_success_path_count": 0,
+        "validation_builtin_fallback_count": 0,
+        "instrumentation": "Isolated generated overlays only: method entries and generated helper return sites; return_null is a potential fallback signal, not a universal fallback classification.",
+        "last_error": null,
+        "coverage_limit": "Reflection proves generated class declaration; method counters prove generated method execution. Helper return-site counters retain literal/null/dynamic distinctions but do not universally prove fast-path selection. Upstream tests do not substitute Elide Generated Container/Application subclasses; Illuminate Container callback overlays may execute; unsupported paths may fall back inside generated classes."
+      },
+      "process_activation_evidence": [
+        "support-native.activation.json.pid-1607.json"
+      ],
+      "junit_case_node_count": 2069,
+      "junit_aggregate": {
+        "tests": 2069,
+        "assertions": 7192,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 1
+      },
+      "whole_class_skips": [],
+      "test_ids_sha256": "54ba8f843c87e1b2b855c86b232f0275bf8b55e2ca0a34b711d5e796eaac23e4",
+      "nonpassing_cases": [
+        {
+          "id": "Illuminate.Tests.Support.OnceTest::testMemoizationOnSameLine",
+          "outcome": "skipped",
+          "details": [
+            {
+              "kind": "skipped",
+              "message": null,
+              "text": null
+            }
+          ]
+        }
+      ],
+      "raw_evidence_sha256": {
+        "stdout": "fb206cc62710060279efdaa9743c2770f13dfeebb7706f481b619f15ca8ba5ce",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "junit": "ad4a5aae7e3dc6a198d4c9c3bd5f9a87b61f7d7f9a8322ed6807eaf08240b4f6",
+        "activation_path": "04c18308c9904ba385f85385f33e1df19c8d04e01c6fe96db9a33753df3eb78c"
+      }
+    },
+    {
+      "command": [
+        "/opt/homebrew/Cellar/php@8.5/8.5.13/bin/php",
+        "<UPSTREAM>/vendor/bin/phpunit",
+        "--configuration",
+        "<RESULTS>/support.xml",
+        "--log-junit",
+        "<RESULTS>/support-elide.junit.xml",
+        "--colors=never"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "started_at_utc": "2026-12-12T17:19:42.781129+00:00",
+      "ended_at_utc": "2026-12-12T17:19:46.627864+00:00",
+      "stdout": "support-elide.stdout.log",
+      "stderr": "support-elide.stderr.log",
+      "suite": "support",
+      "mode": "elide",
+      "junit": "support-elide.junit.xml",
+      "activation_path": "support-elide.activation.json",
+      "tests": 2069,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "activation": {
+        "pid": 1657,
+        "mode": "elide",
+        "php": "8.5.13",
+        "upstream_root": "<UPSTREAM>",
+        "artifact_manifest_sha256": "6e883c0abae63cbc033a9bfe025c2a49ed022a5e531bf1b287680919b00f0ca0",
+        "artifact_activated": true,
+        "generated_definition_count": 4,
+        "native_definition_count": 0,
+        "classes": {
+          "Illuminate\\Config\\Repository": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/ConfigRepository.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Container\\Container": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/Container.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Events\\Dispatcher": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/Dispatcher.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Validation\\Validator": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/Validator.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          }
+        },
+        "method_invocations": {
+          "Illuminate\\Container\\Container::instance#entry": 316,
+          "Illuminate\\Container\\Container::removeAbstractAlias#entry": 3757,
+          "Illuminate\\Container\\Container::bound#entry": 478,
+          "Illuminate\\Container\\Container::isAlias#entry": 3173,
+          "Illuminate\\Container\\Container::setInstance#entry": 48,
+          "Illuminate\\Container\\Container::singleton#entry": 2464,
+          "Illuminate\\Container\\Container::bind#entry": 2744,
+          "Illuminate\\Container\\Container::dropStaleInstances#entry": 2744,
+          "Illuminate\\Container\\Container::getClosure#entry": 772,
+          "Illuminate\\Container\\Container::resolved#entry": 2857,
+          "Illuminate\\Container\\Container::scoped#entry": 56,
+          "Illuminate\\Container\\Container::resolving#entry": 56,
+          "Illuminate\\Container\\Container::getAlias#entry": 3069,
+          "Illuminate\\Container\\Container::extend#entry": 45,
+          "Illuminate\\Container\\Container::alias#entry": 3441,
+          "Illuminate\\Container\\Container::afterResolving#entry": 110,
+          "Illuminate\\Container\\Container::make#entry": 841,
+          "Illuminate\\Container\\Container::resolve#entry": 863,
+          "Illuminate\\Container\\Container::fireBeforeResolvingCallbacks#entry": 841,
+          "Illuminate\\Container\\Container::fireBeforeCallbackArray#entry": 841,
+          "Illuminate\\Container\\Container::getContextualConcrete#entry": 863,
+          "Illuminate\\Container\\Container::findInContextualBindings#entry": 1959,
+          "Illuminate\\Container\\Container::getConcrete#entry": 305,
+          "Illuminate\\Container\\Container::isBuildable#entry": 305,
+          "Illuminate\\Container\\Container::build#entry": 306,
+          "Illuminate\\Container\\Container::getLastParameterOverride#entry": 218,
+          "Illuminate\\Container\\Container::getExtenders#entry": 305,
+          "Illuminate\\Container\\Container::isShared#entry": 305,
+          "Illuminate\\Container\\Container::fireResolvingCallbacks#entry": 283,
+          "Illuminate\\Container\\Container::offsetGet#entry": 465,
+          "Illuminate\\Container\\Container::resolveDependencies#entry": 36,
+          "Illuminate\\Container\\Container::hasParameterOverride#entry": 47,
+          "Illuminate\\Container\\Container::resolveClass#entry": 47,
+          "Illuminate\\Container\\Container::fireAfterResolvingAttributeCallbacks#entry": 182,
+          "Illuminate\\Container\\Container::getScopedTyped#entry": 145,
+          "Illuminate\\Container\\Container::rebound#entry": 44,
+          "Illuminate\\Container\\Container::getReboundCallbacks#entry": 44,
+          "Illuminate\\Container\\Container::offsetSet#entry": 12,
+          "Illuminate\\Config\\Repository::__construct#entry": 27,
+          "Illuminate\\Config\\Repository::set#entry": 371,
+          "Illuminate\\Container\\Container::getInstance#entry": 168,
+          "Illuminate\\Config\\Repository::all#entry": 11,
+          "Illuminate\\Config\\Repository::get#entry": 833,
+          "Illuminate\\Config\\Repository::offsetGet#entry": 100,
+          "Illuminate\\Container\\Container::offsetExists#entry": 40,
+          "Illuminate\\Config\\Repository::offsetExists#entry": 45,
+          "Illuminate\\Config\\Repository::has#entry": 45,
+          "Illuminate\\Container\\Container::fireCallbackArray#entry": 268,
+          "Illuminate\\Container\\Container::getCallbacksForType#entry": 134,
+          "Illuminate\\Container\\Container::fireAfterResolvingCallbacks#entry": 67,
+          "Illuminate\\Container\\Container::rebinding#entry": 22,
+          "Illuminate\\Events\\Dispatcher::__construct#entry": 11,
+          "Illuminate\\Events\\Dispatcher::setQueueResolver#entry": 11,
+          "Illuminate\\Events\\Dispatcher::setTransactionManagerResolver#entry": 11,
+          "Illuminate\\Events\\Dispatcher::listen#entry": 88,
+          "Illuminate\\Container\\Container::call#entry": 88,
+          "Illuminate\\Container\\Container::getClassForCallable#entry": 88,
+          "Illuminate\\Container\\Container::hasMethodBinding#entry": 88,
+          "Illuminate\\Container\\Container::flush#entry": 11,
+          "Illuminate\\Validation\\Validator::flushState#entry": 11,
+          "Illuminate\\Events\\Dispatcher::dispatch#entry": 8,
+          "Illuminate\\Events\\Dispatcher::parseEventAndPayload#entry": 8,
+          "Illuminate\\Events\\Dispatcher::shouldDeferEvent#entry": 8,
+          "Illuminate\\Events\\Dispatcher::invokeListeners#entry": 8,
+          "Illuminate\\Events\\Dispatcher::shouldBroadcast#entry": 8,
+          "Illuminate\\Events\\Dispatcher::getListeners#entry": 8,
+          "Illuminate\\Events\\Dispatcher::prepareListeners#entry": 8,
+          "Illuminate\\Events\\Dispatcher::getWildcardListeners#entry": 8,
+          "Illuminate\\Container\\Container::__get#entry": 59
+        },
+        "validation_builtin_success_path_count": 0,
+        "validation_builtin_fallback_count": 0,
+        "instrumentation": "Isolated generated overlays only: method entries and generated helper return sites; return_null is a potential fallback signal, not a universal fallback classification.",
+        "last_error": null,
+        "coverage_limit": "Reflection proves generated class declaration; method counters prove generated method execution. Helper return-site counters retain literal/null/dynamic distinctions but do not universally prove fast-path selection. Upstream tests do not substitute Elide Generated Container/Application subclasses; Illuminate Container callback overlays may execute; unsupported paths may fall back inside generated classes."
+      },
+      "process_activation_evidence": [
+        "support-elide.activation.json.pid-1657.json"
+      ],
+      "comparison_to_native": {
+        "same_test_ids": true,
+        "native_only_test_ids": [],
+        "elide_only_test_ids": [],
+        "new_failure_or_error_ids": [],
+        "shared_failure_or_error_ids": [],
+        "shared_failure_semantic_differences": [],
+        "same_outcomes_for_every_test_id": true,
+        "complete_process_evidence": true,
+        "same_aggregate_counts_except_assertions": true,
+        "assertion_count_delta_elide_minus_native": 0,
+        "same_whole_class_skip_names_and_counts": true,
+        "semantic_comparison_scope": "Failure/error kind, available JUnit type/message attributes and first text paragraph; full stack traces retained in nonpassing_cases. Only local path prefixes are replaced."
+      },
+      "junit_case_node_count": 2069,
+      "junit_aggregate": {
+        "tests": 2069,
+        "assertions": 7192,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 1
+      },
+      "whole_class_skips": [],
+      "test_ids_sha256": "54ba8f843c87e1b2b855c86b232f0275bf8b55e2ca0a34b711d5e796eaac23e4",
+      "nonpassing_cases": [
+        {
+          "id": "Illuminate.Tests.Support.OnceTest::testMemoizationOnSameLine",
+          "outcome": "skipped",
+          "details": [
+            {
+              "kind": "skipped",
+              "message": null,
+              "text": null
+            }
+          ]
+        }
+      ],
+      "raw_evidence_sha256": {
+        "stdout": "1721b8b677d7fc35da666b9bd45376ee185101484ca5c111c844956d0fedc0b4",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "junit": "5507b8c579a8a5fe52e7ed7b5c2223b9c9999bf97bca5f22b9cb4ad1f7893c24",
+        "activation_path": "f62fb4918bde00dde851b65de345de2b0ccb14d6ff76bde6141a5582f01323d4"
+      }
+    }
+  ],
+  "runner_files_sha256": {
+    "run.py": "8429d19cf68aee7f08f2c0e73b84d2e404f4e76ba85eb7bd36a728a99c2a87aa",
+    "prepare.php": "7e9bae85149b106eee5c18f9843e6881ca3548adb7f3aa66b9d891e84b1b9a86",
+    "bootstrap.php": "d07aab752a345ba2ca3ef43aa9e21675e89c5115001bd95b97a45f5b19ed59c1"
+  },
+  "elide_source_sha256": {
+    "src/BuildContext.php": "66ca6aa0019c7fe827e212c7f230d8edcaeaf15923fa076657a108fbc5d1a82c",
+    "src/Compiler/Arguments.php": "a598ea9462d041c42826d3f0c1756fe986ca52040e121dd0d70abfadf9cc100b",
+    "src/Compiler/BuildHelperPolicy.php": "8fb8049190f8c4563ea39eb9d4c48808284b431f028da0ab214e2029fda1157c",
+    "src/Compiler/BusCompiler.php": "98c5d4be28a6803975eedb2138fb054bb2d33dde1d5f4dfaf5e1705a875833db",
+    "src/Compiler/CallSyntax.php": "f0c271f1fd58fc184785904aa9bb05aae2f5c1088898fbeef13d31b5af4bac57",
+    "src/Compiler/CallbackPolicy.php": "32860e0d05e93c9ca7702bbcdb4fdf9fba75a77e29d001e124c73cb50b1910d3",
+    "src/Compiler/ClassResolutionPolicy.php": "a01cc3478029ce1f249eea05c4a1aa773d2d1ce29b73d7fc25f1c84935474a20",
+    "src/Compiler/Compiler.php": "bfe4c776f7eeeb41bc2d226fdc6450a13dc551228109276b9003057ca14b0749",
+    "src/Compiler/ConfigCompiler.php": "05559d3813e08d12f4ebb41055846617f84a64044281982498639f6de0005b07",
+    "src/Compiler/ContainerCallbackCompiler.php": "0bc615cc4df72232397d05a45f33ac15229e8f5ff755537b77e22db7c7f05ba5",
+    "src/Compiler/ContainerCompiler.php": "3c0da2c58217a41b4d1ef2617d859d667cebfa1e3178d529d0e665f199069845",
+    "src/Compiler/ControllerCompiler.php": "f65e823f582c938d9d93b8ca95a5dbd9f1f343196eaa91a3084915cb7c601b50",
+    "src/Compiler/DefaultExpression.php": "ef57278fcf97c84ca4209a2d3dc1b4695cc6bf73fcf35f0d9793c25d58287d7d",
+    "src/Compiler/DependencyGraph.php": "eb4cd50cad745021aeb8fcdacaf47173dd231198bc12d35750ef10aab1a46b73",
+    "src/Compiler/DependencyProtocol.php": "025466a5bc14b2db860c5504e7bc7ba0d58e925b73c51f604d51f6625ad5315a",
+    "src/Compiler/EloquentPass.php": "d3fe089d9cbd153c09e9d3dd92455acd41c36327daa71b4ac61faa7b3b7f4f3a",
+    "src/Compiler/EloquentRecipe.php": "86ae9e740b5eec37a610fa767ecd08e7c62cc2bd24dea0ef5fdf10b35a3a6c92",
+    "src/Compiler/EventCompiler.php": "38d4cf885ff3f835f6e7de30b5a111d43de6f0a4e43bdac3e70758b8dd500e1c",
+    "src/Compiler/EventInterfacesRecipe.php": "cacfa48f33779391b6e0320d362fc0501a9328af59427dd473fdfe43c2265d79",
+    "src/Compiler/FacadeCompiler.php": "0eaef9b98a477d98a791ec622719e63227e7fc47a6d0c1f3ddfa23aa92e48641",
+    "src/Compiler/FacadePass.php": "897653132e71418eea55a1b1a9ee9ce827088e35eb5d953158d980bb7aeb46ab",
+    "src/Compiler/FacadeRootRecipe.php": "c8ffe123e6ab93fc320b824e22a23a611d4aa5593556cad2baca24ccd8d25198",
+    "src/Compiler/FormRequestAttributeRecipe.php": "4c49a2d134a73dfceaec55626b4793fd9e3723d163d5eafe5173a68839117d2e",
+    "src/Compiler/FormRequestCompiler.php": "cc243af108a3c02bae2eab47d89dbb8ef54aa127d5ea76a43b890ef38f0e42fd",
+    "src/Compiler/FrameworkClass.php": "f02efdbd166b25221a25751bed6fce3109bddc913f7fb8afb52cc29a9e596cb3",
+    "src/Compiler/GeneratedSyntax.php": "e240fee9c28eecb45e64017150a0034403fdcefec3433fff547dec06b96c3b8b",
+    "src/Compiler/GraphCallbackRecipe.php": "2fecfdfcb9402b91bae0ff5686f9f9c564d98a150afd785ea291ce17e076ed2b",
+    "src/Compiler/GraphCompiler.php": "0e4f21799de0a6873010b4eee288484166061f12e7e356628023bd111fe82bfc",
+    "src/Compiler/GraphStages.php": "feed860f357e3592c280f1302f9575860970b94773cad05649205826695f7c2a",
+    "src/Compiler/GuardedCall.php": "a6b6aa6ac75d7b7d1c77d4bbff50a03399a9e021847ad31080f00c3af8bd9fab",
+    "src/Compiler/HelperPass.php": "0e9c019549793225b5516f1f252a9784eeaf412a2f03fb0495ab3ec64a832f1a",
+    "src/Compiler/HelperRecipe.php": "efadca893deae120b51a54f2935eb965644d6beca37356566ce22b6655048bb2",
+    "src/Compiler/HttpRoots.php": "19b9d5c30217bfc59074873d48b3138fe59b8ff520d62044629b5a4ff7d875ed",
+    "src/Compiler/LiteralMethodCalls.php": "0d5af40eec1c95850b5b5415e944a4c77e09bf796a5a7852a2d6b289dc3e5d29",
+    "src/Compiler/MacroCompiler.php": "14ea7d0df267d73d91b04d0857db8ec07c958f05f70dfd243cda6ea7001d624e",
+    "src/Compiler/MacroPass.php": "5355b23a78875a2d920a49b9aa90b2d2312eb2649f505a01bc3d17da55108c23",
+    "src/Compiler/MagicInventory.php": "1eb8f6d3a159569b1b6105cabfb51da3ee7f8b3407f717e2151fb4507e9981a6",
+    "src/Compiler/MethodBodySource.php": "fb324b920edda0ff5e1c6c874117f34792130eab0c3474192c0cc9f2f7b74a5e",
+    "src/Compiler/MethodCompiler.php": "94baee4e20929b2a6f4038abcd1470c2e8efbe094486e8f8da7b4b4edd6177bb",
+    "src/Compiler/MethodPolicyProtocol.php": "7709c88bc18faedcb5e824813856990f88872eb66c5859162c575143e20d5981",
+    "src/Compiler/ModelPass.php": "ec6b46a88f9f015fc315a4e6a1e814eb95294bf24d82f442fea17d581077960c",
+    "src/Compiler/ModelPrimitiveCastRecipe.php": "9a816c5bf58c48aa78bda5799aa57c73f5e3401816d746988b6802f936f00c0c",
+    "src/Compiler/NativeExecutionPolicy.php": "43dd4995c8bb37ac8eb0adeab0a767c0dce755de2ec0c6426331870958c18ca0",
+    "src/Compiler/NativeMethod.php": "9e669a2aa1c3a51d732a56037abe01075ff8bc1fff1f2eea286eccd872a0dc10",
+    "src/Compiler/NativeSerializerPass.php": "e04a7b125f20aa5baaf29be13de9746c5f15833669e7e98ad571d26bdf5b7a91",
+    "src/Compiler/NativeSerializerRecipe.php": "67af106c928147b861b6204a422cc5de4351e0e97e92fe364d730a79331cff4b",
+    "src/Compiler/PipelineArguments.php": "3ff9d4a3c392349da94809282272d6e54622245a21adf77ab8cbbbaabe2030f8",
+    "src/Compiler/PipelineCompiler.php": "0030f406a0168362836eac0ae737645e38bfea4ff16feeb55dc8ea7e1154d1dc",
+    "src/Compiler/PipelineParseCache.php": "383e737044747969badee55500c75aa79366864a7fb8499aa3800ea5b1bc30d2",
+    "src/Compiler/PipelineStrings.php": "7da33afc6ab112fc46da7178c0c638984d6f13f0c601b8195ea8e93fd806ce65",
+    "src/Compiler/PureConstructor.php": "e71eb0855fbb8fb7143f23e3a70573066bf5496a19ded9e352bae6594639df3f",
+    "src/Compiler/PureGraphCompiler.php": "d4e35740babe9e46b638fb66edb30eceddce1ba27ccf2d4fd56077bb58a01361",
+    "src/Compiler/RawExpressionPass.php": "a6225fb0e998acf55f9e97e3edae8bbf886a467d52df378496d6cbf190f3db44",
+    "src/Compiler/ReceiverHints.php": "a0a5322466443192550a9511ccbb8328ce5b7f2c41b846ed7a15a23ee88ca153",
+    "src/Compiler/ResolutionCompiler.php": "e5b2495bc6098a23bc75bc7f1d38039aca5d7e7fbe55e7115bcfcbd16e70cc75",
+    "src/Compiler/RouteCompiler.php": "450759ccba867202b5883cc2391d2da012e98387406b9c2e87dbe974a0d26984",
+    "src/Compiler/RouteSignatureRecipe.php": "c947c164cdd50df9e2be38aaeab68cdc0411499aaa5aff26f49b2baf64a2bb5c",
+    "src/Compiler/RouterMiddlewareCompiler.php": "5e1337f46d82e6f48b194384ebec7ebf830b62c50f3bb264dbf046fce5ba1bbe",
+    "src/Compiler/RouterMiddlewareProtocol.php": "e0ed12383505de8efe2662059c81786581c3200dc0fdd78f11f633a1552d6b89",
+    "src/Compiler/ScopedSerializer.php": "e59ed5c6e65f4848fc689f36dca682311aca6c3d955ea1a3d1c9d51a5da5477f",
+    "src/Compiler/SerializerPass.php": "89a466cffe2adf43cadc7d7f1c7638bbcf4ca8b19c7f947d99bf55c8e8771f1b",
+    "src/Compiler/SourceLocationPass.php": "47cc06081c77b5447c415dc4eef479c1cc217c74d60c49b87f54ac324dd86c46",
+    "src/Compiler/ValidationPlaceholderRecipe.php": "a5697b64747207ab52998bafbd00dc2a4294a46132d4a692a9035d3d5c17074a",
+    "src/Compiler/ValidationResultRecipe.php": "ac95b5ed19ea712f4412a471676594c65ba998f8069f92b0288042ef09ce7229",
+    "src/Compiler/ValidationRuleParserCompiler.php": "3a7b2e5311b21e4a759304fb99b37ec654f2b9f64ff01d7218034d0b8285641b",
+    "src/Compiler/ValidationSetupRecipe.php": "89bffd14552eddaa83c544884a0c92dd32acfe47e171a4d594893a5dc60e4798",
+    "src/Compiler/ValidationState.php": "09cbc766267bed45cfbc9670401e19867af8ab643d0b554fb55f462821d6d20a",
+    "src/Compiler/ValidationSuccessRecipe.php": "1c9c205b383ba57bfc81a2a8bd7271e32fd14558f60a63008b939145950ed4dc",
+    "src/Compiler/ValidationWildcardRecipe.php": "8de3e44fadb5244a224f4ad9aad17bbff0582132fa20f85630175f5fb74ae46a",
+    "src/Compiler/ValidatorCompiler.php": "bfafeaf2df347e15c60e1323ce53d160710fcf24bfe8689fd0a3c09195e994ed",
+    "src/Configuration.php": "af21cd95ee307aa1b8cd5ccb62e39d2b8c7ed82d347a543a19a005909f8479ed",
+    "src/Console/Application.php": "c8808c468d4294c70b83222d81d7eec3fa97213f5d5984c4de244d7665e55a67",
+    "src/Diagnostic.php": "0700d5be0b52b0362fbcfd1cb9741835ef5b48e5d97014581b85e9c82dbd440a",
+    "src/Laravel/Bootstrap.php": "29825fef549268e862e053be69b4d6b2463fff95a911def5ccd044bc011ed456",
+    "src/Profiling/Application.php": "e0221fb95ed7ac71cd9f1dd663695fe9356a6b255e140e9f1292ce51a599a5d3",
+    "src/Profiling/CallbackName.php": "c2b9fd93b2128f830d56dd9e8fc0205f2249bee9744b94397565cc61b16870be",
+    "src/Profiling/Container.php": "7447dda2aea4fb02377ce5ba7d3cde5b6cd2f00ab2cd6eed42688de10e2b83f6",
+    "src/Profiling/ProfilesResolution.php": "2e54839c84b4b97a555edd7874c70ff67fdfc506554a557e9916ffdbaaf4a7bf",
+    "src/Profiling/Session.php": "e13a7def6d5e964ccf1d7c28f1840645c991fe34cdfcc84874301e980a9ef896",
+    "src/Project.php": "5c245b4ab14bf062746a6ca82ecd51f5e2d5fcea2f484e5ef385f068e823ee21",
+    "src/Runtime/Artifact.php": "40665ed6df24b92ad0d16f481bea571d99f03f71ad6783b2b6f7a56e18df6c71",
+    "src/Runtime/AttributeCallbacks.php": "d04b6f34654cc0e4d9a614b526d0fea04b97e701146b1c4525f53ad6e9d6deda",
+    "src/Runtime/BindingRecipe.php": "6becd86b652ba3a97c06b6bb5bd03ce780ee579709de44fb533ac229e535fc37",
+    "src/Runtime/BuildHelperPlan.php": "4814dafec947692f9295bc57e94b2a547d523a98690b0bcfdbae05db5772cf10",
+    "src/Runtime/CallbackRelevance.php": "27c8cfc4426d4c03cf731548430322b536647c2bb4c9290e9e85db6ceeb607b3",
+    "src/Runtime/ClassAttributePlan.php": "916e741fdb5a56b1f6863193440067310be3e84e7d7772b0c6c48c5100c7b008",
+    "src/Runtime/ConfigStorage.php": "44ff52c5096476d31438b60d4820a7a15932067d8574a24ef369c6a977cc7f07",
+    "src/Runtime/ContainerCallbackPolicy.php": "7de57bf13d94ce09ca4da103172913c1df368b933ce4ba3d004dcdf03655cb4a",
+    "src/Runtime/DefinitionPlan.php": "9f4f65b2741f802e7848d5f5723cf06e36c5190a118628b5422bff071c5e7932",
+    "src/Runtime/FrameworkOverlay.php": "e0b797e5760fa8e2808f54726ff707fc4ec8243432cc33a7598cddfc60951c29",
+    "src/Runtime/FunctionPlan.php": "88f8fa262bf3beafaa67605a7e82bf4dccdc5e92eeb331f445f212221994f9e8",
+    "src/Runtime/GraphPolicy.php": "e9e46eade7676aab419e7c6413d2801e126a18ea30ce74b728871bca3400126d",
+    "src/Runtime/MacroRegistry.php": "3990c4fd05b06168115a52a9d0b4360ea07e66e0ab83249d33ea352f830a0e52",
+    "src/Runtime/MethodParameters.php": "ab81acc6850ca57972f98328073f7eb1021be3fbdfcb7ae791e0cdc7c55eede0",
+    "src/Runtime/ModelAttributeStorage.php": "8d8a1012e3a92ca6762a2ad022c68ea5af4c0d96371bab9e65a13f333c09bf12",
+    "src/Runtime/PureCallbacks.php": "68a0f90601fcaed3772fac1a84b559b152e86b53ff273af6c5a85c83ea3df4da",
+    "src/Runtime/ResolutionPolicy.php": "412757c4fb35123f0398358a72c1b3c429de63d35808d80067abf1fa7b6757f0",
+    "src/Runtime/RouteParameters.php": "a1d56638681fa4975be1fa4ad4f67c11bd1c4302439e4b9ed5962e5dafe25be9",
+    "src/Runtime/SerializerFields.php": "aeb85b5a6dba2d860eed674fb73b98a4401e20731819a5be208dd6ce72c2cb38",
+    "src/Runtime/SerializerPolicy.php": "cb9fe28520abd15ff34ff1c0828a6544f4d4fcf5e6144b85d1fc1c65e2b9245f",
+    "src/Source/ApplicationMetadata.php": "72f1df30bd9e896745a543b4486ea241b6b30dce385268b0887c80404d7ec7d8",
+    "src/Source/Definition.php": "8c28a845fdec1a07f7d3d234afedfc687b4728fa88b84428d8c9dc53c7fed24a",
+    "src/Source/Index.php": "3ac408a276e6f58fc48f3a2d66777182107236073f2952edf14bc507ab256b02",
+    "src/Source/Metadata.php": "f33033571b57c8cf5c66ead16a5a7a232d40dbdf9c6e065ab8723cf43e797894",
+    "src/Source/StableClass.php": "6ebd1271db585b353b434b81541a410c129095f6de41b17b6f819e0c30fd10ac",
+    "src/Source/Syntax.php": "598256872c024167a74da16bad86cf1acb5dc13de58839c3687a22f74c763f76",
+    "src/Support/BuildStore.php": "889ae02377b4b469f4e21133e4337a0dab076f4d802beacf9ed2b06ab9b84164",
+    "src/Support/Filesystem.php": "62d6f95f0ded99d3fa60d73037eaf94a1340c6cd3b34cb66483b399924783df4"
+  },
+  "dependency_lock_sha256": "94b40b678cf4c428b8592de1eb5173b9244e49240d3908d2abb6a380aec35685",
+  "prepare": {
+    "command": [
+      "/opt/homebrew/Cellar/php@8.5/8.5.13/bin/php",
+      "<ELIDE>/tools/upstream-tests/prepare.php",
+      "<UPSTREAM>",
+      "<RESULTS>/artifact"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "started_at_utc": "2026-12-12T17:19:34.344550+00:00",
+    "ended_at_utc": "2026-12-12T17:19:34.959694+00:00",
+    "stdout": "prepare.stdout.log",
+    "stderr": "prepare.stderr.log"
+  },
+  "all_processes_passed": false,
+  "claim_boundary": "Upstream test compatibility only; generated execution requires positive invocation evidence. Native fallback passes do not establish optimized coverage.",
+  "environment_policy": "Earlier runner filtered COMPOSER/ELIDE/DB/REDIS/AWS variable prefixes but inherited other runtime variables and host HOME. Later runs use an allowlisted environment and ephemeral HOME. This earlier evidence is retained separately.",
+  "raw_results_sha256": "ae17d86fffdd2a61791143fd1ba721f3f17d967e48be8e80fea5b83b5a8a8676",
+  "public_export": "Passing case details omitted; sorted test IDs hashed. Failed/error/skipped case details retained. Local paths replaced by named markers; raw evidence hashes refer to original bytes.",
+  "compile_evidence": {
+    "instrumentation": {
+      "framework/ConfigRepository.php": {
+        "original_sha256": "f5b1d1a66a0f23a76c66b2e2bc6d0d50e09d2b7d8e72c72a3a6e2afb64732045",
+        "instrumented_sha256": "000a5000c8adbe853eb48d0e7705b5c4889d4148659b4936774f7bc34635e2c4"
+      },
+      "framework/Container.php": {
+        "original_sha256": "0162c251ac866f9e1e5626c3bf9e62493effab1ca4367446ad7f1862d6f42c5b",
+        "instrumented_sha256": "259f653a7103f5d8400dc789c4d97726b3e1084ac898550f9e3b0e8225ba8c6a"
+      },
+      "framework/Dispatcher.php": {
+        "original_sha256": "470593c3183e77721ea2f79ad97f887a6687f9d25b05b0787fbf7b55c6469e91",
+        "instrumented_sha256": "f4a6e70d1ce5a6ba3b75eb811a8436ffd50f5152f52194c3a6377fe7033d9a1a"
+      },
+      "framework/Validator.php": {
+        "original_sha256": "4e739c55a107d27bde5fe696368b411c05c8a4d74ea01fab1e1bda0e74249e4c",
+        "instrumented_sha256": "246a3834c025cc15e1907925f066f6c1497a535abbc38a45af76ff9869cf0ebb"
+      }
+    },
+    "php": "8.5.13",
+    "upstream_root": "<UPSTREAM>",
+    "artifact_root": "<RESULTS>/artifact",
+    "passes": [
+      "container",
+      "facades",
+      "pipelines",
+      "validators",
+      "routes",
+      "config",
+      "events",
+      "jobs"
+    ],
+    "intrinsics": [],
+    "framework_overlays": {
+      "Illuminate\\Config\\Repository": {
+        "file": "framework/ConfigRepository.php",
+        "original": {
+          "external": "<UPSTREAM>/src/Illuminate/Config/Repository.php"
+        }
+      },
+      "Illuminate\\Container\\Container": {
+        "file": "framework/Container.php",
+        "original": {
+          "external": "<UPSTREAM>/src/Illuminate/Container/Container.php"
+        },
+        "allow_loaded": true
+      },
+      "Illuminate\\Events\\Dispatcher": {
+        "file": "framework/Dispatcher.php",
+        "original": {
+          "external": "<UPSTREAM>/src/Illuminate/Events/Dispatcher.php"
+        }
+      },
+      "Illuminate\\Validation\\Validator": {
+        "file": "framework/Validator.php",
+        "original": {
+          "external": "<UPSTREAM>/src/Illuminate/Validation/Validator.php"
+        }
+      }
+    },
+    "diagnostics": [
+      {
+        "pass": "config",
+        "status": "compiled",
+        "symbol": "cache.default",
+        "reason": "Literal array path in the native repository frame; current values, dotted-key precedence, defaults and object-backed paths remain live."
+      },
+      {
+        "pass": "config",
+        "status": "compiled",
+        "symbol": "cache.prefix",
+        "reason": "Literal array path in the native repository frame; current values, dotted-key precedence, defaults and object-backed paths remain live."
+      },
+      {
+        "pass": "config",
+        "status": "compiled",
+        "symbol": "cache.serializable_classes",
+        "reason": "Literal array path in the native repository frame; current values, dotted-key precedence, defaults and object-backed paths remain live."
+      },
+      {
+        "pass": "config",
+        "status": "compiled",
+        "symbol": "database.connections",
+        "reason": "Literal array path in the native repository frame; current values, dotted-key precedence, defaults and object-backed paths remain live."
+      },
+      {
+        "pass": "config",
+        "status": "compiled",
+        "symbol": "database.default",
+        "reason": "Literal array path in the native repository frame; current values, dotted-key precedence, defaults and object-backed paths remain live."
+      },
+      {
+        "pass": "container",
+        "status": "fallback",
+        "symbol": "namespace-helper-binding",
+        "reason": "Native construction preserves SDK namespace helper binding; specialization requires framework.stock-helpers."
+      },
+      {
+        "pass": "container-callbacks",
+        "status": "compiled",
+        "symbol": "Illuminate\\Container\\Container::fireResolvingCallbacks",
+        "reason": "Live irrelevant callback maps skip empty dispatch frames; matches, overrides, hooks and preloaded SDK declarations retain native behavior."
+      },
+      {
+        "pass": "events",
+        "status": "compiled",
+        "symbol": "addInterfaceListeners",
+        "reason": "Loaded class interface metadata is memoized; listener arrays, ordering, preparation hooks and native helper binding remain live."
+      },
+      {
+        "pass": "events",
+        "status": "compiled",
+        "symbol": "handlerShouldBeQueued",
+        "reason": "Loaded class/interface queries use the native relationship predicate; cold symbols, non-class inputs and reflection failures retain the original path. Queue preferences, bindings and delivery remain native."
+      },
+      {
+        "pass": "form-request-attributes",
+        "status": "fallback",
+        "symbol": "Illuminate\\Foundation\\Http\\FormRequest::nearestClassWithAttribute",
+        "reason": "Unsupported attribute lookup or source execution/identity policy retains the native FormRequest implementation."
+      },
+      {
+        "pass": "pipelines",
+        "status": "fallback",
+        "symbol": "router-middleware",
+        "reason": "Flat middleware specialization requires the stock-helper namespace contract."
+      },
+      {
+        "pass": "routes",
+        "status": "fallback",
+        "symbol": "Illuminate\\Routing\\Controller::callAction",
+        "reason": "Installed action call or observed method-name inventory is unsupported; native dispatch retained."
+      },
+      {
+        "pass": "routes",
+        "status": "fallback",
+        "symbol": "Illuminate\\Routing\\ControllerDispatcher::dispatch",
+        "reason": "Installed action call or observed method-name inventory is unsupported; native dispatch retained."
+      },
+      {
+        "pass": "routes",
+        "status": "fallback",
+        "symbol": "Illuminate\\Routing\\RouteSignatureParameters::fromAction",
+        "reason": "Installed signature/filter protocols are unsupported; native metadata retained."
+      },
+      {
+        "pass": "validation-placeholders",
+        "status": "fallback",
+        "symbol": "replacePlaceholders",
+        "reason": "Installed placeholder protocol is unsupported; native replacement remains live."
+      },
+      {
+        "pass": "validation-results",
+        "status": "fallback",
+        "symbol": "validated",
+        "reason": "Installed result-extraction protocol is unsupported; native extraction remains live."
+      },
+      {
+        "pass": "validation-wildcards",
+        "status": "fallback",
+        "symbol": "addRules",
+        "reason": "Installed wildcard setup protocol is unsupported; native expansion remains live."
+      },
+      {
+        "pass": "validators",
+        "status": "compiled",
+        "symbol": "validateAttribute",
+        "reason": "110 literal public rule targets preserve live data, virtual overrides, custom extensions and native argument evaluation in the validator frame. Verified native plain builtin success protocol bypasses repeated per-rule bookkeeping."
+      }
+    ],
+    "manifest_sha256": "6e883c0abae63cbc033a9bfe025c2a49ed022a5e531bf1b287680919b00f0ca0",
+    "coverage_limit": "Upstream tests do not substitute Elide Generated Container/Application subclasses, so constructor-specialization plans are not exercised. Illuminate Container callback overlays may execute; reflection and method counters report these separately."
+  },
+  "compile_evidence_raw_sha256": "8db8742c784a100fad1f2d6688d80557c417529483c0db793a5786eb04f1f207"
+}

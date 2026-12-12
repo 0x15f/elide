@@ -151,6 +151,7 @@ All results come from a custom single persistent PHP worker. They don't establis
 
 ## Documentation
 
+- [Compatibility map](compatibility/README.md): tracked coverage, native fallbacks, upstream Laravel results and unverified surfaces.
 - [Getting started](docs/getting-started.md): install, configure, activate and rebuild.
 - [Technical reference](docs/reference.md): every pass, contract and integration detail.
 - [Coverage and roadmap](docs/coverage.md): what's supported and what's next.

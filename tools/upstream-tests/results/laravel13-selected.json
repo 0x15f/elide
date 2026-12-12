@@ -1,0 +1,1697 @@
+{
+  "schema_version": 1,
+  "scope": "selected",
+  "upstream_commit": "7129f8a374a0fa604800440050edb827a3d9113e",
+  "elide_commit": "9c3c3285ab82e8b161e8af1f9c77144870e890cb",
+  "upstream_tracked_diff": [],
+  "php": "8.5.13 /opt/homebrew/Cellar/php@8.5/8.5.13/bin/php",
+  "service_policy": "No preexisting databases or external services configured; environment-dependent failures and skips retained.",
+  "runs": [
+    {
+      "command": [
+        "/opt/homebrew/Cellar/php@8.5/8.5.13/bin/php",
+        "<UPSTREAM>/vendor/bin/phpunit",
+        "--configuration",
+        "<RESULTS>/container.xml",
+        "--log-junit",
+        "<RESULTS>/container-native.junit.xml",
+        "--colors=never"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "started_at_utc": "2026-12-12T17:18:36.937629+00:00",
+      "ended_at_utc": "2026-12-12T17:18:37.599411+00:00",
+      "stdout": "container-native.stdout.log",
+      "stderr": "container-native.stderr.log",
+      "suite": "container",
+      "mode": "native",
+      "junit": "container-native.junit.xml",
+      "activation_path": "container-native.activation.json",
+      "tests": 208,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "activation": {
+        "pid": 245,
+        "mode": "native",
+        "php": "8.5.13",
+        "upstream_root": "<UPSTREAM>",
+        "artifact_manifest_sha256": "2172b6d30461d888704027dc576e26a207ced51c4202a6e81fb3779f158fc44f",
+        "artifact_activated": false,
+        "generated_definition_count": 0,
+        "native_definition_count": 3,
+        "classes": {
+          "Illuminate\\Config\\Repository": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Config/Repository.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          },
+          "Illuminate\\Container\\Container": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Container/Container.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          },
+          "Illuminate\\Events\\Dispatcher": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Events/Dispatcher.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          },
+          "Illuminate\\Validation\\Validator": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Routing\\RouteSignatureParameters": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          }
+        },
+        "method_invocations": [],
+        "validation_builtin_success_path_count": 0,
+        "validation_builtin_fallback_count": 0,
+        "instrumentation": "Isolated generated overlays only: method entries and generated helper return sites; return_null is a potential fallback signal, not a universal fallback classification.",
+        "last_error": null,
+        "coverage_limit": "Reflection proves generated class declaration; method counters prove generated method execution. Helper return-site counters retain literal/null/dynamic distinctions but do not universally prove fast-path selection. Native Container/Application constructors in upstream tests remain native; unsupported paths may fall back inside generated classes."
+      },
+      "junit_case_node_count": 208,
+      "junit_aggregate": {
+        "tests": 208,
+        "assertions": 480,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "whole_class_skips": [],
+      "test_ids_sha256": "1ad5597310bf2a0bbe0db03833acbb89fe217536476c376f23c6d23c5b4375b5",
+      "nonpassing_cases": [],
+      "raw_evidence_sha256": {
+        "stdout": "64bab8328bdd1e6b70ccd7ff005b2302b2857eb6c7eae04bb6a8131e154abb20",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "junit": "6e6021d92f1b246e504e3e4b93a0fe6f0b4f4d3602355f0650cb764e76a0d235",
+        "activation_path": "51aeca424e1e7b1cb25f58ac99c2d9d715c6d45ee360c5f1723f14e53075cbbc"
+      }
+    },
+    {
+      "command": [
+        "/opt/homebrew/Cellar/php@8.5/8.5.13/bin/php",
+        "<UPSTREAM>/vendor/bin/phpunit",
+        "--configuration",
+        "<RESULTS>/container.xml",
+        "--log-junit",
+        "<RESULTS>/container-elide.junit.xml",
+        "--colors=never"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "started_at_utc": "2026-12-12T17:18:37.601961+00:00",
+      "ended_at_utc": "2026-12-12T17:18:37.948807+00:00",
+      "stdout": "container-elide.stdout.log",
+      "stderr": "container-elide.stderr.log",
+      "suite": "container",
+      "mode": "elide",
+      "junit": "container-elide.junit.xml",
+      "activation_path": "container-elide.activation.json",
+      "tests": 208,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "activation": {
+        "pid": 251,
+        "mode": "elide",
+        "php": "8.5.13",
+        "upstream_root": "<UPSTREAM>",
+        "artifact_manifest_sha256": "2172b6d30461d888704027dc576e26a207ced51c4202a6e81fb3779f158fc44f",
+        "artifact_activated": true,
+        "generated_definition_count": 3,
+        "native_definition_count": 0,
+        "classes": {
+          "Illuminate\\Config\\Repository": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/ConfigRepository.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Container\\Container": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/Container.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Events\\Dispatcher": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/Dispatcher.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Validation\\Validator": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Routing\\RouteSignatureParameters": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          }
+        },
+        "method_invocations": {
+          "Illuminate\\Container\\Container::afterResolvingAttribute#entry": 5,
+          "Illuminate\\Container\\Container::make#entry": 403,
+          "Illuminate\\Container\\Container::resolve#entry": 478,
+          "Illuminate\\Container\\Container::getAlias#entry": 1033,
+          "Illuminate\\Container\\Container::fireBeforeResolvingCallbacks#entry": 428,
+          "Illuminate\\Container\\Container::fireBeforeCallbackArray#entry": 430,
+          "Illuminate\\Container\\Container::getContextualConcrete#entry": 508,
+          "Illuminate\\Container\\Container::getConcrete#entry": 390,
+          "Illuminate\\Container\\Container::getConcreteBindingFromAttributes#entry": 229,
+          "Illuminate\\Container\\Container::resolveConcreteFromAttributes#entry": 228,
+          "Illuminate\\Container\\Container::isBuildable#entry": 423,
+          "Illuminate\\Container\\Container::build#entry": 412,
+          "Illuminate\\Container\\Container::resolveDependencies#entry": 89,
+          "Illuminate\\Container\\Container::hasParameterOverride#entry": 130,
+          "Illuminate\\Container\\Container::getLastParameterOverride#entry": 289,
+          "Illuminate\\Container\\Container::resolveClass#entry": 61,
+          "Illuminate\\Container\\Container::fireAfterResolvingAttributeCallbacks#entry": 409,
+          "Illuminate\\Container\\Container::getExtenders#entry": 408,
+          "Illuminate\\Container\\Container::isShared#entry": 419,
+          "Illuminate\\Container\\Container::getScopedTyped#entry": 264,
+          "Illuminate\\Container\\Container::fireResolvingCallbacks#entry": 362,
+          "Illuminate\\Container\\Container::getCallbacksForType#entry": 163,
+          "Illuminate\\Container\\Container::call#entry": 42,
+          "Illuminate\\Container\\Container::getClassForCallable#entry": 42,
+          "Illuminate\\Container\\Container::hasMethodBinding#entry": 19,
+          "Illuminate\\Container\\Container::when#entry": 43,
+          "Illuminate\\Container\\Container::addContextualBinding#entry": 44,
+          "Illuminate\\Container\\Container::findInContextualBindings#entry": 158,
+          "Illuminate\\Container\\Container::resolvePrimitive#entry": 22,
+          "Illuminate\\Container\\Container::bindMethod#entry": 4,
+          "Illuminate\\Container\\Container::parseBindMethod#entry": 4,
+          "Illuminate\\Container\\Container::callMethodBinding#entry": 4,
+          "Illuminate\\Container\\Container::wrap#entry": 1,
+          "Illuminate\\Container\\Container::bind#entry": 146,
+          "Illuminate\\Container\\Container::dropStaleInstances#entry": 143,
+          "Illuminate\\Container\\Container::resolved#entry": 159,
+          "Illuminate\\Container\\Container::isAlias#entry": 207,
+          "Illuminate\\Container\\Container::bound#entry": 61,
+          "Illuminate\\Container\\Container::getClosure#entry": 62,
+          "Illuminate\\Container\\Container::offsetSet#entry": 9,
+          "Illuminate\\Container\\Container::extend#entry": 14,
+          "Illuminate\\Container\\Container::singleton#entry": 40,
+          "Illuminate\\Container\\Container::instance#entry": 21,
+          "Illuminate\\Container\\Container::removeAbstractAlias#entry": 47,
+          "Illuminate\\Container\\Container::rebound#entry": 13,
+          "Illuminate\\Container\\Container::getReboundCallbacks#entry": 13,
+          "Illuminate\\Container\\Container::rebinding#entry": 6,
+          "Illuminate\\Container\\Container::alias#entry": 27,
+          "Illuminate\\Container\\Container::offsetUnset#entry": 5,
+          "Illuminate\\Container\\Container::forgetExtenders#entry": 1,
+          "Illuminate\\Container\\Container::getParameterOverride#entry": 7,
+          "Illuminate\\Container\\Container::resolveVariadicClass#entry": 8,
+          "Illuminate\\Container\\Container::notInstantiable#entry": 11,
+          "Illuminate\\Container\\Container::tag#entry": 10,
+          "Illuminate\\Container\\Container::tagged#entry": 15,
+          "Illuminate\\Container\\Container::setInstance#entry": 91,
+          "Illuminate\\Container\\Container::getInstance#entry": 2,
+          "Illuminate\\Container\\Container::bindBasedOnClosureReturnTypes#entry": 3,
+          "Illuminate\\Container\\Container::bindIf#entry": 2,
+          "Illuminate\\Container\\Container::singletonIf#entry": 2,
+          "Illuminate\\Container\\Container::scoped#entry": 10,
+          "Illuminate\\Container\\Container::forgetScopedInstances#entry": 8,
+          "Illuminate\\Container\\Container::scopedIf#entry": 4,
+          "Illuminate\\Container\\Container::offsetExists#entry": 9,
+          "Illuminate\\Container\\Container::offsetGet#entry": 6,
+          "Illuminate\\Container\\Container::unresolvablePrimitive#entry": 1,
+          "Illuminate\\Container\\Container::forgetInstance#entry": 1,
+          "Illuminate\\Container\\Container::forgetInstances#entry": 1,
+          "Illuminate\\Container\\Container::getBindings#entry": 2,
+          "Illuminate\\Container\\Container::flush#entry": 3,
+          "Illuminate\\Container\\Container::resolveFromAttribute#entry": 46,
+          "Illuminate\\Container\\Container::currentlyResolving#entry": 2,
+          "Illuminate\\Container\\Container::factory#entry": 1,
+          "Illuminate\\Container\\Container::makeWith#entry": 1,
+          "Illuminate\\Container\\Container::has#entry": 3,
+          "Illuminate\\Container\\Container::get#entry": 23,
+          "Illuminate\\Container\\Container::resolveEnvironmentUsing#entry": 16,
+          "Illuminate\\Container\\Container::currentEnvironmentIs#entry": 10,
+          "Illuminate\\Container\\Container::buildSelfBuildingInstance#entry": 1,
+          "Illuminate\\Container\\Container::whenHasAttribute#entry": 2,
+          "Illuminate\\Config\\Repository::__construct#entry": 9,
+          "Illuminate\\Config\\Repository::get#entry": 16,
+          "Illuminate\\Events\\Dispatcher::__construct#entry": 1,
+          "Illuminate\\Container\\Container::resolving#entry": 23,
+          "Illuminate\\Container\\Container::fireCallbackArray#entry": 200,
+          "Illuminate\\Container\\Container::fireAfterResolvingCallbacks#entry": 50,
+          "Illuminate\\Container\\Container::afterResolving#entry": 3,
+          "Illuminate\\Container\\Container::beforeResolving#entry": 2
+        },
+        "validation_builtin_success_path_count": 0,
+        "validation_builtin_fallback_count": 0,
+        "instrumentation": "Isolated generated overlays only: method entries and generated helper return sites; return_null is a potential fallback signal, not a universal fallback classification.",
+        "last_error": null,
+        "coverage_limit": "Reflection proves generated class declaration; method counters prove generated method execution. Helper return-site counters retain literal/null/dynamic distinctions but do not universally prove fast-path selection. Native Container/Application constructors in upstream tests remain native; unsupported paths may fall back inside generated classes."
+      },
+      "comparison_to_native": {
+        "same_test_ids": true,
+        "native_only_test_ids": [],
+        "elide_only_test_ids": [],
+        "new_failure_or_error_ids": [],
+        "shared_failure_or_error_ids": [],
+        "shared_failure_semantic_differences": [],
+        "same_outcomes_for_every_test_id": true,
+        "complete_process_evidence": true,
+        "same_aggregate_counts_except_assertions": true,
+        "assertion_count_delta_elide_minus_native": 0,
+        "same_whole_class_skip_names_and_counts": true,
+        "semantic_comparison_scope": "Failure/error kind, available JUnit type/message attributes and first text paragraph; full stack traces retained in nonpassing_cases. Only local path prefixes are replaced."
+      },
+      "junit_case_node_count": 208,
+      "junit_aggregate": {
+        "tests": 208,
+        "assertions": 480,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "whole_class_skips": [],
+      "test_ids_sha256": "1ad5597310bf2a0bbe0db03833acbb89fe217536476c376f23c6d23c5b4375b5",
+      "nonpassing_cases": [],
+      "raw_evidence_sha256": {
+        "stdout": "3006e2951e98dbf129e91cc83f573c779e6b1bc9a36e1ceb6d44121b0c24bdb3",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "junit": "4e1f613078092489963fea3ee7fedb7ae2a1bf74f134a1515e76e66d148f7515",
+        "activation_path": "d592232a2cfe0fa39f6dbf850d0eeac10b92f8c573f48dad0cf62352893c5eec"
+      }
+    },
+    {
+      "command": [
+        "/opt/homebrew/Cellar/php@8.5/8.5.13/bin/php",
+        "<UPSTREAM>/vendor/bin/phpunit",
+        "--configuration",
+        "<RESULTS>/pipeline.xml",
+        "--log-junit",
+        "<RESULTS>/pipeline-native.junit.xml",
+        "--colors=never"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "started_at_utc": "2026-12-12T17:18:37.951432+00:00",
+      "ended_at_utc": "2026-12-12T17:18:38.292747+00:00",
+      "stdout": "pipeline-native.stdout.log",
+      "stderr": "pipeline-native.stderr.log",
+      "suite": "pipeline",
+      "mode": "native",
+      "junit": "pipeline-native.junit.xml",
+      "activation_path": "pipeline-native.activation.json",
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "activation": {
+        "pid": 401,
+        "mode": "native",
+        "php": "8.5.13",
+        "upstream_root": "<UPSTREAM>",
+        "artifact_manifest_sha256": "2172b6d30461d888704027dc576e26a207ced51c4202a6e81fb3779f158fc44f",
+        "artifact_activated": false,
+        "generated_definition_count": 0,
+        "native_definition_count": 1,
+        "classes": {
+          "Illuminate\\Config\\Repository": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Container\\Container": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Container/Container.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          },
+          "Illuminate\\Events\\Dispatcher": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Validation\\Validator": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Routing\\RouteSignatureParameters": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          }
+        },
+        "method_invocations": [],
+        "validation_builtin_success_path_count": 0,
+        "validation_builtin_fallback_count": 0,
+        "instrumentation": "Isolated generated overlays only: method entries and generated helper return sites; return_null is a potential fallback signal, not a universal fallback classification.",
+        "last_error": null,
+        "coverage_limit": "Reflection proves generated class declaration; method counters prove generated method execution. Helper return-site counters retain literal/null/dynamic distinctions but do not universally prove fast-path selection. Native Container/Application constructors in upstream tests remain native; unsupported paths may fall back inside generated classes."
+      },
+      "junit_case_node_count": 22,
+      "junit_aggregate": {
+        "tests": 22,
+        "assertions": 59,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "whole_class_skips": [],
+      "test_ids_sha256": "cc4027352cc524acfc6be345906fb3fbe2bc9f061e8156687385c0bd48da5306",
+      "nonpassing_cases": [],
+      "raw_evidence_sha256": {
+        "stdout": "03ae036497ab6acac8d01330d312600346c68528e1604bdb4a24137a8497a925",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "junit": "0dcef5cefff81bd5941b81d17fbf6cfabe94cc931f1ea5d981430557c84f498d",
+        "activation_path": "c38dcffe6c6a14f347096a14b44715fb7ff3281c8606c3e334b1b0122cade7dd"
+      }
+    },
+    {
+      "command": [
+        "/opt/homebrew/Cellar/php@8.5/8.5.13/bin/php",
+        "<UPSTREAM>/vendor/bin/phpunit",
+        "--configuration",
+        "<RESULTS>/pipeline.xml",
+        "--log-junit",
+        "<RESULTS>/pipeline-elide.junit.xml",
+        "--colors=never"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "started_at_utc": "2026-12-12T17:18:38.294233+00:00",
+      "ended_at_utc": "2026-12-12T17:18:38.644757+00:00",
+      "stdout": "pipeline-elide.stdout.log",
+      "stderr": "pipeline-elide.stderr.log",
+      "suite": "pipeline",
+      "mode": "elide",
+      "junit": "pipeline-elide.junit.xml",
+      "activation_path": "pipeline-elide.activation.json",
+      "tests": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "activation": {
+        "pid": 415,
+        "mode": "elide",
+        "php": "8.5.13",
+        "upstream_root": "<UPSTREAM>",
+        "artifact_manifest_sha256": "2172b6d30461d888704027dc576e26a207ced51c4202a6e81fb3779f158fc44f",
+        "artifact_activated": true,
+        "generated_definition_count": 1,
+        "native_definition_count": 0,
+        "classes": {
+          "Illuminate\\Config\\Repository": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Container\\Container": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/Container.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Events\\Dispatcher": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Validation\\Validator": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Routing\\RouteSignatureParameters": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          }
+        },
+        "method_invocations": {
+          "Illuminate\\Container\\Container::make#entry": 8,
+          "Illuminate\\Container\\Container::resolve#entry": 8,
+          "Illuminate\\Container\\Container::getAlias#entry": 16,
+          "Illuminate\\Container\\Container::fireBeforeResolvingCallbacks#entry": 8,
+          "Illuminate\\Container\\Container::fireBeforeCallbackArray#entry": 8,
+          "Illuminate\\Container\\Container::getContextualConcrete#entry": 8,
+          "Illuminate\\Container\\Container::getConcrete#entry": 8,
+          "Illuminate\\Container\\Container::getConcreteBindingFromAttributes#entry": 8,
+          "Illuminate\\Container\\Container::resolveConcreteFromAttributes#entry": 8,
+          "Illuminate\\Container\\Container::isBuildable#entry": 8,
+          "Illuminate\\Container\\Container::build#entry": 8,
+          "Illuminate\\Container\\Container::fireAfterResolvingAttributeCallbacks#entry": 8,
+          "Illuminate\\Container\\Container::getExtenders#entry": 8,
+          "Illuminate\\Container\\Container::isShared#entry": 8,
+          "Illuminate\\Container\\Container::getScopedTyped#entry": 8,
+          "Illuminate\\Container\\Container::fireResolvingCallbacks#entry": 8
+        },
+        "validation_builtin_success_path_count": 0,
+        "validation_builtin_fallback_count": 0,
+        "instrumentation": "Isolated generated overlays only: method entries and generated helper return sites; return_null is a potential fallback signal, not a universal fallback classification.",
+        "last_error": null,
+        "coverage_limit": "Reflection proves generated class declaration; method counters prove generated method execution. Helper return-site counters retain literal/null/dynamic distinctions but do not universally prove fast-path selection. Native Container/Application constructors in upstream tests remain native; unsupported paths may fall back inside generated classes."
+      },
+      "comparison_to_native": {
+        "same_test_ids": true,
+        "native_only_test_ids": [],
+        "elide_only_test_ids": [],
+        "new_failure_or_error_ids": [],
+        "shared_failure_or_error_ids": [],
+        "shared_failure_semantic_differences": [],
+        "same_outcomes_for_every_test_id": true,
+        "complete_process_evidence": true,
+        "same_aggregate_counts_except_assertions": true,
+        "assertion_count_delta_elide_minus_native": 0,
+        "same_whole_class_skip_names_and_counts": true,
+        "semantic_comparison_scope": "Failure/error kind, available JUnit type/message attributes and first text paragraph; full stack traces retained in nonpassing_cases. Only local path prefixes are replaced."
+      },
+      "junit_case_node_count": 22,
+      "junit_aggregate": {
+        "tests": 22,
+        "assertions": 59,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "whole_class_skips": [],
+      "test_ids_sha256": "cc4027352cc524acfc6be345906fb3fbe2bc9f061e8156687385c0bd48da5306",
+      "nonpassing_cases": [],
+      "raw_evidence_sha256": {
+        "stdout": "3bc89959e16c7d4f37934f7858f47ce5bc55db110b3270b2bcb2d55a4d48e6c7",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "junit": "9b8a78fd00777e7b4182c6b97a871297a94f1b08fb38c013b7385ccd0ecf75bd",
+        "activation_path": "b4c427757240a60dc99d92f0a2403d3f906d53be45d62279c217af6468f7f27d"
+      }
+    },
+    {
+      "command": [
+        "/opt/homebrew/Cellar/php@8.5/8.5.13/bin/php",
+        "<UPSTREAM>/vendor/bin/phpunit",
+        "--configuration",
+        "<RESULTS>/routing.xml",
+        "--log-junit",
+        "<RESULTS>/routing-native.junit.xml",
+        "--colors=never"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "started_at_utc": "2026-12-12T17:18:38.650367+00:00",
+      "ended_at_utc": "2026-12-12T17:18:39.109581+00:00",
+      "stdout": "routing-native.stdout.log",
+      "stderr": "routing-native.stderr.log",
+      "suite": "routing",
+      "mode": "native",
+      "junit": "routing-native.junit.xml",
+      "activation_path": "routing-native.activation.json",
+      "tests": 383,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "activation": {
+        "pid": 505,
+        "mode": "native",
+        "php": "8.5.13",
+        "upstream_root": "<UPSTREAM>",
+        "artifact_manifest_sha256": "2172b6d30461d888704027dc576e26a207ced51c4202a6e81fb3779f158fc44f",
+        "artifact_activated": false,
+        "generated_definition_count": 0,
+        "native_definition_count": 4,
+        "classes": {
+          "Illuminate\\Config\\Repository": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Config/Repository.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          },
+          "Illuminate\\Container\\Container": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Container/Container.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          },
+          "Illuminate\\Events\\Dispatcher": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Events/Dispatcher.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          },
+          "Illuminate\\Validation\\Validator": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Routing\\RouteSignatureParameters": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Routing/RouteSignatureParameters.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          }
+        },
+        "method_invocations": [],
+        "validation_builtin_success_path_count": 0,
+        "validation_builtin_fallback_count": 0,
+        "instrumentation": "Isolated generated overlays only: method entries and generated helper return sites; return_null is a potential fallback signal, not a universal fallback classification.",
+        "last_error": null,
+        "coverage_limit": "Reflection proves generated class declaration; method counters prove generated method execution. Helper return-site counters retain literal/null/dynamic distinctions but do not universally prove fast-path selection. Native Container/Application constructors in upstream tests remain native; unsupported paths may fall back inside generated classes."
+      },
+      "junit_case_node_count": 383,
+      "junit_aggregate": {
+        "tests": 383,
+        "assertions": 1365,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "whole_class_skips": [],
+      "test_ids_sha256": "df4c02eb5753bafe10e4614b5fcddb189055319acf68d292c325759fe0887a57",
+      "nonpassing_cases": [],
+      "raw_evidence_sha256": {
+        "stdout": "89db31be13eafc6cb8bc6d4c956383c5ede83f6ca3421b5fafd4d6833915b459",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "junit": "bc1fbac956c55ca550caaf29d4dae9f424a7a149eb671217b87badda94a20b93",
+        "activation_path": "2ff3f4dec3a0e09802f5e82f575f613d22d8dbcef054ec8d628e8658b3d9c332"
+      }
+    },
+    {
+      "command": [
+        "/opt/homebrew/Cellar/php@8.5/8.5.13/bin/php",
+        "<UPSTREAM>/vendor/bin/phpunit",
+        "--configuration",
+        "<RESULTS>/routing.xml",
+        "--log-junit",
+        "<RESULTS>/routing-elide.junit.xml",
+        "--colors=never"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "started_at_utc": "2026-12-12T17:18:39.131552+00:00",
+      "ended_at_utc": "2026-12-12T17:18:39.594023+00:00",
+      "stdout": "routing-elide.stdout.log",
+      "stderr": "routing-elide.stderr.log",
+      "suite": "routing",
+      "mode": "elide",
+      "junit": "routing-elide.junit.xml",
+      "activation_path": "routing-elide.activation.json",
+      "tests": 383,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "activation": {
+        "pid": 508,
+        "mode": "elide",
+        "php": "8.5.13",
+        "upstream_root": "<UPSTREAM>",
+        "artifact_manifest_sha256": "2172b6d30461d888704027dc576e26a207ced51c4202a6e81fb3779f158fc44f",
+        "artifact_activated": true,
+        "generated_definition_count": 4,
+        "native_definition_count": 0,
+        "classes": {
+          "Illuminate\\Config\\Repository": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/ConfigRepository.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Container\\Container": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/Container.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Events\\Dispatcher": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/Dispatcher.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Validation\\Validator": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Routing\\RouteSignatureParameters": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/RouteSignatureParameters.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          }
+        },
+        "method_invocations": {
+          "Illuminate\\Container\\Container::getInstance#entry": 9,
+          "Illuminate\\Routing\\RouteSignatureParameters::fromAction#entry": 72,
+          "Illuminate\\Container\\Container::make#entry": 453,
+          "Illuminate\\Container\\Container::resolve#entry": 455,
+          "Illuminate\\Container\\Container::getAlias#entry": 865,
+          "Illuminate\\Container\\Container::fireBeforeResolvingCallbacks#entry": 453,
+          "Illuminate\\Container\\Container::fireBeforeCallbackArray#entry": 453,
+          "Illuminate\\Container\\Container::getContextualConcrete#entry": 509,
+          "Illuminate\\Container\\Container::getConcrete#entry": 411,
+          "Illuminate\\Container\\Container::getConcreteBindingFromAttributes#entry": 244,
+          "Illuminate\\Container\\Container::resolveConcreteFromAttributes#entry": 244,
+          "Illuminate\\Container\\Container::isBuildable#entry": 411,
+          "Illuminate\\Container\\Container::build#entry": 411,
+          "Illuminate\\Container\\Container::resolveDependencies#entry": 205,
+          "Illuminate\\Container\\Container::hasParameterOverride#entry": 212,
+          "Illuminate\\Container\\Container::getLastParameterOverride#entry": 364,
+          "Illuminate\\Container\\Container::resolvePrimitive#entry": 54,
+          "Illuminate\\Container\\Container::fireAfterResolvingAttributeCallbacks#entry": 558,
+          "Illuminate\\Container\\Container::getExtenders#entry": 410,
+          "Illuminate\\Container\\Container::isShared#entry": 410,
+          "Illuminate\\Container\\Container::getScopedTyped#entry": 260,
+          "Illuminate\\Container\\Container::fireResolvingCallbacks#entry": 408,
+          "Illuminate\\Events\\Dispatcher::__construct#entry": 280,
+          "Illuminate\\Container\\Container::bind#entry": 396,
+          "Illuminate\\Container\\Container::dropStaleInstances#entry": 396,
+          "Illuminate\\Container\\Container::resolved#entry": 396,
+          "Illuminate\\Container\\Container::isAlias#entry": 1011,
+          "Illuminate\\Container\\Container::offsetGet#entry": 103,
+          "Illuminate\\Container\\Container::bound#entry": 685,
+          "Illuminate\\Container\\Container::getCallbacksForType#entry": 4,
+          "Illuminate\\Container\\Container::resolveClass#entry": 158,
+          "Illuminate\\Container\\Container::findInContextualBindings#entry": 127,
+          "Illuminate\\Container\\Container::instance#entry": 273,
+          "Illuminate\\Container\\Container::removeAbstractAlias#entry": 273,
+          "Illuminate\\Events\\Dispatcher::dispatch#entry": 675,
+          "Illuminate\\Events\\Dispatcher::parseEventAndPayload#entry": 675,
+          "Illuminate\\Events\\Dispatcher::shouldDeferEvent#entry": 675,
+          "Illuminate\\Events\\Dispatcher::invokeListeners#entry": 675,
+          "Illuminate\\Events\\Dispatcher::shouldBroadcast#entry": 675,
+          "Illuminate\\Events\\Dispatcher::getListeners#entry": 675,
+          "Illuminate\\Events\\Dispatcher::prepareListeners#entry": 675,
+          "Illuminate\\Events\\Dispatcher::getWildcardListeners#entry": 372,
+          "Illuminate\\Events\\Dispatcher::addInterfaceListeners#entry": 675,
+          "Illuminate\\Container\\Container::rebound#entry": 24,
+          "Illuminate\\Container\\Container::getReboundCallbacks#entry": 24,
+          "Illuminate\\Routing\\RouteSignatureParameters::__elide_filteredSignature#entry": 8,
+          "Illuminate\\Routing\\RouteSignatureParameters::__elide_filteredSignature#return_dynamic": 8,
+          "Illuminate\\Container\\Container::getClosure#entry": 2,
+          "Illuminate\\Container\\Container::singleton#entry": 1,
+          "Illuminate\\Container\\Container::resolveFromAttribute#entry": 1,
+          "Illuminate\\Config\\Repository::__construct#entry": 1,
+          "Illuminate\\Config\\Repository::get#entry": 1,
+          "Illuminate\\Container\\Container::afterResolvingAttribute#entry": 1,
+          "Illuminate\\Events\\Dispatcher::listen#entry": 4,
+          "Illuminate\\Events\\Dispatcher::makeListener#entry": 6,
+          "Illuminate\\Container\\Container::notInstantiable#entry": 1
+        },
+        "validation_builtin_success_path_count": 0,
+        "validation_builtin_fallback_count": 0,
+        "instrumentation": "Isolated generated overlays only: method entries and generated helper return sites; return_null is a potential fallback signal, not a universal fallback classification.",
+        "last_error": null,
+        "coverage_limit": "Reflection proves generated class declaration; method counters prove generated method execution. Helper return-site counters retain literal/null/dynamic distinctions but do not universally prove fast-path selection. Native Container/Application constructors in upstream tests remain native; unsupported paths may fall back inside generated classes."
+      },
+      "comparison_to_native": {
+        "same_test_ids": true,
+        "native_only_test_ids": [],
+        "elide_only_test_ids": [],
+        "new_failure_or_error_ids": [],
+        "shared_failure_or_error_ids": [],
+        "shared_failure_semantic_differences": [],
+        "same_outcomes_for_every_test_id": true,
+        "complete_process_evidence": true,
+        "same_aggregate_counts_except_assertions": true,
+        "assertion_count_delta_elide_minus_native": 0,
+        "same_whole_class_skip_names_and_counts": true,
+        "semantic_comparison_scope": "Failure/error kind, available JUnit type/message attributes and first text paragraph; full stack traces retained in nonpassing_cases. Only local path prefixes are replaced."
+      },
+      "junit_case_node_count": 383,
+      "junit_aggregate": {
+        "tests": 383,
+        "assertions": 1365,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "whole_class_skips": [],
+      "test_ids_sha256": "df4c02eb5753bafe10e4614b5fcddb189055319acf68d292c325759fe0887a57",
+      "nonpassing_cases": [],
+      "raw_evidence_sha256": {
+        "stdout": "630a4b8c31272077f3e4f21b49e551fc39ed876c2fc40534ac9e3a4b9af165f8",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "junit": "3a8e453ccf844b2069e1903b830415a5e71784a2563bba7d8360ff9bbd740131",
+        "activation_path": "bfb079b1ea22730206bf4c411cba244299016d7123f76e51acd14f5a47888874"
+      }
+    },
+    {
+      "command": [
+        "/opt/homebrew/Cellar/php@8.5/8.5.13/bin/php",
+        "<UPSTREAM>/vendor/bin/phpunit",
+        "--configuration",
+        "<RESULTS>/validation.xml",
+        "--log-junit",
+        "<RESULTS>/validation-native.junit.xml",
+        "--colors=never"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "started_at_utc": "2026-12-12T17:18:39.598166+00:00",
+      "ended_at_utc": "2026-12-12T17:18:40.582425+00:00",
+      "stdout": "validation-native.stdout.log",
+      "stderr": "validation-native.stderr.log",
+      "suite": "validation",
+      "mode": "native",
+      "junit": "validation-native.junit.xml",
+      "activation_path": "validation-native.activation.json",
+      "tests": 1451,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "activation": {
+        "pid": 567,
+        "mode": "native",
+        "php": "8.5.13",
+        "upstream_root": "<UPSTREAM>",
+        "artifact_manifest_sha256": "2172b6d30461d888704027dc576e26a207ced51c4202a6e81fb3779f158fc44f",
+        "artifact_activated": false,
+        "generated_definition_count": 0,
+        "native_definition_count": 2,
+        "classes": {
+          "Illuminate\\Config\\Repository": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Container\\Container": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Container/Container.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          },
+          "Illuminate\\Events\\Dispatcher": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Validation\\Validator": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Validation/Validator.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          },
+          "Illuminate\\Routing\\RouteSignatureParameters": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          }
+        },
+        "method_invocations": [],
+        "validation_builtin_success_path_count": 0,
+        "validation_builtin_fallback_count": 0,
+        "instrumentation": "Isolated generated overlays only: method entries and generated helper return sites; return_null is a potential fallback signal, not a universal fallback classification.",
+        "last_error": null,
+        "coverage_limit": "Reflection proves generated class declaration; method counters prove generated method execution. Helper return-site counters retain literal/null/dynamic distinctions but do not universally prove fast-path selection. Native Container/Application constructors in upstream tests remain native; unsupported paths may fall back inside generated classes."
+      },
+      "junit_case_node_count": 1451,
+      "junit_aggregate": {
+        "tests": 1451,
+        "assertions": 5110,
+        "errors": 0,
+        "failures": 1,
+        "skipped": 0
+      },
+      "whole_class_skips": [],
+      "test_ids_sha256": "be22df941293e3781e9a1452e549d7c4d8706fb1ce49ff7da51e4af11d337a62",
+      "nonpassing_cases": [
+        {
+          "id": "Illuminate.Tests.Validation.ValidationEmailRuleTest::testValidateMxRecord",
+          "outcome": "failure",
+          "details": [
+            {
+              "kind": "failure",
+              "message": null,
+              "text": "Illuminate\\Tests\\Validation\\ValidationEmailRuleTest::testValidateMxRecord\nExpected email input taylor@laravel.com to pass.\nFailed asserting that false is identical to true.\n\n<UPSTREAM>/tests/Validation/ValidationEmailRuleTest.php:133\n<UPSTREAM>/tests/Validation/ValidationEmailRuleTest.php:150\n<UPSTREAM>/tests/Validation/ValidationEmailRuleTest.php:238"
+            }
+          ]
+        }
+      ],
+      "raw_evidence_sha256": {
+        "stdout": "50947e6bd71c6cd0844745ced43ce6b4ac04b2500a9a1d54a4aeacd1ee2e9bc9",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "junit": "bd33e357b39d007577e07f117990ec7f5d2bdaf098ec556ce45d039184c110a9",
+        "activation_path": "ca4cc11180f1bdd1909e3d0db0ffa51f8f8bedbbb5f68d060f4751f2c38e54fe"
+      }
+    },
+    {
+      "command": [
+        "/opt/homebrew/Cellar/php@8.5/8.5.13/bin/php",
+        "<UPSTREAM>/vendor/bin/phpunit",
+        "--configuration",
+        "<RESULTS>/validation.xml",
+        "--log-junit",
+        "<RESULTS>/validation-elide.junit.xml",
+        "--colors=never"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "started_at_utc": "2026-12-12T17:18:40.591665+00:00",
+      "ended_at_utc": "2026-12-12T17:18:41.565989+00:00",
+      "stdout": "validation-elide.stdout.log",
+      "stderr": "validation-elide.stderr.log",
+      "suite": "validation",
+      "mode": "elide",
+      "junit": "validation-elide.junit.xml",
+      "activation_path": "validation-elide.activation.json",
+      "tests": 1451,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "activation": {
+        "pid": 595,
+        "mode": "elide",
+        "php": "8.5.13",
+        "upstream_root": "<UPSTREAM>",
+        "artifact_manifest_sha256": "2172b6d30461d888704027dc576e26a207ced51c4202a6e81fb3779f158fc44f",
+        "artifact_activated": true,
+        "generated_definition_count": 2,
+        "native_definition_count": 0,
+        "classes": {
+          "Illuminate\\Config\\Repository": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Container\\Container": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/Container.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Events\\Dispatcher": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Validation\\Validator": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/Validator.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Routing\\RouteSignatureParameters": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          }
+        },
+        "method_invocations": {
+          "Illuminate\\Validation\\Validator::__construct#entry": 3987,
+          "Illuminate\\Validation\\Validator::parseData#entry": 5158,
+          "Illuminate\\Validation\\Validator::setRules#entry": 4044,
+          "Illuminate\\Validation\\Validator::encodeAttributeWithPlaceholder#entry": 6186,
+          "Illuminate\\Validation\\Validator::addRules#entry": 4082,
+          "Illuminate\\Validation\\Validator::addFailure#entry": 1981,
+          "Illuminate\\Validation\\Validator::passes#entry": 4042,
+          "Illuminate\\Validation\\Validator::__elide_builtinSuccess#entry": 4042,
+          "Illuminate\\Validation\\Validator::__elide_builtinSuccess#return_false": 4005,
+          "Illuminate\\Validation\\Validator::shouldBeExcluded#entry": 14865,
+          "Illuminate\\Validation\\Validator::validateAttribute#entry": 5647,
+          "Illuminate\\Validation\\Validator::dependsOnOtherFields#entry": 7579,
+          "Illuminate\\Validation\\Validator::getValue#entry": 12881,
+          "Illuminate\\Validation\\Validator::isValidatable#entry": 5629,
+          "Illuminate\\Validation\\Validator::presentOrRuleIsImplicit#entry": 5572,
+          "Illuminate\\Validation\\Validator::isImplicit#entry": 5929,
+          "Illuminate\\Validation\\Validator::shouldStopValidating#entry": 5607,
+          "Illuminate\\Validation\\Validator::replacePlaceholderInString#entry": 10226,
+          "Illuminate\\Validation\\Validator::hasRule#entry": 29205,
+          "Illuminate\\Validation\\Validator::getRule#entry": 29543,
+          "Illuminate\\Validation\\Validator::passesOptionalCheck#entry": 5472,
+          "Illuminate\\Validation\\Validator::isNotNullIfMarkedAsNullable#entry": 5468,
+          "Illuminate\\Validation\\Validator::hasNotFailedPreviousRuleIfPresenceRule#entry": 5419,
+          "Illuminate\\Validation\\Validator::getPrimaryAttribute#entry": 4502,
+          "Illuminate\\Validation\\Validator::messages#entry": 1402,
+          "Illuminate\\Container\\Container::getInstance#entry": 1316,
+          "Illuminate\\Container\\Container::bind#entry": 1008,
+          "Illuminate\\Container\\Container::dropStaleInstances#entry": 1008,
+          "Illuminate\\Container\\Container::resolved#entry": 1008,
+          "Illuminate\\Container\\Container::isAlias#entry": 1393,
+          "Illuminate\\Container\\Container::singleton#entry": 762,
+          "Illuminate\\Container\\Container::make#entry": 1728,
+          "Illuminate\\Container\\Container::resolve#entry": 1728,
+          "Illuminate\\Container\\Container::getAlias#entry": 3204,
+          "Illuminate\\Container\\Container::fireBeforeResolvingCallbacks#entry": 1728,
+          "Illuminate\\Container\\Container::fireBeforeCallbackArray#entry": 1728,
+          "Illuminate\\Container\\Container::getContextualConcrete#entry": 1728,
+          "Illuminate\\Container\\Container::getConcrete#entry": 1476,
+          "Illuminate\\Container\\Container::isBuildable#entry": 1476,
+          "Illuminate\\Container\\Container::build#entry": 1478,
+          "Illuminate\\Container\\Container::getLastParameterOverride#entry": 1309,
+          "Illuminate\\Container\\Container::getExtenders#entry": 1476,
+          "Illuminate\\Container\\Container::isShared#entry": 1476,
+          "Illuminate\\Container\\Container::fireResolvingCallbacks#entry": 1476,
+          "Illuminate\\Validation\\Validator::validateUsingCustomRule#entry": 693,
+          "Illuminate\\Container\\Container::offsetGet#entry": 649,
+          "Illuminate\\Container\\Container::offsetExists#entry": 204,
+          "Illuminate\\Container\\Container::bound#entry": 387,
+          "Illuminate\\Validation\\Validator::setContainer#entry": 638,
+          "Illuminate\\Validation\\Validator::addExtensions#entry": 1921,
+          "Illuminate\\Validation\\Validator::addImplicitExtensions#entry": 640,
+          "Illuminate\\Validation\\Validator::addDependentExtensions#entry": 640,
+          "Illuminate\\Validation\\Validator::addReplacers#entry": 640,
+          "Illuminate\\Validation\\Validator::setFallbackMessages#entry": 642,
+          "Illuminate\\Container\\Container::getConcreteBindingFromAttributes#entry": 161,
+          "Illuminate\\Container\\Container::resolveConcreteFromAttributes#entry": 161,
+          "Illuminate\\Container\\Container::resolveDependencies#entry": 419,
+          "Illuminate\\Container\\Container::fireAfterResolvingAttributeCallbacks#entry": 425,
+          "Illuminate\\Container\\Container::getScopedTyped#entry": 421,
+          "Illuminate\\Validation\\Validator::getTranslator#entry": 61,
+          "Illuminate\\Container\\Container::setInstance#entry": 255,
+          "Illuminate\\Validation\\Validator::replacePlaceholders#entry": 79,
+          "Illuminate\\Validation\\Validator::__elide_replacePlaceholders#entry": 123,
+          "Illuminate\\Validation\\Validator::__elide_replacePlaceholders#return_dynamic": 123,
+          "Illuminate\\Validation\\Validator::__elide_plainWildcardAttribute#entry": 2288,
+          "Illuminate\\Validation\\Validator::__elide_plainWildcardAttribute#return_true": 2288,
+          "Illuminate\\Validation\\Validator::__elide_plainWildcardData#entry": 2700,
+          "Illuminate\\Validation\\Validator::__elide_plainWildcardData#return_true": 2532,
+          "Illuminate\\Validation\\Validator::__elide_builtinSuccess#return_true": 37,
+          "Illuminate\\Validation\\Validator::fails#entry": 943,
+          "Illuminate\\Validation\\Validator::failed#entry": 22,
+          "Illuminate\\Validation\\Validator::errors#entry": 149,
+          "Illuminate\\Validation\\Validator::replaceDotInParameters#entry": 1151,
+          "Illuminate\\Validation\\Validator::getExplicitKeys#entry": 1151,
+          "Illuminate\\Validation\\Validator::getException#entry": 1,
+          "Illuminate\\Validation\\Validator::excludeAttribute#entry": 36,
+          "Illuminate\\Validation\\Validator::removeAttribute#entry": 40,
+          "Illuminate\\Validation\\Validator::validated#entry": 63,
+          "Illuminate\\Validation\\Validator::getRules#entry": 94,
+          "Illuminate\\Container\\Container::instance#entry": 27,
+          "Illuminate\\Container\\Container::removeAbstractAlias#entry": 27,
+          "Illuminate\\Container\\Container::hasParameterOverride#entry": 128,
+          "Illuminate\\Container\\Container::getParameterOverride#entry": 126,
+          "Illuminate\\Validation\\Validator::setPresenceVerifier#entry": 36,
+          "Illuminate\\Validation\\Validator::setData#entry": 47,
+          "Illuminate\\Validation\\Validator::getPresenceVerifier#entry": 70,
+          "Illuminate\\Validation\\Validator::getData#entry": 11,
+          "Illuminate\\Validation\\Validator::flushState#entry": 794,
+          "Illuminate\\Validation\\Validator::validate#entry": 10,
+          "Illuminate\\Validation\\Validator::parentRuleKeys#entry": 8,
+          "Illuminate\\Validation\\Validator::__call#entry": 11,
+          "Illuminate\\Validation\\Validator::callExtension#entry": 11,
+          "Illuminate\\Validation\\Validator::fakeDnsLookups#entry": 11,
+          "Illuminate\\Validation\\Validator::getMessageBag#entry": 16,
+          "Illuminate\\Container\\Container::offsetUnset#entry": 1,
+          "Illuminate\\Container\\Container::getClosure#entry": 24,
+          "Illuminate\\Validation\\Validator::after#entry": 137,
+          "Illuminate\\Container\\Container::resolveClass#entry": 2,
+          "Illuminate\\Container\\Container::findInContextualBindings#entry": 2,
+          "Illuminate\\Container\\Container::rebound#entry": 2,
+          "Illuminate\\Container\\Container::getReboundCallbacks#entry": 2,
+          "Illuminate\\Validation\\Validator::replaceDotPlaceholderInParameters#entry": 563,
+          "Illuminate\\Validation\\Validator::appendRules#entry": 4,
+          "Illuminate\\Validation\\Validator::getRulesWithoutPlaceholders#entry": 4,
+          "Illuminate\\Validation\\Validator::decodeAttributeWithPlaceholder#entry": 3,
+          "Illuminate\\Validation\\Validator::sometimes#entry": 42,
+          "Illuminate\\Validation\\Validator::dataForSometimesIteration#entry": 54,
+          "Illuminate\\Validation\\Validator::replaceAsterisksInParameters#entry": 136,
+          "Illuminate\\Validation\\Validator::__elide_wildcardKeys#entry": 927,
+          "Illuminate\\Validation\\Validator::__elide_wildcardKeys#return_dynamic": 377,
+          "Illuminate\\Validation\\Validator::__elide_wildcardKeys#return_true": 478,
+          "Illuminate\\Validation\\Validator::__elide_wildcardKeys#return_false": 72,
+          "Illuminate\\Validation\\Validator::addReplacer#entry": 4,
+          "Illuminate\\Validation\\Validator::__elide_plainWildcardData#return_false": 168,
+          "Illuminate\\Validation\\Validator::addCustomAttributes#entry": 2,
+          "Illuminate\\Validation\\Validator::setAttributeNames#entry": 9,
+          "Illuminate\\Validation\\Validator::addExtension#entry": 10,
+          "Illuminate\\Validation\\Validator::addCustomValues#entry": 2,
+          "Illuminate\\Validation\\Validator::setValueNames#entry": 1,
+          "Illuminate\\Validation\\Validator::setException#entry": 2,
+          "Illuminate\\Validation\\Validator::callClassBasedExtension#entry": 2,
+          "Illuminate\\Validation\\Validator::addImplicitExtension#entry": 1,
+          "Illuminate\\Validation\\Validator::addDependentExtension#entry": 1,
+          "Illuminate\\Validation\\Validator::invalid#entry": 6,
+          "Illuminate\\Validation\\Validator::attributesThatHaveMessages#entry": 11,
+          "Illuminate\\Validation\\Validator::valid#entry": 5,
+          "Illuminate\\Validation\\Validator::stopOnFirstFailure#entry": 1,
+          "Illuminate\\Validation\\Validator::ensureExponentWithinAllowedRangeUsing#entry": 1,
+          "Illuminate\\Validation\\Validator::whenFails#entry": 3,
+          "Illuminate\\Validation\\Validator::whenPasses#entry": 3
+        },
+        "validation_builtin_success_path_count": 37,
+        "validation_builtin_fallback_count": 4005,
+        "instrumentation": "Isolated generated overlays only: method entries and generated helper return sites; return_null is a potential fallback signal, not a universal fallback classification.",
+        "last_error": null,
+        "coverage_limit": "Reflection proves generated class declaration; method counters prove generated method execution. Helper return-site counters retain literal/null/dynamic distinctions but do not universally prove fast-path selection. Native Container/Application constructors in upstream tests remain native; unsupported paths may fall back inside generated classes."
+      },
+      "comparison_to_native": {
+        "same_test_ids": true,
+        "native_only_test_ids": [],
+        "elide_only_test_ids": [],
+        "new_failure_or_error_ids": [],
+        "shared_failure_or_error_ids": [
+          "Illuminate.Tests.Validation.ValidationEmailRuleTest::testValidateMxRecord"
+        ],
+        "shared_failure_semantic_differences": [],
+        "same_outcomes_for_every_test_id": true,
+        "complete_process_evidence": true,
+        "same_aggregate_counts_except_assertions": true,
+        "assertion_count_delta_elide_minus_native": 0,
+        "same_whole_class_skip_names_and_counts": true,
+        "semantic_comparison_scope": "Failure/error kind, available JUnit type/message attributes and first text paragraph; full stack traces retained in nonpassing_cases. Only local path prefixes are replaced."
+      },
+      "junit_case_node_count": 1451,
+      "junit_aggregate": {
+        "tests": 1451,
+        "assertions": 5110,
+        "errors": 0,
+        "failures": 1,
+        "skipped": 0
+      },
+      "whole_class_skips": [],
+      "test_ids_sha256": "be22df941293e3781e9a1452e549d7c4d8706fb1ce49ff7da51e4af11d337a62",
+      "nonpassing_cases": [
+        {
+          "id": "Illuminate.Tests.Validation.ValidationEmailRuleTest::testValidateMxRecord",
+          "outcome": "failure",
+          "details": [
+            {
+              "kind": "failure",
+              "message": null,
+              "text": "Illuminate\\Tests\\Validation\\ValidationEmailRuleTest::testValidateMxRecord\nExpected email input taylor@laravel.com to pass.\nFailed asserting that false is identical to true.\n\n<UPSTREAM>/tests/Validation/ValidationEmailRuleTest.php:133\n<UPSTREAM>/tests/Validation/ValidationEmailRuleTest.php:150\n<UPSTREAM>/tests/Validation/ValidationEmailRuleTest.php:238"
+            }
+          ]
+        }
+      ],
+      "raw_evidence_sha256": {
+        "stdout": "61ce6acf303edd3070faebc5a36bea0c03ffc09a5bb7e460461fa208e2726537",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "junit": "eea7a7a6ae102654339556d1a914819a81fbd2dbdba591591647cb642e1b6511",
+        "activation_path": "2132a1d47f577929b1f98cd285bc8b0972aa76d6ebba4860b82ca0e2bd1f66aa"
+      }
+    },
+    {
+      "command": [
+        "/opt/homebrew/Cellar/php@8.5/8.5.13/bin/php",
+        "<UPSTREAM>/vendor/bin/phpunit",
+        "--configuration",
+        "<RESULTS>/support.xml",
+        "--log-junit",
+        "<RESULTS>/support-native.junit.xml",
+        "--colors=never"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "started_at_utc": "2026-12-12T17:18:41.578984+00:00",
+      "ended_at_utc": "2026-12-12T17:18:46.961124+00:00",
+      "stdout": "support-native.stdout.log",
+      "stderr": "support-native.stderr.log",
+      "suite": "support",
+      "mode": "native",
+      "junit": "support-native.junit.xml",
+      "activation_path": "support-native.activation.json",
+      "tests": 2364,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "activation": {
+        "pid": 601,
+        "mode": "native",
+        "php": "8.5.13",
+        "upstream_root": "<UPSTREAM>",
+        "artifact_manifest_sha256": "2172b6d30461d888704027dc576e26a207ced51c4202a6e81fb3779f158fc44f",
+        "artifact_activated": false,
+        "generated_definition_count": 0,
+        "native_definition_count": 3,
+        "classes": {
+          "Illuminate\\Config\\Repository": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Config/Repository.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          },
+          "Illuminate\\Container\\Container": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Container/Container.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          },
+          "Illuminate\\Events\\Dispatcher": {
+            "loaded": true,
+            "file": "<UPSTREAM>/src/Illuminate/Events/Dispatcher.php",
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": true
+          },
+          "Illuminate\\Validation\\Validator": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Routing\\RouteSignatureParameters": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          }
+        },
+        "method_invocations": [],
+        "validation_builtin_success_path_count": 0,
+        "validation_builtin_fallback_count": 0,
+        "instrumentation": "Isolated generated overlays only: method entries and generated helper return sites; return_null is a potential fallback signal, not a universal fallback classification.",
+        "last_error": null,
+        "coverage_limit": "Reflection proves generated class declaration; method counters prove generated method execution. Helper return-site counters retain literal/null/dynamic distinctions but do not universally prove fast-path selection. Native Container/Application constructors in upstream tests remain native; unsupported paths may fall back inside generated classes."
+      },
+      "junit_case_node_count": 2364,
+      "junit_aggregate": {
+        "tests": 2364,
+        "assertions": 9294,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 1
+      },
+      "whole_class_skips": [],
+      "test_ids_sha256": "b0dc68b012a4cc05bb808f60d4d0a37ed3b332a7e06cc776547ef8bdae73d240",
+      "nonpassing_cases": [
+        {
+          "id": "Illuminate.Tests.Support.OnceTest::testMemoizationOnSameLine",
+          "outcome": "skipped",
+          "details": [
+            {
+              "kind": "skipped",
+              "message": null,
+              "text": null
+            }
+          ]
+        }
+      ],
+      "raw_evidence_sha256": {
+        "stdout": "cd9a3fb260062cf48df85a71f54327b06f207fa5a6688c7727f2872b9ebe4241",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "junit": "ab20427687131797af1eca393a7f22519146182c9252447751bde343648ba240",
+        "activation_path": "feea1b984eb71cbbc634baf17639771f7d0257ef0c1934952c674e5a6b70d689"
+      }
+    },
+    {
+      "command": [
+        "/opt/homebrew/Cellar/php@8.5/8.5.13/bin/php",
+        "<UPSTREAM>/vendor/bin/phpunit",
+        "--configuration",
+        "<RESULTS>/support.xml",
+        "--log-junit",
+        "<RESULTS>/support-elide.junit.xml",
+        "--colors=never"
+      ],
+      "exit_code": 0,
+      "timed_out": false,
+      "started_at_utc": "2026-12-12T17:18:46.979138+00:00",
+      "ended_at_utc": "2026-12-12T17:18:50.765428+00:00",
+      "stdout": "support-elide.stdout.log",
+      "stderr": "support-elide.stderr.log",
+      "suite": "support",
+      "mode": "elide",
+      "junit": "support-elide.junit.xml",
+      "activation_path": "support-elide.activation.json",
+      "tests": 2364,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "activation": {
+        "pid": 749,
+        "mode": "elide",
+        "php": "8.5.13",
+        "upstream_root": "<UPSTREAM>",
+        "artifact_manifest_sha256": "2172b6d30461d888704027dc576e26a207ced51c4202a6e81fb3779f158fc44f",
+        "artifact_activated": true,
+        "generated_definition_count": 3,
+        "native_definition_count": 0,
+        "classes": {
+          "Illuminate\\Config\\Repository": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/ConfigRepository.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Container\\Container": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/Container.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Events\\Dispatcher": {
+            "loaded": true,
+            "file": "<RESULTS>/artifact/.elide/framework/Dispatcher.php",
+            "generated_definition_loaded": true,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Validation\\Validator": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          },
+          "Illuminate\\Routing\\RouteSignatureParameters": {
+            "loaded": false,
+            "file": null,
+            "generated_definition_loaded": false,
+            "native_fallback_loaded": false
+          }
+        },
+        "method_invocations": {
+          "Illuminate\\Container\\Container::bound#entry": 372,
+          "Illuminate\\Container\\Container::isAlias#entry": 1920,
+          "Illuminate\\Container\\Container::instance#entry": 314,
+          "Illuminate\\Container\\Container::removeAbstractAlias#entry": 8458,
+          "Illuminate\\Container\\Container::offsetGet#entry": 153,
+          "Illuminate\\Container\\Container::make#entry": 170,
+          "Illuminate\\Container\\Container::resolve#entry": 170,
+          "Illuminate\\Container\\Container::getAlias#entry": 621,
+          "Illuminate\\Container\\Container::fireBeforeResolvingCallbacks#entry": 170,
+          "Illuminate\\Container\\Container::fireBeforeCallbackArray#entry": 170,
+          "Illuminate\\Container\\Container::getContextualConcrete#entry": 170,
+          "Illuminate\\Config\\Repository::__construct#entry": 52,
+          "Illuminate\\Container\\Container::offsetSet#entry": 1,
+          "Illuminate\\Container\\Container::bind#entry": 1500,
+          "Illuminate\\Container\\Container::dropStaleInstances#entry": 1500,
+          "Illuminate\\Container\\Container::resolved#entry": 1609,
+          "Illuminate\\Container\\Container::getConcrete#entry": 11,
+          "Illuminate\\Container\\Container::isBuildable#entry": 11,
+          "Illuminate\\Container\\Container::build#entry": 11,
+          "Illuminate\\Container\\Container::getLastParameterOverride#entry": 11,
+          "Illuminate\\Container\\Container::getExtenders#entry": 11,
+          "Illuminate\\Container\\Container::isShared#entry": 11,
+          "Illuminate\\Container\\Container::fireResolvingCallbacks#entry": 11,
+          "Illuminate\\Container\\Container::alias#entry": 8144,
+          "Illuminate\\Container\\Container::rebound#entry": 21,
+          "Illuminate\\Container\\Container::getReboundCallbacks#entry": 21,
+          "Illuminate\\Config\\Repository::offsetGet#entry": 39,
+          "Illuminate\\Config\\Repository::get#entry": 76,
+          "Illuminate\\Container\\Container::offsetExists#entry": 39,
+          "Illuminate\\Config\\Repository::offsetExists#entry": 39,
+          "Illuminate\\Config\\Repository::has#entry": 39,
+          "Illuminate\\Container\\Container::getConcreteBindingFromAttributes#entry": 7,
+          "Illuminate\\Container\\Container::resolveConcreteFromAttributes#entry": 7,
+          "Illuminate\\Container\\Container::resolveDependencies#entry": 8,
+          "Illuminate\\Container\\Container::hasParameterOverride#entry": 8,
+          "Illuminate\\Container\\Container::resolveClass#entry": 8,
+          "Illuminate\\Container\\Container::findInContextualBindings#entry": 8,
+          "Illuminate\\Container\\Container::fireAfterResolvingAttributeCallbacks#entry": 16,
+          "Illuminate\\Container\\Container::getScopedTyped#entry": 8,
+          "Illuminate\\Container\\Container::setInstance#entry": 112,
+          "Illuminate\\Container\\Container::singleton#entry": 1177,
+          "Illuminate\\Container\\Container::getClosure#entry": 214,
+          "Illuminate\\Container\\Container::scoped#entry": 107,
+          "Illuminate\\Container\\Container::resolving#entry": 107,
+          "Illuminate\\Container\\Container::extend#entry": 107,
+          "Illuminate\\Config\\Repository::set#entry": 14,
+          "Illuminate\\Container\\Container::__get#entry": 40,
+          "Illuminate\\Container\\Container::afterResolving#entry": 2,
+          "Illuminate\\Container\\Container::getInstance#entry": 8,
+          "Illuminate\\Events\\Dispatcher::__construct#entry": 13,
+          "Illuminate\\Events\\Dispatcher::listen#entry": 2,
+          "Illuminate\\Events\\Dispatcher::getListeners#entry": 2,
+          "Illuminate\\Events\\Dispatcher::prepareListeners#entry": 2,
+          "Illuminate\\Events\\Dispatcher::makeListener#entry": 2,
+          "Illuminate\\Events\\Dispatcher::createClassListener#entry": 1,
+          "Illuminate\\Events\\Dispatcher::getWildcardListeners#entry": 2,
+          "Illuminate\\Events\\Dispatcher::addInterfaceListeners#entry": 1,
+          "Illuminate\\Events\\Dispatcher::setupWildcardListen#entry": 1,
+          "Illuminate\\Events\\Dispatcher::dispatch#entry": 1,
+          "Illuminate\\Events\\Dispatcher::parseEventAndPayload#entry": 1,
+          "Illuminate\\Events\\Dispatcher::shouldDeferEvent#entry": 1,
+          "Illuminate\\Events\\Dispatcher::invokeListeners#entry": 1,
+          "Illuminate\\Events\\Dispatcher::shouldBroadcast#entry": 1
+        },
+        "validation_builtin_success_path_count": 0,
+        "validation_builtin_fallback_count": 0,
+        "instrumentation": "Isolated generated overlays only: method entries and generated helper return sites; return_null is a potential fallback signal, not a universal fallback classification.",
+        "last_error": null,
+        "coverage_limit": "Reflection proves generated class declaration; method counters prove generated method execution. Helper return-site counters retain literal/null/dynamic distinctions but do not universally prove fast-path selection. Native Container/Application constructors in upstream tests remain native; unsupported paths may fall back inside generated classes."
+      },
+      "comparison_to_native": {
+        "same_test_ids": true,
+        "native_only_test_ids": [],
+        "elide_only_test_ids": [],
+        "new_failure_or_error_ids": [],
+        "shared_failure_or_error_ids": [],
+        "shared_failure_semantic_differences": [],
+        "same_outcomes_for_every_test_id": true,
+        "complete_process_evidence": true,
+        "same_aggregate_counts_except_assertions": true,
+        "assertion_count_delta_elide_minus_native": 0,
+        "same_whole_class_skip_names_and_counts": true,
+        "semantic_comparison_scope": "Failure/error kind, available JUnit type/message attributes and first text paragraph; full stack traces retained in nonpassing_cases. Only local path prefixes are replaced."
+      },
+      "junit_case_node_count": 2364,
+      "junit_aggregate": {
+        "tests": 2364,
+        "assertions": 9294,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 1
+      },
+      "whole_class_skips": [],
+      "test_ids_sha256": "b0dc68b012a4cc05bb808f60d4d0a37ed3b332a7e06cc776547ef8bdae73d240",
+      "nonpassing_cases": [
+        {
+          "id": "Illuminate.Tests.Support.OnceTest::testMemoizationOnSameLine",
+          "outcome": "skipped",
+          "details": [
+            {
+              "kind": "skipped",
+              "message": null,
+              "text": null
+            }
+          ]
+        }
+      ],
+      "raw_evidence_sha256": {
+        "stdout": "21b43f8030557499d9e10eb55bf1efc6606eebb1b661621ea0aa3cbf6ab1f25d",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "junit": "e101af80bb430c373e3bc556b02c3b930a43d5de5c0d60b01201f1f411a715e8",
+        "activation_path": "2b8cf585ec7ad4a5d99010ff5b30c03202114842ebc9a5c9aa48e3aa47cc805a"
+      }
+    }
+  ],
+  "elide_source_sha256": {
+    "src/BuildContext.php": "66ca6aa0019c7fe827e212c7f230d8edcaeaf15923fa076657a108fbc5d1a82c",
+    "src/Compiler/Arguments.php": "a598ea9462d041c42826d3f0c1756fe986ca52040e121dd0d70abfadf9cc100b",
+    "src/Compiler/BuildHelperPolicy.php": "8fb8049190f8c4563ea39eb9d4c48808284b431f028da0ab214e2029fda1157c",
+    "src/Compiler/BusCompiler.php": "98c5d4be28a6803975eedb2138fb054bb2d33dde1d5f4dfaf5e1705a875833db",
+    "src/Compiler/CallSyntax.php": "f0c271f1fd58fc184785904aa9bb05aae2f5c1088898fbeef13d31b5af4bac57",
+    "src/Compiler/CallbackPolicy.php": "32860e0d05e93c9ca7702bbcdb4fdf9fba75a77e29d001e124c73cb50b1910d3",
+    "src/Compiler/ClassResolutionPolicy.php": "a01cc3478029ce1f249eea05c4a1aa773d2d1ce29b73d7fc25f1c84935474a20",
+    "src/Compiler/Compiler.php": "bfe4c776f7eeeb41bc2d226fdc6450a13dc551228109276b9003057ca14b0749",
+    "src/Compiler/ConfigCompiler.php": "05559d3813e08d12f4ebb41055846617f84a64044281982498639f6de0005b07",
+    "src/Compiler/ContainerCallbackCompiler.php": "0bc615cc4df72232397d05a45f33ac15229e8f5ff755537b77e22db7c7f05ba5",
+    "src/Compiler/ContainerCompiler.php": "3c0da2c58217a41b4d1ef2617d859d667cebfa1e3178d529d0e665f199069845",
+    "src/Compiler/ControllerCompiler.php": "f65e823f582c938d9d93b8ca95a5dbd9f1f343196eaa91a3084915cb7c601b50",
+    "src/Compiler/DefaultExpression.php": "ef57278fcf97c84ca4209a2d3dc1b4695cc6bf73fcf35f0d9793c25d58287d7d",
+    "src/Compiler/DependencyGraph.php": "eb4cd50cad745021aeb8fcdacaf47173dd231198bc12d35750ef10aab1a46b73",
+    "src/Compiler/DependencyProtocol.php": "025466a5bc14b2db860c5504e7bc7ba0d58e925b73c51f604d51f6625ad5315a",
+    "src/Compiler/EloquentPass.php": "d3fe089d9cbd153c09e9d3dd92455acd41c36327daa71b4ac61faa7b3b7f4f3a",
+    "src/Compiler/EloquentRecipe.php": "86ae9e740b5eec37a610fa767ecd08e7c62cc2bd24dea0ef5fdf10b35a3a6c92",
+    "src/Compiler/EventCompiler.php": "38d4cf885ff3f835f6e7de30b5a111d43de6f0a4e43bdac3e70758b8dd500e1c",
+    "src/Compiler/EventInterfacesRecipe.php": "cacfa48f33779391b6e0320d362fc0501a9328af59427dd473fdfe43c2265d79",
+    "src/Compiler/FacadeCompiler.php": "0eaef9b98a477d98a791ec622719e63227e7fc47a6d0c1f3ddfa23aa92e48641",
+    "src/Compiler/FacadePass.php": "897653132e71418eea55a1b1a9ee9ce827088e35eb5d953158d980bb7aeb46ab",
+    "src/Compiler/FacadeRootRecipe.php": "c8ffe123e6ab93fc320b824e22a23a611d4aa5593556cad2baca24ccd8d25198",
+    "src/Compiler/FormRequestAttributeRecipe.php": "4c49a2d134a73dfceaec55626b4793fd9e3723d163d5eafe5173a68839117d2e",
+    "src/Compiler/FormRequestCompiler.php": "cc243af108a3c02bae2eab47d89dbb8ef54aa127d5ea76a43b890ef38f0e42fd",
+    "src/Compiler/FrameworkClass.php": "f02efdbd166b25221a25751bed6fce3109bddc913f7fb8afb52cc29a9e596cb3",
+    "src/Compiler/GeneratedSyntax.php": "e240fee9c28eecb45e64017150a0034403fdcefec3433fff547dec06b96c3b8b",
+    "src/Compiler/GraphCallbackRecipe.php": "2fecfdfcb9402b91bae0ff5686f9f9c564d98a150afd785ea291ce17e076ed2b",
+    "src/Compiler/GraphCompiler.php": "0e4f21799de0a6873010b4eee288484166061f12e7e356628023bd111fe82bfc",
+    "src/Compiler/GraphStages.php": "feed860f357e3592c280f1302f9575860970b94773cad05649205826695f7c2a",
+    "src/Compiler/GuardedCall.php": "a6b6aa6ac75d7b7d1c77d4bbff50a03399a9e021847ad31080f00c3af8bd9fab",
+    "src/Compiler/HelperPass.php": "0e9c019549793225b5516f1f252a9784eeaf412a2f03fb0495ab3ec64a832f1a",
+    "src/Compiler/HelperRecipe.php": "efadca893deae120b51a54f2935eb965644d6beca37356566ce22b6655048bb2",
+    "src/Compiler/HttpRoots.php": "19b9d5c30217bfc59074873d48b3138fe59b8ff520d62044629b5a4ff7d875ed",
+    "src/Compiler/LiteralMethodCalls.php": "0d5af40eec1c95850b5b5415e944a4c77e09bf796a5a7852a2d6b289dc3e5d29",
+    "src/Compiler/MacroCompiler.php": "14ea7d0df267d73d91b04d0857db8ec07c958f05f70dfd243cda6ea7001d624e",
+    "src/Compiler/MacroPass.php": "5355b23a78875a2d920a49b9aa90b2d2312eb2649f505a01bc3d17da55108c23",
+    "src/Compiler/MagicInventory.php": "1eb8f6d3a159569b1b6105cabfb51da3ee7f8b3407f717e2151fb4507e9981a6",
+    "src/Compiler/MethodBodySource.php": "fb324b920edda0ff5e1c6c874117f34792130eab0c3474192c0cc9f2f7b74a5e",
+    "src/Compiler/MethodCompiler.php": "94baee4e20929b2a6f4038abcd1470c2e8efbe094486e8f8da7b4b4edd6177bb",
+    "src/Compiler/MethodPolicyProtocol.php": "7709c88bc18faedcb5e824813856990f88872eb66c5859162c575143e20d5981",
+    "src/Compiler/ModelPass.php": "ec6b46a88f9f015fc315a4e6a1e814eb95294bf24d82f442fea17d581077960c",
+    "src/Compiler/ModelPrimitiveCastRecipe.php": "9a816c5bf58c48aa78bda5799aa57c73f5e3401816d746988b6802f936f00c0c",
+    "src/Compiler/NativeExecutionPolicy.php": "43dd4995c8bb37ac8eb0adeab0a767c0dce755de2ec0c6426331870958c18ca0",
+    "src/Compiler/NativeMethod.php": "9e669a2aa1c3a51d732a56037abe01075ff8bc1fff1f2eea286eccd872a0dc10",
+    "src/Compiler/NativeSerializerPass.php": "e04a7b125f20aa5baaf29be13de9746c5f15833669e7e98ad571d26bdf5b7a91",
+    "src/Compiler/NativeSerializerRecipe.php": "67af106c928147b861b6204a422cc5de4351e0e97e92fe364d730a79331cff4b",
+    "src/Compiler/PipelineArguments.php": "3ff9d4a3c392349da94809282272d6e54622245a21adf77ab8cbbbaabe2030f8",
+    "src/Compiler/PipelineCompiler.php": "0030f406a0168362836eac0ae737645e38bfea4ff16feeb55dc8ea7e1154d1dc",
+    "src/Compiler/PipelineParseCache.php": "383e737044747969badee55500c75aa79366864a7fb8499aa3800ea5b1bc30d2",
+    "src/Compiler/PipelineStrings.php": "7da33afc6ab112fc46da7178c0c638984d6f13f0c601b8195ea8e93fd806ce65",
+    "src/Compiler/PureConstructor.php": "e71eb0855fbb8fb7143f23e3a70573066bf5496a19ded9e352bae6594639df3f",
+    "src/Compiler/PureGraphCompiler.php": "d4e35740babe9e46b638fb66edb30eceddce1ba27ccf2d4fd56077bb58a01361",
+    "src/Compiler/RawExpressionPass.php": "a6225fb0e998acf55f9e97e3edae8bbf886a467d52df378496d6cbf190f3db44",
+    "src/Compiler/ReceiverHints.php": "a0a5322466443192550a9511ccbb8328ce5b7f2c41b846ed7a15a23ee88ca153",
+    "src/Compiler/ResolutionCompiler.php": "e5b2495bc6098a23bc75bc7f1d38039aca5d7e7fbe55e7115bcfcbd16e70cc75",
+    "src/Compiler/RouteCompiler.php": "450759ccba867202b5883cc2391d2da012e98387406b9c2e87dbe974a0d26984",
+    "src/Compiler/RouteSignatureRecipe.php": "c947c164cdd50df9e2be38aaeab68cdc0411499aaa5aff26f49b2baf64a2bb5c",
+    "src/Compiler/RouterMiddlewareCompiler.php": "5e1337f46d82e6f48b194384ebec7ebf830b62c50f3bb264dbf046fce5ba1bbe",
+    "src/Compiler/RouterMiddlewareProtocol.php": "e0ed12383505de8efe2662059c81786581c3200dc0fdd78f11f633a1552d6b89",
+    "src/Compiler/ScopedSerializer.php": "e59ed5c6e65f4848fc689f36dca682311aca6c3d955ea1a3d1c9d51a5da5477f",
+    "src/Compiler/SerializerPass.php": "89a466cffe2adf43cadc7d7f1c7638bbcf4ca8b19c7f947d99bf55c8e8771f1b",
+    "src/Compiler/SourceLocationPass.php": "47cc06081c77b5447c415dc4eef479c1cc217c74d60c49b87f54ac324dd86c46",
+    "src/Compiler/ValidationPlaceholderRecipe.php": "a5697b64747207ab52998bafbd00dc2a4294a46132d4a692a9035d3d5c17074a",
+    "src/Compiler/ValidationResultRecipe.php": "ac95b5ed19ea712f4412a471676594c65ba998f8069f92b0288042ef09ce7229",
+    "src/Compiler/ValidationRuleParserCompiler.php": "3a7b2e5311b21e4a759304fb99b37ec654f2b9f64ff01d7218034d0b8285641b",
+    "src/Compiler/ValidationSetupRecipe.php": "89bffd14552eddaa83c544884a0c92dd32acfe47e171a4d594893a5dc60e4798",
+    "src/Compiler/ValidationState.php": "09cbc766267bed45cfbc9670401e19867af8ab643d0b554fb55f462821d6d20a",
+    "src/Compiler/ValidationSuccessRecipe.php": "1c9c205b383ba57bfc81a2a8bd7271e32fd14558f60a63008b939145950ed4dc",
+    "src/Compiler/ValidationWildcardRecipe.php": "8de3e44fadb5244a224f4ad9aad17bbff0582132fa20f85630175f5fb74ae46a",
+    "src/Compiler/ValidatorCompiler.php": "bfafeaf2df347e15c60e1323ce53d160710fcf24bfe8689fd0a3c09195e994ed",
+    "src/Configuration.php": "af21cd95ee307aa1b8cd5ccb62e39d2b8c7ed82d347a543a19a005909f8479ed",
+    "src/Console/Application.php": "c8808c468d4294c70b83222d81d7eec3fa97213f5d5984c4de244d7665e55a67",
+    "src/Diagnostic.php": "0700d5be0b52b0362fbcfd1cb9741835ef5b48e5d97014581b85e9c82dbd440a",
+    "src/Laravel/Bootstrap.php": "29825fef549268e862e053be69b4d6b2463fff95a911def5ccd044bc011ed456",
+    "src/Profiling/Application.php": "e0221fb95ed7ac71cd9f1dd663695fe9356a6b255e140e9f1292ce51a599a5d3",
+    "src/Profiling/CallbackName.php": "c2b9fd93b2128f830d56dd9e8fc0205f2249bee9744b94397565cc61b16870be",
+    "src/Profiling/Container.php": "7447dda2aea4fb02377ce5ba7d3cde5b6cd2f00ab2cd6eed42688de10e2b83f6",
+    "src/Profiling/ProfilesResolution.php": "2e54839c84b4b97a555edd7874c70ff67fdfc506554a557e9916ffdbaaf4a7bf",
+    "src/Profiling/Session.php": "e13a7def6d5e964ccf1d7c28f1840645c991fe34cdfcc84874301e980a9ef896",
+    "src/Project.php": "5c245b4ab14bf062746a6ca82ecd51f5e2d5fcea2f484e5ef385f068e823ee21",
+    "src/Runtime/Artifact.php": "40665ed6df24b92ad0d16f481bea571d99f03f71ad6783b2b6f7a56e18df6c71",
+    "src/Runtime/AttributeCallbacks.php": "d04b6f34654cc0e4d9a614b526d0fea04b97e701146b1c4525f53ad6e9d6deda",
+    "src/Runtime/BindingRecipe.php": "6becd86b652ba3a97c06b6bb5bd03ce780ee579709de44fb533ac229e535fc37",
+    "src/Runtime/BuildHelperPlan.php": "4814dafec947692f9295bc57e94b2a547d523a98690b0bcfdbae05db5772cf10",
+    "src/Runtime/CallbackRelevance.php": "27c8cfc4426d4c03cf731548430322b536647c2bb4c9290e9e85db6ceeb607b3",
+    "src/Runtime/ClassAttributePlan.php": "916e741fdb5a56b1f6863193440067310be3e84e7d7772b0c6c48c5100c7b008",
+    "src/Runtime/ConfigStorage.php": "44ff52c5096476d31438b60d4820a7a15932067d8574a24ef369c6a977cc7f07",
+    "src/Runtime/ContainerCallbackPolicy.php": "7de57bf13d94ce09ca4da103172913c1df368b933ce4ba3d004dcdf03655cb4a",
+    "src/Runtime/DefinitionPlan.php": "9f4f65b2741f802e7848d5f5723cf06e36c5190a118628b5422bff071c5e7932",
+    "src/Runtime/FrameworkOverlay.php": "e0b797e5760fa8e2808f54726ff707fc4ec8243432cc33a7598cddfc60951c29",
+    "src/Runtime/FunctionPlan.php": "88f8fa262bf3beafaa67605a7e82bf4dccdc5e92eeb331f445f212221994f9e8",
+    "src/Runtime/GraphPolicy.php": "e9e46eade7676aab419e7c6413d2801e126a18ea30ce74b728871bca3400126d",
+    "src/Runtime/MacroRegistry.php": "3990c4fd05b06168115a52a9d0b4360ea07e66e0ab83249d33ea352f830a0e52",
+    "src/Runtime/MethodParameters.php": "ab81acc6850ca57972f98328073f7eb1021be3fbdfcb7ae791e0cdc7c55eede0",
+    "src/Runtime/ModelAttributeStorage.php": "8d8a1012e3a92ca6762a2ad022c68ea5af4c0d96371bab9e65a13f333c09bf12",
+    "src/Runtime/PureCallbacks.php": "68a0f90601fcaed3772fac1a84b559b152e86b53ff273af6c5a85c83ea3df4da",
+    "src/Runtime/ResolutionPolicy.php": "412757c4fb35123f0398358a72c1b3c429de63d35808d80067abf1fa7b6757f0",
+    "src/Runtime/RouteParameters.php": "a1d56638681fa4975be1fa4ad4f67c11bd1c4302439e4b9ed5962e5dafe25be9",
+    "src/Runtime/SerializerFields.php": "aeb85b5a6dba2d860eed674fb73b98a4401e20731819a5be208dd6ce72c2cb38",
+    "src/Runtime/SerializerPolicy.php": "cb9fe28520abd15ff34ff1c0828a6544f4d4fcf5e6144b85d1fc1c65e2b9245f",
+    "src/Source/ApplicationMetadata.php": "72f1df30bd9e896745a543b4486ea241b6b30dce385268b0887c80404d7ec7d8",
+    "src/Source/Definition.php": "8c28a845fdec1a07f7d3d234afedfc687b4728fa88b84428d8c9dc53c7fed24a",
+    "src/Source/Index.php": "3ac408a276e6f58fc48f3a2d66777182107236073f2952edf14bc507ab256b02",
+    "src/Source/Metadata.php": "f33033571b57c8cf5c66ead16a5a7a232d40dbdf9c6e065ab8723cf43e797894",
+    "src/Source/StableClass.php": "6ebd1271db585b353b434b81541a410c129095f6de41b17b6f819e0c30fd10ac",
+    "src/Source/Syntax.php": "598256872c024167a74da16bad86cf1acb5dc13de58839c3687a22f74c763f76",
+    "src/Support/BuildStore.php": "889ae02377b4b469f4e21133e4337a0dab076f4d802beacf9ed2b06ab9b84164",
+    "src/Support/Filesystem.php": "62d6f95f0ded99d3fa60d73037eaf94a1340c6cd3b34cb66483b399924783df4"
+  },
+  "dependency_lock_sha256": "e0a2d364ea2645409f11a43719bbb66ba405a56b42bb68e278cb2b944ee7bded",
+  "prepare": {
+    "command": [
+      "/opt/homebrew/Cellar/php@8.5/8.5.13/bin/php",
+      "<ELIDE>/tools/upstream-tests/prepare.php",
+      "<UPSTREAM>",
+      "<RESULTS>/artifact"
+    ],
+    "exit_code": 0,
+    "timed_out": false,
+    "started_at_utc": "2026-12-12T17:18:34.708640+00:00",
+    "ended_at_utc": "2026-12-12T17:18:36.933879+00:00",
+    "stdout": "prepare.stdout.log",
+    "stderr": "prepare.stderr.log"
+  },
+  "all_processes_passed": false,
+  "claim_boundary": "Upstream test compatibility only; generated execution requires positive invocation evidence. Native fallback passes do not establish optimized coverage.",
+  "environment_policy": "Earlier runner filtered COMPOSER/ELIDE/DB/REDIS/AWS variable prefixes but inherited other runtime variables and host HOME. Later runs use an allowlisted environment and ephemeral HOME. This earlier evidence is retained separately.",
+  "raw_results_sha256": "9cf793f65508c61abdee6a05754508c8b5a6eb5c51d525dda0c3e27ef377f365",
+  "public_export": "Passing case details omitted; sorted test IDs hashed. Failed/error/skipped case details retained. Local paths replaced by named markers; raw evidence hashes refer to original bytes.",
+  "compile_evidence": {
+    "instrumentation": {
+      "framework/ConfigRepository.php": {
+        "original_sha256": "31e5b5b3fc7ed3e842ea2f4721479883f5903bfd396ec781b1d32f4a9d215d58",
+        "instrumented_sha256": "c9afd5fa6ec23207967f5b91b71dc4bcc9ad2d2769d80d659a2ae13ab11266fa"
+      },
+      "framework/Container.php": {
+        "original_sha256": "75779e688633ec911e812911f5ec36702df42c28b0644effba1579ee90566615",
+        "instrumented_sha256": "f31bae97369f6e452e0b7f2ecb96f9f1b0bb9bc547b900a8d18d38fdcf775f79"
+      },
+      "framework/Dispatcher.php": {
+        "original_sha256": "feb2e8455dfc47d5f65f208e3a16133c65bea505d9d54ae5defbb42d3182b9ab",
+        "instrumented_sha256": "cde518eb72b8f1568f679fc55420337a13789133203a208c9f086eb42f477d6f"
+      },
+      "framework/Validator.php": {
+        "original_sha256": "7792a44c7af974057f47bbc8a809654dccb780702d3c3519cca93b0697937965",
+        "instrumented_sha256": "c5220b58f79d62a13b2a629c27589364dc13593f59a06dbfd6d57d7ac98e090c"
+      },
+      "framework/RouteSignatureParameters.php": {
+        "original_sha256": "009d659ed252f616e67a978fd94525f18c23c2d3082e6066607f64d9a1789ea9",
+        "instrumented_sha256": "37601e234f1ac9ccdd92d25bc91cc275dc89f70df7e44e9dd4e096e81d6abd53"
+      }
+    },
+    "php": "8.5.13",
+    "upstream_root": "<UPSTREAM>",
+    "artifact_root": "<RESULTS>/artifact",
+    "passes": [
+      "container",
+      "facades",
+      "pipelines",
+      "validators",
+      "routes",
+      "config",
+      "events",
+      "jobs"
+    ],
+    "intrinsics": [],
+    "framework_overlays": {
+      "Illuminate\\Config\\Repository": {
+        "file": "framework/ConfigRepository.php",
+        "original": {
+          "external": "<UPSTREAM>/src/Illuminate/Config/Repository.php"
+        }
+      },
+      "Illuminate\\Container\\Container": {
+        "file": "framework/Container.php",
+        "original": {
+          "external": "<UPSTREAM>/src/Illuminate/Container/Container.php"
+        },
+        "allow_loaded": true
+      },
+      "Illuminate\\Events\\Dispatcher": {
+        "file": "framework/Dispatcher.php",
+        "original": {
+          "external": "<UPSTREAM>/src/Illuminate/Events/Dispatcher.php"
+        }
+      },
+      "Illuminate\\Validation\\Validator": {
+        "file": "framework/Validator.php",
+        "original": {
+          "external": "<UPSTREAM>/src/Illuminate/Validation/Validator.php"
+        }
+      },
+      "Illuminate\\Routing\\RouteSignatureParameters": {
+        "file": "framework/RouteSignatureParameters.php",
+        "original": {
+          "external": "<UPSTREAM>/src/Illuminate/Routing/RouteSignatureParameters.php"
+        }
+      }
+    },
+    "diagnostics": [
+      {
+        "pass": "config",
+        "status": "compiled",
+        "symbol": "cache.default",
+        "reason": "Literal array path in the native repository frame; current values, dotted-key precedence, defaults and object-backed paths remain live."
+      },
+      {
+        "pass": "config",
+        "status": "compiled",
+        "symbol": "cache.prefix",
+        "reason": "Literal array path in the native repository frame; current values, dotted-key precedence, defaults and object-backed paths remain live."
+      },
+      {
+        "pass": "config",
+        "status": "compiled",
+        "symbol": "cache.serializable_classes",
+        "reason": "Literal array path in the native repository frame; current values, dotted-key precedence, defaults and object-backed paths remain live."
+      },
+      {
+        "pass": "config",
+        "status": "compiled",
+        "symbol": "database.connections",
+        "reason": "Literal array path in the native repository frame; current values, dotted-key precedence, defaults and object-backed paths remain live."
+      },
+      {
+        "pass": "config",
+        "status": "compiled",
+        "symbol": "database.default",
+        "reason": "Literal array path in the native repository frame; current values, dotted-key precedence, defaults and object-backed paths remain live."
+      },
+      {
+        "pass": "container",
+        "status": "fallback",
+        "symbol": "namespace-helper-binding",
+        "reason": "Native construction preserves SDK namespace helper binding; specialization requires framework.stock-helpers."
+      },
+      {
+        "pass": "container-callbacks",
+        "status": "compiled",
+        "symbol": "Illuminate\\Container\\Container::fireResolvingCallbacks",
+        "reason": "Live irrelevant callback maps skip empty dispatch frames; matches, overrides, hooks and preloaded SDK declarations retain native behavior."
+      },
+      {
+        "pass": "events",
+        "status": "compiled",
+        "symbol": "addInterfaceListeners",
+        "reason": "Loaded class interface metadata is memoized; listener arrays, ordering, preparation hooks and native helper binding remain live."
+      },
+      {
+        "pass": "events",
+        "status": "compiled",
+        "symbol": "handlerShouldBeQueued",
+        "reason": "Loaded class/interface queries use the native relationship predicate; cold symbols, non-class inputs and reflection failures retain the original path. Queue preferences, bindings and delivery remain native."
+      },
+      {
+        "pass": "pipelines",
+        "status": "fallback",
+        "symbol": "router-middleware",
+        "reason": "Flat middleware specialization requires the stock-helper namespace contract."
+      },
+      {
+        "pass": "routes",
+        "status": "fallback",
+        "symbol": "Illuminate\\Routing\\Controller::callAction",
+        "reason": "Installed action call or observed method-name inventory is unsupported; native dispatch retained."
+      },
+      {
+        "pass": "routes",
+        "status": "fallback",
+        "symbol": "Illuminate\\Routing\\ControllerDispatcher::dispatch",
+        "reason": "Installed action call or observed method-name inventory is unsupported; native dispatch retained."
+      },
+      {
+        "pass": "routes",
+        "status": "compiled",
+        "symbol": "Illuminate\\Routing\\RouteSignatureParameters::fromAction",
+        "reason": "Negative filtered signature plans retain live callback normalization, loaded definition guards and native cold-type/enum-autoload paths."
+      },
+      {
+        "pass": "validation-placeholders",
+        "status": "compiled",
+        "symbol": "replacePlaceholders",
+        "reason": "Verified recursive copies build placeholder needles once from live native state; helper effects and subclasses remain native."
+      },
+      {
+        "pass": "validation-results",
+        "status": "compiled",
+        "symbol": "validated",
+        "reason": "Verified plain-array extraction keeps live exclusions, native dotted writes, placeholder replacement and effectful lookup fallback."
+      },
+      {
+        "pass": "validation-wildcards",
+        "status": "compiled",
+        "symbol": "addRules",
+        "reason": "Verified bounded complete plain-array wildcard paths preserve live rule ordering, implicit attributes and native effectful fallback."
+      },
+      {
+        "pass": "validators",
+        "status": "compiled",
+        "symbol": "validateAttribute",
+        "reason": "112 literal public rule targets preserve live data, virtual overrides, custom extensions and native argument evaluation in the validator frame. Verified native plain builtin success protocol bypasses repeated per-rule bookkeeping."
+      }
+    ],
+    "manifest_sha256": "2172b6d30461d888704027dc576e26a207ced51c4202a6e81fb3779f158fc44f",
+    "coverage_limit": "Upstream tests instantiate native Container/Application directly; generated subclasses are not substituted. Overlay declaration is evidenced separately from per-method fast-path execution."
+  },
+  "compile_evidence_raw_sha256": "5eb14201c74c3e6e85ccea80946d3d03cccaaf5d0f3486d2d2e279ece908a0b6"
+}

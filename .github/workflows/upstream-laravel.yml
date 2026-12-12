@@ -1,0 +1,77 @@
+name: Upstream differential compatibility
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Upstream test scope (full retains unavailable-service failures)
+        type: choice
+        default: full
+        options: [selected, full]
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'tools/upstream-tests/**'
+      - '.github/workflows/upstream-laravel.yml'
+permissions:
+  contents: read
+jobs:
+  upstream:
+    name: Upstream differential compatibility / PHP ${{ matrix.php }} / Laravel ${{ matrix.laravel }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - php: '8.5'
+            laravel: '12.77.0'
+            commit: '13b943329224ce9908dc72fadf34c1d4f90c07b9'
+          - php: '8.5'
+            laravel: '13.46.0'
+            commit: '7129f8a374a0fa604800440050edb827a3d9113e'
+          - php: '8.6'
+            laravel: '13.46.0'
+            commit: '7129f8a374a0fa604800440050edb827a3d9113e'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v2
+          extensions: bcmath, curl, dom, fileinfo, filter, gd, gmp, iconv, intl, mbstring, openssl, pcntl, pdo_sqlite, simplexml, sockets, sqlite3, tokenizer, xml, xmlwriter, zip
+          coverage: none
+      - name: Prepare isolated upstream checkout and dependencies
+        id: dependencies
+        env:
+          FRAMEWORK_VERSION: ${{ matrix.laravel }}
+          FRAMEWORK_COMMIT: ${{ matrix.commit }}
+        run: |
+          git clone --depth=1 --branch "v${FRAMEWORK_VERSION}" https://github.com/laravel/framework.git "$RUNNER_TEMP/framework"
+          test "$(git -C "$RUNNER_TEMP/framework" rev-parse HEAD)" = "$FRAMEWORK_COMMIT"
+          unset COMPOSER COMPOSER_VENDOR_DIR COMPOSER_HOME
+          composer --working-dir="$RUNNER_TEMP/framework" install --no-interaction --prefer-dist
+      - name: Run identical native and instrumented generated overlay tests
+        env:
+          UPSTREAM_SCOPE: ${{ inputs.scope || 'full' }}
+          FRAMEWORK_COMMIT: ${{ matrix.commit }}
+        run: python3 tools/upstream-tests/run.py --framework-root "$RUNNER_TEMP/framework" --output-dir "$RUNNER_TEMP/upstream-results" --php "$(command -v php)" --scope "$UPSTREAM_SCOPE" --expect-commit "$FRAMEWORK_COMMIT" --gate differential
+      - name: Run unmodified production overlays against the same selected tests
+        if: always() && steps.dependencies.outcome == 'success'
+        env:
+          FRAMEWORK_COMMIT: ${{ matrix.commit }}
+        run: python3 tools/upstream-tests/run.py --framework-root "$RUNNER_TEMP/framework" --output-dir "$RUNNER_TEMP/upstream-production-results" --php "$(command -v php)" --scope selected --uninstrumented --expect-commit "$FRAMEWORK_COMMIT" --gate differential
+      - name: Verify regression gate rejects incomplete or changed evidence
+        if: always()
+        run: python3 -m unittest discover -s tools/upstream-tests -p 'test_*.py' -v
+      - name: Validate compatibility evidence map
+        if: always()
+        run: php tools/compatibility.php validate --json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: upstream-php${{ matrix.php }}-laravel${{ matrix.laravel }}
+          path: |
+            ${{ runner.temp }}/upstream-results
+            ${{ runner.temp }}/upstream-production-results
+            ${{ runner.temp }}/framework/composer.lock
+          if-no-files-found: warn

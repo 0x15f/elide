@@ -1,0 +1,1380 @@
+{
+  "format": 1,
+  "package": "0x15f/elide",
+  "release": "0.1.0-alpha.2",
+  "source_revision": "b4b856e0b25af097574bff109642efd5220554df",
+  "scope": "Bounded guarded transformations exercised by repository differential tests; no universal Laravel conformance claim.",
+  "supported_pairs": [
+    {
+      "php": "8.5",
+      "laravel": "12"
+    },
+    {
+      "php": "8.5",
+      "laravel": "13"
+    },
+    {
+      "php": "8.6",
+      "laravel": "13"
+    }
+  ],
+  "inventory": {
+    "composer_test_invocations": 127,
+    "synthetic_test_invocations": 126,
+    "unique_synthetic_scripts": 107,
+    "distribution_scripts": [
+      "tests/distribution.php"
+    ]
+  },
+  "provenance": [
+    {
+      "id": "candidate-ci",
+      "kind": "repository-tests",
+      "status": "passed",
+      "revision": "b4b856e0b25af097574bff109642efd5220554df",
+      "evidence": [
+        "docs/experiments/results/elide-60-attempt3-b4b856e-ci-exact-source.json"
+      ],
+      "note": "CI runs the registered repository tests on all three supported pairs; feature labels describe exercised bounded behavior, not upstream suite execution."
+    },
+    {
+      "id": "formal-http-php85",
+      "kind": "benchmark",
+      "status": "passed",
+      "revision": "b4b856e0b25af097574bff109642efd5220554df",
+      "evidence": [
+        "docs/experiments/results/elide-60-attempt3-b4b856e-independent-audit.json"
+      ],
+      "note": "PHP 8.5/Laravel 13 only; fixed synthetic kernel and custom persistent socket worker. Not an official Laravel benchmark or all-application speed claim."
+    }
+  ],
+  "features": [
+    {
+      "id": "container",
+      "title": "DI construction and injection",
+      "passes": [
+        "container"
+      ],
+      "coverage": [
+        "exercised_compiled",
+        "exercised_native_fallback"
+      ],
+      "contracts": [
+        "framework.stock-helpers"
+      ],
+      "tests": [
+        "tests/application-di.php",
+        "tests/resolution.php",
+        "tests/constructor-overrides.php"
+      ],
+      "boundary": "Dynamic bindings, contextual policies, callbacks, overrides and unsupported constructors retain native resolution.",
+      "provenance": [
+        "candidate-ci"
+      ],
+      "upstream": {
+        "status": "paired_no_new_failures",
+        "suite": "container",
+        "evidence": [
+          "tools/upstream-tests/results/laravel12-selected.json",
+          "tools/upstream-tests/results/laravel13-selected.json"
+        ],
+        "execution": [
+          "native_fallback_only",
+          "generated_definition_loaded"
+        ],
+        "note": "Native constructor/method/graph plans are not compiled in this empty application fixture. A generated container callback overlay is loaded; this is not upstream proof of compiled DI construction.",
+        "generated_classes": [
+          "Illuminate\\Container\\Container"
+        ],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "methods",
+      "title": "Instance and static method dispatch",
+      "passes": [
+        "methods"
+      ],
+      "coverage": [
+        "exercised_compiled",
+        "exercised_native_fallback"
+      ],
+      "contracts": [],
+      "tests": [
+        "tests/methods.php",
+        "tests/static-methods.php",
+        "tests/reference-returns.php"
+      ],
+      "boundary": "Unknown receivers, changed declarations, visibility and unsupported call layouts retain original calls.",
+      "provenance": [
+        "candidate-ci"
+      ],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Unit/Container",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No dedicated upstream generated-execution claim is asserted for this row.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "controllers",
+      "title": "Controller injection",
+      "passes": [
+        "controllers"
+      ],
+      "coverage": [
+        "exercised_compiled",
+        "exercised_native_fallback"
+      ],
+      "contracts": [
+        "framework.stock-helpers"
+      ],
+      "tests": [
+        "tests/controller-attributes.php",
+        "tests/route-signatures.php"
+      ],
+      "boundary": "Live parameter overrides, unsupported signatures and unproved helpers retain Laravel injection.",
+      "provenance": [
+        "candidate-ci"
+      ],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Routing",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No dedicated upstream generated-execution claim is asserted for this row.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "facades",
+      "title": "Facade roots and calls",
+      "passes": [
+        "facades"
+      ],
+      "coverage": [
+        "exercised_compiled",
+        "exercised_native_fallback"
+      ],
+      "contracts": [],
+      "tests": [
+        "tests/facades.php",
+        "tests/facade-roots.php"
+      ],
+      "boundary": "Root swaps, native preloaded facades and unsupported magic layouts retain native dispatch.",
+      "provenance": [
+        "candidate-ci"
+      ],
+      "upstream": {
+        "status": "paired_no_new_failures",
+        "suite": "support",
+        "evidence": [
+          "tools/upstream-tests/results/laravel12-selected.json",
+          "tools/upstream-tests/results/laravel13-selected.json"
+        ],
+        "execution": [
+          "native_fallback_only"
+        ],
+        "note": "Support includes facade tests, but no Facade overlay is generated by this empty fixture; this is native behavior coverage.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "managers",
+      "title": "Database and cache manager forwarding",
+      "passes": [
+        "managers"
+      ],
+      "coverage": [
+        "exercised_compiled",
+        "exercised_native_fallback"
+      ],
+      "contracts": [],
+      "tests": [
+        "tests/facades.php",
+        "tests/dispatch.php"
+      ],
+      "boundary": "Only proved stock forwarding is eligible; custom manager implementations retain native methods.",
+      "provenance": [
+        "candidate-ci"
+      ],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Support",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No dedicated upstream generated-execution claim is asserted for this row.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "eloquent",
+      "title": "Eloquent forwarding and relations",
+      "passes": [
+        "eloquent"
+      ],
+      "coverage": [
+        "exercised_compiled",
+        "exercised_native_fallback"
+      ],
+      "contracts": [],
+      "tests": [
+        "tests/models.php",
+        "tests/relations.php"
+      ],
+      "boundary": "Dynamic scopes, macro changes, subclasses and custom classification retain native behavior.",
+      "provenance": [
+        "candidate-ci"
+      ],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Database/Eloquent",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No dedicated upstream generated-execution claim is asserted for this row.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "models",
+      "title": "Model casts and accessors",
+      "passes": [
+        "models"
+      ],
+      "coverage": [
+        "exercised_compiled",
+        "exercised_native_fallback"
+      ],
+      "contracts": [
+        "framework.stock-helpers (required for primitive/storage specializations only)"
+      ],
+      "tests": [
+        "tests/model-primitive-cast.php",
+        "tests/model-storage-magic.php",
+        "tests/model-storage-visibility.php"
+      ],
+      "boundary": "Live cast policies, custom pipelines, mutators, caches and unsupported storage remain guarded/native.",
+      "provenance": [
+        "candidate-ci"
+      ],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Database/Eloquent",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No dedicated upstream generated-execution claim is asserted for this row.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "serializers",
+      "title": "Optional Spatie Data serialization",
+      "passes": [
+        "serializers"
+      ],
+      "coverage": [
+        "exercised_compiled",
+        "exercised_native_fallback"
+      ],
+      "contracts": [
+        "data.plain | data.native | data.scope"
+      ],
+      "tests": [
+        "tests/serializers.php",
+        "tests/nested-serializers.php"
+      ],
+      "boundary": "Requires an explicit optional Data contract; custom resolvers, schema/metadata changes and unsupported values retain native transformation.",
+      "provenance": [
+        "candidate-ci"
+      ],
+      "upstream": {
+        "status": "unverified",
+        "suite": "not-a-laravel-suite",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No dedicated upstream generated-execution claim is asserted for this row.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "macros",
+      "title": "Macroable dispatch and static recipes",
+      "passes": [
+        "macros"
+      ],
+      "coverage": [
+        "exercised_compiled",
+        "exercised_native_fallback"
+      ],
+      "contracts": [
+        "macros.static (recipe opt-in)"
+      ],
+      "tests": [
+        "tests/macros.php",
+        "tests/macro-modes.php"
+      ],
+      "boundary": "Registration identity, lexical scope and captures are not frozen; unsupported recipes remain native.",
+      "provenance": [
+        "candidate-ci"
+      ],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Support",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No dedicated upstream generated-execution claim is asserted for this row.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "raw",
+      "title": "Explicit raw expression intrinsic",
+      "passes": [
+        "raw"
+      ],
+      "coverage": [
+        "exercised_compiled",
+        "exercised_native_fallback"
+      ],
+      "contracts": [
+        "db.raw"
+      ],
+      "tests": [
+        "tests/cli.php",
+        "tests/partial-applications.php"
+      ],
+      "boundary": "Only explicitly opted-in raw expression sites are eligible; arbitrary database operations are not compiled.",
+      "provenance": [
+        "candidate-ci"
+      ],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Database",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No dedicated upstream generated-execution claim is asserted for this row.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "helpers",
+      "title": "app/resolve helper calls",
+      "passes": [
+        "helpers"
+      ],
+      "coverage": [
+        "exercised_compiled",
+        "exercised_native_fallback"
+      ],
+      "contracts": [],
+      "tests": [
+        "tests/helpers.php",
+        "tests/method-helper-binding.php",
+        "tests/constructor-helper-binding.php"
+      ],
+      "boundary": "Dynamic/reference-sensitive and unproved namespace helper calls retain native syntax.",
+      "provenance": [
+        "candidate-ci"
+      ],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Support",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No dedicated upstream generated-execution claim is asserted for this row.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "pipelines",
+      "title": "Middleware pipelines and router list resolution",
+      "passes": [
+        "pipelines"
+      ],
+      "coverage": [
+        "exercised_compiled",
+        "exercised_native_fallback"
+      ],
+      "contracts": [
+        "framework.stock-helpers (flat router list specialization)"
+      ],
+      "tests": [
+        "tests/pipelines.php",
+        "tests/router-middleware.php",
+        "tests/router-middleware-hooks.php",
+        "tests/router-middleware-helpers.php"
+      ],
+      "boundary": "Custom parsers/pipelines, aliases, hooks, late substitutions and unsupported list protocols retain native behavior.",
+      "provenance": [
+        "candidate-ci"
+      ],
+      "upstream": {
+        "status": "paired_no_new_failures",
+        "suite": "pipeline",
+        "evidence": [
+          "tools/upstream-tests/results/laravel12-selected.json",
+          "tools/upstream-tests/results/laravel13-selected.json"
+        ],
+        "execution": [
+          "native_fallback_only"
+        ],
+        "note": "Pipeline behavior is tested natively; no Pipeline generated declaration is present in this fixture.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "events",
+      "title": "Event interface and listener dispatch",
+      "passes": [
+        "events"
+      ],
+      "coverage": [
+        "exercised_compiled",
+        "exercised_native_fallback"
+      ],
+      "contracts": [],
+      "tests": [
+        "tests/events.php",
+        "tests/event-interfaces.php"
+      ],
+      "boundary": "Live listeners, queue choices, wildcard order, hooks and substituted definitions remain native or guarded.",
+      "provenance": [
+        "candidate-ci"
+      ],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Events",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No dedicated upstream generated-execution claim is asserted for this row.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "jobs",
+      "title": "Job and sync queue dispatch",
+      "passes": [
+        "jobs"
+      ],
+      "coverage": [
+        "exercised_compiled",
+        "exercised_native_fallback"
+      ],
+      "contracts": [],
+      "tests": [
+        "tests/jobs.php",
+        "tests/queue.php"
+      ],
+      "boundary": "Custom handlers, live bindings, queue options and unsupported traits/helpers retain native dispatch.",
+      "provenance": [
+        "candidate-ci"
+      ],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Bus",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No dedicated upstream generated-execution claim is asserted for this row.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "validators",
+      "title": "Validation rules, placeholders and result paths",
+      "passes": [
+        "validators"
+      ],
+      "coverage": [
+        "exercised_compiled",
+        "exercised_native_fallback"
+      ],
+      "contracts": [],
+      "tests": [
+        "tests/validators.php",
+        "tests/validation-adversarial.php",
+        "tests/validation-parser.php",
+        "tests/validation-wildcards.php",
+        "tests/validation-http.php"
+      ],
+      "boundary": "Extensions, callbacks, rule objects, effectful lookups, custom subclasses and unsupported SDK protocols retain native behavior.",
+      "provenance": [
+        "candidate-ci"
+      ],
+      "upstream": {
+        "status": "paired_no_new_failures",
+        "suite": "validation",
+        "evidence": [
+          "tools/upstream-tests/results/laravel12-selected.json",
+          "tools/upstream-tests/results/laravel13-selected.json"
+        ],
+        "execution": [
+          "generated_overlay_invoked",
+          "native_fallback_only"
+        ],
+        "note": "Generated builtin-success helpers run on Laravel 12/13; Laravel 13 additionally invokes generated wildcard/placeholder paths. Positive and fallback counters are recorded per run. Shared baseline validation failures remain.",
+        "generated_classes": [
+          "Illuminate\\Validation\\Validator"
+        ],
+        "generated_methods": [
+          "Illuminate\\Validation\\Validator::__elide_builtinSuccess#entry"
+        ]
+      }
+    },
+    {
+      "id": "routes",
+      "title": "Route/controller action and signature metadata",
+      "passes": [
+        "routes"
+      ],
+      "coverage": [
+        "exercised_compiled",
+        "exercised_native_fallback"
+      ],
+      "contracts": [],
+      "tests": [
+        "tests/routes.php",
+        "tests/route-signature-metadata.php",
+        "tests/validation-http.php"
+      ],
+      "boundary": "Magic/private/static/invokable action policies, parameter hooks and unsupported dispatch layouts retain native frames.",
+      "provenance": [
+        "candidate-ci"
+      ],
+      "upstream": {
+        "status": "paired_no_new_failures",
+        "suite": "routing",
+        "evidence": [
+          "tools/upstream-tests/results/laravel13-selected.json"
+        ],
+        "execution": [
+          "generated_overlay_invoked"
+        ],
+        "note": "PHP 8.5/Laravel 13 invokes the generated route-signature helper. Laravel 12 selected routing parity is recorded separately with native signature behavior. Controller injection and arbitrary route action specialization are not established here.",
+        "generated_classes": [
+          "Illuminate\\Routing\\RouteSignatureParameters"
+        ],
+        "generated_methods": [
+          "Illuminate\\Routing\\RouteSignatureParameters::__elide_filteredSignature#entry"
+        ]
+      }
+    },
+    {
+      "id": "resolution",
+      "title": "Resolution policy specialization",
+      "passes": [
+        "resolution"
+      ],
+      "coverage": [
+        "exercised_compiled",
+        "exercised_native_fallback"
+      ],
+      "contracts": [
+        "framework.stock-helpers (optional mode; guarded mode also exercised)"
+      ],
+      "tests": [
+        "tests/resolution.php",
+        "tests/definition-guard-cache.php"
+      ],
+      "boundary": "Mutable binding/context/callback state is checked at runtime; unsupported policies retain native resolution.",
+      "provenance": [
+        "candidate-ci"
+      ],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Unit/Container",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No dedicated upstream generated-execution claim is asserted for this row.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "graphs",
+      "title": "Structural and cached dependency graphs",
+      "passes": [
+        "graphs"
+      ],
+      "coverage": [
+        "exercised_compiled",
+        "exercised_native_fallback"
+      ],
+      "contracts": [
+        "framework.stock-helpers",
+        "graphs.stages",
+        "graphs.pure",
+        "graphs.instances (cached branches)"
+      ],
+      "tests": [
+        "tests/pure-graphs.php",
+        "tests/cached-graphs.php",
+        "tests/structural-graphs.php",
+        "tests/di-guard-hoisting.php"
+      ],
+      "boundary": "Opaque factories, user-code constructors, unavailable instances and unsupported graph nodes retain native resolution.",
+      "provenance": [
+        "candidate-ci"
+      ],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Unit/Container",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No dedicated upstream generated-execution claim is asserted for this row.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "config",
+      "title": "Configuration lookups",
+      "passes": [
+        "config"
+      ],
+      "coverage": [
+        "exercised_compiled",
+        "exercised_native_fallback"
+      ],
+      "contracts": [],
+      "tests": [
+        "tests/config.php"
+      ],
+      "boundary": "Live configuration mutations, helper substitution and unsupported lookup layouts retain native behavior.",
+      "provenance": [
+        "candidate-ci"
+      ],
+      "upstream": {
+        "status": "paired_no_new_failures",
+        "suite": "support",
+        "evidence": [
+          "tools/upstream-tests/results/laravel12-selected.json",
+          "tools/upstream-tests/results/laravel13-selected.json"
+        ],
+        "execution": [
+          "generated_definition_loaded"
+        ],
+        "note": "A generated Config Repository is loaded and its methods run; per-key optimized branch execution is not separately proven.",
+        "generated_classes": [
+          "Illuminate\\Config\\Repository"
+        ],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "http-lifecycle",
+      "title": "Real HTTP and FormRequest lifecycle",
+      "passes": [
+        "container",
+        "controllers",
+        "pipelines",
+        "routes",
+        "validators",
+        "events"
+      ],
+      "coverage": [
+        "exercised_compiled",
+        "exercised_native_fallback"
+      ],
+      "contracts": [
+        "framework.stock-helpers (DI)"
+      ],
+      "tests": [
+        "tests/http.php",
+        "tests/validation-http.php",
+        "tests/http-roots.php"
+      ],
+      "boundary": "Synthetic real-kernel/socket fixtures cover request authorization, scoped reset and middleware hooks; arbitrary applications and coroutine workers remain unverified.",
+      "provenance": [
+        "candidate-ci",
+        "formal-http-php85"
+      ],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Integration/Routing",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No dedicated upstream generated-execution claim is asserted for this row.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "artifacts",
+      "title": "Build, verification and distribution",
+      "passes": [],
+      "coverage": [
+        "exercised_artifact_safety"
+      ],
+      "contracts": [
+        "release.immutable (explicit deployment opt-in only)"
+      ],
+      "tests": [
+        "tests/artifact-review.php",
+        "tests/verification-loading.php",
+        "tests/source-dependencies.php",
+        "tests/concurrency.php",
+        "tests/distribution.php"
+      ],
+      "boundary": "Generated artifacts require the exact PHP runtime and verified source/framework/Composer inputs; immutable activation delegates immutability to deployment.",
+      "provenance": [
+        "candidate-ci"
+      ],
+      "upstream": {
+        "status": "excluded",
+        "suite": "not-a-laravel-suite",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No dedicated upstream generated-execution claim is asserted for this row.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "source-overlays",
+      "title": "Source identity and eager/preloaded declarations",
+      "passes": [],
+      "coverage": [
+        "exercised_compiled",
+        "exercised_native_fallback"
+      ],
+      "contracts": [],
+      "tests": [
+        "tests/autoload.php",
+        "tests/eager-loading.php",
+        "tests/declaration-identity.php",
+        "tests/symlinks.php"
+      ],
+      "boundary": "Already-loaded originals and unsafe file identity/include/reflection cases retain native source; rewriting every PHP source shape is not claimed.",
+      "provenance": [
+        "candidate-ci"
+      ],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Support",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No dedicated upstream generated-execution claim is asserted for this row.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "profiling",
+      "title": "Profiling and privacy",
+      "passes": [],
+      "coverage": [
+        "exercised_instrumentation"
+      ],
+      "contracts": [],
+      "tests": [
+        "tests/profiling.php",
+        "tests/profile-calls.php",
+        "tests/cli.php"
+      ],
+      "boundary": "Synchronous container/callback attribution excludes overlapping coroutine requests and direct SDK calls; labels omit arguments and absolute project paths.",
+      "provenance": [
+        "candidate-ci"
+      ],
+      "upstream": {
+        "status": "excluded",
+        "suite": "not-a-laravel-suite",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No dedicated upstream generated-execution claim is asserted for this row.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "authentication",
+      "title": "Authentication, guards and password services",
+      "passes": [],
+      "coverage": [
+        "unverified"
+      ],
+      "contracts": [],
+      "tests": [],
+      "boundary": "No dedicated compiled/native differential coverage is asserted for authentication guards, password resets or application authorization policies.",
+      "provenance": [],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Auth",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No dedicated upstream generated-execution claim is asserted for this row.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "session-cookies",
+      "title": "Session and encrypted cookie persistence",
+      "passes": [],
+      "coverage": [
+        "unverified"
+      ],
+      "contracts": [],
+      "tests": [],
+      "boundary": "Middleware fixture parity does not establish CSRF, every session driver, encryption or cookie policy.",
+      "provenance": [],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Session",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No dedicated upstream generated-execution claim is asserted for this row.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "database-integration",
+      "title": "Database connections, queries and migrations",
+      "passes": [],
+      "coverage": [
+        "unverified"
+      ],
+      "contracts": [],
+      "tests": [],
+      "boundary": "Model dispatch/cast tests do not establish real database driver, transaction, query grammar or migration conformance.",
+      "provenance": [],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Database",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No dedicated upstream generated-execution claim is asserted for this row.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "cache-storage",
+      "title": "Cache stores and distributed locks",
+      "passes": [],
+      "coverage": [
+        "unverified"
+      ],
+      "contracts": [],
+      "tests": [],
+      "boundary": "Guarded manager forwarding does not establish store driver semantics, distributed locks or external services.",
+      "provenance": [],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Cache",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No dedicated upstream generated-execution claim is asserted for this row.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "filesystem",
+      "title": "Filesystem and cloud storage",
+      "passes": [],
+      "coverage": [
+        "unverified"
+      ],
+      "contracts": [],
+      "tests": [],
+      "boundary": "No dedicated compiled/native filesystem driver or remote-storage conformance result is asserted.",
+      "provenance": [],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Filesystem",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No dedicated upstream generated-execution claim is asserted for this row.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "mail-notifications",
+      "title": "Mail, notifications and broadcasting",
+      "passes": [],
+      "coverage": [
+        "unverified"
+      ],
+      "contracts": [],
+      "tests": [],
+      "boundary": "No dedicated compiled/native transports, notifications or broadcasting conformance result is asserted.",
+      "provenance": [],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Mail",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No dedicated upstream generated-execution claim is asserted for this row.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "views-translations",
+      "title": "Blade views and translations",
+      "passes": [],
+      "coverage": [
+        "unverified"
+      ],
+      "contracts": [],
+      "tests": [],
+      "boundary": "No dedicated compiled/native Blade compilation, view cache or localization conformance result is asserted.",
+      "provenance": [],
+      "upstream": {
+        "status": "unverified",
+        "suite": "View",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No dedicated upstream generated-execution claim is asserted for this row.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "console-scheduler",
+      "title": "Artisan commands and scheduling",
+      "passes": [],
+      "coverage": [
+        "unverified"
+      ],
+      "contracts": [],
+      "tests": [],
+      "boundary": "Elide CLI distribution tests do not establish Laravel Artisan command or scheduler conformance.",
+      "provenance": [],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Console",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No dedicated upstream generated-execution claim is asserted for this row.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    },
+    {
+      "id": "async-queues-workers",
+      "title": "Asynchronous queue workers and concurrency",
+      "passes": [],
+      "coverage": [
+        "unverified"
+      ],
+      "contracts": [],
+      "tests": [],
+      "boundary": "Sync-queue parity does not establish external queue drivers, worker restart, multi-process concurrency or overlapping coroutine request behavior.",
+      "provenance": [],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Queue",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No dedicated upstream generated-execution claim is asserted for this row.",
+        "generated_classes": [],
+        "generated_methods": []
+      }
+    }
+  ],
+  "upstream": {
+    "status": "paired_no_new_failures",
+    "evidence": [
+      "tools/upstream-tests/results/laravel12-selected.json",
+      "tools/upstream-tests/results/laravel13-selected.json",
+      "tools/upstream-tests/results/laravel12-full.json",
+      "tools/upstream-tests/results/laravel13-full.json",
+      "tools/upstream-tests/results/laravel13-production-selected.json"
+    ],
+    "runner": "tools/upstream-tests/run.py",
+    "result_contract": "Per-suite native/compiled results must record source revision, actual PHP/framework versions, command, exit, JUnit counts, logs and activation evidence. Planned CI or a runner is not a passing result.",
+    "note": "Selected and full Laravel 12/13 suites ran natively and with Elide on PHP 8.5, plus an uninstrumented Laravel 13 selected confirmation. Same emitted IDs/outcomes, no introduced failures/errors; shared baseline failures/errors, skips and assertion-count deltas are retained. PHP 8.6 upstream execution and fully provisioned all-pass conformance remain unverified."
+  },
+  "exclusions": [
+    {
+      "id": "unsupported-runtimes",
+      "status": "excluded",
+      "reason": "PHP below 8.5 and Laravel majors other than 12/13 are outside the current support policy."
+    },
+    {
+      "id": "universal-magic-elimination",
+      "status": "excluded",
+      "reason": "eval, arbitrary dynamic class selection, unbounded macros, reflection and mutable application state do not have a universal compile-time proof; native fallback or an explicit contract is required."
+    },
+    {
+      "id": "full-upstream-suite",
+      "status": "unverified",
+      "reason": "An all-pass, fully provisioned official Laravel suite under generated activation is not established; executed full-suite attempts and their environmental failures/skips must remain visible."
+    },
+    {
+      "id": "official-laravel-benchmark",
+      "status": "unverified",
+      "reason": "The existing HTTP performance confirmation uses a repository synthetic fixture; it is not evidence of an official upstream benchmark run."
+    },
+    {
+      "id": "production-server-generalization",
+      "status": "unverified",
+      "reason": "FPM, Octane, RoadRunner, Swoole, production databases and arbitrary applications are not covered by the fixed socket benchmark."
+    }
+  ],
+  "upstream_runs": [
+    {
+      "id": "laravel12-selected-php85",
+      "php": "8.5",
+      "laravel": "12",
+      "scope": "selected",
+      "status": "paired_no_new_failures",
+      "upstream_revision": "13b943329224ce9908dc72fadf34c1d4f90c07b9",
+      "evidence": "tools/upstream-tests/results/laravel12-selected.json",
+      "sha256": "9959c06995ad136c36fb79ece7e92bdd5e1399411a32ec4f63993b8e8e375dec",
+      "tests_per_mode": 3885,
+      "shared_errors": 22,
+      "shared_failures": 4,
+      "shared_skipped": 1,
+      "assertion_count_delta": 0,
+      "instrumented": true,
+      "note": "Same emitted IDs/outcomes and shared failure semantics; no introduced failures/errors. Aggregate counts retain whole-class skips. Shared baseline failures/errors and assertion-count differences remain visible. Uninstrumented production results prove parity without helper counters. PHP 8.6 upstream suites remain unverified.",
+      "generated_method_invocations": [
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_builtinSuccess#entry",
+          "count": 3553
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_builtinSuccess#return_false",
+          "count": 3517
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_builtinSuccess#return_true",
+          "count": 36
+        }
+      ],
+      "loaded_generated_classes": [
+        "Illuminate\\Config\\Repository",
+        "Illuminate\\Container\\Container",
+        "Illuminate\\Events\\Dispatcher",
+        "Illuminate\\Validation\\Validator"
+      ],
+      "validation_builtin_success": 36,
+      "validation_builtin_fallback": 3517
+    },
+    {
+      "id": "laravel13-selected-php85",
+      "php": "8.5",
+      "laravel": "13",
+      "scope": "selected",
+      "status": "paired_no_new_failures",
+      "upstream_revision": "7129f8a374a0fa604800440050edb827a3d9113e",
+      "evidence": "tools/upstream-tests/results/laravel13-selected.json",
+      "sha256": "a5a005ccb53c91fa902dd13dcab46df341b940c875f0a93ba785c3f3a925bb2a",
+      "tests_per_mode": 4428,
+      "shared_errors": 0,
+      "shared_failures": 1,
+      "shared_skipped": 1,
+      "assertion_count_delta": 0,
+      "instrumented": true,
+      "note": "Same emitted IDs/outcomes and shared failure semantics; no introduced failures/errors. Aggregate counts retain whole-class skips. Shared baseline failures/errors and assertion-count differences remain visible. Uninstrumented production results prove parity without helper counters. PHP 8.6 upstream suites remain unverified.",
+      "generated_method_invocations": [
+        {
+          "method": "Illuminate\\Routing\\RouteSignatureParameters::__elide_filteredSignature#entry",
+          "count": 8
+        },
+        {
+          "method": "Illuminate\\Routing\\RouteSignatureParameters::__elide_filteredSignature#return_dynamic",
+          "count": 8
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_builtinSuccess#entry",
+          "count": 4042
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_builtinSuccess#return_false",
+          "count": 4005
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_builtinSuccess#return_true",
+          "count": 37
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_plainWildcardAttribute#entry",
+          "count": 2288
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_plainWildcardAttribute#return_true",
+          "count": 2288
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_plainWildcardData#entry",
+          "count": 2700
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_plainWildcardData#return_false",
+          "count": 168
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_plainWildcardData#return_true",
+          "count": 2532
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_replacePlaceholders#entry",
+          "count": 123
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_replacePlaceholders#return_dynamic",
+          "count": 123
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_wildcardKeys#entry",
+          "count": 927
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_wildcardKeys#return_dynamic",
+          "count": 377
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_wildcardKeys#return_false",
+          "count": 72
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_wildcardKeys#return_true",
+          "count": 478
+        }
+      ],
+      "loaded_generated_classes": [
+        "Illuminate\\Config\\Repository",
+        "Illuminate\\Container\\Container",
+        "Illuminate\\Events\\Dispatcher",
+        "Illuminate\\Routing\\RouteSignatureParameters",
+        "Illuminate\\Validation\\Validator"
+      ],
+      "validation_builtin_success": 37,
+      "validation_builtin_fallback": 4005
+    },
+    {
+      "id": "laravel12-full-php85",
+      "php": "8.5",
+      "laravel": "12",
+      "scope": "full",
+      "status": "paired_no_new_failures",
+      "upstream_revision": "13b943329224ce9908dc72fadf34c1d4f90c07b9",
+      "evidence": "tools/upstream-tests/results/laravel12-full.json",
+      "sha256": "f0f762701f184c0187b73caade5fd9c031d8c32c8d6a17c3ba1914a8383dc83c",
+      "tests_per_mode": 13882,
+      "shared_errors": 3,
+      "shared_failures": 4,
+      "shared_skipped": 668,
+      "assertion_count_delta": 2,
+      "instrumented": true,
+      "note": "Same emitted IDs/outcomes and shared failure semantics; no introduced failures/errors. Aggregate counts retain whole-class skips. Shared baseline failures/errors and assertion-count differences remain visible. Uninstrumented production results prove parity without helper counters. PHP 8.6 upstream suites remain unverified.",
+      "generated_method_invocations": [
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_builtinSuccess#entry",
+          "count": 3868
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_builtinSuccess#return_false",
+          "count": 3809
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_builtinSuccess#return_true",
+          "count": 59
+        }
+      ],
+      "loaded_generated_classes": [
+        "Illuminate\\Config\\Repository",
+        "Illuminate\\Container\\Container",
+        "Illuminate\\Events\\Dispatcher",
+        "Illuminate\\Validation\\Validator"
+      ],
+      "validation_builtin_success": 59,
+      "validation_builtin_fallback": 3809
+    },
+    {
+      "id": "laravel13-full-php85",
+      "php": "8.5",
+      "laravel": "13",
+      "scope": "full",
+      "status": "paired_no_new_failures",
+      "upstream_revision": "7129f8a374a0fa604800440050edb827a3d9113e",
+      "evidence": "tools/upstream-tests/results/laravel13-full.json",
+      "sha256": "1cc383196a896d4946433b4afa889d9f8ecca0eb4fe013c8f95ed160f21313f7",
+      "tests_per_mode": 17131,
+      "shared_errors": 1,
+      "shared_failures": 1,
+      "shared_skipped": 932,
+      "assertion_count_delta": 1,
+      "instrumented": true,
+      "note": "Same emitted IDs/outcomes and shared failure semantics; no introduced failures/errors. Aggregate counts retain whole-class skips. Shared baseline failures/errors and assertion-count differences remain visible. Uninstrumented production results prove parity without helper counters. PHP 8.6 upstream suites remain unverified.",
+      "generated_method_invocations": [
+        {
+          "method": "Illuminate\\Routing\\RouteSignatureParameters::__elide_filteredSignature#entry",
+          "count": 10
+        },
+        {
+          "method": "Illuminate\\Routing\\RouteSignatureParameters::__elide_filteredSignature#return_dynamic",
+          "count": 10
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_builtinSuccess#entry",
+          "count": 4415
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_builtinSuccess#return_false",
+          "count": 4343
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_builtinSuccess#return_true",
+          "count": 72
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_plainWildcardAttribute#entry",
+          "count": 2445
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_plainWildcardAttribute#return_false",
+          "count": 7
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_plainWildcardAttribute#return_true",
+          "count": 2438
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_plainWildcardData#entry",
+          "count": 2821
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_plainWildcardData#return_false",
+          "count": 170
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_plainWildcardData#return_true",
+          "count": 2651
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_replacePlaceholders#entry",
+          "count": 219
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_replacePlaceholders#return_dynamic",
+          "count": 219
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_wildcardKeys#entry",
+          "count": 959
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_wildcardKeys#return_dynamic",
+          "count": 390
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_wildcardKeys#return_false",
+          "count": 75
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_wildcardKeys#return_true",
+          "count": 494
+        }
+      ],
+      "loaded_generated_classes": [
+        "Illuminate\\Config\\Repository",
+        "Illuminate\\Container\\Container",
+        "Illuminate\\Events\\Dispatcher",
+        "Illuminate\\Routing\\RouteSignatureParameters",
+        "Illuminate\\Validation\\Validator"
+      ],
+      "validation_builtin_success": 72,
+      "validation_builtin_fallback": 4343
+    },
+    {
+      "id": "laravel13-production-selected-php85",
+      "php": "8.5",
+      "laravel": "13",
+      "scope": "selected",
+      "status": "paired_no_new_failures",
+      "upstream_revision": "7129f8a374a0fa604800440050edb827a3d9113e",
+      "evidence": "tools/upstream-tests/results/laravel13-production-selected.json",
+      "sha256": "d229315e3c8183db7bfaab13fa4c9353c41169b90f933572e6c34fbc7f632a3e",
+      "tests_per_mode": 4428,
+      "shared_errors": 0,
+      "shared_failures": 1,
+      "shared_skipped": 1,
+      "assertion_count_delta": 0,
+      "instrumented": false,
+      "note": "Same emitted IDs/outcomes and shared failure semantics; no introduced failures/errors. Aggregate counts retain whole-class skips. Shared baseline failures/errors and assertion-count differences remain visible. Uninstrumented production results prove parity without helper counters. PHP 8.6 upstream suites remain unverified.",
+      "generated_method_invocations": [],
+      "loaded_generated_classes": [
+        "Illuminate\\Config\\Repository",
+        "Illuminate\\Container\\Container",
+        "Illuminate\\Events\\Dispatcher",
+        "Illuminate\\Routing\\RouteSignatureParameters",
+        "Illuminate\\Validation\\Validator"
+      ],
+      "validation_builtin_success": 0,
+      "validation_builtin_fallback": 0
+    }
+  ]
+}

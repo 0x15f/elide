@@ -25,6 +25,7 @@ jobs:
           coverage: none
       - run: php tools/release-test.php
       - run: php tools/release.php status --json
+      - run: php tools/compatibility.php validate
       - run: composer validate --strict
       - run: composer update --with='laravel/framework:^${{ matrix.laravel }}.0' --no-interaction --prefer-dist
       - name: Record actual runtime and resolved SDK

@@ -1,0 +1,529 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://0x15f.github.io/elide/compatibility/schema.json",
+  "title": "Elide bounded compatibility evidence map",
+  "type": "object",
+  "properties": {
+    "format": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "package": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "0x15f/elide"
+      ]
+    },
+    "release": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "supported_pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "php": {
+            "type": "string",
+            "minLength": 1
+          },
+          "laravel": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "php",
+          "laravel"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 3,
+      "uniqueItems": true
+    },
+    "inventory": {
+      "type": "object",
+      "properties": {
+        "composer_test_invocations": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "synthetic_test_invocations": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "unique_synthetic_scripts": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "distribution_scripts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "composer_test_invocations",
+        "synthetic_test_invocations",
+        "unique_synthetic_scripts",
+        "distribution_scripts"
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "repository-tests",
+              "benchmark",
+              "upstream-tests"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "passed",
+              "failed",
+              "unverified",
+              "excluded"
+            ]
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{40}$"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "status",
+          "revision",
+          "evidence",
+          "note"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "passes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "coverage": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "enum": [
+                "exercised_compiled",
+                "exercised_native_fallback",
+                "unverified",
+                "excluded",
+                "exercised_artifact_safety",
+                "exercised_instrumentation"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "contracts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "tests": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^tests/[a-z0-9-]+\\.php$"
+            },
+            "uniqueItems": true
+          },
+          "boundary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "provenance": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "upstream": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "minLength": 1,
+                "enum": [
+                  "passed",
+                  "failed",
+                  "unverified",
+                  "excluded",
+                  "paired_no_new_failures"
+                ]
+              },
+              "suite": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "execution": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "generated_overlay_invoked",
+                    "generated_definition_loaded",
+                    "native_fallback_only",
+                    "not_executed"
+                  ]
+                }
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              },
+              "generated_classes": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "generated_methods": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "status",
+              "suite",
+              "evidence",
+              "execution",
+              "note",
+              "generated_classes",
+              "generated_methods"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "passes",
+          "coverage",
+          "contracts",
+          "tests",
+          "boundary",
+          "provenance",
+          "upstream"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "upstream": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "enum": [
+            "passed",
+            "failed",
+            "unverified",
+            "excluded",
+            "paired_no_new_failures"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "runner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result_contract": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "status",
+        "evidence",
+        "runner",
+        "result_contract",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "excluded",
+              "unverified"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "upstream_runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "php": {
+            "type": "string",
+            "minLength": 1
+          },
+          "laravel": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "selected",
+              "full"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "paired_no_new_failures"
+            ]
+          },
+          "upstream_revision": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{40}$"
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "tests_per_mode": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "shared_errors": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "shared_failures": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          },
+          "generated_method_invocations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "method": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "method",
+                "count"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "loaded_generated_classes": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "validation_builtin_success": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "validation_builtin_fallback": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "shared_skipped": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "assertion_count_delta": {
+            "type": "integer"
+          },
+          "instrumented": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "php",
+          "laravel",
+          "scope",
+          "status",
+          "upstream_revision",
+          "evidence",
+          "sha256",
+          "tests_per_mode",
+          "shared_errors",
+          "shared_failures",
+          "note",
+          "generated_method_invocations",
+          "loaded_generated_classes",
+          "validation_builtin_success",
+          "validation_builtin_fallback",
+          "shared_skipped",
+          "assertion_count_delta",
+          "instrumented"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "format",
+    "package",
+    "release",
+    "source_revision",
+    "scope",
+    "supported_pairs",
+    "inventory",
+    "provenance",
+    "features",
+    "upstream",
+    "exclusions",
+    "upstream_runs"
+  ],
+  "additionalProperties": false
+}
