@@ -6,6 +6,7 @@ namespace App\ElideEventsJobs;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\Jobs\SyncJob;
 
 final class Trace
@@ -142,7 +143,7 @@ final class WorkMiddleware
 }
 final class Work implements ShouldQueue
 {
-    use \Illuminate\Queue\InteractsWithQueue, Queueable;
+    use InteractsWithQueue, Queueable;
 
     public bool $handled = false;
 
@@ -161,7 +162,7 @@ final class Work implements ShouldQueue
             throw new \RuntimeException('job expected failure');
         }
 
-return $dependency->value;
+        return $dependency->value;
     }
 
     public function failed(?\Throwable $error): void
