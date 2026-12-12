@@ -33,7 +33,11 @@ if ($mode !== 'native') {
     Artifact::verify($root.'/.elide-ej-'.$mode, autoloadFramework: false);
     require $root.'/.elide-ej-'.$mode.'/autoload.php';
 }
-require $root.'/app/ElideEventsJobs/Fixture.php';
+if ($mode === 'native') {
+    require $root.'/app/ElideEventsJobs/Fixture.php';
+} elseif (! class_exists(Payload::class)) {
+    throw new RuntimeException('Owned fixture autoload did not load the event payload');
+}
 $type = $mode === 'native' ? Application::class : Elide\Generated\Application::class;
 $app = $type::configure(basePath: $root)->withExceptions()->create();
 $app->make(Kernel::class)->bootstrap();

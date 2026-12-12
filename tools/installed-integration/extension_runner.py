@@ -135,6 +135,8 @@ def run_one(candidate, name: str, entry: dict) -> None:
     entry["identities"]["diagnostic"] = identity(candidate, name, diagnostic_mode, observed, diagnostic)
     require(native["behavior"] == observed["behavior"], "Extension diagnostic behavior differs from native")
     require(snapshot(diagnostic) == derived_diagnostic and snapshot(production) == original_production, "Extension probe modified an artifact")
+    entry["diagnostic_preparation"] = {"instrumentation": instrumentation, "original_artifact_sha256": original_diagnostic, "derived_artifact_sha256": derived_diagnostic}
+    candidate.save()
     spec = importlib.util.spec_from_file_location("installed_extension_" + name.replace("-", "_"), copied / "compare.py")
     require(spec is not None and spec.loader is not None, "Missing extension comparator")
     comparison = importlib.util.module_from_spec(spec)
