@@ -1,0 +1,64 @@
+{
+  "upstream": {
+    "repository": "https://github.com/laravel/laravel-framework-benchmarking-2026",
+    "commit": "820bd6cde24f4b7cd7d0956874f724309ea0cb3e",
+    "protocol_source": "README.md",
+    "historical_platform": "Laravel Cloud ca-central-1; app 1 vCPU/4 GiB; dedicated MySQL 8.4 Pro 4 GiB/5 GiB; separate Linux arm64 generator 2 vCPU/8 GiB"
+  },
+  "comparison_policy": {
+    "absolute_cloud_comparison": false,
+    "reason": "Local same-host measurements are separate experiments; do not compare their absolute throughput or latency with historical Laravel Cloud results.",
+    "database": "Use a new owned ephemeral MySQL 8.4 instance and distinct fresh schema per implementation; never use an existing connection or discovered .env credentials.",
+    "execution": "Run implementations sequentially with identical host resource limits, generator, workload, and database service configuration. Record actual architecture, compiler, server and pool settings.",
+    "native_elide": "Native PHP versus PHP+Elide must use the same PHP application, seed, Octane/FrankenPHP worker flags, dependencies, server and workload. Rust and Go are additional baselines, not substitutes for this paired comparison."
+  },
+  "dataset": {
+    "authors": 10,
+    "chirps": 200,
+    "timestamp": "2026-01-01 00:00:00 UTC",
+    "author_username": "author{id}",
+    "chirp_text": "Chirp {id}",
+    "chirp_author_id": "((id - 1) % 10) + 1",
+    "feed": "GET /api/v1/chirps, id descending, eager-loaded author, 50 records/page",
+    "detail": "GET /api/v1/chirps/{id}, eager-loaded author"
+  },
+  "laravel_rust": {
+    "directory": "laravel-rust",
+    "framework": "laravel-rust 0.1.0, database-mysql feature",
+    "required_toolchain": "Rust 1.99.1 (rust-toolchain.toml); rust-version 1.99; edition 2024",
+    "build_argv": ["cargo", "build", "--release", "--locked"],
+    "release_profile": {"lto": "thin", "codegen-units": 1},
+    "migrate_argv": ["target/release/chirper-laravel-rust", "migrate", "--force"],
+    "serve_argv": ["target/release/chirper-laravel-rust", "serve"],
+    "environment": {"APP_ENV": "production", "APP_DEBUG": "false", "DB_CONNECTION": "mysql", "LOG_CHANNEL": "stderr", "LOG_LEVEL": "warning", "DB_MAX_CONNECTIONS": "20"},
+    "required_dynamic_environment": ["APP_KEY", "APP_URL", "DATABASE_URL pointing only at owned ephemeral MySQL"],
+    "unsafe_default_to_override": "src/config/database.rs defaults to mysql://root@127.0.0.1:3306/chirper_rust; fail closed unless dedicated explicit connection is supplied",
+    "worker_settings": "No Rust worker override specified by upstream; record effective runtime defaults rather than inventing a PHP-equivalent worker count."
+  },
+  "laravel_go": {
+    "directory": "laravel-go",
+    "framework": "go.laravel.com v0.1.1",
+    "required_toolchain": "Go 1.27.4 used upstream; go.mod requires Go 1.27",
+    "build_argv": ["go", "build", "-p=2", "-mod=readonly", "-trimpath", "-ldflags=-s -w", "-o", "app", "."],
+    "build_environment": {"CGO_ENABLED": "0"},
+    "migrate_argv": ["./app", "migrate", "--force"],
+    "serve_argv": ["./app"],
+    "environment": {"APP_ENV": "production", "APP_DEBUG": "false", "DB_MAX_CONNECTIONS": "40"},
+    "required_dynamic_environment": ["APP_KEY", "DATABASE_URL pointing only at owned ephemeral MySQL", "APP_URL", "explicit listen address and port validated against framework version"],
+    "unset_environment": ["GOMAXPROCS", "GOGC", "GOMEMLIMIT"],
+    "listen_settings": "Source-verified local mapping: SERVER_HOST=0.0.0.0 and SERVER_PORT=8000. Outside Cloud the defaults are 127.0.0.1:8000. Runtime GOMAXPROCS remains unset.",
+    "listen_source": "https://raw.githubusercontent.com/laravel/go-framework/v0.1.1/config/config.go#L333-L352",
+    "local_build_deviation": "-p=2 bounds compilation concurrency; upstream official command omits this flag. It does not set runtime GOMAXPROCS."
+  },
+  "local_inventory": {
+    "status": "read-only inventory; no builds, dependency downloads, migrations, services, or benchmarks run",
+    "cargo_path": "/Users/jakecasto/.cargo/bin/cargo",
+    "cargo_version": "cargo 1.63.0 (fd9c4297c 2022-07-01)",
+    "go_path": "/usr/local/go/bin/go",
+    "go_version": "go version go1.24.2 darwin/arm64",
+    "practical_status": "Host toolchains are older than upstream requirements. Dockerfile.go uses golang:1.27.4 and Dockerfile.rust uses rust:1.99.1 instead; image availability and dependency downloads remain untested. Do not downgrade dependencies or modify lockfiles.",
+    "container_runner": "run-baselines.py consumes the existing owned runner --state; prepare/build/inspect/start/stop are explicit actions. No build has run. Both language builds use two jobs. Review source-derived listen settings from inspect before start.",
+    "not_run_limitations": "No images built, baseline servers started, parity checks passed or load measured. Rust listen configuration remains unverified. Native compression support is unverified for both languages; official compression preflight must pass or a common equivalent proxy transport must be implemented and labeled before measurement. The optional runner does not yet automate k6 baseline runs or parity comparisons.",
+    "local_database_policy": "Local baselines read the exact PHP-seeded database on the owned private Docker network; do not run baseline migrations against this shared schema. This intentionally differs from separate per-app Cloud clusters."
+  }
+}

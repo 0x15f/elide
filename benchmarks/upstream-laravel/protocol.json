@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "upstream": {
+    "repository": "https://github.com/laravel/laravel-framework-benchmarking-2026",
+    "commit": "820bd6cde24f4b7cd7d0956874f724309ea0cb3e",
+    "workload_path": "k6/benchmark.js",
+    "workload_sha256": "29e9c9deea8cf5d71d650011139c5f516e92e4a97418e78d97a6c0bcaa8c0ead",
+    "readme_sha256": "70624407f90aaba207d278bd57bb66a129975b544d12a66f0f142a0adf68b6f7",
+    "runner_sha256": "1d7294644035bd0105cacc6226dafe4f27732ee5d83cb988ad7656eb58743d34"
+  },
+  "workload": {
+    "local_path": "private run context/harness/workload.js (downloaded at setup)",
+    "copy_policy": "Download exact upstream bytes at setup into private temporary context; verify SHA-256 before preflight and load. No upstream workload redistributed.",
+    "k6_version": "2.3.0",
+    "base_url": "HTTP(S) origin without path, userinfo, query, fragment or trailing slash",
+    "profiles": {
+      "ramp": {
+        "start_rps": 1,
+        "end_rps": 2000,
+        "duration": "20m"
+      },
+      "steady": {
+        "start_rps": 50,
+        "end_rps": 50,
+        "duration": "5m"
+      }
+    },
+    "executor": "ramping-arrival-rate",
+    "time_unit": "100s",
+    "preallocated_vus": 200,
+    "max_vus": 1500,
+    "timeout": "5s",
+    "max_redirects": 0,
+    "traffic_percent": {
+      "feed_latest": 50,
+      "feed_next": 20,
+      "feed_previous": 10,
+      "chirp_detail": 20
+    },
+    "detail_selection": "Four of five iterations cycle the first 20 IDs; every fifth cycles all 100 IDs discovered from the first two pages.",
+    "seed": {
+      "authors": 10,
+      "chirps": 200,
+      "page_size": 50
+    },
+    "headers": {
+      "Accept": "application/json",
+      "Accept-Encoding": "gzip"
+    },
+    "preflight": "Require two full pages, same-origin server-issued pagination links, gzip and Vary: Accept-Encoding or CF-Cache-Status: BYPASS.",
+    "thresholds": "None; overload, failed checks and dropped arrivals remain visible.",
+    "metric_scope": "HTTP requests, durations and response checks use phase=load; dropped_iterations sums all points."
+  },
+  "parity_requirements": [
+    "Identical upstream commit, application files, dependency lock, MySQL schema and deterministic seed for native and Elide.",
+    "Identical PHP version, extension set, INI, Octane/FrankenPHP executable, four-worker setting and worker restart policy.",
+    "Identical gzip, HTTPS or HTTP transport choice, cache bypass policy and reverse-proxy settings.",
+    "Identical host resource limits, database allocation, connection settings and generator placement.",
+    "Only Elide installation, generated build and activation may differ between PHP variants.",
+    "Use an empty k6 configuration and controlled environment; record exact k6 version and effective CLI arguments.",
+    "Any abbreviated smoke profile must be labeled nonofficial and must not replace ramp or steady results.",
+    "Do not compare local absolute throughput with historical Laravel Cloud figures."
+  ],
+  "official_cloud_context": {
+    "region": "ca-central-1",
+    "application": "One fixed Pro replica, 1 vCPU / 4 GiB",
+    "mysql": "Dedicated MySQL 8.4 Pro 4 GiB cluster, 5 GiB storage per application",
+    "generator": "Separate Linux arm64 2 vCPU / 8 GiB instance",
+    "php": "8.5",
+    "framework": "Laravel 13",
+    "server": "Octane on FrankenPHP",
+    "workers": 4,
+    "edge_cache": "Bypass"
+  },
+  "reporting": {
+    "ramp": "Full nonoverlapping 10-second windows from recorded k6 start: among zero-HTTP-failure windows choose highest successful request count; report successful count / 10, drops and failed checks.",
+    "steady": "Choose full 10-second window with most successful requests, earliest on ties; use the same window for RPS and interpolated p50/p95/p99 durations including failures; report whole-run HTTP failures.",
+    "percentile": "Sort values, interpolate at zero-based position (n - 1) * percentile / 100.",
+    "separate_metrics": [
+      "HTTP failures",
+      "failed response checks",
+      "dropped arrivals",
+      "HTTP 5xx",
+      "timeouts error_code=1050"
+    ],
+    "evidence": [
+      "target commit",
+      "generator commit",
+      "workload hash",
+      "k6 version",
+      "effective server and worker flags",
+      "effective connection pool",
+      "host and database resources",
+      "UTC start/end",
+      "raw samples",
+      "summary",
+      "dashboard",
+      "app/generator CPU and memory"
+    ]
+  }
+}

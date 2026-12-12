@@ -1,0 +1,6 @@
+The benchmark application and workload are downloaded at setup from:
+https://github.com/laravel/laravel-framework-benchmarking-2026
+Pinned revision: 820bd6cde24f4b7cd7d0956874f724309ea0cb3e
+
+No upstream application or workload source is redistributed in this directory.
+The runner verifies the workload SHA-256 before each preflight/load invocation.

@@ -1,0 +1,4 @@
+FROM grafana/k6:2.3.0
+USER root
+# Keep the upstream k6 executable; GNU date supplies millisecond run boundaries.
+RUN apk add --no-cache coreutils
