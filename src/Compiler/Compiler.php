@@ -22,13 +22,20 @@ final class Compiler
 {
     public const VERSION = '0.1.0-alpha.2';
 
-    public const FORMAT = 82;
+    public const FORMAT = 83;
 
     public function run(Configuration $config, bool $write = true, ?object $application = null): array
     {
         Metadata::reset();
         $files = Filesystem::files($config->root, $config->sources, $config->output);
         $index = new Index($files);
+        if (in_array('controllers.lazy', $config->intrinsics, true)) {
+            foreach (array_keys($index->symbols) as $symbol) {
+                if (in_array(strtolower($symbol), ['elide\\generated\\controllerdefinitions', 'elide\\generated\\controllerdispatcher'], true)) {
+                    throw new RuntimeException('Lazy controller declarations conflict with application source: '.$symbol);
+                }
+            }
+        }
         $locations = [];
         foreach ($files as $path => $_) {
             $canonical = realpath($config->root.'/'.$path);
@@ -42,6 +49,10 @@ final class Compiler
         if (in_array('release.immutable', $config->intrinsics, true)) {
             $diagnostics[] = new Diagnostic('release', 'compiled', 'release.immutable',
                 'Explicit immutable filesystem contract: verify at deployment; generated activation skips file fingerprint scans.');
+        }
+        if (in_array('controllers.lazy', $config->intrinsics, true)) {
+            $diagnostics[] = new Diagnostic('controllers', 'compiled', 'controllers.lazy',
+                'Explicit owned generated namespace contract: controller declarations and their parent ownership guard are deferred until first use.');
         }
         $stockHelpers = in_array('framework.stock-helpers', $config->intrinsics, true);
         if ($stockHelpers) {
@@ -354,7 +365,7 @@ final class Compiler
         ] : null;
         $controllerDefinition = in_array('controllers', $config->passes, true)
             ? Definition::of(new \ReflectionClass('Illuminate\\Routing\\ControllerDispatcher'), $config->root) : [];
-        $generated['autoload.php'] = $this->autoload($map, in_array('container', $config->passes, true), in_array('resolution', $config->passes, true), in_array('graphs', $config->passes, true), in_array('methods', $config->passes, true), in_array('controllers', $config->passes, true), $release, $origins, $sourcePlans, $controllerDefinition, $bodies['map'], $helperDefinitions !== [], $serializerPlans !== [], $frameworkOverlays['map'], $scoped);
+        $generated['autoload.php'] = $this->autoload($map, in_array('container', $config->passes, true), in_array('resolution', $config->passes, true), in_array('graphs', $config->passes, true), in_array('methods', $config->passes, true), in_array('controllers', $config->passes, true), $release, $origins, $sourcePlans, $controllerDefinition, $bodies['map'], $helperDefinitions !== [], $serializerPlans !== [], $frameworkOverlays['map'], $scoped, in_array('controllers.lazy', $config->intrinsics, true));
         $generated['.gitignore'] = "*\n";
         usort($diagnostics, static fn (Diagnostic $a, Diagnostic $b) => [$a->file, $a->line, $a->pass, $a->symbol] <=> [$b->file, $b->line, $b->pass, $b->symbol]);
         $inputs = array_map(static fn ($source) => hash('sha256', $source), $files);
@@ -442,7 +453,7 @@ final class Compiler
         return ['hashes' => $hashes, 'sources' => $sources];
     }
 
-    private function autoload(array $map, bool $container, bool $resolution, bool $graphs, bool $methods, bool $controllers, ?array $release, array $origins, array $sourcePlans, array $controllerDefinition, array $bodyTraits, bool $helpers, bool $serializers, array $frameworkOverlays, bool $scopedSerializers): string
+    private function autoload(array $map, bool $container, bool $resolution, bool $graphs, bool $methods, bool $controllers, ?array $release, array $origins, array $sourcePlans, array $controllerDefinition, array $bodyTraits, bool $helpers, bool $serializers, array $frameworkOverlays, bool $scopedSerializers, bool $lazyControllers): string
     {
         return "<?php\n\n// Cold files use overlays; already-loaded original files retain native source. Runtime services remain dynamic.\n(static function (): void {\n".
             ($release === null ? '\\Elide\\Runtime\\Artifact::activate(__DIR__, autoloadFramework: '.($frameworkOverlays === [] ? 'true' : 'false').');'
@@ -473,12 +484,28 @@ final class Compiler
             ($graphs ? 'require_once __DIR__.\'/GraphFactories.php\';'."\n" : '').
             ($resolution ? 'require_once __DIR__.\'/ResolvesServices.php\';'."\n" : '').
             ($methods ? 'require_once __DIR__.\'/CallsServices.php\';'."\n" : '').
-            ($controllers ? 'if (! \\Elide\\Runtime\\DefinitionPlan::accepts(\\Illuminate\\Routing\\ControllerDispatcher::class, '.var_export($controllerDefinition, true).')) {'."\n".
+            ($controllers && ! $lazyControllers ? 'if (! \\Elide\\Runtime\\DefinitionPlan::accepts(\\Illuminate\\Routing\\ControllerDispatcher::class, '.var_export($controllerDefinition, true).')) {'."\n".
                 '    throw new \\RuntimeException(\'Generated controller dispatcher requires its compiled framework definition.\');'."\n}\n".
                 'require_once __DIR__.\'/ControllerDispatcher.php\';'."\n" : '').
+            ($controllers && $lazyControllers ? '$__elideControllerFile = \\realpath(__DIR__.\'/ControllerDispatcher.php\'); if ($__elideControllerFile === false) { throw new \\RuntimeException(\'Generated controller declaration file is missing.\'); } $__elideControllerOwned = static function () use ($__elideControllerFile): void { foreach ([\'Elide\\Generated\\ControllerDefinitions\', \'Elide\\Generated\\ControllerDispatcher\'] as $owned) { if (\\class_exists($owned, false) || \\interface_exists($owned, false) || \\trait_exists($owned, false)) { $loaded = new \\ReflectionClass($owned); if ($loaded->getName() !== $owned || $loaded->getFileName() !== $__elideControllerFile) { throw new \\RuntimeException(\'Generated controller declaration ownership mismatch.\'); } } } }; $__elideControllerOwned();'."\n".
+                'if (\\class_exists(\'Elide\\Generated\\ControllerDefinitions\', false) || \\class_exists(\'Elide\\Generated\\ControllerDispatcher\', false)) {'."\n".
+                '    if (! \\Elide\\Runtime\\DefinitionPlan::accepts(\\Illuminate\\Routing\\ControllerDispatcher::class, '.var_export($controllerDefinition, true).')) {'."\n".
+                '        throw new \\RuntimeException(\'Generated controller dispatcher requires its compiled framework definition.\');'."\n    }\n}\n" : '').
             '$plans = '.var_export($sourcePlans, true).";\n".
-            'spl_autoload_register(static function (string $class) use ($map, $plans): void {'."\n".
+            'spl_autoload_register(static function (string $class) use ($map, $plans'.($controllers && $lazyControllers ? ', $__elideControllerOwned' : '').'): void {'."\n".
             '    if (isset($map[$class])) { \\Elide\\Runtime\\DefinitionPlan::load($map[$class], $plans[$map[$class]] ?? [], __DIR__); }'."\n".
+            ($controllers && $lazyControllers ? '    elseif (\\in_array(\\strtolower(\\ltrim($class, \'\\\\\')), [\'elide\\generated\\controllerdefinitions\', \'elide\\generated\\controllerdispatcher\'], true)) {'."\n".
+                '        static $__elideControllerLoading = false;'."\n".
+                '        if ($__elideControllerLoading) { throw new \\RuntimeException(\'Reentrant generated controller declaration loading.\'); }'."\n".
+                '        $__elideControllerLoading = true;'."\n".
+                '        try {'."\n".
+                '            if (! \\Elide\\Runtime\\DefinitionPlan::accepts(\\Illuminate\\Routing\\ControllerDispatcher::class, '.var_export($controllerDefinition, true).')) {'."\n".
+                '                throw new \\RuntimeException(\'Generated controller dispatcher requires its compiled framework definition.\');'."\n".
+                '            }'."\n".
+                '            $__elideControllerOwned();'."\n".
+                '            require_once __DIR__.\'/ControllerDispatcher.php\';'."\n".
+                '        } finally { $__elideControllerLoading = false; }'."\n".
+                '    }'."\n" : '').
             ($container ? '    elseif ($class === \'Elide\\Generated\\Container\') { require_once __DIR__.\'/Container.php\'; }'."\n".
                 '    elseif ($class === \'Elide\\Generated\\Application\') { require_once __DIR__.\'/Application.php\'; }'."\n" : '').
             '}, true, true);'."\n})();\n";

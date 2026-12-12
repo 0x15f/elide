@@ -348,6 +348,115 @@ class Candidate:
             raise ValueError("Observable behavior differs between native and diagnostic generated execution")
         self.validate_activation()
 
+    def controllers_lazy_probes(self):
+        """Additional opt-in installed producer; baseline outputs stay untouched."""
+        self.report["gates"]["controllers_lazy"] = {"passed": False, "status": "running", "intrinsic": "controllers.lazy"}
+        self.save()
+        frozen = {name: artifact_snapshot(self.app / (".elide-" + name)) for name in ("production", "instrumented")}
+        profile = {"preparation": {}, "runs": {}}
+        self.report["controllers_lazy"] = profile
+        native = self.php_script("lazy-probe-native", self.fixture / "probe.php", str(self.app), "native")
+        self.validate_identity("native", native)
+        profile["runs"]["native"] = native
+        production = self.app / ".elide-lazy-production"
+        production_hashes = None
+        for mode in ("lazy-production", "lazy-instrumented"):
+            profile["preparation"][mode] = self.php_script("prepare-" + mode, self.fixture / "prepare.php", str(self.app), mode)
+            expected_intrinsics = set(self.report["preparation"]["production"].get("intrinsics", [])) | {"controllers.lazy"}
+            if set(profile["preparation"][mode].get("intrinsics", [])) != expected_intrinsics:
+                raise ValueError("Lazy installed profile must add only controllers.lazy to baseline intrinsics")
+            if mode == "lazy-production":
+                production_hashes = artifact_snapshot(production)
+            else:
+                validate_unchanged_production(production, production_hashes)
+        diagnostic = self.app / ".elide-lazy-instrumented"
+        original_diagnostic = artifact_snapshot(diagnostic)
+        # The entire target file remains unchanged; no optimization coverage is removed.
+        if digest(production / "ControllerDispatcher.php") != digest(self.app / ".elide-production/ControllerDispatcher.php"):
+            raise ValueError("controllers.lazy changed the full-coverage generated controller file")
+        if digest(diagnostic / "ControllerDispatcher.php") != digest(production / "ControllerDispatcher.php"):
+            raise ValueError("Independent lazy production/diagnostic controller files differ before counters")
+        instrumenter = Path(__file__).resolve().parent / "instrument.php"
+        instrumentation = self.php_script("lazy-instrument", instrumenter, str(self.app), ".elide-lazy-instrumented")
+        profile["instrumentation"] = instrumentation
+        validate_unchanged_production(production, production_hashes)
+        if instrumentation.get("original_manifest_sha256") != original_diagnostic.get("manifest.json"):
+            raise ValueError("Lazy diagnostic original manifest proof missing")
+        for relative, hashes in instrumentation.get("files", {}).items():
+            if Path(relative).is_absolute() or ".." in Path(relative).parts:
+                raise ValueError("Unsafe lazy diagnostic artifact path")
+            if hashes.get("original_sha256") != original_diagnostic.get(relative) or hashes.get("instrumented_sha256") != digest(diagnostic / relative):
+                raise ValueError("Lazy diagnostic artifact fingerprint mismatch")
+        if instrumentation.get("manifest_sha256") != digest(diagnostic / "manifest.json"):
+            raise ValueError("Lazy diagnostic refreshed manifest proof missing")
+        verify_code = "require $argv[1].'/vendor/autoload.php'; echo json_encode(\\Elide\\Runtime\\Artifact::verify($argv[1].'/'.$argv[2], autoloadFramework: false), JSON_THROW_ON_ERROR);"
+        for mode in ("lazy-production", "lazy-instrumented"):
+            self.command("verify-" + mode, [self.php, "-r", verify_code, str(self.app), ".elide-" + mode], self.app)
+            run = self.php_script("probe-" + mode, self.fixture / "probe.php", str(self.app), mode)
+            self.validate_identity(mode, run)
+            profile["runs"][mode] = run
+            if run.get("behavior") != native.get("behavior") or run.get("behavior") != self.report["runs"]["native"].get("behavior"):
+                raise ValueError("Lazy execution changed the independent native business transcript")
+            validate_unchanged_production(production, production_hashes)
+        # Apply every existing exact six-feature positive/fallback boundary to NEW evidence.
+        baseline_runs, baseline_instrumentation = self.report["runs"], self.report["instrumentation"]
+        baseline_diagnostic_gate = self.report["gates"]["diagnostic_pair"]
+        try:
+            self.report["runs"] = {"instrumented": profile["runs"]["lazy-instrumented"]}
+            self.report["instrumentation"] = instrumentation
+            self.validate_activation()
+            diagnostic_gate = self.report["gates"]["diagnostic_pair"]
+        finally:
+            self.report["runs"], self.report["instrumentation"] = baseline_runs, baseline_instrumentation
+            self.report["gates"]["diagnostic_pair"] = baseline_diagnostic_gate
+        new_evidence = profile["runs"]["lazy-instrumented"]["evidence"]
+        for key in ("counters", "snapshots"):
+            if new_evidence.get(key) != baseline_runs["instrumented"]["evidence"].get(key):
+                raise ValueError("Lazy diagnostic branch transcript differs from baseline: " + key)
+        visibility = self.validate_lazy_visibility(profile)
+        for name, hashes in frozen.items():
+            validate_unchanged_production(self.app / (".elide-" + name), hashes)
+        profile["baseline_artifacts_unchanged"] = True
+        self.report["gates"]["controllers_lazy"] = {
+            "passed": True, "status": "passed", "intrinsic": "controllers.lazy",
+            "independent_native": True, "production_pair": {"passed": True, "behavior_parity": True, "untouched_artifact": True},
+            "diagnostic_pair": diagnostic_gate, "visibility": visibility,
+            "full_controller_source_unchanged": True, "baseline_artifacts_unchanged": True,
+            "normal_verified": True, "production_artifact_sha256": production_hashes,
+            "positive_counts": counters(new_evidence["counters"]["eligible"]),
+            "fallback_counts": counters(new_evidence["counters"]["fallback"]),
+            "scope": "Installed controllers.lazy producer; full target coverage, not timing evidence",
+        }
+        self.save()
+
+    def validate_lazy_visibility(self, profile: dict) -> dict:
+        visibility = {}
+        for mode in ("lazy-production", "lazy-instrumented"):
+            evidence = profile["runs"][mode].get("evidence", {}).get("controllers_lazy", {})
+            artifact = self.app / (".elide-" + mode)
+            if "controllers.lazy" not in evidence.get("intrinsics", []) or evidence.get("normal_verified") is not True:
+                raise ValueError("Lazy intrinsic/normal verification not observed: " + mode)
+            for phase in ("after_activation", "before_first_resolution"):
+                observation = evidence.get(phase)
+                if not isinstance(observation, dict) or set(observation) != {"definitions", "dispatcher"} or any(value is not False for value in observation.values()):
+                    raise ValueError("Both generated symbols must remain cold: " + mode + "/" + phase)
+            observation = evidence.get("after_first_resolution")
+            if not isinstance(observation, dict) or set(observation) != {"definitions", "dispatcher"} or any(value is not True for value in observation.values()):
+                raise ValueError("First contract resolution did not autoload both generated symbols")
+            if evidence.get("bound_class") != "Elide\\Generated\\ControllerDispatcher":
+                raise ValueError("Lazy contract did not resolve the generated dispatcher")
+            application = profile["runs"][mode]["evidence"].get("classes", {}).get("Elide\\Generated\\Application", {})
+            if application.get("generated") is not True or Path(application.get("file", "")).resolve() != (artifact / "Application.php").resolve():
+                raise ValueError("Lazy actual application did not own generated Application.php")
+            for field in ("first_dispatcher_file", "first_definitions_file"):
+                if Path(evidence.get(field, "")).resolve() != (artifact / "ControllerDispatcher.php").resolve():
+                    raise ValueError("Lazy first use did not own the original generated file")
+            for field, filename in (("autoload_sha256", "autoload.php"), ("controller_sha256", "ControllerDispatcher.php")):
+                if evidence.get(field) != digest(artifact / filename):
+                    raise ValueError("Lazy runtime source fingerprint differs from actual artifact")
+            visibility[mode] = {**evidence, "application_class": "Elide\\Generated\\Application", "application_file": application["file"]}
+        return visibility
+
     def validate_identity(self, mode: str, run: dict):
         evidence = run.get("evidence", {})
         installed = Path(evidence.get("installed_elide_file", "")).resolve()
@@ -359,7 +468,7 @@ class Candidate:
             raise ValueError(f"{mode} actual Laravel does not match the matrix")
         for phase in ("eligible", "fallback"):
             hits = counters(evidence.get("counters", {}).get(phase, {}))
-            if mode != "instrumented" and any(hits.values()):
+            if not mode.endswith("instrumented") and any(hits.values()):
                 raise ValueError(f"Diagnostic counters contaminated {mode} run")
         if mode != "native":
             artifact = (self.app / f".elide-{mode}").resolve()
@@ -438,11 +547,16 @@ class Candidate:
             archive, metadata = self.archive()
             self.install(archive, metadata)
             self.probes()
+            if self.args.controllers_lazy:
+                self.controllers_lazy_probes()
             if self.args.extensions:
                 from extension_runner import run_extensions
                 run_extensions(self, self.args.extensions)
             self.report["status"] = "passed"
         except Exception as error:
+            lazy_gate = self.report.get("gates", {}).get("controllers_lazy")
+            if lazy_gate is not None and lazy_gate.get("passed") is not True:
+                lazy_gate["status"] = "failed"
             self.report["status"] = "failed"
             self.report["failure"] = {"type": type(error).__name__, "message": str(error)}
             raise
@@ -459,6 +573,7 @@ def main() -> int:
     parser.add_argument("--php", default="php")
     parser.add_argument("--composer", default="/private/tmp/elide-composer-php85.phar" if Path("/private/tmp/elide-composer-php85.phar").is_file() else "composer", help="Composer PHP phar/script; always executed by --php, never its host shebang")
     parser.add_argument("--package-mode", choices=("pinned-candidate-archive",), default="pinned-candidate-archive", help="Published Packagist dist mode is explicitly deferred; no VCS repository is used")
+    parser.add_argument("--controllers-lazy", action="store_true", help="Additional installed controllers.lazy producer gate after the complete unchanged baseline")
     parser.add_argument("--extensions", nargs="+", choices=("security", "events-jobs"), default=[], help="Opt-in follow-up gates after the complete baseline; each mode uses a fresh PHP process")
     parser.add_argument("--php-version", choices=("8.5", "8.6"), required=True)
     parser.add_argument("--framework-version", choices=("12.77.0", "13.46.0"), required=True)

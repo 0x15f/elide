@@ -1,0 +1,5 @@
+{
+  "package": "0x15f/elide",
+  "type": "patch",
+  "summary": "Add default-off controllers.lazy opt-in to defer generated controller declarations and ownership checks until first use while retaining full artifact verification; artifact format 83 requires rebuilding generated artifacts."
+}

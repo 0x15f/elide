@@ -16,7 +16,7 @@ if ($root === null || $directory === null || ! is_file($root.'/vendor/autoload.p
 }
 $root = realpath($root);
 $directory = realpath(str_starts_with($directory, '/') ? $directory : $root.'/'.$directory);
-if ($directory === false || dirname($directory) !== $root || basename($directory) !== '.elide-instrumented') {
+if ($directory === false || dirname($directory) !== $root || ! in_array(basename($directory), ['.elide-instrumented', '.elide-lazy-instrumented'], true)) {
     throw new RuntimeException('Only the separate .elide-instrumented diagnostic artifact may be modified.');
 }
 require $root.'/vendor/autoload.php';

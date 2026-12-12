@@ -19,6 +19,7 @@ use App\ElideProbe\ScopedValue;
 use App\ElideProbe\Stage;
 use Elide\Compiler\Compiler;
 use Elide\Generated\ControllerDispatcher;
+use Elide\Runtime\Artifact;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
@@ -29,7 +30,7 @@ use Illuminate\Support\Facades\Facade;
 
 $root = realpath($argv[1] ?? '') ?: throw new RuntimeException('Usage: probe.php APP_ROOT native|production|instrumented');
 $mode = $argv[2] ?? '';
-if (! in_array($mode, ['native', 'production', 'instrumented'], true)) {
+if (! in_array($mode, ['native', 'production', 'instrumented', 'lazy-production', 'lazy-instrumented'], true)) {
     throw new RuntimeException('Invalid probe mode.');
 }
 require $root.'/vendor/autoload.php';
@@ -38,6 +39,16 @@ $GLOBALS['__elide_integration_hits'] = [];
 $GLOBALS['__elide_probe_hits'] = [];
 if ($mode !== 'native') {
     require $root.'/.elide-'.$mode.'/autoload.php';
+}
+
+$lazy = str_starts_with($mode, 'lazy-');
+$lazyEvidence = [];
+$lazySymbols = static fn (): array => [
+    'definitions' => class_exists('Elide\\Generated\\ControllerDefinitions', false),
+    'dispatcher' => class_exists(ControllerDispatcher::class, false),
+];
+if ($lazy) {
+    $lazyEvidence['after_activation'] = $lazySymbols();
 }
 $type = $mode === 'native' ? Application::class : Elide\Generated\Application::class;
 $app = $type::configure(basePath: $root)->withRouting(using: static function () use ($root) {
@@ -52,6 +63,15 @@ $app->bind('elide.probe', Alpha::class);
 $app->scoped(ScopedValue::class);
 if ($mode !== 'native') {
     $app->bind(Illuminate\Routing\Contracts\ControllerDispatcher::class, ControllerDispatcher::class);
+}
+if ($lazy) {
+    $lazyEvidence['before_first_resolution'] = $lazySymbols();
+    $firstDispatcher = $app->make(Illuminate\Routing\Contracts\ControllerDispatcher::class);
+    $lazyEvidence['after_first_resolution'] = $lazySymbols();
+    $lazyEvidence['bound_class'] = $firstDispatcher::class;
+    $lazyEvidence['first_dispatcher_file'] = (new ReflectionClass($firstDispatcher))->getFileName();
+    $lazyEvidence['first_definitions_file'] = (new ReflectionClass('Elide\\Generated\\ControllerDefinitions'))->getFileName();
+    unset($firstDispatcher);
 }
 $kernel = $app->make(Kernel::class);
 $kernel->bootstrap();
@@ -158,4 +178,12 @@ $compiler = (new ReflectionClass(Compiler::class))->getFileName();
 if (! str_starts_with($compiler, $root.'/vendor/0x15f/elide/')) {
     throw new RuntimeException('Probe bypassed installed Composer package.');
 }
-echo json_encode(['behavior' => $behavior, 'evidence' => ['mode' => $mode, 'php_version' => PHP_VERSION, 'framework_version' => Application::VERSION, 'installed_elide_file' => $compiler, 'artifact_dir' => $mode === 'native' ? null : $root.'/.elide-'.$mode, 'classes' => $classes, 'counters' => ['eligible' => $eligibleCounts, 'fallback' => $fallbackCounts], 'snapshots' => $snapshots]], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR), PHP_EOL;
+if ($lazy) {
+    $artifact = $root.'/.elide-'.$mode;
+    $manifest = Artifact::verify($artifact);
+    $lazyEvidence['intrinsics'] = $manifest['intrinsics'];
+    $lazyEvidence['autoload_sha256'] = hash_file('sha256', $artifact.'/autoload.php');
+    $lazyEvidence['controller_sha256'] = hash_file('sha256', $artifact.'/ControllerDispatcher.php');
+    $lazyEvidence['normal_verified'] = true;
+}
+echo json_encode(['behavior' => $behavior, 'evidence' => ['mode' => $mode, 'php_version' => PHP_VERSION, 'framework_version' => Application::VERSION, 'installed_elide_file' => $compiler, 'artifact_dir' => $mode === 'native' ? null : $root.'/.elide-'.$mode, 'classes' => $classes, 'counters' => ['eligible' => $eligibleCounts, 'fallback' => $fallbackCounts], 'snapshots' => $snapshots, 'controllers_lazy' => $lazyEvidence]], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR), PHP_EOL;

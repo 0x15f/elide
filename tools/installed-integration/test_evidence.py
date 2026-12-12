@@ -164,5 +164,98 @@ class EvidenceBoundaryTests(unittest.TestCase):
             self.candidate.validate_activation()
 
 
+class LazyVisibilityBoundaryTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.candidate = object.__new__(integration.Candidate)
+        self.candidate.app = Path(self.temporary.name)
+        self.profile = {"runs": {}}
+        for mode in ("lazy-production", "lazy-instrumented"):
+            artifact = self.candidate.app / (".elide-" + mode)
+            artifact.mkdir()
+            for name in ("autoload.php", "ControllerDispatcher.php", "Application.php"):
+                (artifact / name).write_text("<?php // synthetic " + name)
+            observation = {
+                "intrinsics": ["controllers.lazy"], "normal_verified": True,
+                "after_activation": {"definitions": False, "dispatcher": False},
+                "before_first_resolution": {"definitions": False, "dispatcher": False},
+                "after_first_resolution": {"definitions": True, "dispatcher": True},
+                "bound_class": "Elide\\Generated\\ControllerDispatcher",
+                "first_dispatcher_file": str(artifact / "ControllerDispatcher.php"),
+                "first_definitions_file": str(artifact / "ControllerDispatcher.php"),
+                "autoload_sha256": integration.digest(artifact / "autoload.php"),
+                "controller_sha256": integration.digest(artifact / "ControllerDispatcher.php"),
+            }
+            self.profile["runs"][mode] = {"evidence": {
+                "controllers_lazy": observation,
+                "classes": {"Elide\\Generated\\Application": {"generated": True, "file": str(artifact / "Application.php")}},
+            }}
+
+    def observation(self, mode="lazy-production"):
+        return self.profile["runs"][mode]["evidence"]["controllers_lazy"]
+
+    def test_actual_cold_and_owned_first_use_is_accepted(self):
+        self.assertEqual(set(self.candidate.validate_lazy_visibility(self.profile)), {"lazy-production", "lazy-instrumented"})
+
+    def test_one_eager_symbol_cannot_claim_lazy_activation(self):
+        self.observation()["after_activation"]["definitions"] = True
+        with self.assertRaisesRegex(ValueError, "remain cold"):
+            self.candidate.validate_lazy_visibility(self.profile)
+
+    def test_first_use_must_own_both_symbols_same_artifact(self):
+        self.observation()["first_definitions_file"] = "/vendor/foreign.php"
+        with self.assertRaisesRegex(ValueError, "own the original"):
+            self.candidate.validate_lazy_visibility(self.profile)
+
+    def test_sdk_dispatcher_is_not_generated_contract_proof(self):
+        self.observation()["bound_class"] = "Illuminate\\Routing\\ControllerDispatcher"
+        with self.assertRaisesRegex(ValueError, "resolve the generated"):
+            self.candidate.validate_lazy_visibility(self.profile)
+
+    def test_missing_intrinsic_and_source_drift_are_rejected(self):
+        for field, value in (("intrinsics", []), ("autoload_sha256", "f" * 64), ("normal_verified", False)):
+            with self.subTest(field=field):
+                before = self.observation()[field]
+                self.observation()[field] = value
+                with self.assertRaises(ValueError):
+                    self.candidate.validate_lazy_visibility(self.profile)
+                self.observation()[field] = before
+
+    def test_diagnostic_requires_its_own_cold_observation(self):
+        self.observation("lazy-instrumented")["before_first_resolution"]["dispatcher"] = True
+        with self.assertRaisesRegex(ValueError, "remain cold"):
+            self.candidate.validate_lazy_visibility(self.profile)
+
+    def test_numeric_values_cannot_stand_in_for_boolean_visibility(self):
+        for phase, value in (("after_activation", 0), ("after_first_resolution", 1)):
+            with self.subTest(phase=phase):
+                previous = self.observation()[phase]["definitions"]
+                self.observation()[phase]["definitions"] = value
+                with self.assertRaises(ValueError):
+                    self.candidate.validate_lazy_visibility(self.profile)
+                self.observation()[phase]["definitions"] = previous
+
+    def test_diagnostic_preparation_cannot_mutate_lazy_production(self):
+        for mode in ("production", "instrumented"):
+            directory = self.candidate.app / (".elide-" + mode)
+            directory.mkdir()
+            (directory / "manifest.json").write_text("baseline")
+        self.candidate.fixture = Path(__file__).with_name("fixture")
+        self.candidate.report = {"gates": {}, "preparation": {"production": {"intrinsics": []}}}
+        def php_script(label, *args):
+            if label == "prepare-lazy-instrumented":
+                (self.candidate.app / ".elide-lazy-production/Application.php").write_text("contaminated by diagnostic preparation")
+            return {"intrinsics": ["controllers.lazy"]}
+        with patch.object(self.candidate, "save"), patch.object(self.candidate, "validate_identity"), patch.object(self.candidate, "php_script", side_effect=php_script):
+            with self.assertRaisesRegex(ValueError, "changed the production artifact"):
+                self.candidate.controllers_lazy_probes()
+
+    def test_native_application_cannot_stand_in_for_generated_owner(self):
+        self.profile["runs"]["lazy-production"]["evidence"]["classes"] = {}
+        with self.assertRaisesRegex(ValueError, "actual application"):
+            self.candidate.validate_lazy_visibility(self.profile)
+
+
 if __name__ == "__main__":
     unittest.main()

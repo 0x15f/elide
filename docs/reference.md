@@ -68,6 +68,7 @@ Intrinsics are promises you make about your deployment. Each one unlocks a speci
 | --- | --- | --- |
 | `framework.stock-helpers` | SDK namespaces never gain helper-function overrides during the process | Constructor/method injection, graph stages and per-call-check-free SDK overlays. See [SDK helper namespaces](#sdk-helper-namespaces). |
 | `release.immutable` | Release files never change after `verify` | A cheap activation header instead of fingerprint scans. See [Immutable release contract](#immutable-release-contract). |
+| `controllers.lazy` | Elide exclusively owns its two generated controller symbols, and your integration permits their delayed loading | Defers controller declarations and their parent-definition guard until first autoload. Requires `controllers`. See [Lazy controller declarations](#lazy-controller-declarations). |
 | `http.middleware` | Nothing extra | Default global HTTP middleware become constructor-compilation candidates. |
 | `attributes.noop` | Nothing extra | Skipping no-op class-attribute walks. |
 | `graphs.stages` | Extends `framework.stock-helpers` | Inlined `getConcrete`, `getExtenders` and `isShared` in graph factories. |
@@ -106,6 +107,23 @@ $app->bind(
 ```
 
 Don't replace a custom or decorated dispatcher without porting its behavior. The generated one inherits dispatch, middleware selection and `callAction`; it only specializes parameter metadata.
+
+### Lazy controller declarations
+
+By default, activation loads the generated controller declarations eagerly. To defer them, explicitly enable this contract with the `controllers` pass:
+
+```php
+'passes' => ['controllers'],
+'intrinsics' => ['controllers.lazy'],
+```
+
+The generated `Elide\Generated\ControllerDispatcher` and `Elide\Generated\ControllerDefinitions` names are reserved for this build, including different letter casing. Do not declare a class, interface, trait or enum at either name, alias another declaration to either name, or install a competing autoloader that supplies them. Compilation rejects source declarations at these names, and activation rejects foreign declarations. Repeated activation may retain declarations already loaded from this build's canonical dispatcher file; the parent-definition guard still runs for those declarations, including with `release.immutable`.
+
+The loader loads the same complete `ControllerDispatcher.php` artifact when either symbol is first requested through autoload. This does not register or replace a container binding; bind the generated dispatcher explicitly as above when you want to use it. Replacing a build at the same path while its declarations remain loaded is unsupported. Restart workers and refresh OPcache before activating a new build.
+
+This opt-in changes loading observations and timing. `class_exists($name, false)` can return `false` after activation until a generated symbol is loaded; `class_exists($name, true)` can trigger the load. The existing native-parent definition guard runs immediately before that first load, so parent autoload effects and loading errors can occur later. Your integration must permit these timing changes. The first use pays the deferred loading and guard cost; controller cases, parameter resolution and runtime guards remain unchanged.
+
+Full artifact verification still checks the complete dispatcher file, even when neither symbol is used. This contract is separate from `release.immutable` and makes no HTTP performance guarantee.
 
 ### Deployment rules
 
