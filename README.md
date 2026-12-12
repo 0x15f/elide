@@ -147,7 +147,9 @@ The earlier alpha.1 was measured on the same public synthetic Laravel applicatio
 
 Two earlier locked attempts at a 60% socket lower bound came close and both **failed**: lower bounds of +59.80% ([attempt 1](docs/experiments/elide-60-attempt1.md)) and +59.39% ([attempt 2](docs/experiments/elide-60-attempt2.md)). Both remain published and contribute no samples to the passing PHP 8.5 run.
 
-All results come from a custom single persistent PHP worker. They don't establish FPM, Octane or general application speedups. The alpha.1 and first two attempts predate the PHP 8.5 minimum. Measure your own workload. The [historical HTTP report](docs/experiments/http-throughput.md) retains the earlier methodology, raw samples and failed runs.
+The synthetic confirmations above use a custom single persistent PHP worker. They don't establish FPM, Octane or general application speedups. The alpha.1 and first two attempts predate the PHP 8.5 minimum. Measure your own workload. The [historical HTTP report](docs/experiments/http-throughput.md) retains the earlier methodology, raw samples and failed runs.
+
+The official Laravel database workload was also tested on local Octane: the [fixed-rate run](docs/experiments/official-laravel-steady-alpha2.md) completed without failures but had higher Elide latency, and the [overloaded ramp](docs/experiments/official-laravel-ramp-alpha2.md) established no overall throughput gain. Those results remain separate from the synthetic confirmation above.
 
 ## Documentation
 
