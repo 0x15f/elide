@@ -101,7 +101,8 @@
             "enum": [
               "repository-tests",
               "benchmark",
-              "upstream-tests"
+              "upstream-tests",
+              "installed-application"
             ]
           },
           "status": {
@@ -131,6 +132,10 @@
           "note": {
             "type": "string",
             "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
           }
         },
         "required": [
@@ -197,7 +202,7 @@
             "items": {
               "type": "string",
               "minLength": 1,
-              "pattern": "^tests/[a-z0-9-]+\\.php$"
+              "pattern": "^(?:tests/[a-z0-9-]+\\.php|tools/installed-integration/(?:extensions/cached-boot/(?:probe\\.php|compare\\.py)|test_cached_boot\\.py))$"
             },
             "uniqueItems": true
           },

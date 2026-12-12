@@ -170,6 +170,25 @@ def lazy_gate(result: dict) -> None:
             and strict_counters(runs["lazy-instrumented"]["evidence"]["counters"]["fallback"]) == fallback, "Lazy counters reused different execution evidence")
 
 
+def installed_features(root: Path, pointer: dict) -> list:
+    features = pointer.get("required_installed_features", [])
+    require(features in (["controllers.lazy"], ["controllers.lazy", "cached-boot"]), "Current proof policy must include explicit reviewed installed features")
+    feature_map = json.loads((root / "compatibility/map.json").read_text())
+    if any(row.get("id") == "cached-boot-providers" and any(value.startswith("exercised_") for value in row.get("coverage", [])) for row in feature_map.get("features", [])):
+        require(features == ["controllers.lazy", "cached-boot"], "Current cached-boot feature claim requires its installed gate")
+    return features
+
+
+def cached_boot_gate(result: dict, declared: dict) -> None:
+    from validate_cached_boot import validate_cached_boot
+    entry = result.get("extensions", {}).get("cached-boot", {})
+    require(entry.get("status") == "passed" and declared.get("status") == "passed", "Current installed proof lacks passing cached-boot evidence")
+    validate_cached_boot(entry, declared)
+    for observed in entry["observed_evidence"].values():
+        require(observed.get("php") == result["runtime_settings"]["php"]
+                and observed.get("framework", "").lstrip("v") == result["requested_pair"]["framework"], "Cached actual runtime/framework differs from the current installed matrix")
+
+
 def validate(root: Path, pointer: dict) -> dict:
     require(pointer.get("format") == 1 and pointer.get("status") == "current", "CURRENT production proof is STALE; fresh repository, installed and upstream proofs must be imported before release")
     linked = json.loads((root / "compatibility/map.json").read_text())["current_proof"]
@@ -194,13 +213,14 @@ def validate(root: Path, pointer: dict) -> dict:
     installed_matrix = read_proof(root, installed)
     require(installed_matrix["source_commit"] == installed["source_commit"], "Installed current proof source mismatch")
     validate_installed(root, installed_matrix)
-    required_features = pointer.get("required_installed_features", [])
-    require(required_features == ["controllers.lazy"], "Current proof policy must include explicit controllers.lazy installed evidence")
+    required_features = installed_features(root, pointer)
     for row in installed_matrix["pairs"]:
         result = json.loads(within(root, row["report"]).read_text())
         for feature in required_features:
             if feature == "controllers.lazy":
                 lazy_gate(result)
+            elif feature == "cached-boot":
+                cached_boot_gate(result, row.get("extensions", {}).get("cached-boot", {}))
 
     upstream = proofs["upstream"]
     reports = upstream["reports"]

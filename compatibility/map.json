@@ -56,6 +56,17 @@
         "compatibility/evidence/ci49025174998-tests.json"
       ],
       "note": "Exact prepared alpha.3 repository Tests CI on all three pairs. Installed opt-in lazy first-use, accepted/fallback and extension evidence is separately hash-linked through current_proof to compatibility/installed-current-77ff46c.json."
+    },
+    {
+      "id": "installed-cached-boot-d891a12",
+      "kind": "installed-application",
+      "status": "passed",
+      "revision": "d891a128fe60ed6d3f32eef7d875c8ca9b6514a6",
+      "evidence": [
+        "compatibility/installed-current-d891a12.json"
+      ],
+      "sha256": "4e4632fc1a6d532681c68db66ea88888b0965d0bf7655e5c3f8b5ff1e5890ea7",
+      "note": "Exact MAIN push run49031443524: three supported installed candidate consumers; real config/route caches, authoritative loader, discovered eager/deferred synthetic providers, native/eager/lazy/diagnostic parity and actual route accepted2/fallback1. Production inventory is identical to prepared77; no general provider-compilation or daemon claim."
     }
   ],
   "features": [
@@ -1367,6 +1378,46 @@
           "not_executed"
         ],
         "note": "Upstream runner does not enable controllers.lazy; its full/production-selected comparisons do not establish this opt-in feature. Installed proof is recorded separately.",
+        "generated_classes": [],
+        "generated_methods": [],
+        "runtime_evidence": []
+      }
+    },
+    {
+      "id": "cached-boot-providers",
+      "title": "Installed cached boot and discovered provider lifecycle",
+      "passes": [
+        "controllers"
+      ],
+      "coverage": [
+        "exercised_compiled",
+        "exercised_native_fallback"
+      ],
+      "contracts": [
+        "authoritative Composer classmap",
+        "real config:cache and route:cache",
+        "real bootstrap/app.php",
+        "native discovered eager/deferred fixture providers",
+        "explicit generated dispatcher binding",
+        "controllers.lazy"
+      ],
+      "tests": [
+        "tools/installed-integration/extensions/cached-boot/probe.php",
+        "tools/installed-integration/extensions/cached-boot/compare.py",
+        "tools/installed-integration/test_cached_boot.py"
+      ],
+      "boundary": "Three installed candidate pairs exercise one public synthetic eager/deferred provider package through native/eager/lazy/diagnostic real cached bootstrap. Actual specialized controller branches2 and separate native static-action fallback1 execute; provider lifecycle parity is native framework behavior, not a provider-compilation claim. Original consumer/vendor identities, deployment caches and production artifacts stay frozen. Arbitrary providers, sessions, preload, daemon/coroutine/async workers and release switching remain separate gates.",
+      "provenance": [
+        "installed-cached-boot-d891a12"
+      ],
+      "upstream": {
+        "status": "unverified",
+        "suite": "support/routing",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "Default upstream framework tests do not run this installed cached bootstrap/provider fixture. Its source and results are independently linked as installed application evidence.",
         "generated_classes": [],
         "generated_methods": [],
         "runtime_evidence": []
@@ -2962,7 +3013,7 @@
   "current_proof": {
     "status": "current",
     "matrix": "compatibility/current-proof.json",
-    "sha256": "86e3507cb83ba18b53ef6fed56bd802cf6e91fa5adb0b01f72fc5b4667457450",
-    "note": "Exact prepared alpha.3 production inventory is linked to fresh repository, installed opt-in lazy/extensions and reconstructed upstream proofs; historical bodies remain immutable."
+    "sha256": "54326649b23969c2b50fd3e56ae079308bb40391ac1c405d49ce44cf3c3821bd",
+    "note": "Exact prepared alpha.3 production inventory: repository/upstream77 plus MAINd891 installed lazy/security/jobs/cached-boot evidence, all bounded and independently verifiable."
   }
 }

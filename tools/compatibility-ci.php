@@ -26,3 +26,39 @@ function compatibilityCiErrors(array $ci, string $revision, array $pairs): array
 
     return $errors;
 }
+
+/** Installed application evidence uses its own job/step identities. */
+function compatibilityInstalledCiErrors(array $matrix, string $revision, array $pairs): array
+{
+    $errors = [];
+    if (($matrix['kind'] ?? null) !== 'installed-candidate-extensions' || ($matrix['status'] ?? null) !== 'bounded_passed'
+        || ($matrix['source_commit'] ?? null) !== $revision) {
+        $errors[] = 'Installed evidence source/kind/status mismatch';
+    }
+    $actual = [];
+    foreach ($matrix['pairs'] ?? [] as $row) {
+        $actual[] = $row['php'].'/'.explode('.', $row['framework_version'])[0];
+        $ci = $row['ci'] ?? [];
+        if (($ci['head_sha'] ?? null) !== $revision || ($ci['job_conclusion'] ?? null) !== 'success'
+            || ($ci['run_id'] ?? null) !== ($matrix['run_id'] ?? null)
+            || ($ci['job_name'] ?? null) !== "Installed archive / PHP {$row['php']} / Laravel {$row['framework_version']}"
+            || ($row['extensions']['cached-boot']['status'] ?? null) !== 'passed') {
+            $errors[] = 'Installed cached boot job/provenance missing';
+        }
+    }
+    $expected = array_map(static fn (object $pair): string => "$pair->php/$pair->laravel", $pairs);
+    sort($actual);
+    sort($expected);
+    if ($actual !== $expected) {
+        $errors[] = 'Installed evidence must cover exactly the supported three pairs';
+    }
+
+    return $errors;
+}
+
+function compatibilityFeatureProof(string $feature, object $provenance, string $sourceRevision, array $installedProofs): bool
+{
+    return $provenance->status === 'passed'
+        && (($provenance->kind === 'repository-tests' && $provenance->revision === $sourceRevision)
+            || ($feature === 'cached-boot-providers' && $provenance->kind === 'installed-application' && isset($installedProofs[$provenance->id])));
+}

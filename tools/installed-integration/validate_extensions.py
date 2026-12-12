@@ -55,8 +55,12 @@ def validate(root: Path, matrix: dict) -> dict:
             for key in ("baseline_snapshot_unchanged", "baseline_artifact_unchanged", "dependency_lock_unchanged"):
                 require(entry[key] is True and declared[key] is True, "Extension changed baseline artifact/evidence or lock")
             if name == "cached-boot":
-                from validate_cached_boot import validate_cached_boot
+                from validate_cached_boot import validate_cached_boot, validate_protocol
+                validate_protocol(root, matrix["source_commit"], entry)
                 validate_cached_boot(entry, declared)
+                for observed in entry["observed_evidence"].values():
+                    require(observed.get("php") == report["runtime_settings"]["php"]
+                            and observed.get("framework", "").lstrip("v") == row["framework_version"], "Cached observed runtime/framework differs from matrix")
                 verified_extensions += 1
                 continue
             production, diagnostic = entry["production_pair"], entry["diagnostic_pair"]

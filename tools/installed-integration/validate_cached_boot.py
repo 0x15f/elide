@@ -1,9 +1,20 @@
 """Strict optional cached_boot_providers_v1 retained evidence validator."""
+import re
+
 from validate_results import require, strict_counters
+
+
+def validate_protocol(root, commit, entry):
+    from evidence_source import cached_protocol_inventory
+    require(entry.get('protocol_sha256') == cached_protocol_inventory(root, commit), 'Cached reviewed protocol differs from recorded source commit')
 
 
 def validate_cached_boot(entry, declared):
     require(entry.get('schema_version') == 'cached_boot_providers_v1', 'Unknown cached boot schema')
+    require(isinstance(entry.get('source_snapshot_sha256'), str) and re.fullmatch(r'[a-f0-9]{64}', entry['source_snapshot_sha256']) is not None, 'Cached source snapshot digest is absent or invalid')
+    caches = entry.get('cache_inventory_sha256', {})
+    require(isinstance(caches, dict) and set(caches) == {'.gitignore', 'packages.php', 'routes-v7.php', 'config.php', 'services.php'}
+            and all(isinstance(value, str) and re.fullmatch(r'[a-f0-9]{64}', value) is not None for value in caches.values()), 'Cached deployment inventory is incomplete or invalid')
     for key in ('copied_source_unchanged', 'composer_identity_unchanged_except_fixture',
                 'vendor_bytes_unchanged_except_fixture_and_autoload', 'artifact_cache_unchanged'):
         require(entry.get(key) is True and declared.get(key) is True, 'Cached consumer integrity missing: ' + key)
@@ -33,7 +44,7 @@ def validate_cached_boot(entry, declared):
     require(all(original[k] == derived[k] for k in original if k not in ('ControllerDispatcher.php', 'manifest.json')), 'Unreviewed cached diagnostic artifact mutation')
 
     fingerprints = entry.get('behavior_fingerprints', {})
-    require(set(fingerprints) == set(observed) and len(set(fingerprints.values())) == 1 and all(isinstance(v, str) and len(v) == 64 for v in fingerprints.values()), 'Cached actual behavior fingerprints differ')
+    require(set(fingerprints) == set(observed) and len(set(fingerprints.values())) == 1 and all(isinstance(v, str) and re.fullmatch(r'[a-f0-9]{64}', v) is not None for v in fingerprints.values()), 'Cached actual behavior fingerprints differ')
     for mode, row in observed.items():
         for stage in ('after_bootstrap', 'after_kernel_boot', 'after_dispatcher_resolution'):
             visible = mode != 'native' if stage == 'after_dispatcher_resolution' else mode == 'production'

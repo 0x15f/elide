@@ -2,7 +2,7 @@
   "format": 1,
   "status": "current",
   "scope": "A current source support/release claim requires independent repository, installed application/extensions and upstream proofs for the exact current src/bin/composer.json inventory. Historical proofs remain valid for their recorded source commits.",
-  "reason": "Exact prepared alpha.3 / FORMAT83 production inventory matches the successful supported-three-pair repository, installed lazy/extensions and reconstructed upstream evidence. This is bounded compatibility proof, not a universal Laravel, official published-dist, or performance claim.",
+  "reason": "Prepared alpha.3 / FORMAT83 production inventory is unchanged across source77 and MAINd891. Current installed evidence adds bounded authoritative cached boot and discovered/deferred fixture provider lifecycle to lazy/controllers/security/synchronous-jobs coverage. Repository/upstream77 proofs remain exact for these same110 production bytes.",
   "required_runtime_pairs": [
     {
       "php": "8.5",
@@ -18,7 +18,8 @@
     }
   ],
   "required_installed_features": [
-    "controllers.lazy"
+    "controllers.lazy",
+    "cached-boot"
   ],
   "proofs": {
     "repository_ci": {
@@ -27,9 +28,9 @@
       "sha256": "82699ba56b9f4530ffdfc974a7a5147b33fc339b5abef53cc5fc9f4443a5e7c2"
     },
     "installed_extensions": {
-      "source_commit": "77ff46ca68cc47af91559aa1fbcc01bdce8b68a2",
-      "evidence": "compatibility/installed-current-77ff46c.json",
-      "sha256": "9d9a7037cb4d6a9a2f2c6c3483e113131ed1f489159a364fb9a4611dced5facb"
+      "source_commit": "d891a128fe60ed6d3f32eef7d875c8ca9b6514a6",
+      "evidence": "compatibility/installed-current-d891a12.json",
+      "sha256": "4e4632fc1a6d532681c68db66ea88888b0965d0bf7655e5c3f8b5ff1e5890ea7"
     },
     "upstream": {
       "source_commit": "77ff46ca68cc47af91559aa1fbcc01bdce8b68a2",
@@ -1303,7 +1304,8 @@
     "installed_extensions": "compatibility/installed-extensions.json",
     "upstream": "compatibility/map.json#upstream_runs",
     "f7426a9": "compatibility/proof-history/f7426a9.json",
-    "77ff46c": "compatibility/proof-history/77ff46c.json"
+    "77ff46c": "compatibility/proof-history/77ff46c.json",
+    "d891a12": "compatibility/proof-history/d891a12.json"
   },
   "refresh_contract": {
     "repository_ci": "source_commit + evidence path + sha256 for a GitHub API Tests run snapshot: exact repository/head_repository, workflow path, push/workflow_dispatch event, head_sha and completed success, with all three named runtime jobs.",

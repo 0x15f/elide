@@ -134,6 +134,7 @@ try {
         $errors[] = 'Cannot derive compiler pass inventory from Configuration.';
     }
     $provenance = [];
+    $installedProofs = [];
     foreach ($map->provenance as $item) {
         if (isset($provenance[$item->id])) {
             $errors[] = "Duplicate provenance: $item->id.";
@@ -142,6 +143,38 @@ try {
         foreach ($item->evidence as $path) {
             if (! compatibilityFile($root, $path)) {
                 $errors[] = "Missing or unsafe provenance evidence: $path.";
+            }
+        }
+        if ($item->status === 'passed' && $item->kind === 'installed-application') {
+            if (count($item->evidence) !== 1 || ! isset($item->sha256) || ! compatibilityFile($root, $item->evidence[0])) {
+                $errors[] = "Installed provenance requires one exact hashed matrix: $item->id.";
+
+                continue;
+            }
+            $path = $item->evidence[0];
+            if (hash_file('sha256', $root.'/'.$path) !== $item->sha256) {
+                $errors[] = "Installed provenance matrix digest changed: $item->id.";
+            }
+            $matrix = json_decode(file_get_contents($root.'/'.$path), true, flags: JSON_THROW_ON_ERROR);
+            foreach (compatibilityInstalledCiErrors($matrix, $item->revision, $map->supported_pairs) as $error) {
+                $errors[] = "$error: $path.";
+            }
+            if (compatibilityHistoricalSource($root, $item->revision)['files'] !== $recordedSource['files']) {
+                $errors[] = "Installed feature evidence differs from the map production source: $item->id.";
+            }
+            $process = proc_open(['python3', $root.'/tools/installed-integration/validate_extensions.py', '--matrix', $root.'/'.$path],
+                [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, $root);
+            if (! is_resource($process)) {
+                throw new RuntimeException('Cannot validate installed feature evidence.');
+            }
+            stream_get_contents($pipes[1]);
+            $error = stream_get_contents($pipes[2]);
+            fclose($pipes[1]);
+            fclose($pipes[2]);
+            if (proc_close($process) !== 0) {
+                $errors[] = "Installed feature evidence validation failed: $item->id. $error";
+            } else {
+                $installedProofs[$item->id] = true;
             }
         }
         if ($item->status === 'passed' && $item->kind === 'repository-tests') {
@@ -164,7 +197,12 @@ try {
         }
         $ids[$feature->id] = true;
         foreach ($feature->tests as $path) {
-            if (! compatibilityFile($root, $path) || ! in_array($path, [...$scripts, ...$map->inventory->distribution_scripts], true)) {
+            $installedTest = $feature->id === 'cached-boot-providers' && in_array($path, [
+                'tools/installed-integration/extensions/cached-boot/probe.php',
+                'tools/installed-integration/extensions/cached-boot/compare.py',
+                'tools/installed-integration/test_cached_boot.py',
+            ], true);
+            if (! compatibilityFile($root, $path) || (! $installedTest && ! in_array($path, [...$scripts, ...$map->inventory->distribution_scripts], true))) {
                 $errors[] = "Missing or unregistered feature test: $path.";
             }
         }
@@ -182,10 +220,9 @@ try {
         $exercised = array_filter($feature->coverage, static fn (string $status): bool => str_starts_with($status, 'exercised_'));
         if ($exercised !== []) {
             $proof = array_filter($feature->provenance, static fn (string $id): bool => isset($provenance[$id])
-                && $provenance[$id]->kind === 'repository-tests' && $provenance[$id]->status === 'passed'
-                && $provenance[$id]->revision === $map->source_revision);
+                && compatibilityFeatureProof($feature->id, $provenance[$id], $map->source_revision, $installedProofs));
             if ($proof === [] || $feature->tests === []) {
-                $errors[] = "Exercised feature requires tests and passed exact-source repository provenance: $feature->id.";
+                $errors[] = "Exercised feature requires tests and passed exact-source repository/installed provenance: $feature->id.";
             }
         }
         if ($feature->upstream->status === 'passed') {

@@ -66,6 +66,26 @@ def source_inventory(root: Path, commit: str) -> dict[str, str]:
     return {path: hashlib.sha256(content).hexdigest() for path, content in source_blobs(root.resolve(), commit).items()}
 
 
+def cached_protocol_inventory(root: Path, commit: str) -> dict[str, str]:
+    source_inventory(root, commit)  # Also rejects missing/non-commit identities.
+    prefix = "tools/installed-integration/extensions/cached-boot/"
+    names = {"install.php", "prepare.php", "probe.php", "instrument.php", "compare.py", "README.md"}
+    tree = git(root, "ls-tree", "-z", commit, "--", *(prefix + name for name in sorted(names)))
+    hashes = {}
+    for entry in tree.split(b"\0"):
+        if not entry:
+            continue
+        header, path = entry.split(b"\t", 1)
+        mode, kind, object_id = header.split()
+        if mode not in (b"100644", b"100755") or kind != b"blob":
+            raise ValueError("Cached protocol source must contain only regular files")
+        name = path.decode("utf-8").removeprefix(prefix)
+        hashes[name] = hashlib.sha256(git(root, "cat-file", "blob", object_id.decode("ascii"))).hexdigest()
+    if set(hashes) != names:
+        raise ValueError("Cached protocol source inventory is incomplete")
+    return hashes
+
+
 def compiler_header(root: Path, commit: str) -> dict:
     source = source_blobs(root.resolve(), commit)["src/Compiler/Compiler.php"].decode("utf-8")
     version = re.search(r"public const VERSION = '([^']+)'", source)

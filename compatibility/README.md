@@ -183,3 +183,21 @@ availability, broad Laravel conformance and performance claims.
 ```sh
 python3 tools/installed-integration/validate_current_proof.py
 ```
+
+The [MAIN d891a12 installed matrix](installed-current-d891a12.json) adds bounded
+cached bootstrap and provider lifecycle evidence from
+[run 49031443524](https://github.com/0x15f/elide/actions/runs/49031443524). All three
+pairs used authoritative Composer classmaps, real config/route caches, real
+`bootstrap/app.php`, and a public synthetic package with discovered eager and
+deferred providers. Native, untouched eager production, untouched lazy production
+and separately instrumented lazy behavior matched. Exactly two accepted
+controller branches and one static-action fallback executed in each diagnostic
+run; production counters remained empty. Caches, production artifacts, the
+original consumer and unrelated installed package bytes stayed frozen.
+
+Provider discovery/deferred lifecycle is native Laravel behavior in this fixture;
+this does not claim compiled provider bodies or arbitrary-provider conformance.
+Real daemon/async workers, sessions, database transactions, preload and deployment
+switching remain open. This is functional evidence and makes no HTTP speed claim.
+The current pointer retains the original repository/upstream source77 proofs:
+MAIN d891 changes tools and evidence, while all 110 production files are identical.

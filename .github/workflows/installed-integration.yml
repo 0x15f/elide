@@ -50,6 +50,8 @@ jobs:
             framework: '13.46.0'
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Reject misleading integration evidence (Python only)
         run: python3 -m unittest discover -s tools/installed-integration -p 'test_*.py' -v
       - uses: shivammathur/setup-php@v2

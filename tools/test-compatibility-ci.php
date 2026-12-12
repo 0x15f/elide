@@ -36,4 +36,34 @@ $changed = $rest;
 $changed['jobs'][] = $changed['jobs'][0];
 $check(compatibilityCiErrors($changed, $revision, $pairs) !== []);
 $check(compatibilityCiErrors(['status' => 'bounded_passed', 'source_commit' => $revision], $revision, $pairs) !== []);
+$installed = ['kind' => 'installed-candidate-extensions', 'status' => 'bounded_passed', 'source_commit' => $revision, 'run_id' => 123, 'pairs' => []];
+foreach ($pairs as $pair) {
+    $version = $pair->laravel === '12' ? '12.77.0' : '13.46.0';
+    $installed['pairs'][] = ['php' => $pair->php, 'framework_version' => $version,
+        'ci' => ['head_sha' => $revision, 'job_conclusion' => 'success', 'run_id' => 123, 'job_name' => "Installed archive / PHP $pair->php / Laravel $version"],
+        'extensions' => ['cached-boot' => ['status' => 'passed']]];
+}
+$check(compatibilityInstalledCiErrors($installed, $revision, $pairs) === []);
+$changed = $installed;
+$changed['source_commit'] = str_repeat('b', 40);
+$check(compatibilityInstalledCiErrors($changed, $revision, $pairs) !== []);
+$changed = $installed;
+array_pop($changed['pairs']);
+$check(compatibilityInstalledCiErrors($changed, $revision, $pairs) !== []);
+$changed = $installed;
+$changed['pairs'][] = $changed['pairs'][0];
+$check(compatibilityInstalledCiErrors($changed, $revision, $pairs) !== []);
+foreach (['head_sha' => str_repeat('b', 40), 'job_conclusion' => 'failure', 'job_name' => 'Different workflow job', 'run_id' => 999] as $field => $value) {
+    $changed = $installed;
+    $changed['pairs'][0]['ci'][$field] = $value;
+    $check(compatibilityInstalledCiErrors($changed, $revision, $pairs) !== []);
+}
+$changed = $installed;
+$changed['pairs'][0]['extensions']['cached-boot']['status'] = 'failed';
+$check(compatibilityInstalledCiErrors($changed, $revision, $pairs) !== []);
+$cachedProof = (object) ['id' => 'cached', 'kind' => 'installed-application', 'status' => 'passed', 'revision' => $revision];
+$check(compatibilityFeatureProof('cached-boot-providers', $cachedProof, $revision, ['cached' => true]));
+$check(! compatibilityFeatureProof('container', $cachedProof, $revision, ['cached' => true]));
+$check(! compatibilityFeatureProof('unreviewed-feature', $cachedProof, $revision, ['cached' => true]));
+$check(! compatibilityFeatureProof('cached-boot-providers', $cachedProof, $revision, []));
 echo "PASS $checks compatibility CI provenance checks\n";

@@ -111,7 +111,7 @@ Their [separate retained matrix](../../compatibility/installed-extensions.json)
 preserves the initial baseline evidence:
 
 ```sh
-python3 tools/installed-integration/run.py ... --extensions security events-jobs
+python3 tools/installed-integration/run.py ... --extensions security events-jobs cached-boot
 ```
 
 The [security/controller](extensions/security/README.md) and
@@ -122,8 +122,13 @@ They start only after both baseline gates pass. An immutable
 retain that baseline and any completed production comparison separately.
 Successful extension transcripts stay private, with public hash/size markers
 and aggregate comparison reports. Error output uses normal path redaction for
-diagnosis. The workflow never uploads private logs. Cached boot/provider work
-remains a separate future extension.
+diagnosis. The workflow never uploads private logs. The
+[cached boot/provider](extensions/cached-boot/README.md) extension runs afterward
+in a separate copied consumer. Its current three-pair proof covers authoritative
+autoload, real config/route caches and one discovered eager/deferred fixture
+provider package across native/eager/lazy/diagnostic modes; controller accepted
+and fallback counts are `2/1`. It preserves the original consumer and permits
+only the synthetic package and reviewed Composer autoload metadata changes.
 
 Historical and current evidence
 -------------------------------
@@ -148,8 +153,8 @@ requires the normal privacy review.
 
 This gate runs at release publication. Historical validation runs independently
 of consumer producers so stale evidence cannot prevent a fresh run. Real daemon
-and asynchronous worker lifecycle, database transaction semantics and cached
-production boot remain separate open gates.
+and asynchronous worker lifecycle, database transaction semantics, arbitrary
+provider packages, sessions and deployment switching remain separate open gates.
 
 Large original upstream members may be retained as deterministic gzip files.
 Each descriptor explicitly records the codec, stored digest/size and exact
