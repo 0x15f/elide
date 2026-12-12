@@ -19,7 +19,7 @@ phase counts and the complete native/production/diagnostic behavior comparison.
 | `constructor:App\ElideProbe\Root` | Direct fixture `new Root` statement in generated construction code after accepted guards and argument preparation | Entering `build`, loading `BuildsServices`, compiling a diagnostic, or reaching a fallback |
 | `method:methodProbe` | Literal `methodProbe` invocation in generated `CallsServices`, after guards and registration checks | Generic `call`, a rebound closure, or helper entry |
 | `facade:value` | Literal `value` arm in the generated Facade match, restricted to `ProbeFacade` | Cold/warm root lookup alone, generic magic entry, or default dynamic dispatch |
-| `pipeline:handle` | Literal fixture `$pipe->handle` true arm, after exact class/definition/pipeline guards | `carry`/`then` entry, a dynamic `$pipe->{$this->method}` call, or framework-only middleware |
+| `pipeline:handle` | Literal fixture `$pipe->handle` true arm or the complete direct empty-argument branch, after exact class/definition/pipeline guards | `carry`/`then` entry, a dynamic `$pipe->{$this->method}` call, or framework-only middleware |
 | `route:show` | Successful final parameter return for `ProbeController::show` in generated controller dependency resolution after its policy/definition guards | Loading the SDK controller overlay, native dispatch or a different controller; this counter specifically proves dependency metadata specialization, not route action-body optimization |
 | `graph:succeeded` | Final nonnull object return in the pure helper containing `new GraphRoot`, after pure-graph preflight and object creation | Ordinary graph factory success, another root, helper entry or a null fallback |
 

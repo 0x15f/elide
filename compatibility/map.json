@@ -86,9 +86,10 @@
       "tests": [
         "tests/application-di.php",
         "tests/resolution.php",
-        "tests/constructor-overrides.php"
+        "tests/constructor-overrides.php",
+        "tests/live-instances.php"
       ],
-      "boundary": "Dynamic bindings, contextual policies, callbacks, overrides and unsupported constructors retain native resolution.",
+      "boundary": "Dynamic bindings, contextual policies, callbacks, overrides and unsupported constructors retain native resolution. Unreleased source 88dda7d additionally returns the current non-null stored Application instance from Container::make only with empty parameters, an unaliased string, empty live contextual/before-callback maps, plain initialized array storage, exact native method protocols and artifact-owned definition/source identities under framework.stock-helpers. Native Application alias/deferred checks still execute; custom method/storage/magic policies and unsupported protocols retain the full native body. Only immutable class metadata is cached; service values remain live. The linked historical CI/upstream evidence predates this optimization; fresh current-source proof is required.",
       "provenance": [
         "candidate-ci",
         "prepared-alpha3-ci-77ff46c"
@@ -540,7 +541,7 @@
         "exercised_native_fallback"
       ],
       "contracts": [
-        "framework.stock-helpers (flat router list specialization)"
+        "framework.stock-helpers (flat router lists, bounded parsing and direct empty-argument middleware specialization)"
       ],
       "tests": [
         "tests/pipelines.php",
@@ -548,7 +549,7 @@
         "tests/router-middleware-hooks.php",
         "tests/router-middleware-helpers.php"
       ],
-      "boundary": "Custom parsers/pipelines, aliases, hooks, late substitutions and unsupported list protocols retain native behavior.",
+      "boundary": "Custom parsers/pipelines, aliases, hooks, late substitutions and unsupported list protocols retain native behavior. Unreleased source 88dda7d additionally calls a proved middleware handle directly in the native carry closure when the exact supported native carry protocol, artifact-owned pipeline/middleware definitions and live handle selector match under framework.stock-helpers. Only object middleware or string middleware with an empty parsed parameter array qualify; static/reference-returning/by-reference-parameter handlers, nonempty parameters, callable/custom pipelines and unsupported protocols retain the existing packing/unpacking dispatch. Container resolution, handleCarry and handleException remain live. The linked historical CI/upstream evidence predates this optimization; fresh current-source proof is required.",
       "provenance": [
         "candidate-ci",
         "prepared-alpha3-ci-77ff46c"
@@ -676,15 +677,18 @@
         "exercised_compiled",
         "exercised_native_fallback"
       ],
-      "contracts": [],
+      "contracts": [
+        "framework.stock-helpers (optional namespace-helper guard elision only)"
+      ],
       "tests": [
         "tests/validators.php",
         "tests/validation-adversarial.php",
         "tests/validation-parser.php",
         "tests/validation-wildcards.php",
-        "tests/validation-http.php"
+        "tests/validation-http.php",
+        "tests/validation-stock-helpers.php"
       ],
-      "boundary": "Extensions, callbacks, rule objects, effectful lookups, custom subclasses and unsupported SDK protocols retain native behavior.",
+      "boundary": "Extensions, callbacks, rule objects, effectful lookups, custom subclasses and unsupported SDK protocols retain native behavior. Unreleased source 88dda7d removes recognized namespace-helper checks only from builtin-success, setRules/addRules, replacePlaceholders and validated recipes under the explicit process-lifetime framework.stock-helpers contract; an existing namespaced substitute rejects compilation, unsupported guard shapes reject specialization, and compilation without the contract retains dynamic checks. The linked historical CI/upstream evidence predates this optimization; fresh current-source proof is required.",
       "provenance": [
         "candidate-ci",
         "prepared-alpha3-ci-77ff46c"

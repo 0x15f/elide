@@ -100,6 +100,83 @@ foreach (['BuildsServices.php', 'CallsServices.php', 'GraphFactories.php', 'Cont
             return $expression instanceof Node\Expr\MethodCall && $expression->name instanceof Node\Identifier && $expression->name->toString() === $method;
         }
 
+        /** Only the complete compiler-owned direct call branch is an eligible selector. */
+        private function directPipelineBranch(Node\Stmt\If_ $node): bool
+        {
+            if ($node->else !== null || $node->elseifs !== [] || count($node->stmts) !== 2
+                || ! $node->stmts[0] instanceof Node\Stmt\Expression || ! $node->stmts[0]->expr instanceof Node\Expr\Assign
+                || ! $this->variable($node->stmts[0]->expr->var, 'carry')
+                || ! $node->stmts[1] instanceof Node\Stmt\Return_) {
+                return false;
+            }
+            $call = $node->stmts[0]->expr->expr;
+            $returned = $node->stmts[1]->expr;
+            if (! $this->literalCall($call, 'handle') || ! $this->variable($call->var, 'pipe') || count($call->args) !== 2
+                || ! $this->literalCall($returned, 'handleCarry') || ! $this->variable($returned->var, 'this') || count($returned->args) !== 1) {
+                return false;
+            }
+            foreach ([[$call->args[0], 'passable'], [$call->args[1], 'stack'], [$returned->args[0], 'carry']] as [$argument, $variable]) {
+                if (! $argument instanceof Node\Arg || $argument->name !== null || $argument->byRef || $argument->unpack || ! $this->variable($argument->value, $variable)) {
+                    return false;
+                }
+            }
+            $condition = $node->cond;
+            if ($condition instanceof Node\Expr\BinaryOp\BooleanAnd) {
+                $empty = $condition->left;
+                if (! $empty instanceof Node\Expr\BinaryOp\Identical || ! $this->variable($empty->left, 'parameters')
+                    || ! $empty->right instanceof Node\Expr\Array_ || $empty->right->items !== []) {
+                    return false;
+                }
+                $condition = $condition->right;
+            }
+            if (! $condition instanceof Node\Expr\Match_ || ! $condition->cond instanceof Node\Expr\ClassConstFetch
+                || ! $this->variable($condition->cond->class, 'this') || ! $condition->cond->name instanceof Node\Identifier
+                || $condition->cond->name->toLowerString() !== 'class') {
+                return false;
+            }
+            $printer = new Standard;
+            $proof = static fn (string $class, string $group): string => '(\\Elide\\Generated\\PipelinePlans::$accepted['.var_export($class, true).'] ??= \\Elide\\Runtime\\DefinitionPlan::accepts('.var_export($class, true).', \\Elide\\Generated\\PipelinePlans::'.$group.'['.var_export($class, true).']))';
+            $pipelines = [];
+            foreach ($condition->arms as $arm) {
+                if ($arm->conds === null) {
+                    continue;
+                }
+                if (count($arm->conds) !== 1 || ! $arm->conds[0] instanceof Node\Scalar\String_
+                    || ! in_array($arm->conds[0]->value, ['Illuminate\\Pipeline\\Pipeline', 'Illuminate\\Routing\\Pipeline'], true)) {
+                    return false;
+                }
+                $pipes = (new NodeFinder)->find($arm->body, static fn (Node $candidate): bool => $candidate instanceof Node\Expr\Match_);
+                if (count($pipes) !== 1) {
+                    return false;
+                }
+                $pipeArms = [];
+                foreach ($pipes[0]->arms as $pipeArm) {
+                    if ($pipeArm->conds === null) {
+                        continue;
+                    }
+                    if (count($pipeArm->conds) !== 1 || ! $pipeArm->conds[0] instanceof Node\Scalar\String_) {
+                        return false;
+                    }
+                    $class = $pipeArm->conds[0]->value;
+                    $pipeArms[] = var_export($class, true).' => '.$proof($class, 'PIPES');
+                }
+                if ($pipeArms === []) {
+                    return false;
+                }
+                $pipeArms[] = 'default => false';
+                $eligible = 'match (\\get_debug_type($pipe)) {'.implode(',', $pipeArms).'}';
+                $class = $arm->conds[0]->value;
+                $pipelines[] = var_export($class, true).' => '.$proof($class, 'PIPELINES').' && isset($this->method) && $this->method === \'handle\' && '.$eligible;
+            }
+            if ($pipelines === []) {
+                return false;
+            }
+            $pipelines[] = 'default => false';
+            $expected = (new ParserFactory)->createForNewestSupportedVersion()->parse('<?php $guard = match ($this::class) {'.implode(',', $pipelines).'};')[0]->expr->expr;
+
+            return $printer->prettyPrintExpr($expected) === $printer->prettyPrintExpr($condition);
+        }
+
         private function probeCondition(string $variable): Node\Expr
         {
             return new Node\Expr\BinaryOp\BooleanAnd(
@@ -178,6 +255,10 @@ foreach (['BuildsServices.php', 'CallsServices.php', 'GraphFactories.php', 'Cont
                 } elseif ($node->conds === null && $node->body instanceof Node\Expr\MethodCall && $this->variable($node->body->var, 'instance') && $this->variable($node->body->name, 'method')) {
                     $node->body = new Node\Expr\Ternary(new Node\Expr\BinaryOp\Identical(new Node\Expr\ClassConstFetch(new Node\Name('static'), 'class'), new Node\Scalar\String_(self::PREFIX.'ProbeFacade')), $this->counted($node->body, 'facade:fallback'), clone $node->body);
                 }
+            }
+            if ($this->file === 'framework/Pipeline.php' && $node instanceof Node\Stmt\If_ && $this->directPipelineBranch($node)) {
+                $call = $node->stmts[0]->expr;
+                $call->expr = $this->countedProbe($call->expr, 'pipeline:handle', new Node\Expr\Variable('pipe'));
             }
             if ($this->file === 'framework/Pipeline.php' && $node instanceof Node\Expr\Ternary && $this->literalCall($node->if, 'handle') && $this->variable($node->if->var, 'pipe')) {
                 $node->if = $this->countedProbe($node->if, 'pipeline:handle', new Node\Expr\Variable('pipe'));
