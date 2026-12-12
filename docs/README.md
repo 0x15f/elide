@@ -37,6 +37,7 @@ The first three rows ran on PHP 8.4.7 and predate the current minimum. Attempt 3
 - [HTTP throughput report](experiments/http-throughput.md): alpha kernel and socket confirmations, earlier failures, methodology and raw samples.
 - [60% attempt 1](experiments/elide-60-attempt1.md) and [attempt 2](experiments/elide-60-attempt2.md): independently audited confirmations with raw evidence.
 - [PHP 8.5 attempt 3](experiments/elide-60-attempt3.md): passing 60% confirmation, independent audit and verbatim evidence.
+- [Official Laravel steady workload](experiments/official-laravel-steady-alpha2.md): released alpha.2 on Laravel's database application; observed latency, raw samples and limitations, with no throughput gain established.
 - [Evidence audit](experiments/evidence-audit.md): recomputation of the alpha and historical results.
 - [Socket harness](../benchmarks/http.md): how the loopback HTTP benchmark runs.
 

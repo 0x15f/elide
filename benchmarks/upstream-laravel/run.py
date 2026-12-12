@@ -21,6 +21,122 @@ URL = "https://github.com/laravel/laravel-framework-benchmarking-2026.git"
 WORKLOAD_SHA256 = "29e9c9deea8cf5d71d650011139c5f516e92e4a97418e78d97a6c0bcaa8c0ead"
 
 
+def logging_policy():
+    return {"driver": "json-file", "options": {"max-size": "10m", "max-file": "3"}}
+
+
+def validate_logging_policy(policy):
+    if policy != logging_policy():
+        raise ValueError("Owned Docker diagnostic logs require exact json-file/10m/3 policy")
+
+
+def generator_logging_arguments():
+    policy = logging_policy()
+    return ["--log-driver", policy["driver"], "--log-opt", "max-size=10m", "--log-opt", "max-file=3"]
+
+
+def validate_logging_candidate(current, candidate):
+    if set(current["services"]) != {"app", "db"}:
+        raise ValueError("Logging policy is limited to the two owned benchmark services")
+    expected = json.loads(json.dumps(current))
+    for role in ("app", "db"):
+        validate_logging_policy(candidate["services"][role].get("logging"))
+        expected["services"][role]["logging"] = logging_policy()
+    if candidate != expected:
+        raise ValueError("Candidate changes more than the owned Docker logging policy")
+
+
+def prepare_logging_policy(state):
+    current = json.loads(pathlib.Path(state["compose"]).read_text())
+    candidate = json.loads(json.dumps(current))
+    for role in ("app", "db"):
+        candidate["services"][role]["logging"] = logging_policy()
+    validate_logging_candidate(current, candidate)
+    path = pathlib.Path(state["root"]) / ("compose-logging-candidate-" + secrets.token_hex(6) + ".json")
+    durable_json(path, candidate)
+    path.chmod(0o600)
+    return path
+
+
+def archive_owned_logs(state, execute=None, compose_execute=None):
+    execute = execute or command
+    compose_execute = compose_execute or compose
+    if not state["project"].startswith("elide-bench-"):
+        raise ValueError("Refusing non-benchmark log ownership")
+    directory = pathlib.Path(tempfile.mkdtemp(prefix="owned-logs-", dir=state["root"]))
+    metadata = {"started_at": stamp(), "scope": "All currently available owned Docker logs; rotated older diagnostics may be unavailable", "roles": {}}
+    for role in ("app", "db"):
+        identifier = compose_execute(state, "ps", "-a", "-q", role, capture=True).stdout.strip()
+        if not identifier:
+            metadata["roles"][role] = {"status": "not-present-no-existing-logs"}
+            continue
+        if len(identifier.splitlines()) != 1:
+            raise RuntimeError("Expected one owned container for log archival: " + role)
+        inspected = json.loads(execute(["docker", "inspect", identifier], capture_output=True, text=True).stdout)[0]
+        labels = inspected.get("Config", {}).get("Labels", {})
+        if labels.get("com.docker.compose.project") != state["project"] or labels.get("com.docker.compose.service") != role:
+            raise RuntimeError("Container log ownership mismatch")
+        with (directory / (role + ".stdout.log")).open("xb") as out, (directory / (role + ".stderr.log")).open("xb") as err:
+            execute(["docker", "logs", "--timestamps", identifier], stdout=out, stderr=err)
+            for stream in (out, err):
+                stream.flush()
+                os.fsync(stream.fileno())
+        metadata["roles"][role] = {"container_id": inspected["Id"], "image_id": inspected["Image"], "logging": inspected["HostConfig"]["LogConfig"], "state": {key: inspected["State"].get(key) for key in ("Running", "Status", "StartedAt", "FinishedAt", "ExitCode", "OOMKilled")}}
+    metadata["finished_at"] = stamp()
+    metadata["sha256"] = {path.name: file_sha256(path) for path in directory.glob("*.log")}
+    durable_json(directory / "archive.json", metadata)
+    return directory
+
+
+def apply_logging_policy(state, candidate, execute=None, compose_execute=None, archive=None):
+    execute = execute or command
+    compose_execute = compose_execute or compose
+    archive = archive or archive_owned_logs
+    live = pathlib.Path(state["compose"])
+    current = json.loads(live.read_text())
+    proposed = json.loads(pathlib.Path(candidate).read_text())
+    validate_logging_candidate(current, proposed)
+    parent_evidence = pathlib.Path(tempfile.mkdtemp(prefix="pre-logging-policy-", dir=state["root"]))
+    retained = {}
+    for name in ("protocol-manifest.json", "parity.json", "preflight.json", "runtime.json", "seed-counts.json"):
+        source = pathlib.Path(state["root"]) / name
+        if source.is_file():
+            shutil.copy2(source, parent_evidence / name)
+            retained[name] = file_sha256(parent_evidence / name)
+    durable_json(parent_evidence / "sha256.json", retained)
+    # Complete archival is a prerequisite; a failure leaves the live config untouched.
+    saved = archive(state, execute=execute, compose_execute=compose_execute)
+    backup = pathlib.Path(state["root"]) / ("compose-before-logging-" + secrets.token_hex(6) + ".json")
+    durable_json(backup, current)
+    backup.chmod(0o600)
+    durable_json(live, proposed)
+    live.chmod(0o600)
+    compose_execute(state, "up", "-d", "--wait", "--force-recreate", "db")
+    compose_execute(state, "up", "-d", "--no-deps", "--force-recreate", "app")
+    proof = effective_service_logging(state, execute)
+    result = {"archive": str(saved), "parent_evidence": str(parent_evidence), "parent_sha256": retained, "previous_config": str(backup), "effective": proof}
+    durable_json(pathlib.Path(state["root"]) / "logging-policy-transition.json", result)
+    return result
+
+
+def effective_service_logging(state, execute=None):
+    execute = execute or command
+    proof = {}
+    for role in ("app", "db"):
+        actual = json.loads(execute(["docker", "inspect", "--format", "{{json .HostConfig.LogConfig}}", state["project"] + "-" + role + "-1"], capture_output=True, text=True).stdout)
+        normalized = {"driver": actual["Type"], "options": actual["Config"]}
+        validate_logging_policy(normalized)
+        proof[role] = actual
+    return proof
+
+
+def effective_generator_logging(name, execute=None):
+    execute = execute or command
+    actual = json.loads(execute(["docker", "inspect", "--format", "{{json .HostConfig.LogConfig}}", name], capture_output=True, text=True).stdout)
+    validate_logging_policy({"driver": actual["Type"], "options": actual["Config"]})
+    return actual
+
+
 def workload(state):
     path = pathlib.Path(state["root"]) / "context" / "harness" / "workload.js"
     if hashlib.sha256(path.read_bytes()).hexdigest() != WORKLOAD_SHA256:
@@ -79,6 +195,7 @@ def prepare():
         "services": {
             "db": {
                 "image": "mysql:8.4", "cpus": 1, "mem_limit": "4g",
+                "logging": logging_policy(),
                 "environment": {"MYSQL_ROOT_PASSWORD": secrets.token_hex(24), "MYSQL_DATABASE": "chirper", "MYSQL_USER": "chirper", "MYSQL_PASSWORD": secrets.token_hex(24)},
                 "volumes": ["mysql:/var/lib/mysql"],
                 "healthcheck": {"test": ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"], "interval": "2s", "timeout": "2s", "retries": 90},
@@ -86,6 +203,7 @@ def prepare():
             "app": {
                 "build": {"context": str(context)}, "image": project + ":php",
                 "cpus": 1, "mem_limit": "4g", "ports": ["127.0.0.1::8000"],
+                "logging": logging_policy(),
                 "volumes": ["app:/app"],
                 "environment": {"APP_ENV": "production", "APP_DEBUG": "false", "APP_KEY": key, "APP_URL": "http://app:8000", "DB_CONNECTION": "mysql", "DB_HOST": "db", "DB_PORT": "3306", "DB_DATABASE": "chirper", "DB_USERNAME": "chirper", "LOG_CHANNEL": "stderr", "LOG_LEVEL": "warning", "OCTANE_SERVER": "frankenphp", "OCTANE_WORKERS": "4", "BENCHMARK_CPU_PROFILE": "false", "ELIDE_UPSTREAM_MODE": "native"},
             },
@@ -123,6 +241,9 @@ def start(state, mode):
     path = pathlib.Path(state["compose"])
     config = json.loads(path.read_text())
     config["services"]["app"]["environment"]["ELIDE_UPSTREAM_MODE"] = mode
+    for role in ("app", "db"):
+        validate_logging_policy(config["services"][role].get("logging"))
+    archive_owned_logs(state)
     path.write_text(json.dumps(config, indent=2) + "\n")
     compose(state, "up", "-d", "--no-deps", "--force-recreate", "app")
     binding = compose(state, "port", "app", "8000", capture=True).stdout.strip()
@@ -175,8 +296,11 @@ def preflight(state):
     for mode in ("native", "elide"):
         start(state, mode)
         name = state["project"] + "-preflight"
-        command(["docker", "create", "--name", name, "--network", state["project"] + "_default", "grafana/k6:2.3.0", "run", "--include-system-env-vars=false", "--env", "BASE_URL=http://app:8000", "--env", "PROFILE=steady", "/preflight.js"])
+        command(["docker", "create", "--name", name, "--network", state["project"] + "_default", *generator_logging_arguments(), "grafana/k6:2.3.0", "run", "--include-system-env-vars=false", "--env", "BASE_URL=http://app:8000", "--env", "PROFILE=steady", "/preflight.js"])
         try:
+            log_proof = json.loads(command(["docker", "inspect", "--format", "{{json .HostConfig.LogConfig}}", name], capture_output=True, text=True).stdout)
+            validate_logging_policy({"driver": log_proof["Type"], "options": log_proof["Config"]})
+            durable_json(root / ("preflight-logging-" + mode + ".json"), log_proof)
             command(["docker", "cp", workload(state), name + ":/workload.js"])
             command(["docker", "cp", HERE / "preflight.js", name + ":/preflight.js"])
             result = command(["docker", "start", "-a", name], capture_output=True, text=True)
@@ -200,7 +324,17 @@ def freeze(state):
     workers = json.loads(compose(state, "exec", "-T", "app", "php", "-r", '$j=json_decode(file_get_contents("http://127.0.0.1:2019/config/"),true); echo json_encode($j["apps"]["frankenphp"]["workers"]);', capture=True).stdout)
     if len(workers) != 1 or workers[0].get("num") != 4:
         raise RuntimeError("Live FrankenPHP worker count differs from protocol")
+    logging = effective_service_logging(state)
+    for mode in ("native", "elide"):
+        actual = json.loads((root / ("preflight-logging-" + mode + ".json")).read_text())
+        validate_logging_policy({"driver": actual["Type"], "options": actual["Config"]})
+        logging["generator-" + mode] = actual
     evidence = {"frozen_at": stamp(), "upstream_commit": PIN, "workload_sha256": hashlib.sha256(workload(state).read_bytes()).hexdigest(), "harness_sha256": files, "common_config_sha256": common_config_hash(state), "images": images, "docker_resources": {k: resources.get(k) for k in ("NCPU", "MemTotal", "OSType", "Architecture", "OperatingSystem", "KernelVersion", "ServerVersion")}, "live_frankenphp_workers": workers, "order": "pair0 native/elide; pair1 elide/native; repeat alternating", "transport": "local private Docker HTTP; gzip minimum_length=1; same host app/database/generator"}
+    evidence["profile_change"] = "Docker diagnostic logging policy only; workload/runtime/primary evidence unchanged"
+    transition = root / "logging-policy-transition.json"
+    if transition.is_file():
+        evidence["predecessor_manifest_sha256"] = json.loads(transition.read_text())["parent_sha256"].get("protocol-manifest.json")
+    evidence["docker_logging"] = {"expected": logging_policy(), "effective": logging, "limitation": "Server diagnostics may rotate; HTTP outcomes/checks/drops come exclusively from uncapped primary k6 evidence"}
     (root / "protocol-manifest.json").write_text(json.dumps(evidence, indent=2) + "\n")
     print(root / "protocol-manifest.json")
 
@@ -299,9 +433,13 @@ def current_freeze(state, execute=command):
         current["harness_sha256"][name] = hashlib.sha256((HERE / name).read_bytes()).hexdigest()
     for image in recorded["images"]:
         current["images"][image] = execute(["docker", "image", "inspect", "--format", "{{.Id}}", image], capture_output=True, text=True).stdout.strip()
+    logging_matches = True
+    if "docker_logging" in recorded:
+        current["docker_logging"] = effective_service_logging(state, execute)
+        logging_matches = all(current["docker_logging"][role] == recorded["docker_logging"]["effective"][role] for role in ("app", "db"))
     current["matches_frozen_protocol"] = (current["harness_sha256"] == recorded["harness_sha256"]
         and current["common_config_sha256"] == recorded["common_config_sha256"]
-        and all(current["images"][image] == identity["id"] for image, identity in recorded["images"].items()))
+        and all(current["images"][image] == identity["id"] for image, identity in recorded["images"].items()) and logging_matches)
     return current
 
 
@@ -360,10 +498,13 @@ def run_trial(state, profile, pair, mode, destination, execute=command, spawn=su
     try:
         shutil.copy2(workload(state), destination / "benchmark.js")
         creation = execute(["docker", "create", "--name", name, "--network", state["project"] + "_default",
+            *generator_logging_arguments(),
             "--cpus=2", "--memory=8g", "--user", "0", "--mount", "type=bind,src=" + str(destination) + ",dst=/results",
             "--entrypoint", "sh", state["project"] + ":k6", "-c", shell], capture_output=True, text=True)
         created = True
         status["container_id"] = creation.stdout.strip()
+        status["generator_logging"] = effective_generator_logging(name, execute)
+        durable_json(destination / "logging-policy.json", status["generator_logging"])
         durable_json(destination / "status.json", status)
         execute(["docker", "cp", workload(state), name + ":/workload.js"])
         try:
@@ -463,6 +604,7 @@ def run(state, profile, pairs):
         for pair in range(pairs):
             for mode in (("native", "elide") if pair % 2 == 0 else ("elide", "native")):
                 start(state, mode)
+                effective_service_logging(state)
                 destination = attempt / f"{profile}-{pair:02d}-{mode}"
                 trial = run_trial(state, profile, pair, mode, destination)
                 overall["trials"].append({"mode": mode, "pair": pair, "directory": str(destination), "state": trial["state"]})
@@ -490,10 +632,11 @@ def run(state, profile, pairs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("prepare", "setup", "parity", "preflight", "freeze", "run", "cleanup"))
+    parser.add_argument("action", choices=("prepare", "setup", "parity", "preflight", "freeze", "prepare-logging", "apply-logging", "run", "cleanup"))
     parser.add_argument("--state", type=pathlib.Path)
     parser.add_argument("--profile", choices=("ramp", "steady"), default="steady")
     parser.add_argument("--pairs", type=int, default=2)
+    parser.add_argument("--logging-config", type=pathlib.Path)
     options = parser.parse_args()
     if options.action == "prepare":
         return prepare()
@@ -508,6 +651,14 @@ def main():
         preflight(state)
     elif options.action == "freeze":
         freeze(state)
+    elif options.action == "prepare-logging":
+        print(prepare_logging_policy(state))
+    elif options.action == "apply-logging":
+        if not options.logging_config:
+            parser.error("--logging-config is required")
+        result = apply_logging_policy(state, options.logging_config)
+        durable_json(pathlib.Path(state["root"]) / ("logging-apply-" + secrets.token_hex(6) + ".json"), result)
+        print(json.dumps(result, indent=2))
     elif options.action == "run":
         if options.pairs < 1:
             parser.error("--pairs must be positive")

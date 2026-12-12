@@ -88,6 +88,11 @@ class DurabilityTests(unittest.TestCase):
         if args[:2] == ['docker', 'kill']:
             self.assertLessEqual(kwargs['timeout'], 5)
         if args[:2] == ['docker', 'inspect']:
+            if '--format' in args:
+                policy = {'Type': 'json-file', 'Config': {'max-size': '10m', 'max-file': '3'}}
+                if self.variant == 'uncapped_generator':
+                    policy['Config'] = {}
+                return subprocess.CompletedProcess(args, 0, stdout=json.dumps(policy))
             if self.variant == 'inspect_failure':
                 raise subprocess.CalledProcessError(1, args)
             state = {'Status': 'running' if self.variant == 'stop_timeout' else 'exited', 'Running': self.variant == 'stop_timeout', 'ExitCode': 1 if self.variant == 'generator_failure' else 0,
@@ -125,7 +130,7 @@ class DurabilityTests(unittest.TestCase):
         self.assertIn('start_error', status['telemetry'])
 
     def test_primary_or_infrastructure_failures_retain_container_and_status(self):
-        for variant in ['generator_failure', 'inspect_failure', 'missing_raw', 'corrupt_gzip', 'invalid_json', 'oom', 'create_failure', 'copy_failure', 'attach_failure']:
+        for variant in ['generator_failure', 'inspect_failure', 'missing_raw', 'corrupt_gzip', 'invalid_json', 'oom', 'create_failure', 'copy_failure', 'attach_failure', 'uncapped_generator']:
             with self.subTest(variant=variant):
                 self.variant = variant
                 self.destination = self.root / variant
@@ -136,6 +141,8 @@ class DurabilityTests(unittest.TestCase):
                 self.assertEqual(status['state'], 'failed')
                 self.assertTrue(status['container_retained'])
                 self.assertFalse(self.removed())
+                if variant == 'uncapped_generator':
+                    self.assertFalse(any(call[:2] == ['docker', 'start'] for call in self.calls))
 
     def test_failed_workload_stop_timeout_uses_bounded_owned_kill_without_removal(self):
         self.variant = 'stop_timeout'

@@ -104,5 +104,22 @@
     "validation": "gzip CRC, UTF-8 JSON record/point structure, presence of load-phase HTTP outcome and duration points, k6 version, timestamps, exit status, OOM status and post-run frozen source/config/image identity. No interim performance ratios.",
     "telemetry": "Optional raw stdout/stderr capture; parser-free during workload; bounded owned-process terminate/kill/wait; unavailable until independently validated.",
     "cleanup": "Never overwrite attempts. Failed containers retained. Successful containers removed only after durable primary evidence verification and post-run identity validation."
+  },
+  "docker_diagnostic_logging": {
+    "driver": "json-file",
+    "options": {
+      "max-size": "10m",
+      "max-file": "3"
+    },
+    "roles": [
+      "owned app",
+      "owned MySQL",
+      "owned generator"
+    ],
+    "nominal_aggregate": "approximately 90 MB plus rotation overshoot",
+    "prior_logs": "Archive currently available owned app/database logs before recreation; prior benchmark evidence is never overwritten.",
+    "rotation_limit": "Older diagnostic log content may rotate. Do not infer HTTP failure/check/drop counts from server logs.",
+    "primary_evidence": "All host-bound k6 request samples, summary, stderr, attach output, status/exit and inspection evidence remain uncapped and retained. Primary validation hashes enumerated workload files; publication manifests separately inventory exported evidence.",
+    "profile_change": "Logging policy only; unchanged workload, PHP/SDK settings, worker settings, server/DB inputs and request semantics. Fresh parity/preflight/effective HostConfig.LogConfig proof and freeze required."
   }
 }
