@@ -12,7 +12,7 @@ All installed dependency package versions and source references exactly match th
 
 | Fixed identity | SHA-256 |
 | --- | --- |
-| Ready manifest | `7f5ea9a7460790ae17115d60b1f599325545a0e5ff7194704dd833029bacc23f` |
+| Ready manifest | `97cb4ced5851f61051d34f91872e9c9699b27ccaf7f77f3f12eeede4a85bb034` |
 | Guarded sequential runner | `b2781df26de2b045dd139c9a198fd11f1a75c14ed51327572bc82bd1ab13b44a` |
 | Canonical kernel harness | `64191b402fea03884339b7adc457bbe321b1f942410c5d9601fa31fd21b377ef` |
 | Canonical socket harness | `f650bc0e1b750b950eeeed2d6126291739d3247b8ccd9dedf12a03803d1d094d` |
@@ -46,7 +46,7 @@ Each stage uses 20 pairs / 40 fresh processes or workers, alternating native/sto
 
 For each pair let `x = log(stock throughput / native throughput)`, using sample standard deviation with denominator 19. Geometric mean is `exp(mean(x))`. Kernel lower is `exp(mean(x) - 1.7291328 * sd(x) / sqrt(20))`; socket conservative lower is `exp(mean(x) - 1.96 * sd(x) / sqrt(20))`.
 
-**Require socket lower ≥1.60 plus all correctness/fixed-design checks.** Report kernel 1.60 separately. A point estimate above 1.60 or the harness's legacy 1.30 field cannot substitute for the required bound. The independent auditor recomputes both results from all 80 newly collected rows and verifies counts, alternating order, fresh process evidence, elapsed-time socket throughput, runtime flags, hashes, source ownership, helpers, checks and frozen-input identity. The frozen audit script retains the original formulas; only candidate/version/path anchors, inventory counts and the new approval/preregistration binding are adapted.
+**Require socket lower ≥1.60 plus all correctness/fixed-design checks.** Report kernel 1.60 separately. A point estimate above 1.60 or the harness's legacy 1.30 field cannot substitute for the required bound. The independent auditor recomputes both results from all 80 newly collected rows and verifies counts, alternating order, fresh process evidence, elapsed-time socket throughput, runtime flags, hashes, source ownership, helpers, checks and frozen-input identity. The auditor explicitly verifies the retained network-preflight record: exit zero, exact PASS output, empty stderr, null elapsed metrics and the approval/ready escalated context; its SHA-256 and passed checks enter both the audit and source postproof. The frozen audit script retains the original formulas; only candidate/version/path anchors, inventory counts and the new approval/preregistration binding are adapted.
 
 Report medians separately from paired geometric means, all latency percentiles, cold/setup/activation metrics and memory costs where recorded. Publish a truthful pass or failure without rounding a failed bound into success. A correctness failure invalidates statistical acceptance; its partial raw evidence stays retained. The analyst remains blind to performance until both scheduled stages terminate.
 
