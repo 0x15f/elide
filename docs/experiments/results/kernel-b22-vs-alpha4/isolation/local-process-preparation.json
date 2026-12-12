@@ -1,0 +1,6 @@
+{
+  "observed_at_utc": "2026-12-12T23:20:51.889921+00:00",
+  "matching_task_processes": [],
+  "args_retained": false,
+  "scope": "Known task path runtime processes only; complements agent holds, not all host activity."
+}

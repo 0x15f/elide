@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "instrumented_diagnostic_only": true,
+  "actual_direct_pipeline_fastpath_invocations": 1025,
+  "clockless_cycles": 1025,
+  "di_policy_accepted": true,
+  "timing_executed": false,
+  "measured_cycles": 0,
+  "timed_artifacts_modified": false,
+  "original_compiler_sha256": "62d4170ccc46e1e3d38590cf5ec776616375c7b7b39d4c17a97dd23b70773f5e",
+  "instrumented_compiler_sha256": "5e65aab3176ada0feb2766becc264beb38435c9fc5f31e3dc2a774a44630b793",
+  "raw_stdout_sha256": "20da0b4a76f007d10582ce10170d1c799661e05f909d77a5c0502316baaa29d1"
+}

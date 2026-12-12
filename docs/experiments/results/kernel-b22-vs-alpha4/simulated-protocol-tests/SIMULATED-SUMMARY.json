@@ -1,0 +1,9 @@
+{
+  "simulated": true,
+  "not_performance_evidence": true,
+  "real_workers_or_compilers_launched": false,
+  "tests": 9,
+  "failures": 0,
+  "errors": 0,
+  "success": true
+}

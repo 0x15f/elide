@@ -1,0 +1,14 @@
+test_approval_digest_mismatch_rejected_before_worker (__main__.ProtocolTests.test_approval_digest_mismatch_rejected_before_worker) ... ok
+test_candidate_unset_rejected_before_worker (__main__.ProtocolTests.test_candidate_unset_rejected_before_worker) ... ok
+test_changed_source_rejected_before_worker (__main__.ProtocolTests.test_changed_source_rejected_before_worker) ... ok
+test_false_correctness_retained_no_retry (__main__.ProtocolTests.test_false_correctness_retained_no_retry) ... ok
+test_missing_result_retained_no_retry (__main__.ProtocolTests.test_missing_result_retained_no_retry) ... ok
+test_nonzero_retained_no_retry (__main__.ProtocolTests.test_nonzero_retained_no_retry) ... ok
+test_success_16_balanced_fake_workers (__main__.ProtocolTests.test_success_16_balanced_fake_workers) ... ok
+test_timeout_retained_no_retry (__main__.ProtocolTests.test_timeout_retained_no_retry) ... ok
+test_wrong_response_retained_no_retry (__main__.ProtocolTests.test_wrong_response_retained_no_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.312s
+
+OK

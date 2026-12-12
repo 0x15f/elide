@@ -1,0 +1,118 @@
+{
+  "status": "PASS",
+  "kind": "independent_additive_exploratory_result_audit",
+  "reviewer": "optimization_comparison_review",
+  "reviewed_at_utc": "2026-12-12T23:25:32.042440+00:00",
+  "baseline_commit": "e799701a4302d696768024b88521693a0abcafbc",
+  "candidate_commit": "b22d5a3d059727b68c17a447927f4b8db9cd2a40",
+  "scope": "In-process canonical kernel A/B only; exploratory, not HTTP/socket throughput or formal acceptance.",
+  "checks": {
+    "fixed_balanced_pairs": 8,
+    "fresh_successful_workers": 16,
+    "measured_cycles_verified": 80000,
+    "warmup_cycles_verified": 16384,
+    "cold_cycles": 16,
+    "all_raw_hashes_and_empty_stderr_valid": true,
+    "all_runtime_flags_and_readiness_valid": true,
+    "all_response_hashes_identical": true,
+    "exact_git_source_prepared_and_current": true,
+    "identical_vendor_and_lock": true,
+    "all_artifact_source_script_pins_still_match": true,
+    "approval_precedes_all_workers_and_binds_review_and_quiet_audit": true,
+    "owned_containers_stopped_pre_and_post": 88,
+    "fixed_order_no_retries_or_exclusions": true
+  },
+  "independent_math": {
+    "ratios": [
+      1.0011515084895937,
+      0.9414599867095743,
+      0.9782916426590292,
+      0.9233800548478653,
+      0.9880698516760262,
+      0.9954911813136764,
+      1.0376677881369865,
+      0.8665353413452394
+    ],
+    "geometric_mean_ratio": 0.9651671305467672,
+    "relative_throughput_change_percent": -3.483286945323283,
+    "descriptive_one_sided95_t7_lower": 0.9292220491279474,
+    "descriptive_two_sided95_t7_interval": [
+      0.9205132918383374,
+      1.0119871143060917
+    ],
+    "degrees_of_freedom": 7,
+    "sample_standard_deviation_denominator": 7
+  },
+  "interpretation": "No demonstrated gain. Point estimate is below 1; descriptive interval includes 1. No conclusion of a statistically established regression from this interval, and no formal HTTP acceptance claim.",
+  "original_sha256": {
+    "prepared.json": "f493a754e024c69c502178cf3fa69af1bbedf4d319adcb51e7600fba08ffd154",
+    "ROOT-APPROVED.json": "afa06a5356d5d8c8b2af055e144110d61a2b1595561d4b0812f0f531257a2334",
+    "execution.json": "9ee1d805e01dbbff473b49571db3fb2c8d2abba2b74d18710611de5c4ed0b8fd",
+    "results.json": "52b300717284f2b2047a333879e0a41929dfbe1f1005394e4797c8cc213c2a93",
+    "runner.stdout": "458fe837571e160880103270146dc3b244b214116b9745300880a43aa0e834d8",
+    "runner.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "plan.json": "bf2cf50344d8c9e9d79a3c80cc47eb90a00bc7c91ee3ca46e4d59884f818718b",
+    "worker.php": "d956f8da2bf3d6ea0e3a647fad8f5574d8089e374b3386551d038f6c8bb8d885",
+    "run.py": "ab3721e1986946d631fb96ce19e1c8174bb36439e4ae5606a37fc875600f83bc",
+    "quiet-pre.json": "c9aac2d11cbe2f052471c5963c1b91a20e92fc37b756c640a7b0e84f9d182541",
+    "quiet-post.json": "d2f4c94eef6fc1dc669d20c14b071d63c14a5889b9098638688460310678350b"
+  },
+  "raw_sha256": {
+    "pair00-A.stdout": "eeeeb25008f1201fc21add7183c762488b70ba5fbcf31a25b6d8053a0f16bb12",
+    "pair00-A.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pair00-B.stdout": "73090e12ea565ce5b8bd846b5e2ddae3d133c5098703094b6471a556bd54d81d",
+    "pair00-B.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pair01-B.stdout": "10e55220bb0c3ddd0d2e91c569ebedb00feed2e8aba31deaea2e6ec7a18e1325",
+    "pair01-B.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pair01-A.stdout": "acaf01100017a6e2fdc9b1f495f024bba4083422d757ec4faedb88265a895ac9",
+    "pair01-A.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pair02-A.stdout": "dd05cda99a3130e33fef79ddf76781608519fd2bee8979646899af2a72553068",
+    "pair02-A.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pair02-B.stdout": "f38163aacf9cf0a4370947d4847ce6520439535a52fd3a40a216d83716b52a5b",
+    "pair02-B.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pair03-B.stdout": "260624ed3c6a1f0f2972d5f3994df76e39358c1a218339f679f1298d11853be6",
+    "pair03-B.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pair03-A.stdout": "1bdade5e8f8320e069197029c520b058bcc7d6dca6f07315d3fd5f12276c07f8",
+    "pair03-A.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pair04-A.stdout": "2d3e44eb5ad1e3be8a45c180f81dd2ed7a99d87ed94fc72ca2fd0294554d48de",
+    "pair04-A.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pair04-B.stdout": "392c3c21d758178a1d95b81e010e14651c3fbcb634177c17cfe868ef9f880193",
+    "pair04-B.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pair05-B.stdout": "0b93592f59ca04d8a76fcb6d7cc58dcd732fc0c231a5c96066c873e63f26f045",
+    "pair05-B.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pair05-A.stdout": "985dc0a65a2823c0e9f0a0b5187d586fda1dbe52bd2c62532b6ba06ac6b1511f",
+    "pair05-A.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pair06-A.stdout": "35ce1dc8e22383c8f1e6c2a7c6d54c6468b23550ac7daa08c60c5c5fd3128a1d",
+    "pair06-A.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pair06-B.stdout": "900bf7ff5258bb2dca35457876a754b43612a8ca75b551b5d2a574b6c5142ce3",
+    "pair06-B.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pair07-B.stdout": "9bb44d48364f41b31d659f3dcc79cb2d01c04ab3998e3b6a64b3e5d6daef51d0",
+    "pair07-B.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pair07-A.stdout": "a487c8de2ef3f04a48e59af5a6694b3e2afebe011149ee8d705491478d688933",
+    "pair07-A.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "privacy": {
+    "verbatim_safe_candidates": [
+      "results.json",
+      "pair??-A.stdout",
+      "pair??-B.stdout",
+      "pair??-A.stderr",
+      "pair??-B.stderr",
+      "runner.stdout",
+      "runner.stderr",
+      "ROOT-APPROVED.json"
+    ],
+    "normalization_required": [
+      "prepared.json root/definition file locations",
+      "execution.json command paths",
+      "runner scripts and ownership/source pin metadata containing local paths"
+    ],
+    "requirements": "Publish original SHA/size alongside each explicitly declared path-only derivative; preserve all16 outputs and raw samples. Exclude private/company source, response bodies, secret configuration and credentials. Public independently written synthetic workload/runner source may be reproduced with declared local-path normalization."
+  },
+  "limitations": [
+    "Pre/post Docker state snapshots and root ownership/process/agent attestations do not prove an idle host or continuous OS isolation.",
+    "All known owned resources were reconciled; unavailable unrelated Docker endpoint was explicitly disclosed without a zero-container claim.",
+    "Eight exploratory paired kernel samples do not establish real HTTP throughput, universal gains, or the formal >=60% target.",
+    "No rerun, exclusion, pooling, runtime reconfiguration or mutation of original evidence performed by reviewer."
+  ]
+}

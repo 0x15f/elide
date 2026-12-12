@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "kind": "fixed-exploratory-kernel-ab-NOT-formal-confirmation",
+  "status": "FROZEN-FOR-PREPARATION",
+  "baseline_commit": "e799701a4302d696768024b88521693a0abcafbc",
+  "candidate": "88dda7dc463c19de6489e5e74df1ccf03ae8f56d",
+  "pairs": 8,
+  "order": [
+    "AB",
+    "BA",
+    "AB",
+    "BA",
+    "AB",
+    "BA",
+    "AB",
+    "BA"
+  ],
+  "cycles_per_worker": 5000,
+  "warmup_cycles_per_worker": 1024,
+  "cold_cycles_per_worker": 1,
+  "fresh_processes": 16,
+  "flags": [
+    "opcache.enable_cli=1",
+    "opcache.file_update_protection=0",
+    "opcache.jit=tracing",
+    "opcache.jit_buffer_size=64M"
+  ],
+  "php": "@PHP_BINARY@",
+  "php_version": "8.5.13",
+  "laravel_version": "v13.46.0",
+  "profile": {
+    "passes": [
+      "container",
+      "methods",
+      "controllers",
+      "routes",
+      "pipelines",
+      "events",
+      "jobs",
+      "validators",
+      "graphs"
+    ],
+    "intrinsics": [
+      "framework.stock-helpers",
+      "http.middleware"
+    ],
+    "mode": [
+      "stock",
+      "full",
+      "native",
+      "graphs",
+      "transient"
+    ]
+  },
+  "statistical_reporting": "All 8 paired A/B elapsed sums, geometric mean and descriptive t7 95% intervals. No acceptance rule, no socket/HTTP throughput or >=60% confirmation claim.",
+  "exclusions": false,
+  "retries": false,
+  "stop_on_first_failure": true,
+  "failed_runs_retained": true,
+  "root_approval_required_after_all_hashes_frozen": true,
+  "candidate_production_manifest_sha256": "bbd1d3f0dd3a521efa67b7b274f1fe43cb7ee1b85dc3bf06fd59371cd2167932"
+}

@@ -1,0 +1,39 @@
+{
+  "exploratory_only": true,
+  "http_throughput_claim": false,
+  "formal_acceptance_claim": false,
+  "paired_ratios": [
+    1.0011515084895937,
+    0.9414599867095743,
+    0.9782916426590292,
+    0.9233800548478653,
+    0.9880698516760262,
+    0.9954911813136764,
+    1.0376677881369865,
+    0.8665353413452394
+  ],
+  "geometric_mean_ratio": 0.9651671305467672,
+  "descriptive_one_sided95_t7_lower": 0.9292220491279474,
+  "descriptive_two_sided95_t7_interval": [
+    0.9205132918383374,
+    1.0119871143060917
+  ],
+  "pairs": 8,
+  "cycles_per_worker": 5000,
+  "order": [
+    "AB",
+    "BA",
+    "AB",
+    "BA",
+    "AB",
+    "BA",
+    "AB",
+    "BA"
+  ],
+  "exclusions": 0,
+  "retries": 0,
+  "correctness": true,
+  "response_hash": "acf67cf83f3cbe2d3fc30139f24adabd22e8987613c8533dd0ff0672ac16e207",
+  "prepared_sha256": "f493a754e024c69c502178cf3fa69af1bbedf4d319adcb51e7600fba08ffd154",
+  "approval_sha256": "afa06a5356d5d8c8b2af055e144110d61a2b1595561d4b0812f0f531257a2334"
+}

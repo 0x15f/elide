@@ -1,0 +1,10 @@
+{
+  "command": [
+    "@PHP_BINARY@",
+    "@B22_PREPARATION@/pipeline-invocation-proof/prepare-instrumented.php",
+    "@B22_PREPARATION@/pipeline-invocation-proof/fixture",
+    "@B22_PREPARATION@/pipeline-invocation-proof/PipelineDirectArguments.instrumented.php"
+  ],
+  "exit": 0,
+  "timing_executed": false
+}
