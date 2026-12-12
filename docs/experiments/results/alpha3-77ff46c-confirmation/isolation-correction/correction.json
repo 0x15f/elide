@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "kind": "additive_protocol_correction",
+  "candidate_commit": "77ff46ca68cc47af91559aa1fbcc01bdce8b68a2",
+  "experiment": "alpha3-attempt2",
+  "reviewed_at_utc": "2026-12-12T22:51:40.408091+00:00",
+  "classification": "protocol_nonconforming",
+  "requirement": {
+    "plan_sha256": "e5b5b9e1da57f4275bbfa0103ef2b7e4f9c4395bde7c57a718621c366161d363",
+    "line": 32,
+    "quote": "All other agent workloads and owned Docker containers must be stopped before root grants the quiet slot."
+  },
+  "approval": {
+    "sha256": "fbb8bf0d17dd3c3ebf459aa22c5b1edd05cac1e2a0415766c17051ddca44b68d",
+    "approved_at_utc": "2026-12-12T21:27:27.419371+00:00",
+    "recorded_scope": {
+      "owned_profiling_running_containers": 0,
+      "other_agent_local_commands_held": true
+    },
+    "gap": "The recorded profiling-project check did not establish that all owned Docker containers were stopped."
+  },
+  "measurement_intervals": [
+    {
+      "stage": "kernel",
+      "started": "2026-12-12T21:27:47.967920+00:00",
+      "ended": "2026-12-12T21:31:24.843550+00:00",
+      "exit": 0,
+      "correctness_valid": true,
+      "raw_sha256": "5577d1640452dfa7f8271e1496331437ca0e3cd6c41e5e41a1acec1867fe7387"
+    },
+    {
+      "stage": "socket",
+      "started": "2026-12-12T21:31:24.850126+00:00",
+      "ended": "2026-12-12T21:34:42.069548+00:00",
+      "exit": 0,
+      "correctness_valid": true,
+      "raw_sha256": "39c2a45b48cf14e8302042e69aed0c5d88034365739de8d3a6fe55f35047dbac"
+    }
+  ],
+  "independent_state_observation": {
+    "observed_at_utc": "2026-12-12T22:51:04.547598+00:00",
+    "command_scope": "docker inspect two explicitly identified owned synthetic benchmark containers; selected state and ownership only",
+    "containers": [
+      {
+        "container_id": "21075395c7a2969c2bd9a79fd38e0b1ae0e594809cb8b64c30808e098db8f8ea",
+        "project": "elide-bench-950c6286042c",
+        "service": "app",
+        "running": true,
+        "paused": false,
+        "started_at": "2026-12-12T19:06:34.720016858Z",
+        "finished_at": "0001-01-01T00:00:00Z",
+        "health_log_end": [
+          "2026-12-12T17:48:40.121868565-05:00",
+          "2026-12-12T17:49:10.206837451-05:00",
+          "2026-12-12T17:49:40.314486054-05:00",
+          "2026-12-12T17:50:10.414297991-05:00",
+          "2026-12-12T17:50:40.542172376-05:00"
+        ]
+      },
+      {
+        "container_id": "cd66914aeaa2e9496dd6ec034973719f2f46fc64a7ebee4e980e8b0059ed855f",
+        "project": "elide-bench-950c6286042c",
+        "service": "db",
+        "running": true,
+        "paused": false,
+        "started_at": "2026-12-12T18:44:11.809939205Z",
+        "finished_at": "0001-01-01T00:00:00Z",
+        "health_log_end": [
+          "2026-12-12T17:50:54.546969017-05:00",
+          "2026-12-12T17:50:56.638911213-05:00",
+          "2026-12-12T17:50:58.696223543-05:00",
+          "2026-12-12T17:51:00.763402272-05:00",
+          "2026-12-12T17:51:02.825451551-05:00"
+        ]
+      }
+    ]
+  },
+  "inference": "Both owned app and database have current uninterrupted running intervals beginning before approval and measurement and ending no earlier than this observation. They were not stopped at approval or during either stage. This violates the explicit isolation requirement. This evidence does not quantify CPU contention or its effect on the measured ratio.",
+  "preserved_original_sha256": {
+    "START-APPROVAL.json": "fbb8bf0d17dd3c3ebf459aa22c5b1edd05cac1e2a0415766c17051ddca44b68d",
+    "execution.json": "c7a36a9f83145d6556d6decd770f76b870d809f854027a929cb73926b3201c62",
+    "independent-audit.json": "c6ed2e375d8a1a35456fbca0cfd78230d30829443790164720ea1acf95c9d9ce",
+    "kernel.json": "5577d1640452dfa7f8271e1496331437ca0e3cd6c41e5e41a1acec1867fe7387",
+    "socket.json": "39c2a45b48cf14e8302042e69aed0c5d88034365739de8d3a6fe55f35047dbac"
+  },
+  "unchanged_findings": {
+    "socket_geometric_mean": 1.6384275424758643,
+    "socket_conservative_lower_bound": 1.5454794782150298,
+    "required_lower_bound": 1.6,
+    "statistical_acceptance": "FAIL",
+    "correctness_source_and_arithmetic": "Not retracted by this isolation finding; previously published checks remain independently recorded.",
+    "samples": "All 80 samples retained; no exclusions, replacement, pooling, or rerun."
+  },
+  "historical_alpha2_scope": "Alpha2 completed 2026-12-12T17:04:56.488919Z, before these observed current container runs began. This evidence does not establish a corresponding alpha2 violation; no broader historical isolation claim is made.",
+  "privacy": "Only selected state and ownership of two explicitly identified owned public synthetic benchmark containers were read; no Config.Env, application source, credentials, or private application data were captured."
+}

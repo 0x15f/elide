@@ -1,0 +1,38 @@
+{
+  "observed_at_utc": "2026-12-12T22:51:04.547598+00:00",
+  "command_scope": "docker inspect two explicitly identified owned synthetic benchmark containers; selected state and ownership only",
+  "containers": [
+    {
+      "container_id": "21075395c7a2969c2bd9a79fd38e0b1ae0e594809cb8b64c30808e098db8f8ea",
+      "project": "elide-bench-950c6286042c",
+      "service": "app",
+      "running": true,
+      "paused": false,
+      "started_at": "2026-12-12T19:06:34.720016858Z",
+      "finished_at": "0001-01-01T00:00:00Z",
+      "health_log_end": [
+        "2026-12-12T17:48:40.121868565-05:00",
+        "2026-12-12T17:49:10.206837451-05:00",
+        "2026-12-12T17:49:40.314486054-05:00",
+        "2026-12-12T17:50:10.414297991-05:00",
+        "2026-12-12T17:50:40.542172376-05:00"
+      ]
+    },
+    {
+      "container_id": "cd66914aeaa2e9496dd6ec034973719f2f46fc64a7ebee4e980e8b0059ed855f",
+      "project": "elide-bench-950c6286042c",
+      "service": "db",
+      "running": true,
+      "paused": false,
+      "started_at": "2026-12-12T18:44:11.809939205Z",
+      "finished_at": "0001-01-01T00:00:00Z",
+      "health_log_end": [
+        "2026-12-12T17:50:54.546969017-05:00",
+        "2026-12-12T17:50:56.638911213-05:00",
+        "2026-12-12T17:50:58.696223543-05:00",
+        "2026-12-12T17:51:00.763402272-05:00",
+        "2026-12-12T17:51:02.825451551-05:00"
+      ]
+    }
+  ]
+}

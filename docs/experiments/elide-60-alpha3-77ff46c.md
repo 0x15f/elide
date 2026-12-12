@@ -1,17 +1,23 @@
 # Alpha.3 synthetic confirmation: required 60% socket target failed
 
-**Candidate alpha.3 did not meet the preregistered socket target.** Its paired geometric mean throughput ratio was 1.6384275425 (+63.842754%), but the conservative lower bound was **1.5454794782 (+54.547948%)**, below the required 1.60. A point estimate above 1.60 does not substitute for the bound. The independent audit passed correctness, source identity and fixed-design checks; statistical acceptance failed.
+**Candidate alpha.3 did not meet the preregistered socket target.** Its paired geometric mean throughput ratio was 1.6384275425 (+63.842754%), but the conservative lower bound was **1.5454794782 (+54.547948%)**, below the required 1.60. A point estimate above 1.60 does not substitute for the bound. The original correctness, source identity and arithmetic checks remain recorded, but a subsequent isolation audit found the attempt **protocol-nonconforming**. Statistical acceptance also failed. See the [additive isolation correction](#isolation-correction).
 
 This tests [`77ff46ca68cc47af91559aa1fbcc01bdce8b68a2`](https://github.com/0x15f/elide/commit/77ff46ca68cc47af91559aa1fbcc01bdce8b68a2), compiler **0.1.0-alpha.3**, artifact **FORMAT 83**, with the **original stock profile**. No new `controllers.lazy` flag is enabled. The final [preregistered plan](elide-60-confirmation-77ff46c-alpha3-attempt2-plan.md) was committed in [`4b95681ee52a3fd58cf2914913c7bfd8d4bb7fde`](https://github.com/0x15f/elide/commit/4b95681ee52a3fd58cf2914913c7bfd8d4bb7fde) before this complete attempt. Earlier public preparation revisions remain in history; the executed plan hash is identified below.
 
 [Exact-source repository CI](https://github.com/0x15f/elide/actions/runs/49025174998), [installed-candidate checks](https://github.com/0x15f/elide/actions/runs/49025175074) and [upstream compatibility checks](https://github.com/0x15f/elide/actions/runs/49025225673) concern this candidate. The [bounded current compatibility record](../../compatibility/current-proof.json) is separate from performance acceptance. CI and compatibility success do not establish the throughput target.
+
+## Isolation correction
+
+An independent read-only inspection at **2026-12-12 22:51:04 UTC** established that an older owned synthetic benchmark app and database had current running intervals beginning at **19:06:34.720016858 UTC** and **18:44:11.809939205 UTC**, respectively. Both were still running with no finished timestamp. These intervals span approval at **21:27:27 UTC** and both measurement stages at **21:27:47–21:34:42 UTC**. The preregistered plan required all owned Docker containers to be stopped; the approval recorded only a check of the newer profiling project. The attempt therefore cannot count as a fully conforming confirmation. The earlier statement that fixed-design checks passed was too broad.
+
+The [additive correction](results/alpha3-77ff46c-confirmation/isolation-correction/correction.json), [selected container state](results/alpha3-77ff46c-confirmation/isolation-correction/selected-container-state.json) and [separate hash manifest](results/alpha3-77ff46c-confirmation/isolation-correction/manifest.json) preserve this finding without replacing original samples or audits. No magnitude or direction of interference is inferred. All 80 samples, correctness checks and reported arithmetic remain retained; there is no exclusion, pooling, replacement or favorable rerun. The statistical result below is unchanged. These observed container runs began after the historical alpha.2 confirmation ended at **17:04:56 UTC**; this evidence does not establish the same violation for alpha.2.
 
 ## Primary result: complete alpha.3 attempt 2
 
 | Stage | Paired geometric mean stock/native | Conservative lower bound | Required lower | Result |
 | --- | ---: | ---: | ---: | --- |
 | Real loopback socket HTTP | 1.6384275425 (+63.842754%) | 1.5454794782 (+54.547948%) | 1.60 | **Fail** |
-| In-process HTTP kernel | 1.7164522068 (+71.645221%) | 1.6443194638 (+64.431946%) | 1.60 | Pass, separately reported |
+| In-process HTTP kernel | 1.7164522068 (+71.645221%) | 1.6443194638 (+64.431946%) | 1.60 | Numerical criterion passes; attempt protocol-nonconforming |
 
 The socket lower bound misses the required ratio by **0.0545205218**, equivalent to **5.452052 percentage points of improvement**. All 20 socket pairs remain included, ranging from **1.1413430388 to 1.9960436657**. Kernel pair ratios range from 1.4062538271 to 2.1983468802. No outlier was removed, no pair replaced and no favorable rerun performed after this statistical failure.
 

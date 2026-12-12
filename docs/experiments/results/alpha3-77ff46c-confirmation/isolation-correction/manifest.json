@@ -1,0 +1,14 @@
+{
+  "kind": "additive-isolation-correction",
+  "original_evidence_unchanged": true,
+  "files": {
+    "correction.json": {
+      "sha256": "e618e0542eabd665603c0e3f3d6c0a8d663a987878566a3d1e6feade0dde2435",
+      "bytes": 4775
+    },
+    "selected-container-state.json": {
+      "sha256": "cd16b048d5d3987ae3e644399ab98f0831447a3ffbd1497c0a6b97f150963416",
+      "bytes": 1386
+    }
+  }
+}
