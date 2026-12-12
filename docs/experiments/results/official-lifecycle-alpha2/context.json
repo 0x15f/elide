@@ -1,0 +1,56 @@
+{
+  "application": "upstream official Laravel benchmark workload",
+  "arm_order": [
+    "native",
+    "elide"
+  ],
+  "descriptive_only": true,
+  "excimer": "1.2.6",
+  "framework": "Laravel13.42.0",
+  "frozen_inputs": [
+    {
+      "label": "profile-schedule-v2.py",
+      "sha256": "8b46acc3729a991991bb983f3ba3ca4db26b2e4ac441ce681327fbe696c39e44"
+    },
+    {
+      "label": "owned-compose.py",
+      "sha256": "c39c75743fcf20b19f31fa4bd9bd022136c5c369122c1899120e64eb4bb24c07"
+    },
+    {
+      "label": "compose.json",
+      "sha256": "cc2d40568ff6b6f05b2ef9edb09d7f54b61551c6cb32452ac8df9dbb0b4f0a34"
+    },
+    {
+      "label": "state.json",
+      "sha256": "74f493b6998046239b3ba2efa0ed7398c9cd80cc269cc79f8a9afbd179da72da"
+    },
+    {
+      "label": "collector-recycles-v2.py",
+      "sha256": "239eb38a11d1b2f7d5bc9bad09433df427bd7af14af401ee44901d65f0e22b17"
+    },
+    {
+      "label": "client.php",
+      "sha256": "0c9d34429180124c8760c3a6d030e13c8bddb16b2e3301c281798f84c8a90c02"
+    },
+    {
+      "label": "LifecycleTrace.php",
+      "sha256": "5923e8a58babe1d63f0003f721eb2797aa542931b60d6bc46dd4f9b76bdfffa1"
+    }
+  ],
+  "image_sha256": "a7bc80e5394558ab6461999d0e76564c3a72f4e857d7b8a5e68d3cece3116f16",
+  "jit": false,
+  "octane": "2.24.0",
+  "opcache_cli": true,
+  "per_arm": {
+    "capture": 1000,
+    "max_requests": 500,
+    "successful_readiness_requests": 1,
+    "warmup": 200,
+    "workers": 4
+  },
+  "php": "8.5.13 ZTS",
+  "schema": "elide_descriptive_cpu_context_v1",
+  "sdk_reference": "3f99156d3a6e47edd0acbfb06f3b88b0ccbc7020",
+  "sdk_version": "0.1.0-alpha.2",
+  "throughput_claim": null
+}

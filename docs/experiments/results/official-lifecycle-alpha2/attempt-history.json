@@ -1,0 +1,48 @@
+{
+  "attempts": [
+    {
+      "attempt": "earlier preflight1",
+      "excluded_from_schedule2": true,
+      "status": "failed",
+      "summary": "HTTP readiness could not reach an unusable host transport; no scheduled capture",
+      "terminal_sha256": "dc761f4ccc5d93cd110dbfee99648552f3d1c9720e7b0a98179af49ecaf87eea"
+    },
+    {
+      "attempt": "earlier preflight2",
+      "excluded_from_schedule2": true,
+      "status": "failed",
+      "summary": "compile refused existing output; no scheduled capture",
+      "terminal_sha256": "8f1b2252407221c73073e587d9e58c2e4530814bb1eb2aa918e77f6ec01b0289"
+    },
+    {
+      "attempt": "earlier preflight3",
+      "excluded_from_schedule2": true,
+      "status": "failed",
+      "summary": "native endpoint checks passed; lifecycle stderr records were not forwarded reliably; no scheduled capture",
+      "terminal_sha256": "5c1565b2c693d01abea2eace5b4fba39fbec3bcefd37fc1deec4c9e4235b9420"
+    },
+    {
+      "attempt": "filesink preflight1",
+      "excluded_from_schedule2": true,
+      "status": "failed",
+      "summary": "SDK clean refused an absent output directory without ownership marker; no HTTP requests",
+      "terminal_sha256": "d3476f83df90c76d59e2527dd368e330f40607ebeb58f8e7117b2d5c492d2192"
+    },
+    {
+      "attempt": "filesink preflight2",
+      "excluded_from_schedule2": true,
+      "status": "success",
+      "summary": "untimed native and Elide setup/endpoints/filesink checks passed",
+      "terminal_sha256": "5c522f46d833cf22738e8625b07a4b1124c56c6dbe68043a24c1fd32a2bd3994"
+    },
+    {
+      "attempt": "schedule1",
+      "excluded_from_schedule2": true,
+      "status": "failed",
+      "summary": "native scheduled requests completed; collector incorrectly required four total generations and rejected two legitimate retired workers; Elide schedule did not run",
+      "terminal_sha256": "ef60e33ba61f2d7e4f276ca00ddc75006dd2b37a816a335175bacb1f9a011c59"
+    }
+  ],
+  "no_failed_attempt_pooled_into_schedule2": true,
+  "schema": "elide_cpu_attempt_history_v1"
+}

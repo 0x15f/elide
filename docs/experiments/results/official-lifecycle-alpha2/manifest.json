@@ -1,0 +1,180 @@
+{
+  "derivatives": [
+    {
+      "bytes": 500652,
+      "file": "responses.json",
+      "sha256": "fb82fd1f3634ceaa2033cb7d7358747ca67aaf0f8bd67b83f22d3ff47b157667",
+      "source_records": [
+        "schedule2/006-native-ready.stdout",
+        "schedule2/008-native-warmup.stdout",
+        "schedule2/011-native-capture.stdout",
+        "schedule2/019-elide-ready.stdout",
+        "schedule2/021-elide-warmup.stdout",
+        "schedule2/024-elide-capture.stdout"
+      ],
+      "transformation": "Parse retained request JSONL; retain only phase/ordinal/endpoint/status/body_sha256. Omit bodies, headers, timestamps, transport/configuration data. No source code."
+    },
+    {
+      "bytes": 4134171,
+      "file": "cpu-stacks.json",
+      "sha256": "9b028edc57205334287cc6a5fc1d3b779ae191509becb9ee9f064d81a9066b9d",
+      "source_records": [
+        "schedule2/native-capture-only.collapsed",
+        "schedule2/elide-capture-only.collapsed"
+      ],
+      "transformation": "Parse collapsed samples into stack/count; canonicalize /app/vendor/ to vendor/ and other /app/ to application/. Preserve all symbols, stack order and event counts. Stack symbols are observed names, not application source."
+    },
+    {
+      "bytes": 2245389,
+      "file": "lifecycle.json",
+      "sha256": "5666a59512045a9e80aa1708941080fcdd6720dfbe5fdb69a32b067486d417d3",
+      "source_records": [
+        "schedule2/native-closed-validation.json",
+        "schedule2/native-active-1201/snapshot06-stdout.txt",
+        "schedule2/elide-closed-validation.json",
+        "schedule2/elide-active-1201/snapshot06-stdout.txt"
+      ],
+      "transformation": "Retain lifecycle events/sequences/counters/recycle reasons and exact active-file hashes. Replace opaque generation identifiers with stable per-arm labels; omit PIDs, timestamps and raw filenames. All reported no-failure markers preserved."
+    },
+    {
+      "bytes": 2041,
+      "file": "attempt-history.json",
+      "sha256": "b5d653bc6574b5f214cdc273c5011455f9355e5249fb7f0f85a333bdb0e8130c",
+      "source_records": [
+        "preflights/legacy/runtime-preflight1/terminal.json",
+        "preflights/legacy/runtime-preflight2/terminal.json",
+        "preflights/legacy/runtime-preflight3/terminal.json",
+        "preflights/filesink/runtime-preflight1/terminal.json",
+        "preflights/filesink/runtime-preflight2/terminal.json",
+        "schedule1/terminal.json"
+      ],
+      "transformation": "Replace internal error paths/tracebacks with bounded factual summaries; preserve exact original terminal hashes/statuses. Earlier and repaired attempts remain distinct."
+    },
+    {
+      "bytes": 3433,
+      "file": "cpu-summary.json",
+      "sha256": "edf41280533e931504e04ec74f7703f5285885ef24c5ad13922ead908f843855",
+      "source_records": [
+        "schedule2/cpu-analysis.json"
+      ],
+      "transformation": "Retain complete aggregate counts and top public dependency symbols from independent analysis; no source code/configuration included."
+    },
+    {
+      "bytes": 1626,
+      "file": "context.json",
+      "sha256": "18810a742b4c8cb85b4f2b38ad17a71385d8639bd6962856c8eeed68dd7808fb",
+      "source_records": [
+        "schedule2/FROZEN-PLAN.json",
+        "schedule2/terminal.json",
+        "schedule2/post-stop-verification.json"
+      ],
+      "transformation": "Summarize fixed historical runtime/schedule; use service-only arm labels and file basenames, omit host/project/container identifiers and paths, retain frozen input hashes."
+    }
+  ],
+  "large_original_ramp_files_included": false,
+  "no_verbatim_application_source": true,
+  "public_upload_authorized": false,
+  "report": {
+    "bytes": 4051,
+    "file": "REPORT.md",
+    "sha256": "dfc230f69d8b30d14ae92566f7fac344adaf62de3346bd8148bbca2a1185985f",
+    "type": "new explanatory prose derived from retained measurements"
+  },
+  "retention_inventory": {
+    "bytes": 162089,
+    "file": "retention-index.json",
+    "sha256": "fd9accde817b5782bd16e7003a9bf63402f88818421bd51451ec62ee536b75a9",
+    "transformation": "Inventory hash/size/relative diagnostic record names only; no raw source, config, bodies or absolute paths. Original failed attempts remain unmodified. Opaque generation filename identifiers replaced with stable per-attempt worker-generation labels."
+  },
+  "schema": "elide_private_export_review_manifest_v1",
+  "source_records": {
+    "preflights/filesink/runtime-preflight1/terminal.json": {
+      "bytes": 1212,
+      "sha256": "d3476f83df90c76d59e2527dd368e330f40607ebeb58f8e7117b2d5c492d2192"
+    },
+    "preflights/filesink/runtime-preflight2/terminal.json": {
+      "bytes": 2610,
+      "sha256": "5c522f46d833cf22738e8625b07a4b1124c56c6dbe68043a24c1fd32a2bd3994"
+    },
+    "preflights/legacy/runtime-preflight1/terminal.json": {
+      "bytes": 384,
+      "sha256": "dc761f4ccc5d93cd110dbfee99648552f3d1c9720e7b0a98179af49ecaf87eea"
+    },
+    "preflights/legacy/runtime-preflight2/terminal.json": {
+      "bytes": 1080,
+      "sha256": "8f1b2252407221c73073e587d9e58c2e4530814bb1eb2aa918e77f6ec01b0289"
+    },
+    "preflights/legacy/runtime-preflight3/terminal.json": {
+      "bytes": 647,
+      "sha256": "5c1565b2c693d01abea2eace5b4fba39fbec3bcefd37fc1deec4c9e4235b9420"
+    },
+    "schedule1/terminal.json": {
+      "bytes": 1115,
+      "sha256": "ef60e33ba61f2d7e4f276ca00ddc75006dd2b37a816a335175bacb1f9a011c59"
+    },
+    "schedule2/006-native-ready.stdout": {
+      "bytes": 1166,
+      "sha256": "62e696184b4d119bf99007b18af800b81d7016bf6551c1f24a22e95d5092b852"
+    },
+    "schedule2/008-native-warmup.stdout": {
+      "bytes": 2045682,
+      "sha256": "f589e094c024c8f7782b82b222d43f0477c06461a2299282f0a4d0057b9c294e"
+    },
+    "schedule2/011-native-capture.stdout": {
+      "bytes": 10156506,
+      "sha256": "886efe2641c0a3dae0b75007d0e90285f2885bb76756fedbe1f2a7e5095d7c0a"
+    },
+    "schedule2/019-elide-ready.stdout": {
+      "bytes": 2771,
+      "sha256": "f40afe009291088832546ab8b0d959000999c4196eaf9d1e098f98310a1f0b0f"
+    },
+    "schedule2/021-elide-warmup.stdout": {
+      "bytes": 2045482,
+      "sha256": "8210c369f42ae464e50aaaf0c5278cfbe12544bb36e14d16ee93dfd5fcc3a0fc"
+    },
+    "schedule2/024-elide-capture.stdout": {
+      "bytes": 10155506,
+      "sha256": "0712b653860da552a0d779b60d739bb9c72ef32b784b375be849d8a4bc6a2d71"
+    },
+    "schedule2/FROZEN-PLAN.json": {
+      "bytes": 1840,
+      "sha256": "3f595dfd29c9ff61a3600542bb65127ed40779e62df2f61db53b01689a2357c6"
+    },
+    "schedule2/cpu-analysis.json": {
+      "bytes": 3447,
+      "sha256": "649d9a48903923746d54427281ac511b7399896df2c9658ad63b646fb6c79d32"
+    },
+    "schedule2/elide-active-1201/snapshot06-stdout.txt": {
+      "bytes": 1485325,
+      "sha256": "9382273c032e5b35afadf4513f8d3cd5263ad932d8cd6cdede6b7a90924210a3"
+    },
+    "schedule2/elide-capture-only.collapsed": {
+      "bytes": 1901849,
+      "sha256": "4ac097e32ad2a69ae9d633029c7fafd27634ed70ec81b77b83aa4cc70c0031ff"
+    },
+    "schedule2/elide-closed-validation.json": {
+      "bytes": 1495063,
+      "sha256": "927aa73bec105429d0bd4575be80c145af4607862d8f1dd026db68430701cdf6"
+    },
+    "schedule2/native-active-1201/snapshot06-stdout.txt": {
+      "bytes": 1481039,
+      "sha256": "5528a41cc358dce566cd4c193aead3fb068ef4cad279b9bcd62acc0acb0b963f"
+    },
+    "schedule2/native-capture-only.collapsed": {
+      "bytes": 2028043,
+      "sha256": "cb20be56c1d087040c56f404e2eaefabb428bc1a54a6513bff3897504eaf0688"
+    },
+    "schedule2/native-closed-validation.json": {
+      "bytes": 1490611,
+      "sha256": "b3d2479bdbf42e958fe8d8a1591e9a1f3e3f26588061b4ce6beb8064b86294e0"
+    },
+    "schedule2/post-stop-verification.json": {
+      "bytes": 105,
+      "sha256": "b93f1f16f8219a1b62d6e9a966c64f1181a5240116c1d57d3b18b733606c7dae"
+    },
+    "schedule2/terminal.json": {
+      "bytes": 6147,
+      "sha256": "bde8934ff3e33e30bfb6029b5a15450b4f370974990a2ecc7077ba86195087e1"
+    }
+  }
+}

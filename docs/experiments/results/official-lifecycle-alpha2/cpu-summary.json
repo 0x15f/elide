@@ -1,0 +1,149 @@
+{
+  "elide": {
+    "carbon_leaf_events": 313,
+    "events": 744,
+    "inclusive_events_overlap": {
+      "Carbon": 315,
+      "Container": 31,
+      "Elide runtime": 23,
+      "Eloquent": 600,
+      "lifecycle instrumentation": 5
+    },
+    "isoFormat_leaf_events": 162,
+    "top_leaf": [
+      {
+        "events": 162,
+        "frame": "Carbon\\Carbon::isoFormat",
+        "pct": 21.77
+      },
+      {
+        "events": 43,
+        "frame": "Carbon\\Carbon::rawFormat",
+        "pct": 5.78
+      },
+      {
+        "events": 40,
+        "frame": "{closure:vendor/laravel/framework/src/Illuminate/Database/Connection.php(433)}",
+        "pct": 5.38
+      },
+      {
+        "events": 17,
+        "frame": "Illuminate\\Database\\Eloquent\\Model::resolveClassAttribute",
+        "pct": 2.28
+      },
+      {
+        "events": 15,
+        "frame": "Carbon\\Carbon::createFromFormatAndTimezone",
+        "pct": 2.02
+      },
+      {
+        "events": 14,
+        "frame": "{closure:vendor/laravel/octane/bin/frankenphp-worker.php(90)}",
+        "pct": 1.88
+      },
+      {
+        "events": 11,
+        "frame": "Illuminate\\Support\\Onceable::hashFromTrace",
+        "pct": 1.48
+      },
+      {
+        "events": 11,
+        "frame": "Carbon\\Carbon::callHumanDiffAlias",
+        "pct": 1.48
+      },
+      {
+        "events": 8,
+        "frame": "Carbon\\Carbon::get",
+        "pct": 1.08
+      },
+      {
+        "events": 7,
+        "frame": "Symfony\\Component\\HttpFoundation\\Response::send",
+        "pct": 0.94
+      },
+      {
+        "events": 7,
+        "frame": "Carbon\\Carbon::__clone",
+        "pct": 0.94
+      },
+      {
+        "events": 7,
+        "frame": "Illuminate\\Database\\Eloquent\\Model::initializeModelAttributes",
+        "pct": 0.94
+      }
+    ]
+  },
+  "native": {
+    "carbon_leaf_events": 307,
+    "events": 687,
+    "inclusive_events_overlap": {
+      "Carbon": 307,
+      "Container": 37,
+      "Eloquent": 570,
+      "lifecycle instrumentation": 7
+    },
+    "isoFormat_leaf_events": 169,
+    "top_leaf": [
+      {
+        "events": 169,
+        "frame": "Carbon\\Carbon::isoFormat",
+        "pct": 24.6
+      },
+      {
+        "events": 37,
+        "frame": "{closure:vendor/laravel/framework/src/Illuminate/Database/Connection.php(433)}",
+        "pct": 5.39
+      },
+      {
+        "events": 34,
+        "frame": "Carbon\\Carbon::rawFormat",
+        "pct": 4.95
+      },
+      {
+        "events": 14,
+        "frame": "Carbon\\Carbon::get",
+        "pct": 2.04
+      },
+      {
+        "events": 13,
+        "frame": "Carbon\\Carbon::createFromFormatAndTimezone",
+        "pct": 1.89
+      },
+      {
+        "events": 11,
+        "frame": "Carbon\\Carbon::callHumanDiffAlias",
+        "pct": 1.6
+      },
+      {
+        "events": 8,
+        "frame": "Illuminate\\Database\\Eloquent\\Model::resolveClassAttribute",
+        "pct": 1.16
+      },
+      {
+        "events": 8,
+        "frame": "Carbon\\Carbon::__clone",
+        "pct": 1.16
+      },
+      {
+        "events": 7,
+        "frame": "ElideOfficialLifecycleTrace::event",
+        "pct": 1.02
+      },
+      {
+        "events": 7,
+        "frame": "Illuminate\\Support\\Str::endsWith",
+        "pct": 1.02
+      },
+      {
+        "events": 7,
+        "frame": "Carbon\\Carbon::getPaddedUnit",
+        "pct": 1.02
+      },
+      {
+        "events": 6,
+        "frame": "trait_uses_recursive",
+        "pct": 0.87
+      }
+    ]
+  }
+}
