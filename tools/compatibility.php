@@ -193,6 +193,7 @@ try {
         }
     }
     $upstreamEvidence = [];
+    $upstreamById = [];
     foreach ($map->upstream_runs as $run) {
         if (! compatibilityFile($root, $run->evidence)) {
             $errors[] = "Missing upstream run evidence: $run->evidence.";
@@ -204,6 +205,30 @@ try {
             $errors[] = "Upstream evidence changed: $run->id.";
         }
         $result = json_decode($bytes, true, flags: JSON_THROW_ON_ERROR);
+        if (isset($run->ci)) {
+            $ci = $result['ci_provenance'] ?? [];
+            foreach (get_object_vars($run->ci) as $name => $value) {
+                if ($name === 'phpunit_version') {
+                    $packages = array_values(array_filter($ci['dependency_versions'] ?? [], static fn (array $package): bool => $package['name'] === 'phpunit/phpunit'));
+                    if (count($packages) !== 1 || $packages[0]['version'] !== $value) {
+                        $errors[] = "CI PHPUnit version mismatch: $run->id.";
+                    }
+                } elseif (($ci[$name] ?? null) !== $value) {
+                    $errors[] = "CI provenance $name mismatch: $run->id.";
+                }
+            }
+            $native = array_values(array_filter($result['runs'] ?? [], static fn (array $suite): bool => $suite['mode'] === 'native'));
+            $nativePassed = $native !== [] && array_all($native, static fn (array $suite): bool => $suite['exit_code'] === 0);
+            $warnings = array_sum(array_column($native, 'phpunit_reported_warnings'));
+            if ($run->native_processes_passed !== $nativePassed || $run->all_processes_passed !== ($result['all_processes_passed'] ?? null)
+                || $run->reported_native_warnings !== $warnings || $run->php_runtime !== ($result['php'] ?? null)
+                || $run->ci->head_sha !== ($result['elide_commit'] ?? null)
+                || $run->ci->dependency_lock_sha256 !== ($result['dependency_lock_sha256'] ?? null)
+                || ($result['regression_gate']['differential_passed'] ?? false) !== true
+                || ($ci['job_conclusion'] ?? null) !== 'success' || ($ci['dependency_versions'] ?? []) === []) {
+                $errors[] = "CI runtime, baseline or differential outcome mismatch: $run->id.";
+            }
+        }
         if (($result['schema_version'] ?? null) !== 1 || ($result['scope'] ?? null) !== $run->scope
             || ($result['upstream_commit'] ?? null) !== $run->upstream_revision
             || ! str_starts_with($result['php'] ?? '', $run->php.'.') || ($result['upstream_tracked_diff'] ?? null) !== []) {
@@ -295,8 +320,38 @@ try {
             $errors[] = "Upstream declared activation counters do not match evidence: $run->id.";
         }
         $upstreamEvidence[$run->evidence] = $result;
+        if (isset($upstreamById[$run->id])) {
+            $errors[] = "Duplicate upstream run ID: $run->id.";
+        }
+        $upstreamById[$run->id] = $result;
     }
     foreach ($map->features as $feature) {
+        foreach ($feature->upstream->runtime_evidence as $execution) {
+            $result = $upstreamById[$execution->run_id] ?? [];
+            $suites = array_values(array_filter($result['runs'] ?? [], static fn (array $suite): bool => $suite['mode'] === 'elide' && $suite['suite'] === $execution->suite));
+            if (count($suites) !== 1) {
+                $errors[] = "Runtime feature suite missing: $feature->id/$execution->run_id.";
+
+                continue;
+            }
+            $activation = $suites[0]['activation'] ?? [];
+            foreach ($execution->generated_classes as $class) {
+                if (($activation['classes'][$class]['generated_definition_loaded'] ?? false) !== true) {
+                    $errors[] = "Runtime generated class not loaded: $feature->id/$class.";
+                }
+            }
+            foreach ($execution->generated_methods as $method) {
+                if (($activation['method_invocations'][$method] ?? 0) < 1) {
+                    $errors[] = "Runtime generated method not invoked: $feature->id/$method.";
+                }
+            }
+            if (in_array('generated_overlay_invoked', $execution->execution, true) && $execution->generated_methods === []) {
+                $errors[] = "Runtime generated invocation requires named method evidence: $feature->id.";
+            }
+            if (in_array('generated_definition_loaded', $execution->execution, true) && $execution->generated_classes === []) {
+                $errors[] = "Runtime generated definition requires named class evidence: $feature->id.";
+            }
+        }
         if ($feature->upstream->status === 'paired_no_new_failures') {
             if ($feature->upstream->evidence === []) {
                 $errors[] = "Paired upstream claim lacks evidence: $feature->id.";
@@ -361,8 +416,17 @@ try {
                 .' | '.str_replace('|', '\\|', implode(', ', $feature->contracts)).' | '.str_replace('|', '\\|', $feature->boundary)." |\n";
         }
         echo "\nUpstream: {$map->upstream->status}. {$map->upstream->note}\n";
+        echo "\n| Feature | Runtime evidence | Execution | Boundary |\n| --- | --- | --- | --- |\n";
+        foreach ($map->features as $feature) {
+            foreach ($feature->upstream->runtime_evidence as $execution) {
+                echo '| '.$feature->title.' | '.$execution->run_id.' | '.implode(', ', $execution->execution).' | '.$execution->note." |\n";
+            }
+        }
         foreach ($map->upstream_runs as $run) {
             echo "\n- Laravel $run->laravel / PHP $run->php ($run->scope): $run->tests_per_mode cases per mode; $run->shared_errors shared errors, $run->shared_failures shared failures, $run->shared_skipped shared skips; assertion delta $run->assertion_count_delta. [$run->id](../$run->evidence).\n";
+            if (isset($run->ci)) {
+                echo '  Native processes: '.($run->native_processes_passed ? 'passed' : 'baseline nonzero exits retained').'; reported native warnings: '.$run->reported_native_warnings.'. Runtime: '.$run->php_runtime.'. [Exact CI job]('.$run->ci->job_url.").\n";
+            }
         }
     }
 } catch (Throwable $error) {

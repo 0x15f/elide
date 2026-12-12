@@ -44,11 +44,36 @@ distinct tests or assertions.
 Update the map when a pass, supported pair, test registration or boundary
 changes. An exercised feature needs registered tests and successful repository
 CI evidence for `source_revision`. Keep native behavior and unverified areas
-visible when broadening a claim. The map includes selected and full upstream
-Laravel 12/13 results on PHP 8.5, plus an uninstrumented Laravel 13 selected
-confirmation. It retains shared baseline failures/errors, whole-class skips
-and differences in assertion counts. PHP 8.6 upstream execution and fully
-provisioned all-pass conformance remain separate gates.
+visible when broadening a claim. The map retains the five original local
+summaries and adds instrumented full-suite and uninstrumented production
+selected-suite CI evidence for every supported pair, including actual PHP 8.6.
+Shared baseline failures/errors, whole-class skips, warnings and assertion
+count differences remain visible. Fully provisioned execution of skipped
+external-service cases remains a separate gate.
 The validator reserves an unqualified upstream `passed` status: paired results
 are reported with their narrower outcome. Adding a runner or CI job alone
 does not establish upstream compatibility.
+
+The completed [CI run](https://github.com/0x15f/elide/actions/runs/49004415023)
+used Elide `91e635731870d8b5850c072361750aa8811f24f0`. Every imported report
+records all 108 source-file hashes, which match the current production source.
+Exact job IDs, artifact IDs, actual runtime, dependency-lock hash and resolved
+dependency versions are retained in the sanitized exports. Raw downloaded
+artifacts remain outside the repository.
+
+| Actual runtime / framework | Full cases per mode | Full shared skips / native warnings | Production selected cases per mode | Production baseline |
+| --- | ---: | ---: | ---: | --- |
+| PHP 8.5.13 / Laravel 12.77.0 | 13,919 | 684 / 3 | 3,885 | 20 shared routing errors, one skip/warning |
+| PHP 8.5.13 / Laravel 13.46.0 | 17,192 | 901 / 3 | 4,428 | No errors/failures; one skip/warning |
+| PHP 8.6.0 / Laravel 13.46.0 | 17,192 | 901 / 5 | 4,428 | No errors/failures; one skip/warning |
+
+All three full-suite native/Elide process pairs exited zero with no errors or
+failures, and all six differential comparisons detected no introduced
+failures/errors. This does not erase their skips or warnings. Production
+selected Laravel 12 retains the native routing errors and nonzero exits.
+Instrumentation counted builtin validation fast-path successes of 59/72/72
+and native fallback returns of 3,841/4,345/4,345 across the three full runs.
+Uninstrumented production runs establish parity without claiming helper
+invocation counts. Constructors, method graphs, Pipeline and Facade
+optimization remain distinct from the bounded generated helpers exercised by
+these empty application fixtures.

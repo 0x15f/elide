@@ -272,6 +272,65 @@
                   "type": "string",
                   "minLength": 1
                 }
+              },
+              "runtime_evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "run_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "suite": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "execution": {
+                      "type": "array",
+                      "minItems": 1,
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "generated_overlay_invoked",
+                          "generated_definition_loaded",
+                          "native_fallback_only",
+                          "not_executed"
+                        ]
+                      }
+                    },
+                    "generated_classes": {
+                      "type": "array",
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "generated_methods": {
+                      "type": "array",
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "note": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "run_id",
+                    "suite",
+                    "execution",
+                    "generated_classes",
+                    "generated_methods",
+                    "note"
+                  ],
+                  "additionalProperties": false
+                }
               }
             },
             "required": [
@@ -281,7 +340,8 @@
               "execution",
               "note",
               "generated_classes",
-              "generated_methods"
+              "generated_methods",
+              "runtime_evidence"
             ],
             "additionalProperties": false
           }
@@ -484,6 +544,80 @@
           },
           "instrumented": {
             "type": "boolean"
+          },
+          "native_processes_passed": {
+            "type": "boolean"
+          },
+          "all_processes_passed": {
+            "type": "boolean"
+          },
+          "reported_native_warnings": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "php_runtime": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ci": {
+            "type": "object",
+            "properties": {
+              "run_id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "run_url": {
+                "type": "string",
+                "minLength": 1
+              },
+              "head_sha": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{40}$"
+              },
+              "job_id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "job_url": {
+                "type": "string",
+                "minLength": 1
+              },
+              "artifact_id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "framework_version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "dependency_lock_sha256": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "phpunit_version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "github_reported_artifact_digest": {
+                "type": "string",
+                "pattern": "^sha256:[a-f0-9]{64}$"
+              }
+            },
+            "required": [
+              "run_id",
+              "run_url",
+              "head_sha",
+              "job_id",
+              "job_url",
+              "artifact_id",
+              "framework_version",
+              "dependency_lock_sha256",
+              "phpunit_version",
+              "github_reported_artifact_digest"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [
