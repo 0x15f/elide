@@ -1,0 +1,22 @@
+{
+  "audit": "independent prestart bundle audit",
+  "at": "2026-12-12T10:23:19.164575+00:00",
+  "candidate": "893d6e09889161ab84707775c3f917afde18e5ca",
+  "ready_sha256": "34234e8981f8c089219cafbfa917fb28e4821f596ad097d29fc95c95c7a28e16",
+  "all_frozen_hashes_match": 295,
+  "exact_git_blob_files": 237,
+  "exact_startup_reporting_diffs": true,
+  "frozen_loader_psr4_and_classmap_reviewed": true,
+  "runner_sha256": "4f555b1573f0c574219b6c729e2a0155699c6e5f5abb97cfd41fdd3ac92fb462",
+  "helper37_ast_reparsed_and_equal": true,
+  "startup_ready": true,
+  "method_cases": 8,
+  "validation_paths": 5,
+  "owner_classes": 12,
+  "commands_exact": true,
+  "raw_outputs_absent": true,
+  "ci_run_id": 48962200749,
+  "all_eight_ci_jobs_terminal_success": true,
+  "public_locked_plan_pending": true,
+  "timing_authorized": false
+}

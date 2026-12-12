@@ -34,6 +34,7 @@ These documents report synthetic workloads and specific source/runtime configura
 | [HTTP throughput report](experiments/http-throughput.md) | Alpha kernel/socket confirmations, historical failures, methodology and raw evidence |
 | [HTTP confirmation plan](experiments/elide-confirmation-plan.md) | Preselected candidate, pair counts, ordering and acceptance rules |
 | [60% confirmation, attempt 1](experiments/elide-60-attempt1.md) | Independently audited FORMAT 81 result: socket lower bound +59.80%, below target |
+| [60% confirmation, attempt 2](experiments/elide-60-attempt2.md) | Independently audited FORMAT 82 result: socket lower bound +59.39%, below target |
 | [Socket harness](../benchmarks/http.md) | Actual loopback HTTP/1.1 around a custom persistent PHP worker |
 | [Validation success and setup](experiments/validation-success.md) | Eligibility, live SDK/configuration guards and differential checks |
 | [Cached application graphs](experiments/cached-application.md) | Cached service graph experiment and baseline measurements |

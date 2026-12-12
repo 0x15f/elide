@@ -1,0 +1,112 @@
+{
+  "redaction": "All published files are verbatim originals. No path-only redaction was necessary. Loader bridge body is not published.",
+  "dependency_lock": {
+    "file": "elide-60-attempt1-d936ad0-dependencies.composer.lock",
+    "sha256": "df62f37036ec4afccb5bcda205e4a4b56f53241489aaf7c4998061a2ac80d506",
+    "identical_to_attempt1": true
+  },
+  "files": [
+    {
+      "file": "elide-60-attempt2-893d6e0-kernel-php84-laravel13.json",
+      "original_sha256": "325894c6140f19cdab7bfd99513adc7739dc2d4a9176d9bbb0df1d979c6b5761",
+      "published_sha256": "325894c6140f19cdab7bfd99513adc7739dc2d4a9176d9bbb0df1d979c6b5761",
+      "path_only_redaction": false
+    },
+    {
+      "file": "elide-60-attempt2-893d6e0-socket-php84-laravel13.json",
+      "original_sha256": "e883deaa70e778d59a5dff834e854cff69c86a551300ba1371789d8ffef6a2cc",
+      "published_sha256": "e883deaa70e778d59a5dff834e854cff69c86a551300ba1371789d8ffef6a2cc",
+      "path_only_redaction": false
+    },
+    {
+      "file": "elide-60-attempt2-893d6e0-ready.json",
+      "original_sha256": "34234e8981f8c089219cafbfa917fb28e4821f596ad097d29fc95c95c7a28e16",
+      "published_sha256": "34234e8981f8c089219cafbfa917fb28e4821f596ad097d29fc95c95c7a28e16",
+      "path_only_redaction": false
+    },
+    {
+      "file": "elide-60-attempt2-893d6e0-head-source-proof.json",
+      "original_sha256": "de5e8932284d8556ba6b5a97aa79c28c02fa1ff924373c96dbdd7ed410b05501",
+      "published_sha256": "de5e8932284d8556ba6b5a97aa79c28c02fa1ff924373c96dbdd7ed410b05501",
+      "path_only_redaction": false
+    },
+    {
+      "file": "elide-60-attempt2-893d6e0-startup-readiness.json",
+      "original_sha256": "89c2d4121da3c7d0109a2713b4d9dbdf36f43edb9449eb139a555ea2546e2124",
+      "published_sha256": "89c2d4121da3c7d0109a2713b4d9dbdf36f43edb9449eb139a555ea2546e2124",
+      "path_only_redaction": false
+    },
+    {
+      "file": "elide-60-attempt2-893d6e0-execution.json",
+      "original_sha256": "8c525414982a5b25052621afdc00f0f91b0801d9abba1d2f2f5f9d0d381d0758",
+      "published_sha256": "8c525414982a5b25052621afdc00f0f91b0801d9abba1d2f2f5f9d0d381d0758",
+      "path_only_redaction": false
+    },
+    {
+      "file": "elide-60-attempt2-893d6e0-summary.json",
+      "original_sha256": "9bb8f7826f6e973b7f724a96226246de52b44a3cbe3ee793e5a816e161b89fe3",
+      "published_sha256": "9bb8f7826f6e973b7f724a96226246de52b44a3cbe3ee793e5a816e161b89fe3",
+      "path_only_redaction": false
+    },
+    {
+      "file": "elide-60-attempt2-893d6e0-run.py",
+      "original_sha256": "4f555b1573f0c574219b6c729e2a0155699c6e5f5abb97cfd41fdd3ac92fb462",
+      "published_sha256": "4f555b1573f0c574219b6c729e2a0155699c6e5f5abb97cfd41fdd3ac92fb462",
+      "path_only_redaction": false
+    },
+    {
+      "file": "elide-60-attempt2-893d6e0-application.php.startup.patch",
+      "original_sha256": "e18721f8a5005b261da7b980c9df479819a0a2b300640eaa80c39d6a003bf1db",
+      "published_sha256": "e18721f8a5005b261da7b980c9df479819a0a2b300640eaa80c39d6a003bf1db",
+      "path_only_redaction": false
+    },
+    {
+      "file": "elide-60-attempt2-893d6e0-http.php.startup.patch",
+      "original_sha256": "f60e95ed411168e2566796d6f0f2cf6ef872c49e77299f2cd5b6d0ccb16b7c7b",
+      "published_sha256": "f60e95ed411168e2566796d6f0f2cf6ef872c49e77299f2cd5b6d0ccb16b7c7b",
+      "path_only_redaction": false
+    },
+    {
+      "file": "elide-60-attempt2-893d6e0-helper-proof.json",
+      "original_sha256": "b00f0b34d5fbf3779abc673e15ad2fe91934d25d0a8b577cc40cfc2625b3f6c8",
+      "published_sha256": "b00f0b34d5fbf3779abc673e15ad2fe91934d25d0a8b577cc40cfc2625b3f6c8",
+      "path_only_redaction": false
+    },
+    {
+      "file": "elide-60-attempt2-893d6e0-helper-proof.php",
+      "original_sha256": "fcbaec9f25f13a986a15b4fc1c3d4a781d2073b75b5a70f69334b151b9865451",
+      "published_sha256": "fcbaec9f25f13a986a15b4fc1c3d4a781d2073b75b5a70f69334b151b9865451",
+      "path_only_redaction": false
+    },
+    {
+      "file": "elide-60-attempt2-893d6e0-independent-audit.json",
+      "original_sha256": "18ed8d7ecd446cf0bfea103374e2c8ef6c3f8fb9b5e88245faa90000467be66e",
+      "published_sha256": "18ed8d7ecd446cf0bfea103374e2c8ef6c3f8fb9b5e88245faa90000467be66e",
+      "path_only_redaction": false
+    },
+    {
+      "file": "elide-60-attempt2-893d6e0-independent-audit.py",
+      "original_sha256": "f1c177704f1cc738c4b432d4af868bf3b6210c4bd3910505be1d8c6667a66174",
+      "published_sha256": "f1c177704f1cc738c4b432d4af868bf3b6210c4bd3910505be1d8c6667a66174",
+      "path_only_redaction": false
+    },
+    {
+      "file": "elide-60-attempt2-893d6e0-independent-source-postproof.json",
+      "original_sha256": "17167ebf7119426efba64e4239d54cae08ef41f53d8b7053ea13ec11f5f51194",
+      "published_sha256": "17167ebf7119426efba64e4239d54cae08ef41f53d8b7053ea13ec11f5f51194",
+      "path_only_redaction": false
+    },
+    {
+      "file": "elide-60-attempt2-893d6e0-independent-final-prestart-audit.json",
+      "original_sha256": "68c0c61ddfc6f23e0e6cde7ca5733da127b1060cf45b5fdb3cb6198a61e3dd30",
+      "published_sha256": "68c0c61ddfc6f23e0e6cde7ca5733da127b1060cf45b5fdb3cb6198a61e3dd30",
+      "path_only_redaction": false
+    },
+    {
+      "file": "elide-60-attempt2-893d6e0-independent-prestart-bundle-audit.json",
+      "original_sha256": "a8481cf8a7cb1556c5d223a1f6ba85272b3c6c3160d7a854de46a590fe42aff1",
+      "published_sha256": "a8481cf8a7cb1556c5d223a1f6ba85272b3c6c3160d7a854de46a590fe42aff1",
+      "path_only_redaction": false
+    }
+  ]
+}

@@ -151,6 +151,13 @@ measured **+61.42% socket throughput**, with a conservative lower bound of
 responses passed verification; this result has an independent audit and retained
 raw samples. It does not replace the published alpha's source-specific results.
 
+The subsequent FORMAT 82 [second fixed confirmation](docs/experiments/elide-60-attempt2.md)
+measured **+60.05% socket throughput**, with a conservative lower bound of
+**+59.39%**, so it also **failed the 60% criterion**. Its kernel improvement was
+**+72.23%** (lower bound **+71.10%**). All 1,520,000 measured socket responses and
+kernel cycles passed verification. Both failed attempts remain available with
+independent audits and raw samples; alpha.2 remains unreleased.
+
 Read the [methodology and results](docs/experiments/http-throughput.md), [alpha kernel raw samples](docs/experiments/results/elide-alpha-kernel-php84-laravel13.json), and [alpha socket raw samples](docs/experiments/results/elide-alpha-socket-php84-laravel13.json). The [socket harness guide](benchmarks/http.md) describes its lifecycle. Measure your own workload before choosing passes or deployment contracts.
 
 ## Project status and documentation

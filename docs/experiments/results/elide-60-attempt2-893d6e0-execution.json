@@ -1,0 +1,18 @@
+[
+  {
+    "stage": "kernel",
+    "started": "2026-12-12T10:25:34.778199+00:00",
+    "ended": "2026-12-12T10:28:47.855754+00:00",
+    "exit": 0,
+    "correctness_valid": true,
+    "raw_sha256": "325894c6140f19cdab7bfd99513adc7739dc2d4a9176d9bbb0df1d979c6b5761"
+  },
+  {
+    "stage": "socket",
+    "started": "2026-12-12T10:28:47.857306+00:00",
+    "ended": "2026-12-12T10:32:23.995740+00:00",
+    "exit": 0,
+    "correctness_valid": true,
+    "raw_sha256": "e883deaa70e778d59a5dff834e854cff69c86a551300ba1371789d8ffef6a2cc"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "candidate": "893d6e09889161ab84707775c3f917afde18e5ca",
+  "lock_commit": "5bfb242b46dee4d6f97a4368b34d3deda8b22e1a",
+  "plan_sha256": "8d3788a59f8ed8d03e18a925c436a1e6ccd1a4aa9db47db212fa5d0dc6dcde1e",
+  "all295_frozen_hashes_unchanged": true,
+  "outputs_absent": true,
+  "fixed_design_plan_reviewed": true,
+  "approved_after_public_push_terminal_success": true
+}
