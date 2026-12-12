@@ -9,6 +9,7 @@ from pathlib import Path
 import shutil
 
 POLICY = {
+    "cached-boot": {"schema": "cached_boot_providers_v1"},
     "security": {"diagnostic": "instrumented", "prefix": ".elide-compat-"},
     "events-jobs": {"diagnostic": "diagnostic", "prefix": ".elide-ej-"},
 }
@@ -90,6 +91,10 @@ def instrumentation_proof(name: str, report: dict, original: dict, derived: dict
 
 def run_one(candidate, name: str, entry: dict) -> None:
     owned_application(candidate)
+    if name == "cached-boot":
+        from cached_boot_runner import run_cached_boot
+        run_cached_boot(candidate, entry)
+        return
     policy = POLICY[name]
     source = Path(__file__).parent / "extensions" / name
     copied = candidate.app / "elide-integration-extensions" / name

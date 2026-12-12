@@ -112,7 +112,7 @@ jobs:
           --php-version "$REQUESTED_PHP"
           --framework-version "$REQUESTED_FRAMEWORK"
           --controllers-lazy
-          --extensions security events-jobs
+          --extensions security events-jobs cached-boot
       # Do not upload the scaffold, vendor tree, .env, generated source or raw logs.
       - uses: actions/upload-artifact@v4
         if: always()

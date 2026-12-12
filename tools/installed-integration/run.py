@@ -56,7 +56,7 @@ def protocol_snapshot(directory: Path) -> dict[str, str]:
     """Record reviewed protocol sources, never bytecode or prior result bodies."""
     names = ["run.py", "test_evidence.py", "test_extensions.py", "instrument.php", "README.md",
              "assertions-design.md", "instrumentation-spec.md",
-             "fixture/install.php", "fixture/prepare.php", "fixture/probe.php", "extension_runner.py"]
+             "fixture/install.php", "fixture/prepare.php", "fixture/probe.php", "extension_runner.py", "cached_boot_runner.py", "validate_cached_boot.py", "test_cached_boot.py"]
     files = [directory / name for name in names]
     files.extend(sorted((directory / "fixture/app").glob("*.php.stub")))
     return {str(path.relative_to(directory)): digest(path) for path in files}
@@ -574,7 +574,7 @@ def main() -> int:
     parser.add_argument("--composer", default="/private/tmp/elide-composer-php85.phar" if Path("/private/tmp/elide-composer-php85.phar").is_file() else "composer", help="Composer PHP phar/script; always executed by --php, never its host shebang")
     parser.add_argument("--package-mode", choices=("pinned-candidate-archive",), default="pinned-candidate-archive", help="Published Packagist dist mode is explicitly deferred; no VCS repository is used")
     parser.add_argument("--controllers-lazy", action="store_true", help="Additional installed controllers.lazy producer gate after the complete unchanged baseline")
-    parser.add_argument("--extensions", nargs="+", choices=("security", "events-jobs"), default=[], help="Opt-in follow-up gates after the complete baseline; each mode uses a fresh PHP process")
+    parser.add_argument("--extensions", nargs="+", choices=("security", "events-jobs", "cached-boot"), default=[], help="Opt-in follow-up gates after the complete baseline; each mode uses a fresh PHP process")
     parser.add_argument("--php-version", choices=("8.5", "8.6"), required=True)
     parser.add_argument("--framework-version", choices=("12.77.0", "13.46.0"), required=True)
     parser.add_argument("--skeleton-version", help="Optional exact reviewed laravel/laravel version; otherwise resolve and record latest stable version for the framework major")
