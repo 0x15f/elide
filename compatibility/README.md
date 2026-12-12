@@ -5,6 +5,10 @@ runtime pairs, test files and evidence provenance. `schema.json` describes its
 format. It does not assert that every Laravel feature is optimized or that an
 unexecuted upstream suite passes.
 
+The [stable release gates](release-gates.md) track the remaining combined
+application, deployment and integration evidence. Elide remains an alpha until
+the gates applicable to its declared support scope are verified.
+
 Run from the repository root:
 
 ```sh
