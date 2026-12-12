@@ -8,6 +8,7 @@ All notable changes to Elide. Elide is experimental: an implemented transformati
 
 ### Patch
 
+- Preserve native resolution for direct container getter overrides in ordinary graph factories.
 - Preserve native graph helper frames for attribute and scope hooks and reject opaque live instance storage before graph cache lookup.
 
 ## 0.1.0-alpha.3

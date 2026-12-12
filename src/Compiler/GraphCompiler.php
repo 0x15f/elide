@@ -43,7 +43,6 @@ final class GraphCompiler
             }
             $policy['legacy_concrete'] = $inlineStages && GraphStages::legacyConcrete();
             if ($inlineStages) {
-                $policy['methods'] = [...$policy['methods'], 'getConcrete', 'getExtenders', 'isShared'];
                 $policy['properties'] = [...$policy['properties'], 'bindings', 'checkedForAttributeBindings', 'extenders', 'scopedInstances', ...($policy['legacy_concrete'] ? ['environmentResolver'] : [])];
             } elseif ($stages) {
                 $this->diagnostics[] = new Diagnostic('graphs', 'fallback', 'helper stages', 'Unproven SDK binding/extender/sharing helpers retain their native methods.');
@@ -343,7 +342,7 @@ final class GraphCompiler
 
         return ['legacy_contextual' => $legacyContextual, 'binding_marker' => $marker, 'container' => Definition::of(new ReflectionClass($container), $root), 'application' => $applicationDefinition,
             'binding' => ['file' => $binding->getFileName(), 'start' => $binding->getStartLine(), 'end' => $binding->getEndLine()],
-            'methods' => [...($legacyContextual ? ['findInContextualBindings'] : []), 'getAlias', 'getContextualConcrete', 'isBuildable', 'fireBeforeResolvingCallbacks', 'fireBeforeCallbackArray', 'fireResolvingCallbacks', 'fireAfterResolvingCallbacks', 'fireCallbackArray', 'getCallbacksForType'],
+            'methods' => [...($legacyContextual ? ['findInContextualBindings'] : []), 'getAlias', 'getContextualConcrete', 'getConcrete', 'getExtenders', 'isShared', 'isBuildable', 'fireBeforeResolvingCallbacks', 'fireBeforeCallbackArray', 'fireResolvingCallbacks', 'fireAfterResolvingCallbacks', 'fireCallbackArray', 'getCallbacksForType'],
             'properties' => [...($legacyContextual ? ['abstractAliases'] : []), 'aliases', 'contextual', 'globalBeforeResolvingCallbacks', 'beforeResolvingCallbacks', 'instances', 'with', 'resolved', 'buildStack', 'globalResolvingCallbacks', 'resolvingCallbacks', 'globalAfterResolvingCallbacks', 'afterResolvingCallbacks']];
     }
 }

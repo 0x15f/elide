@@ -19,9 +19,9 @@
     }
   ],
   "inventory": {
-    "composer_test_invocations": 131,
-    "synthetic_test_invocations": 130,
-    "unique_synthetic_scripts": 109,
+    "composer_test_invocations": 133,
+    "synthetic_test_invocations": 132,
+    "unique_synthetic_scripts": 110,
     "distribution_scripts": [
       "tests/distribution.php"
     ]
@@ -3013,7 +3013,7 @@
   "current_proof": {
     "status": "stale",
     "matrix": "compatibility/current-proof.json",
-    "sha256": "734389f699816a07ec2b4dc539194d589e62c8c4c778bcba1249f561e6357d53",
+    "sha256": "bab78fc2eb1d627ce83f9bf3cf47feb06e68dfde0e706e736141ac56b10b5e4b",
     "note": "Graph correctness fixes change current production source; historical evidence remains valid only for its recorded source. Fresh exact-source proof must pass before publication."
   }
 }

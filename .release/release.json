@@ -3,11 +3,16 @@
     "previous": "0.1.0-alpha.3",
     "bootstrap": false,
     "changesets": {
+        "graph-getter-overrides.json": {
+            "package": "0x15f/elide",
+            "type": "patch",
+            "summary": "Preserve native resolution for direct container getter overrides in ordinary graph factories."
+        },
         "graph-helper-frames.json": {
             "package": "0x15f/elide",
             "type": "patch",
             "summary": "Preserve native graph helper frames for attribute and scope hooks and reject opaque live instance storage before graph cache lookup."
         }
     },
-    "notes": "## 0.1.0-alpha.4\n\n### Patch\n\n- Preserve native graph helper frames for attribute and scope hooks and reject opaque live instance storage before graph cache lookup."
+    "notes": "## 0.1.0-alpha.4\n\n### Patch\n\n- Preserve native resolution for direct container getter overrides in ordinary graph factories.\n- Preserve native graph helper frames for attribute and scope hooks and reject opaque live instance storage before graph cache lookup."
 }

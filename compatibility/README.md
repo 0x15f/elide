@@ -39,10 +39,10 @@ helpers being invoked and native fallback being exercised are reported
 separately for each applicable feature.
 
 Repository test evidence is distinct from upstream Laravel test execution and
-from benchmarks. There are 131 Composer `test` invocations, including one
-application benchmark smoke command: 130 synthetic test invocations reference
-109 distinct scripts. Distribution is checked separately. These counts are
-derived and checked against `composer.json`, rather than presented as 131
+from benchmarks. There are 133 Composer `test` invocations, including one
+application benchmark smoke command: 132 synthetic test invocations reference
+110 distinct scripts. Distribution is checked separately. These counts are
+derived and checked against `composer.json`, rather than presented as 133
 distinct tests or assertions.
 
 Update the map when a pass, supported pair, test registration or boundary
