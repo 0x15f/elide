@@ -13,7 +13,7 @@ use Elide\Support\Filesystem;
 function releaseCommand(string $root): array
 {
     $pipes = [];
-    $process = proc_open([PHP_BINARY, $root.'/run.php', dirname(__DIR__).'/vendor/autoload.php'], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+    $process = proc_open([PHP_BINARY, '-d', 'display_errors=stderr', '-d', 'log_errors=0', $root.'/run.php', dirname(__DIR__).'/vendor/autoload.php'], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
     $output = stream_get_contents($pipes[1]);
     $error = stream_get_contents($pipes[2]);
     fclose($pipes[1]);
