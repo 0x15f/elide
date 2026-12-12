@@ -1,0 +1,5 @@
+{
+  "package": "0x15f/elide",
+  "type": "patch",
+  "summary": "Preserve native graph helper frames for attribute and scope hooks and reject opaque live instance storage before graph cache lookup."
+}

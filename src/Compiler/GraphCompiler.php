@@ -150,6 +150,7 @@ final class GraphCompiler
                 'if (! (self::$__elideGraphPolicies[$this::class] ??= \\Elide\\Runtime\\GraphPolicy::accepts($this, GraphDefinition::POLICY))'.
                 ' || ! isset($this->aliases, $this->contextual, $this->globalBeforeResolvingCallbacks, $this->beforeResolvingCallbacks)'.
                 ' || ! \\is_array($this->aliases)'.
+                ' || ! isset($this->instances) || ! \\is_array($this->instances)'.
                 ' || isset($this->aliases['.$key.']) || $this->contextual !== []'.
                 ($policy['legacy_contextual'] ? ' || ! isset($this->abstractAliases) || ! \\is_array($this->abstractAliases) || isset($this->abstractAliases['.$key.'])' : '').
                 ' || ($raiseEvents && ($this->globalBeforeResolvingCallbacks !== [] || $this->beforeResolvingCallbacks !== []))'.

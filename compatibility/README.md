@@ -39,10 +39,10 @@ helpers being invoked and native fallback being exercised are reported
 separately for each applicable feature.
 
 Repository test evidence is distinct from upstream Laravel test execution and
-from benchmarks. There are 129 Composer `test` invocations, including one
-application benchmark smoke command: 128 synthetic test invocations reference
-108 distinct scripts. Distribution is checked separately. These counts are
-derived and checked against `composer.json`, rather than presented as 129
+from benchmarks. There are 131 Composer `test` invocations, including one
+application benchmark smoke command: 130 synthetic test invocations reference
+109 distinct scripts. Distribution is checked separately. These counts are
+derived and checked against `composer.json`, rather than presented as 131
 distinct tests or assertions.
 
 Update the map when a pass, supported pair, test registration or boundary
@@ -60,7 +60,8 @@ does not establish upstream compatibility.
 
 The completed [CI run](https://github.com/0x15f/elide/actions/runs/49004415023)
 used Elide `91e635731870d8b5850c072361750aa8811f24f0`. Every imported report
-records all 108 source-file hashes, which match the current production source.
+records all 108 source-file hashes for that historical commit. Current source
+support requires the separate exact-source proof gate.
 Exact job IDs, artifact IDs, actual runtime, dependency-lock hash and resolved
 dependency versions are retained in the sanitized exports. Raw downloaded
 artifacts remain outside the repository.

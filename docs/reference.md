@@ -71,7 +71,7 @@ Intrinsics are promises you make about your deployment. Each one unlocks a speci
 | `controllers.lazy` | Elide exclusively owns its two generated controller symbols, and your integration permits their delayed loading | Defers controller declarations and their parent-definition guard until first autoload. Requires `controllers`. See [Lazy controller declarations](#lazy-controller-declarations). |
 | `http.middleware` | Nothing extra | Default global HTTP middleware become constructor-compilation candidates. |
 | `attributes.noop` | Nothing extra | Skipping no-op class-attribute walks. |
-| `graphs.stages` | Extends `framework.stock-helpers` | Inlined `getConcrete`, `getExtenders` and `isShared` in graph factories. |
+| `graphs.stages` | Extends `framework.stock-helpers` | Inert warm branches of `getConcrete`, `getExtenders` and `isShared` in graph factories. |
 | `graphs.pure` | Extends `framework.stock-helpers` | Flattening warm structural graphs into nested `new` expressions. |
 | `graphs.instances` | Extends `framework.stock-helpers` | Flattened roots that reuse cached dependencies. |
 | `data.plain`, `data.native`, `data.scope` | Stock Spatie Data resolver and helpers | One of three serializer backends. Pick at most one. |
@@ -219,7 +219,9 @@ These are candidates, not proofs. Each compiled call checks the exact class and 
 
 **`graphs`** generates private factories so known dependencies skip repeated trips through `make()`, `resolve()` and the build dispatcher. Factories reuse constructor plans and read current bindings and instances. Proven Laravel class-binding closures can jump straight to the concrete's factory while keeping the binding frame. Rebinding, scoped resets, extenders and callbacks stay live, even when they change mid-constructor. Aliases, contextual maps, before-resolving callbacks, deferred providers, custom resolution and opaque factories stay native. Laravel 12 and 13 protocols are supported. Combining `graphs` with `resolution` currently falls back to native factory boundaries.
 
-**`graphs.stages`** inlines `getConcrete`, `getExtenders` and `isShared` inside factories. Bindings, attribute caches, extenders and lifetime decisions stay live. It extends the helper contract to `is_string`, `class_exists` and `in_array`.
+**`graphs.stages`** inlines inert warm branches of `getConcrete`, `getExtenders` and `isShared` inside factories. Bindings, attribute caches, extenders and lifetime decisions stay live. It extends the helper contract to `is_string`, `class_exists` and `in_array`. Cold attribute/scoping paths and opaque or malformed storage retain the complete native getter, including its frame around virtual hooks. Ordinary graph dispatch checks live `instances` storage on every entry and falls back when it is not an initialized array, even after class-policy caching. Updating the SDK requires rebuilding generated artifacts normally.
+
+This entry check does not solve reflective or subclass replacement of protected native `@var array` storage during construction or an extender: later graph writes can still expose a different caller frame to opaque storage. This remains an unresolved correctness boundary, not an additional permission to change public Laravel hook behavior.
 
 **`graphs.pure`** flattens warm graphs into one nested `new` expression, for roots and for subgraphs inside ordinary constructors. A constructor qualifies when it only stores required class or interface dependencies, by promotion or plain assignment, each exactly once, into properties of the same type. Literal property defaults (up to 64 levels of nested arrays), readonly properties, inherited storage-only constructors and trait constructors are supported after the whole chain passes the same checks. Trailing primitive parameters with literal defaults can be omitted, because PHP evaluates them per call.
 

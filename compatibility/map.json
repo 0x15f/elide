@@ -19,9 +19,9 @@
     }
   ],
   "inventory": {
-    "composer_test_invocations": 129,
-    "synthetic_test_invocations": 128,
-    "unique_synthetic_scripts": 108,
+    "composer_test_invocations": 131,
+    "synthetic_test_invocations": 130,
+    "unique_synthetic_scripts": 109,
     "distribution_scripts": [
       "tests/distribution.php"
     ]
@@ -897,7 +897,7 @@
         "tests/structural-graphs.php",
         "tests/di-guard-hoisting.php"
       ],
-      "boundary": "Opaque factories, user-code constructors, unavailable instances and unsupported graph nodes retain native resolution.",
+      "boundary": "Opaque factory bindings and unsupported constructor/dependency protocols retain native resolution. Generated graphs still call user constructors and do not establish full native call-stack equivalence. Current helper-frame and instance-shape corrections await fresh proof; protected storage replacement during construction remains an unresolved boundary.",
       "provenance": [
         "candidate-ci",
         "prepared-alpha3-ci-77ff46c"
@@ -3011,9 +3011,9 @@
     "note": "Separate exact-commit three-pair candidate archive evidence for real guard/policy/FormRequest, DB-free model binding/contextual attributes and synchronous event/job follow-ups. Counters prove only named controller metadata and event/job SDK branches; daemon, real DB transaction, cached boot and broad security completeness remain separate."
   },
   "current_proof": {
-    "status": "current",
+    "status": "stale",
     "matrix": "compatibility/current-proof.json",
-    "sha256": "54326649b23969c2b50fd3e56ae079308bb40391ac1c405d49ce44cf3c3821bd",
-    "note": "Exact prepared alpha.3 production inventory: repository/upstream77 plus MAINd891 installed lazy/security/jobs/cached-boot evidence, all bounded and independently verifiable."
+    "sha256": "96c4d96563e326c4aeed95788a2714b3cf46982c0564b0874630b463f2dbcbce",
+    "note": "Graph correctness fixes change current production source; historical evidence remains valid only for its recorded source. Fresh exact-source proof must pass before publication."
   }
 }

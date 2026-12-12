@@ -6,7 +6,7 @@ namespace Elide\Compiler;
 
 use LogicException;
 
-/** Lower proven SDK helper stages without caching their mutable storage. */
+/** Lower only inert warm SDK branches; retain native frames around extension points. */
 final class GraphStages
 {
     private const CONCRETE = 'protected function getConcrete($abstract) { if (isset($this->bindings[$abstract])) { return $this->bindings[$abstract][\'concrete\']; } if (($this->checkedForAttributeBindings[$abstract] ?? false) || ! is_string($abstract)) { return $abstract; } return $this->getConcreteBindingFromAttributes($abstract); }';
@@ -49,11 +49,26 @@ final class GraphStages
 
     public static function lower(string $source, string $key, bool $legacyConcrete = false): string
     {
+        $binding = '$this->bindings['.$key.']';
+        $plainBindings = 'isset($this->bindings) && \\is_array($this->bindings)';
+        // A malformed/opaque binding, cold attributes or missing storage must execute the
+        // complete native getter. Its frame is visible to virtual attribute helpers.
+        $bound = $plainBindings.' && isset('.$binding.') && \\is_array('.$binding.') && \\array_key_exists(\'concrete\', '.$binding.')';
+        $warm = $plainBindings.' && ! isset('.$binding.') && isset($this->checkedForAttributeBindings) && \\is_array($this->checkedForAttributeBindings)'
+            .($legacyConcrete ? ' && isset($this->environmentResolver)' : '')
+            .' && ($this->checkedForAttributeBindings['.$key.'] ?? false)';
         $source = str_replace('$concrete = $this->getConcrete('.$key.');',
-            'if (isset($this->bindings['.$key.'])) { $concrete = $this->bindings['.$key.'][\'concrete\']; } elseif ('.($legacyConcrete ? '$this->environmentResolver === null || ' : '').'($this->checkedForAttributeBindings['.$key.'] ?? false) || ! \\is_string('.$key.')) { $concrete = '.$key.'; } else { $concrete = $this->getConcreteBindingFromAttributes('.$key.'); }', $source);
-        $source = str_replace('$this->getExtenders('.$key.')', '($this->extenders[$this->getAlias('.$key.')] ?? [])', $source);
+            'if ('.$bound.') { $concrete = '.$binding.'[\'concrete\']; } elseif ('.$warm.') { $concrete = '.$key.'; } else { $concrete = $this->getConcrete('.$key.'); }', $source);
+        // No alias path is skipped: an alias added by a constructor takes the native
+        // getter, including the getExtenders frame around getAlias and its failures.
+        $plainExtenders = 'isset($this->aliases, $this->extenders) && \\is_array($this->aliases) && \\is_array($this->extenders) && ! isset($this->aliases['.$key.'])';
+        $source = str_replace('$this->getExtenders('.$key.')',
+            '(('.$plainExtenders.') ? ($this->extenders['.$key.'] ?? []) : $this->getExtenders('.$key.'))', $source);
+        // Native isShared owns all class-loading, attribute/scoping and malformed
+        // storage paths. A virtual getScopedTyped must still see that native frame.
+        $shared = 'isset($this->instances) && \\is_array($this->instances) && (isset($this->instances['.$key.']) || ('.$plainBindings.' && isset('.$binding.') && \\is_array('.$binding.') && isset('.$binding.'[\'shared\']) && '.$binding.'[\'shared\'] === true))';
 
         return str_replace('if ($this->isShared('.$key.'))',
-            '$elideShared = false; if (isset($this->instances['.$key.'])) { $elideShared = true; } elseif (isset($this->bindings['.$key.'][\'shared\']) && $this->bindings['.$key.'][\'shared\'] === true) { $elideShared = true; } elseif (\\class_exists('.$key.') && ($elideScopedType = $this->getScopedTyped('.$key.')) !== null) { if ($elideScopedType === \'scoped\' && ! \\in_array('.$key.', $this->scopedInstances, true)) { $this->scopedInstances[] = '.$key.'; } $elideShared = true; } if ($elideShared)', $source);
+            'if (('.$shared.') || $this->isShared('.$key.'))', $source);
     }
 }
