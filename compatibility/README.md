@@ -116,3 +116,35 @@ Validate the linked matrix and every retained public log with:
 ```sh
 python3 tools/installed-integration/validate_results.py
 ```
+
+The separate [installed extension matrix](installed-extensions.json) passed
+all three pairs in [run 49016796339](https://github.com/0x15f/elide/actions/runs/49016796339)
+at `d493fdaba584fb04df81396855816da825f1e03c`. It preserves the initial matrix
+and its 135 files. Another 258 privacy-reviewed files retain the new reports,
+immutable baseline snapshots and 252 public logs. Successful extension
+transcripts remain private; public stdout markers record their hashes/sizes.
+
+The security/controller fixture exercised real request guards, policies,
+FormRequest callbacks, DB-free implicit model binding and contextual attributes:
+15 requests per pair produced seven 200, two 401, three 403, one 404 and two
+422 responses. Untouched production and diagnostic behavior independently
+matched native behavior. Actual controller dependency counters were secure
+`2`, submit `2`, attributed `3`, with one separate runtime-controller fallback.
+These counts do not claim optimized authentication or validation bodies.
+
+The events/jobs fixture independently matched native behavior and recorded
+actual interface, loaded queue-policy and job-trait counts `2/8/4`. It covered
+real synchronous queue serialization, listener order, live rebinding,
+enqueue-intent metadata, failure and recovery. Each extension retained original
+and derived diagnostic hashes with normal verification, while baseline
+snapshots, production artifacts and dependency locks remained unchanged.
+
+Explicit guard/scope resets are part of this small fixture's contract. General
+security completeness, login/session/CSRF, real database transactions and
+after-commit delivery, cached boot and real daemon/async workers remain separate
+gates. Neither extension is performance evidence. Validate its exact source,
+reports, immutable snapshots, counters and every public log with:
+
+```sh
+python3 tools/installed-integration/validate_extensions.py
+```

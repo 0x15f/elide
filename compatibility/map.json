@@ -582,7 +582,7 @@
         "tests/events.php",
         "tests/event-interfaces.php"
       ],
-      "boundary": "Live listeners, queue choices, wildcard order, hooks and substituted definitions remain native or guarded.",
+      "boundary": "Live listeners, queue choices, wildcard order, hooks and substituted definitions remain native or guarded. The separate installed_extensions matrix additionally proves named event-interface and loaded queue-policy branches in a real installed fixture.",
       "provenance": [
         "candidate-ci"
       ],
@@ -614,7 +614,7 @@
         "tests/jobs.php",
         "tests/queue.php"
       ],
-      "boundary": "Custom handlers, live bindings, queue options and unsupported traits/helpers retain native dispatch.",
+      "boundary": "Custom handlers, live bindings, queue options and unsupported traits/helpers retain native dispatch. The separate installed_extensions matrix additionally proves a named job-trait branch plus real synchronous queue behavior; async worker lifecycle is unverified.",
       "provenance": [
         "candidate-ci"
       ],
@@ -1098,7 +1098,7 @@
       ],
       "contracts": [],
       "tests": [],
-      "boundary": "No dedicated compiled/native differential coverage is asserted for authentication guards, password resets or application authorization policies.",
+      "boundary": "Repository synthetic auth-specific optimization coverage remains unverified. The separate installed_extensions matrix records bounded real request-guard and policy behavior under a generated application; password resets, login/session/CSRF and general authorization completeness remain unverified.",
       "provenance": [],
       "upstream": {
         "status": "unverified",
@@ -2059,5 +2059,11 @@
     "matrix": "compatibility/installed-integration.json",
     "sha256": "33fdd3938f91118a1f760875f435717bd18448599c389ac8006999de071c8ba0",
     "note": "Separate installed candidate archive evidence on all supported pairs: untouched production parity and postguard diagnostic positive/fallback branches. Repository synthetic tests and upstream native/overlay parity retain their existing meanings; this does not close all stable-release gates."
+  },
+  "installed_extensions": {
+    "status": "bounded_passed",
+    "matrix": "compatibility/installed-extensions.json",
+    "sha256": "bf888e7d785bc7eb4b67a39d8c8af0dd6c146ef48bdf06d377ae5b898198a9fc",
+    "note": "Separate exact-commit three-pair candidate archive evidence for real guard/policy/FormRequest, DB-free model binding/contextual attributes and synchronous event/job follow-ups. Counters prove only named controller metadata and event/job SDK branches; daemon, real DB transaction, cached boot and broad security completeness remain separate."
   }
 }

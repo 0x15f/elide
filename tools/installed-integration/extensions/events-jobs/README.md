@@ -1,6 +1,9 @@
 # Events and synchronous jobs extension
 
-Source-reviewed; remote execution is still pending. Opt in through the shared
+The bounded fixture passed all three supported pairs in
+[run 49016796339](https://github.com/0x15f/elide/actions/runs/49016796339);
+see the [retained matrix](../../../../compatibility/installed-extensions.json).
+Opt in through the shared
 installed consumer with `--extensions events-jobs`, after both complete baseline
 gates. All helper processes reuse its isolated environment, durable logger and
 actual owned application. No standalone subprocess runner is used.

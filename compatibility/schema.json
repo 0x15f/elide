@@ -675,6 +675,38 @@
         "note"
       ],
       "additionalProperties": false
+    },
+    "installed_extensions": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "bounded_passed"
+          ]
+        },
+        "matrix": {
+          "type": "string",
+          "enum": [
+            "compatibility/installed-extensions.json"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "status",
+        "matrix",
+        "sha256",
+        "note"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

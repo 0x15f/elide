@@ -30,6 +30,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validate exact retained source and result identities
         run: python3 tools/installed-integration/validate_results.py
+      - name: Validate exact retained extension and baseline proofs
+        run: python3 tools/installed-integration/validate_extensions.py
   installed-integration:
     name: Installed archive / PHP ${{ matrix.php }} / Laravel ${{ matrix.framework }}
     runs-on: ubuntu-latest

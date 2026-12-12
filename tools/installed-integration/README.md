@@ -105,8 +105,10 @@ ordering/mutations/failure recovery; and the server, cache, database/security
 limits in the [stable release checklist](../../compatibility/release-gates.md).
 These are future extensions, not passing claims from this baseline fixture.
 
-Two source-reviewed opt-in follow-ups are now available, pending actual remote
-execution on the supported matrix:
+Two bounded opt-in follow-ups passed all three supported pairs in
+[run 49016796339](https://github.com/0x15f/elide/actions/runs/49016796339).
+Their [separate retained matrix](../../compatibility/installed-extensions.json)
+preserves the initial baseline evidence:
 
 ```sh
 python3 tools/installed-integration/run.py ... --extensions security events-jobs
