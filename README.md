@@ -103,7 +103,7 @@ return $application::configure(basePath: dirname(__DIR__))
 
 The helper uses native Laravel when no build exists or while Elide is compiling, the profiling application while profiling, and the generated application otherwise.
 
-Activation must happen in a **fresh process**, before affected application or framework classes load. The loader checks source, dependency, Composer and artifact fingerprints and rejects stale builds. Build with the deployment PHP version in the final release path, then restart workers and refresh OPcache.
+Activation must happen in a **fresh PHP execution context**, before affected application or framework classes load. The loader checks source, dependency, Composer and artifact fingerprints and rejects stale builds. Traditional per-request boot and long-lived application workers have different [activation costs](docs/architecture.md#publishing-and-activating). Build with the deployment PHP version in the final release path, then restart workers and refresh OPcache.
 
 Existing output is never overwritten. To rebuild:
 

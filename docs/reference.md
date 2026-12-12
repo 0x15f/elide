@@ -113,9 +113,9 @@ By default the loader checks input, framework and artifact hashes at startup. It
 
 - Build with the exact PHP version you deploy, in the final release path. Source-location expressions depend on it.
 - Verification scans the source tree at startup. Account for that cost, especially under PHP-FPM.
-- Activate once per fresh worker. Restart workers and refresh OPcache for each new release.
-- Activate one generated application per process. Generated classes share a namespace.
-- Activate before the affected files load. A file that's already loaded keeps its original implementation, including anything Composer loaded eagerly. Cold files still get overlays, and DI plans work with both.
+- Activate before application construction in each PHP execution context. Traditional request-by-request boot repeats activation; long-lived application workers amortize it across requests. See [activation frequency](architecture.md#publishing-and-activating). Restart workers and refresh OPcache for each new release.
+- Activate one generated application per execution context. Generated classes share a namespace.
+- Activate before the affected files load. Already-loaded application classes keep their original implementation and can use compatible DI plans. Framework overlays may reject already-loaded targets instead of silently replacing them.
 - Don't change release files between class loading and activation.
 
 Builds are staged and then renamed into place under a lock, so a failed build never exposes partial output. Explicit `include`/`eval`, conditional declarations and anonymous-class identity turn off source overlays for that build; DI and method generation still run, and the report says why.
