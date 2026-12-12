@@ -1,61 +1,43 @@
 # Configuration examples
 
-These examples contain configuration only, with no application snapshot or data.
-Elide is experimental and unreleased. Follow [Getting started](../docs/getting-started.md)
-for installation, fresh-process activation and deployment checks.
+Configuration only, with no application code or data. For installation and activation, follow [Getting started](../docs/getting-started.md).
 
-Copy [elide.php](elide.php) to your application's root. Paths are relative to that
-root. The file returns the default guarded profile:
+Copy [elide.php](elide.php) to your application root. Paths are relative to that root.
+
+## Default
 
 ```php
 'passes' => ['container', 'facades'],
 'intrinsics' => [],
 ```
 
-Supported constructor wiring and facade dispatch use runtime guards. Unsupported
-operations retain their documented native boundaries; inspect diagnostics and test
-the application. Framework overlays change observable source locations and frames.
+Guarded facade dispatch. The `container` pass is on, but constructor injection only compiles once you add `framework.stock-helpers` (below). Anything unsupported stays native; check the diagnostics and run your tests. Overlays change visible source locations and stack frames.
 
-## Optional stock-helper profile
-
-Replace the two entries with:
+## Stock helpers
 
 ```php
 'passes' => ['container', 'facades', 'pipelines'],
 'intrinsics' => ['framework.stock-helpers'],
 ```
 
-This enables eligible middleware dispatch and explicitly assumes that the relevant
-SDK namespaces have no helper-function overrides for the entire process lifetime.
-Existing overrides reject compilation; introducing them later violates the contract.
-Global helpers and live service bindings remain runtime concerns. Read the
-[stock-helper contract](../docs/reference.md#sdk-helper-namespaces) before opting in.
+Adds constructor injection and middleware dispatch. You promise that Laravel's SDK namespaces never gain helper-function overrides while the process runs. Existing overrides block compilation; adding one later breaks the contract. Read the [stock-helper contract](../docs/reference.md#sdk-helper-namespaces) first.
 
-## Experimental graph profile
-
-For guarded dependency factories, use:
+## Dependency graphs (experimental)
 
 ```php
 'passes' => ['container', 'facades', 'graphs'],
 'intrinsics' => [],
 ```
 
-To also specialize proven SDK factory stages, keep those passes and use:
+Generates guarded dependency factories. To also inline Laravel's factory stages:
 
 ```php
 'intrinsics' => ['framework.stock-helpers', 'graphs.stages'],
 ```
 
-Stage specialization requires the stock-helper contract above and extends it to
-the graph helpers described in the [graph reference](../docs/reference.md#dependency-graphs).
-Bindings, instances, lifetimes and callbacks stay live. Unknown installed protocols,
-unsupported declarations and changed runtime policies retain native boundaries.
-Generated factory frames are observable. These choices provide no guaranteed
-performance gain; measure representative paths without profiling instrumentation.
+Stage inlining extends the stock-helper contract to a few more helpers; see the [graph reference](../docs/reference.md#dependency-graphs). Bindings, instances, lifetimes and callbacks stay live, and generated factory frames show up in stack traces. None of these settings guarantees a speedup, so measure your own paths.
 
-## Build, verify and rebuild
-
-Run from the application root after installing Elide:
+## Build and rebuild
 
 ```sh
 vendor/bin/elide analyze --boot
@@ -64,13 +46,9 @@ vendor/bin/elide verify
 vendor/bin/elide explain --json
 ```
 
-`--boot` executes application bootstrapping and providers; use controlled release
-configuration. Configuration and Composer autoloading also execute PHP.
-Keep `.elide/` and `.elide.lock` private and ignored by version control.
-Activate through the [bootstrap integration](../docs/getting-started.md#5-activate-in-a-fresh-process).
+`--boot` runs your bootstrap and providers, so use release configuration. Keep `.elide/` and `.elide.lock` private and out of version control. Then [activate the build](../docs/getting-started.md#5-activate).
 
-Existing output is not overwritten. After changing a profile, rebuild in an
-inactive build/release workspace:
+After changing settings, rebuild in a release directory that isn't serving traffic:
 
 ```sh
 vendor/bin/elide clean
@@ -78,6 +56,4 @@ vendor/bin/elide compile --boot
 vendor/bin/elide verify
 ```
 
-Build in the final release path using the deployment PHP version, run application
-parity tests, then start fresh workers and refresh OPcache. Keep the default full
-fingerprint verification while trying these profiles.
+Build in the final release path with the PHP version you deploy, run your parity tests, then start fresh workers and refresh OPcache.

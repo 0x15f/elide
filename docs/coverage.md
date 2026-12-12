@@ -1,101 +1,104 @@
-# Coverage and implementation roadmap
+# Coverage and roadmap
 
-The objective is application-wide compilation of Laravel's wiring and magic. This is an active compiler project, not a claim that all dynamic behavior is already statically resolved.
+The goal is to compile all of Laravel's wiring and magic ahead of time. Elide isn't there yet. This page lists what works today, what deliberately stays native, and what's next.
 
-Constructor, method-injection and dependent graph specialization currently require
-the explicit `framework.stock-helpers` contract. Without it, those operations use
-the inherited native SDK implementation, preserving namespace helper effects and
-PHP's first-call helper binding. Other passes have their own eligibility guards.
-The contract requires the relevant SDK namespace helpers to remain unmodified for
-the process lifetime; it does not freeze bindings, services or callback maps.
+Constructor injection, method injection and dependency graphs only compile under the `framework.stock-helpers` contract. Without it they run Laravel's own code. See [SDK helper namespaces](reference.md#sdk-helper-namespaces).
 
-## Implemented
+## What works today
 
-- CLI: init, analyze, compile, verify, explain, profile and owned-build clean; JSON reports and conservative strict mode.
-- Project boot and non-instantiating registration capture.
-- Source parsing, imported class resolution, rewritten source overlays, generated class maps and input/artifact integrity checks.
-- Constructor builds for named-class dependencies, contextual primitives, union/intersection parameter policies, variadic dependencies, reference arguments and supported constant-expression, array-spread/lookup and conditional defaults.
-- Recursive SelfBuilding constructor wiring with native factory hooks, fresh factory reflection and version-specific failure cleanup.
-- Attributed constructor/method parameters and class callbacks with live handlers/configuration and fresh reflection identity/lifetime policies.
-- Cold class autoload before dependency/context resolution, including top-level service-binding side effects.
-- Cached definition-identity checks for constructor/method/controller plans, alternative-definition fallback and source-ownership rejection.
-- Canonical symlink source locations and mapped definition identities.
-- Activation preserves whole original files already loaded by Composer, including transitive eager-file includes, while retaining cold source overlays and active DI plans across both origins. Real Composer-generated autoloaders verify shared-file classes/interfaces/traits, unchanged side-effect order, cold inherited graphs, ownership rejection and repeated-activation rejection. Loader locals remain isolated from the caller.
-- Structural source-load guards for injected model/serializer/macro methods: unresolved or substituted dependencies load original files without early dependency autoload.
-- Method injection for supported object and static array/string callbacks with named/type overrides, defaults, variadics, reference arguments, trailing arguments and matching missing-parameter errors.
-- Inherited instance/static/trait method injection with declaring-class context, late static binding, live parameter attributes and receiver-specific method bindings.
-- Class-at-method/default-method factories and direct invokable objects with ambient/declaring context policies, current method bindings, singleton targets and single-resolution fallback. Loaded implicit invokable class strings are eligible; cold implicit strings retain native autoload.
-- Union/intersection/DNF routes, scalar/class variadics, reference-backed route values and declaring-scope self/parent types.
-- Constructor specialization proves installed SDK dependency-loop, class/primitive/variadic resolution and parameter/attribute helper bodies. Modified protocols and helper execution hooks retain native construction; synthetic substitutions verify preserved effects without resolving during compilation. Custom missing-primitive errors retain their native hook.
-- Constructor/method policy guards preserve customized parameter/callable resolution; empty-attribute elision requires a proven no-op body. Unresolved parent types keep native lookup and unresolvable parent constants keep native default evaluation.
-- Controller metadata with live parameter attributes, fresh reflection lifetimes, native sentinel/default/callback policies and custom-pipeline fallback. Attributed complex, variadic and reference parameters are supported.
-- Reference-returning method/controller targets preserve value-returning wrapper semantics and existing nested/object identity.
-- Opaque method-level annotations remain on original methods during generated injection; engine attributes and explicit reflection remain available.
-- Attributed class graph factories retain fresh class/parameter attribute handling, callback-driven rebinding, live configuration, attribute-based scoped lifetimes, exception behavior and container release; class attributes are recorded as live planning metadata rather than a blanket native boundary.
-- Experimental warm pure-graph flattening emits nested direct allocations for promoted-property and assignment-only constructor trees, including subgraphs in ordinary constructors. Storage-only inherited constructors and literal ancestor field defaults are supported after proving the full parent chain and recursive trait composition, including constructor aliases. Internal ancestors, attributes, destructors, constants, side-effecting constructors and unsupported initializers retain ordinary resolution. Cached `parent` dependencies use the actual constructor-declaring class, including inherited constructors. Trailing primitive/untyped parameters with literal defaults are omitted from direct calls and initialized by PHP, while contextual overrides and custom primitive resolvers retain ordinary resolution. Scalar and recursively literal-array field defaults are recognized from syntax without evaluating them; live static values are not retained. Cold definitions, mutable registration/lifetime policy, applicable callbacks, opaque factories, execution hooks and unsupported declarations keep the existing backend. Root lifetime, callback, extender, alias and deferred-provider policies remain outside the flattened construction; child policy stays guarded. Live callback-type filtering retains late class aliases without keeping callbacks or containers alive. Tests cover cold loading context, native discovery/resolution state, stack/override pointer state, transient/scoped identities and policy mutation fallback.
-- Experimental `graphs.instances` directly constructs structural roots from type-compatible, currently cached immediate dependencies. Opaque service factories and arbitrary service constructors remain unexecuted. All arguments must already be cached; missing instances, aliases, contexts, overrides and applicable before-resolving callbacks retain ordinary resolution. Native cache-hit callback behavior, dependency resolution flags and ambient pointer state are tested on Laravel 12 and 13. Mixed cached/transient dependencies are supported recursively. Unsupported nodes require live cached instances; uncached nodes require eligible structural construction. Every selected branch is guarded before allocation. Cached parents skip their descendants and resolution writes, while transient nodes preserve postorder resolution state and stack pointers. Planning reports name the eligible transient branches without claiming runtime activation.
-- Per-class pure-graph planning reports distinguish emitted plans, skips for classes without declared dependency edges and structural fallback reasons in analyze/explain. Strict mode rejects unsupported flattening before publication while allowing ordinary single-allocation plans; reports omit property-default values and do not claim runtime activation.
-- Real HTTP and serialized sync-queue parity tests, including validation/authorization, middleware/events, failure hooks, method rebinding and consecutive scope reset.
-- Literal facade targets in the native SDK magic frame, preserving dynamic roots and access scope; preloaded base facades retain native dispatch.
-- Guarded stock database/cache manager forwarding.
-- Wide receiver dispatch uses match for four or more distinct classes with stable guards; small/duplicate/unproven sites retain ordered chains.
-- Definition-aware Eloquent/macro dispatch and macro registration, with original reference binding, lexical visibility, return values and cold autoload fallback.
-- Fixed-point loop-carried receiver candidates reach early body/condition/update sites and nested loops, without evaluating application code; candidates retain exact-class guards and original-call fallback.
-- For/foreach/while/do exit joins retain entry/intermediate candidates, with exact-class guards for zero/repeated iterations and early breaks.
-- Try/catch/finally receiver joins retain intermediate assignments and native exception/finally execution.
-- Match-result and null-coalescing receiver candidates retain strict/lazy expression evaluation and native unmatched/reference behavior.
-- Nested if/elseif/else and switch/fallthrough candidate joins retain exact-class dispatch guards and original-call fallback.
-- Relative parameter and trait-this candidates from known source consumers, including nested traits and canonical source class names, without invoking/autoloading consumers.
-- Lexical self/parent and receiver-specific static member hints across inherited methods and trait composition, with scope-specific caches.
-- Trait properties/methods, nested composition, alias/precedence rules and consumer-specific self hints, without executing trait code.
-- Source-declared/promoted/inherited property and method-return receiver hints for local aliases, without evaluating members during compilation.
-- Stable already-loaded external class/interface/trait member declarations supply receiver candidates, including declaring self/parent and consuming-class trait scope. Metadata sources are fingerprinted; unknown classes are not autoloaded and untyped/evaluated members retain native dispatch.
-- Guarded Eloquent forwarding for receiver candidates, including local aliases, native factories and lexical macro/scope/subclass fallback.
-- Typed relation lookup preserves native relation/lazy-loading helpers, attribute/cast precedence, cache identity and mutation; custom classification and framework namespace method-helper overrides retain fallback.
-- Traditional and Attribute accessor lookup with original helper invocation, raw capture before factory side effects, precedence, cached values and mutable-object writeback.
-- Direct custom/other model cast-pipeline entry with live caster arguments/factories/nulls, object caching and mutation writeback; compilation does not instantiate casters.
-- Supported native scalar/float/JSON/object/collection/date/timestamp model casts with live decoder/date helpers, timezone and format behavior with custom-pipeline, cast-registry, cache and subclass fallback.
-- Optional plain scalar/array Spatie Data serializers with explicit contract, effective cached metadata/transformer/selection checks and partial/additional/mapping/depth/subclass fallback. Cold/lazy metadata and custom resolver/visibility/default-wrap policies remain native; cached compiler closures retain no resolver.
-- Opted-in application-owned, capture-free Macroable recipes, including lazy generators with send/throw/return/finally parity, materialized with current-registration identity guards.
-- Stock canonical/imported app/resolve helper inlining with pure literal arguments, current-container access, signature/body proofs, function-identity guards and metadata fingerprints. Dynamic arguments, reference-sensitive uses, first-class callables and unqualified namespace resolution caches retain native syntax.
-- Experimental data.native plans compile the installed transformation protocol and nested/annotated DTO field loops while retaining native value/context helpers. Tests cover child mutation, dates/enums, documented arrays, mapping/partials/depth, schema drift, custom pipelines, normal/exceptional destructor order and exception receiver lifetime. Scope binding currently makes this path slower in the isolated benchmark.
-- Experimental data.scope emits owned public SDK resolver declarations with direct private field methods and no receiver binding. Cold trait loading order, dependency substitution fallback, already-loaded target rejection and post-load artifact verification are tested. Only immutable class-definition proofs are cached; live property aliases/subclasses and mid-call metadata mutation retain native behavior. It remains slower than native in the isolated benchmark.
-- Experimental pipeline SDK overlays compile known public middleware handle calls in native closure/exception frames, with live container/parameter policies, callable priority and generic custom-pipeline fallback. Real HTTP global/route middleware and termination, identity substitutions, magic property reads, retained exceptions and cold trait/interface loading order are tested.
-- Stock parser-body proof and literal bare middleware-name parsing, preserving leading slashes, colon parameters/class aliases, custom parser policy and late helper substitution checks. Combined container/pipeline benchmarks exercise injected middleware constructors and report both gains and regression cases.
-- Shared pure parentless SDK declaration overlays preserve direct trait/interface order and reject existing namespace helper substitutes. Guarded helper calls reject late substitutions; an explicit framework.stock-helpers contract qualifies calls to globals and forbids later namespace substitutions. Both modes remain slower than native in the isolated pipeline benchmark.
-- Event dispatcher queue reflection lowered to a direct loaded-type predicate, preserving original cold-symbol autoload and reflection error handling. No registration, receiver or queue decision is snapshotted. Tests cover cloning, live queue preferences/options/bindings, delivery, event/listener commits, wildcard/subscriber/invokable order, stop propagation, subclass overrides, SDK argument layouts, substituted interfaces and both exception-argument settings.
-- Experimental bus dispatcher trait metadata compilation with complete parent/nested-trait order, global helper source/identity proofs and substituted-definition fallback. Real sync-queue delivery, current bindings/handlers, pipeline hooks, sync job reuse, custom helper fallback and retained exceptions are tested in guarded and stock-helper modes. Benchmarks separate trait discovery from combined method injection gains and include a traitless regression control.
-- Same-line ambiguous helper declarations retain native lookup rather than proving a different conditional body.
-- Experimental validator SDK overlays lower known public rule dispatch to literal virtual calls in the original frame, retaining runtime parsing/data, extension changes, implicit/dependent/wildcard policies, messages, rule objects, callbacks, subclass overrides, argument unpacking and retained exceptions. Unsupported call layouts report fallback. Fresh-process HTTP FormRequest tests cover authorization, request-dependent rules and scope reset alongside DI/controller/event/pipeline compilation. Benchmarks include unchanged overlay and custom-extension controls.
-- Experimental route SDK overlays compile observed public action names into literal virtual calls inside the dispatcher and base controller frames. Live parameter hooks, callAction overrides, static/invokable/magic/private-substitution cases, references, variadics, named helper arguments/errors, unsupported layout fallback and retained exceptions are tested. HTTP FormRequest coverage combines routes with DI/controllers, pipelines, events and validation; benchmarks separate unchanged SDK overlays, native/compiled parameter plans, direct calls and magic regressions.
-- Default expressions are resolved within the actual declaring class or consumed trait, following direct/nested trait aliases. Same-line sibling methods cannot supply each other’s defaults, and trait aliases cannot accidentally use an unrelated class’s matching method name. Ambiguous trait origins retain fallback.
-- Real Application constructor eligibility uses a full installed class-resolution body/signature proof before relaxing bound() ownership. Optional/default calls remain live, including deferred providers and custom bound() behavior; modified SDK protocols retain native fallback. Tests cover rebinding, contextual/scoped services and call ordering.
-- Counterbalanced fresh-process application benchmarks include real HTTP, active DI/SDK-plan checks, response-stream parity, latency/throughput, cold setup/activation, PHP/RSS/OPcache memory, transient graph construction and singleton controls. Earlier exploratory runs showed regressions and memory cost; the alpha fixed 20-pair confirmations establish gains for the recorded synthetic kernel and custom persistent-worker socket workloads. See the [HTTP report](experiments/http-throughput.md) for exact source, configuration, and limits.
-- A shared-cached-dependency application workload reports separate branch/root activation and compares DI-only compilation with common SDK transformations in nine fully rotated trials. It verifies cached identity and response/scope parity, exposes the recursive-cache flattening boundary and records both DI wins and nested regressions without claiming a general HTTP throughput gain.
-- Same-file duplicate declaration sites are ineligible for metadata specialization, including alternate declarations with identical file/inheritance identity; constructor, callback and controller defaults retain native boot selection.
-- Explicit stock raw-expression intrinsic.
-- Diagnostic inventory for helper calls, instance calls, properties, macros, serializers and magic definitions.
-- Synchronous resolution and container-callback profiling with separate boot/workload phases, nested/singleton/failure accounting and cross-category exclusive time. Requested callback labels avoid early autoload, captured values and object retention; closure locations become project-relative and anonymous-class identifiers omit embedded source paths. Tests cover references/factories, cold class order, lazy generators, active-session recovery, CLI output and real HTTP FormRequest rules/authorization plus scoped resolution. Instrumentation includes user bodies; direct SDK calls and overlapping coroutine requests remain outside this attribution model.
-- Concurrent build/clean exclusion, terminated-owner recovery and single-winner publication/cleanup tests with verified artifacts and stable lock inode.
-- Optional verification/activation against pinned framework source files without declaring cold framework classes; loaded substitutions and changed inputs still reject. Native-scope serializer overlays use this path before installing their owned class map.
-- Locked, staged artifact publication; source, framework, Composer and artifact fingerprints.
-- Explicit immutable-release activation with deployment-time verification and a small runtime compatibility header.
+### Commands and diagnostics
 
-## Next compiler work
+- `init`, `analyze`, `compile`, `verify`, `explain`, `profile` and `clean`, with JSON output and a strict mode.
+- An inventory of every dynamic call, property access, macro, serializer and magic method Elide found, with the reason it did or didn't compile.
+- A profiler that times container resolutions and callbacks, split into boot and workload. It never autoloads targets early, captures values or keeps objects alive.
 
-1. Prioritize complete DI service-graph and facade/manager chain elimination over small dispatch rewrites. Warm purely structural graphs can now flatten; user-code and dynamic graph boundaries still retain nested resolution. Expand unsupported default-expression policies; reduce reflective policy work only under equivalent metadata contracts. Match Laravel's exact version-specific policies.
-2. Complete source-overlay compilation for Composer eager files, includes/requires, anonymous-class identity and source reflection. Verified preloaded originals now retain native source while allowing DI plans; rewriting their already-loaded bodies remains unsupported. Source magic constants support constant-expression contexts; currently unsafe file-identity cases disable overlays rather than emitting misleading output.
-3. Expand local receiver analysis with unloaded external-ancestor, unknown-consumer and dynamic property/method-return analysis, and use them for managers, model calls and helper specialization.
-4. Expand capture-free Macroable recipes into additional lexical forms and framework-owned macro call sites without snapshotting bound objects/resources. Retain registration identity guards and lexical scope.
-5. Deepen custom model cast/accessor resolution and expand untyped/dynamic relation dispatch only with equivalent missing-attribute, lazy-loading and mutation behavior.
-6. Optimize live metadata checks in the experimental native-scope nested/annotated DTO backend, deepen serializer specialization, and deepen validator parsing and dispatch with live transformer/context/authorization policies.
-7. Deepen middleware pipeline compilation beyond guarded literal dispatch; deepen event listener/callable and queue-option compilation; deepen route execution and job dispatch and framework helper calls without losing ordering, hooks or request/job scope.
-8. Optimize Eloquent body specialization beyond its current guarded control without freezing mutable runtime behavior. Deepen dispatch attribution beyond container callbacks and add budgeted pass selection; source inventory and instrumented timings are not end-to-end performance evidence.
-9. Maintain the [supported eight-combination PHP/Laravel matrix](experiments/compatibility-expansion.md) and deepen systematic OPcache/JIT, long-running-worker and adversarial mutation coverage.
-10. Expand concurrent build testing, deployment integration, privacy/release checks and repeatable prerelease publication.
+### Source analysis and loading
 
-## Dynamic operations need a contract
+- Booting the app to record registrations without instantiating services.
+- Parsing source, resolving imports, rewriting files as overlays and generating class maps.
+- Loading cold classes in the same order Laravel would, including files with top-level side effects.
+- Leaving files Composer already loaded untouched, while still applying DI plans to them.
+- Resolving default expressions in the class or trait that declares them, including trait aliases.
+- Staying native for ambiguous cases: duplicate declarations in one file, same-line helper declarations, unresolvable parent constants.
 
-Applications can introduce new classes through eval(), register macros or swap services after boot, inspect method_exists()/reflection, and select implementations using request data. A single boot cannot establish all future behavior. Whole-application compilation therefore requires both generated code and a policy: preserve dynamic operations, guard assumptions with fallback, or explicitly freeze the supported parts of the application.
+### Dependency injection
 
-Strict mode is a way to find those boundaries. It is not a promise that ordinary Laravel applications currently have zero unresolved candidates.
+- Constructors with class dependencies, contextual primitives, union and intersection types, variadics, references and literal or conditional defaults.
+- SelfBuilding services, attributed parameters with live attribute handlers, and the real `Application` constructor, including deferred providers.
+- Method injection for object, static, string, `Class@method` and invokable callbacks, with defaults, named overrides and Laravel's method bindings.
+- Inherited and trait methods with the right injection context and late static binding.
+- Controller parameters with DNF types, variadics, references and `self`/`parent`, with live attributes and Laravel's route splicing.
+- Proofs of the installed container code. A modified container protocol falls back.
+
+### Dependency graphs
+
+- Generated factories that skip repeated container dispatch while keeping bindings, lifetimes, callbacks and attributes live.
+- Experimental flattening of warm structural graphs into one nested `new` expression, including inherited and trait constructors.
+- Experimental reuse of cached instances inside flattened graphs.
+- Per-class planning reports that say what flattened, what was skipped and why anything fell back.
+
+### Receiver analysis, Eloquent and macros
+
+- Inferring what a variable might hold through branches, `match`, `??`, try/catch/finally and loops, without running code.
+- Hints from typed parameters, properties, return types, traits, `self`/`parent`/`static` and stable already-loaded classes.
+- Guarded Eloquent forwarding and macro dispatch for those candidates, falling back for other classes, macros, scopes and subclasses.
+- `match`-based dispatch once a call site has four or more distinct receiver classes.
+- Opted-in capture-free Macroable recipes, including generators, with registration guards.
+
+### Facades, helpers and configuration
+
+- Literal facade targets inside Laravel's own facade frame, with live roots.
+- Database and cache manager forwarding.
+- `app()` and `resolve()` inlining for literal arguments.
+- Literal configuration paths with live values.
+- An opt-in direct `DB::raw()` contract.
+
+### Models
+
+- Native casts (scalar, float, JSON, object, collection, date, timestamp) with live helpers, timezones and formats.
+- Direct entry into custom cast pipelines, with live casters and writeback. Casters are never instantiated at compile time.
+- Traditional and `Attribute` accessors with Laravel's precedence and caching.
+- Typed relation lookup with native lazy loading and caching.
+
+### Data serialization
+
+- `data.plain` for scalar and plain-array Spatie Data objects.
+- Experimental `data.native` and `data.scope` for nested DTOs. Both are currently slower than native.
+
+### Framework dispatch
+
+- Experimental owned copies of Laravel's pipeline, router dispatcher, validator, bus dispatcher and event dispatcher. Each one specializes literal calls and leaves resolution, ordering, hooks and errors with Laravel.
+- Literal middleware name parsing when the installed parser is stock.
+- A proved success path for plain builtin validation rules.
+- Guarded and stock-helper modes for every overlay. Guarded mode is often slower than native in isolation.
+
+### Builds and deployment
+
+- Locked, staged, atomically published builds with source, framework, Composer and artifact fingerprints.
+- Safe concurrent `compile` and `clean`, including recovery from a killed build.
+- Verification against pinned framework files without loading framework classes.
+- Immutable-release activation with a cheap startup check.
+
+### Tests and benchmarks
+
+- Native-versus-compiled parity tests through real HTTP requests and serialized sync queues: validation, authorization, middleware, events, failure hooks, rebinding and scope reset.
+- Fresh-process application benchmarks with response parity, latency, throughput, cold start and memory. Results, including regressions, are in the [performance evidence](README.md#performance-evidence).
+
+## Next
+
+1. Eliminate whole DI service graphs and facade/manager chains. This matters more than small dispatch rewrites. Graphs that involve user code or dynamic boundaries still resolve step by step.
+2. Overlay Composer eager files, `include`/`require`, anonymous classes and source reflection. These currently disable overlays rather than risk wrong output.
+3. Extend receiver analysis to unloaded ancestors, unknown trait consumers and dynamic properties, and use it for managers, models and helpers.
+4. Cover more macro forms, including framework-owned macro call sites.
+5. Deepen custom cast and accessor resolution and untyped relation dispatch.
+6. Make the nested DTO backends faster than native, and deepen validator parsing.
+7. Compile deeper into middleware, events, routes and jobs without losing ordering, hooks or scope.
+8. Make Eloquent forwarding faster than its guarded version, attribute dispatch beyond container callbacks, and choose passes within a budget.
+9. Keep the [supported PHP/Laravel matrix](experiments/compatibility-expansion.md) green, with more OPcache/JIT, long-running-worker and mutation testing.
+10. Harden concurrent builds, deployment integration, privacy checks and release automation.
+
+## Dynamic code needs a contract
+
+An application can define classes with `eval()`, register macros or swap services after boot, call `method_exists()` or reflection, and pick implementations from request data. One boot can't see all of that. So compiling a whole application takes generated code plus a policy for each dynamic operation: keep it dynamic, guard the assumption and fall back, or let you explicitly freeze it.
+
+Strict mode is how you find those boundaries. Most Laravel applications won't reach zero unresolved candidates today.

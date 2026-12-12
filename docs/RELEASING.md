@@ -1,49 +1,37 @@
-# Releasing Elide
+# Release process
 
-Elide uses changesets, Conventional Commit pull request titles and automated release
-pull requests. Users install tagged packages with Composer through Packagist:
+Elide releases are driven by changesets, Conventional Commit pull request titles and an automated release pull request. Users install tagged versions from Packagist:
 
 ```sh
 composer require '0x15f/elide:^0.1@alpha'
 ```
 
-The package is registered on Packagist. Verify each new tag is indexed before
-claiming that version is available. A GitHub release alone does not prove indexing.
-The package name is 0x15f/elide; Composer derives versions from immutable VCS tags.
-Keep composer.json free of a manually maintained version field.
+Composer derives versions from immutable Git tags, so `composer.json` has no `version` field. A GitHub release alone doesn't prove Packagist has indexed a version; check each one.
 
-## Contributor changesets
+## Changesets
 
-Use a Conventional Commit PR title, for example
-`feat(validation): specialize eligible wildcard rules` or
-`fix(container): preserve callback ordering`. A title check runs on pull requests.
-For a user-visible change, add a changeset alongside code and tests:
+Give each pull request a Conventional Commit title, such as `feat(validation): specialize eligible wildcard rules` or `fix(container): preserve callback ordering`. A check enforces this.
+
+For every user-visible change, add a changeset alongside the code and tests:
 
 ```sh
 php tools/release.php changeset patch "Preserve callback order for custom containers."
 php tools/release.php status --json
 ```
 
-Choose patch, minor or major for the intended stable-version impact. The generated
-.changeset JSON records package, type and summary:
+Pick `patch`, `minor` or `major` for the change's impact on a stable version. The generated `.changeset/*.json` file records the package, type and summary:
 
 ```json
 {"package":"0x15f/elide","type":"patch","summary":"Preserve callback order for custom containers."}
 ```
 
-Keep summaries understandable to package users and describe breaking changes and
-migration steps explicitly. Never put private application details in a changeset.
+Write summaries for package users. Spell out breaking changes and migration steps, and never include private application details.
 
-## Automated release flow
+## Automated releases
 
-After the main Tests workflow succeeds, release automation creates or updates a
-release PR from pending changesets. It consumes those changesets, updates the
-compiler version and changelog, and writes the release version record. Existing
-alpha.N versions advance within that prerelease channel; stable releases use the
-highest changeset bump. The generated PR gets an explicit Tests workflow dispatch
-so GitHub token restrictions do not leave its checks silently unrun.
+After the Tests workflow passes on `main`, release automation opens or updates a release pull request from the pending changesets. It consumes them, updates the compiler version and changelog, and writes the release version record. Alpha, beta and RC versions advance within their channel; stable versions take the highest requested bump. The release pull request gets an explicit Tests workflow dispatch so token restrictions can't leave its checks unrun.
 
-Maintainers can inspect the same preparation locally in a disposable checkout:
+To preview the same preparation locally, in a disposable checkout:
 
 ```sh
 php tools/release.php status --json
@@ -51,62 +39,27 @@ php tools/release.php prepare --version=0.1.0-alpha.3
 php tools/release.php check
 ```
 
-The version shown is an example, not an instruction to skip an existing release.
-Review the release PR and merge through normal checks. A merged version record
-and compiler version change at the exact green main commit gate tag creation and
-GitHub release publication. Alpha/beta/RC releases are marked prereleases. Tags
-are immutable: never move, reuse or overwrite a published tag.
+The version above is only an example. Review the release pull request and merge it through the normal checks. Tag creation and the GitHub release require the merged version record and compiler version at that exact green `main` commit. Prereleases are marked as such on GitHub.
 
-Automation does not excuse a failed gate or manufacture a performance result.
-Do not manually tag an unverified commit to bypass the release PR workflow.
+Tags are immutable: never move, reuse or overwrite a published tag. Don't tag an unverified commit by hand to bypass the release pull request, and don't treat automation as a substitute for a gate below.
 
 ## Required gates
 
-Every gate applies to the exact release candidate, including its final version
-and documentation changes. Record the candidate SHA and immutable CI run URL.
+Every gate applies to the exact release candidate, including its final version and documentation. Record the candidate SHA and the CI run URL.
 
-1. Run composer validate --strict, composer verify and composer test:distribution.
-   Verify CLI/compiler/new manifest version agreement. Change artifact FORMAT only
-   when compatibility requires it; document artifact rebuilds and migrations.
-2. Require all three officially supported pairs: Laravel 12 with PHP 8.5,
-   and Laravel 13 with PHP 8.5 and 8.6. Pending/canceled/failed jobs are not passes.
-   Retain OPcache/JIT differential and HTTP smoke coverage, including native
-   diagnostic behavior. A green older commit does not validate newer changes.
-3. Audit the Composer distribution and a production-only synthetic consumer.
-   Exclude vendor, development tests/benchmarks, Git metadata, workflows, caches,
-   generated application artifacts, environment files, credentials and private
-   code. Retain public source, package metadata, executable, license and notices.
-   Consumer checks use --no-dev --no-scripts --no-plugins and exercise activation.
-4. Review changelog, changesets and release notes against evidence. Keep application
-   source and profiles private. SDK-derived templates need applicable notices.
-5. Numerical performance claims need exact measured SHA, runtime/SDK versions,
-   flags, host, workload, lifecycle, timing boundaries, fixed trial order/counts,
-   response verification, raw samples and independent acceptance calculations.
-   Preserve failed attempts; never substitute kernel or DI results for socket HTTP.
+1. **Checks.** Run `composer validate --strict`, `composer verify` and `composer test:distribution`. The CLI, compiler and manifest versions must agree. Change the artifact `FORMAT` only when compatibility requires it, and document the rebuild or migration.
+2. **Supported matrix.** All three supported combinations must pass: Laravel 12 on PHP 8.5, and Laravel 13 on PHP 8.5 and 8.6. Pending, canceled or failed jobs are not passes, and a green older commit doesn't validate newer changes. Keep the OPcache/JIT differential and HTTP smoke coverage, including native diagnostic behavior.
+3. **Distribution audit.** Audit the Composer distribution and a production-only synthetic consumer (`--no-dev --no-scripts --no-plugins`) that exercises activation. Exclude vendor, development tests and benchmarks, Git metadata, workflows, caches, generated application artifacts, environment files, credentials and private code. Keep the public source, package metadata, executable, license and notices.
+4. **Release notes.** Review the changelog, changesets and release notes against the evidence. Keep application source and profiles private. SDK-derived templates need the applicable notices.
+5. **Performance claims.** A numerical claim needs the exact measured SHA, runtime and SDK versions, flags, host, workload, lifecycle, timing boundaries, fixed trial order and counts, response verification, raw samples and an independent acceptance calculation. Lock a confirmation plan before measuring. Don't edit source during measurement, pool attempts or pick favorable samples. Keep failed attempts published, and never substitute kernel or DI results for socket HTTP.
 
-[Attempt 1](experiments/elide-60-attempt1.md) and
-[attempt 2](experiments/elide-60-attempt2.md) both failed the preregistered 60%
-socket lower-bound criterion on historical PHP 8.4. That runtime is below the
-current PHP 8.5 minimum. Their correct responses and passing kernel results
-do not change that outcome. No universal, PHP-FPM or Octane gain is established.
-A new source-specific claim needs a separately locked confirmation; do not edit
-source during measurement, pool attempts or select favorable samples.
+Both locked 60% attempts ([1](experiments/elide-60-attempt1.md), [2](experiments/elide-60-attempt2.md)) failed the socket lower-bound target on historical PHP 8.4, below the current minimum. No universal, PHP-FPM or Octane gain is established.
 
-## Packagist setup and verification
+## Packagist
 
-The package owner has registered https://github.com/0x15f/elide on Packagist.
-Configure the Packagist GitHub service
-hook for automatic updates. The release workflow can alternatively request an
-update using repository secrets PACKAGIST_USERNAME and PACKAGIST_TOKEN; store
-credentials only in GitHub secrets, never in source, changesets or logs.
+The repository is registered on Packagist. Updates come from the Packagist GitHub hook, or the release workflow can request one using the `PACKAGIST_USERNAME` and `PACKAGIST_TOKEN` repository secrets. Keep those credentials in GitHub secrets only, never in source, changesets or logs. See Packagist's [publishing guide](https://packagist.org/about) and [API reference](https://packagist.org/apidoc).
 
-These optional update credentials refresh an existing package; they do not replace
-initial registration. See [Packagist's official publishing guidance](https://packagist.org/about)
-and [API reference](https://packagist.org/apidoc). Registration is complete; verify each release version independently rather than
-treating planned automation as an observed registry update.
-
-After publishing, verify the package's official metadata exposes the intended tag
-and source reference, then install it in a clean synthetic Composer consumer:
+After publishing, confirm that Packagist exposes the new tag and source reference, then install it in a clean synthetic consumer:
 
 ```sh
 composer require '0x15f/elide:^0.1@alpha'
@@ -114,22 +67,12 @@ composer show 0x15f/elide
 vendor/bin/elide version
 ```
 
-For reproducible checks, also require the exact published version and confirm its
-lock entry resolves the reviewed commit. Record the Packagist listing and GitHub
-release URLs. Users should not need custom VCS entries or manual ZIP downloads.
+For a reproducible check, also require the exact version and confirm the lock entry resolves the reviewed commit. Record the Packagist and GitHub release URLs.
 
 ## Optional audit assets
 
-A separately attached archive and SHA256SUMS can provide an additional integrity
-record; they are not the normal installation workflow. Build from the immutable
-release commit, audit the actual inventory/privacy exclusions, verify an extracted
-production-only consumer and publish a separate SHA-256 sidecar. Never attach a
-working-directory ZIP, vendor tree or generated application build. GitHub's source
-archives are separate downloads; distinguish their checksums from attached assets.
+A separately attached archive with a `SHA256SUMS` file can serve as an extra integrity record; it isn't the normal install path. Build it from the immutable release commit, audit its inventory and privacy exclusions, verify an extracted production-only consumer and publish the checksum alongside it. Never attach a working-directory ZIP, a vendor tree or a generated application build. GitHub's automatic source archives are separate downloads with their own checksums.
 
-## Review record
+## Release record
 
-Record version/tag, exact candidate SHA, CLI/manifest agreement, full checks,
-each supported CI result, distribution/privacy audit, registry indexing and clean
-Composer install, migration notes and any measured performance acceptance result.
-If a gate fails, leave the release unpublished and report the concrete blocker.
+For each release, record the version and tag, candidate SHA, CLI/manifest agreement, full check results, each supported CI result, the distribution and privacy audit, Packagist indexing and a clean Composer install, migration notes, and any measured performance result. If a gate fails, leave the release unpublished and report the blocker.

@@ -124,7 +124,7 @@
         <p class="verdict ok">30% criterion passed for that workload</p>
       </div>
     </div>
-    <p class="fine">The alpha socket confirmation passed the 30% criterion with all 800,000 measured responses correct. It uses a custom single persistent PHP worker, not FPM or Octane; kernel cycles exclude network I/O. Results apply to the recorded source and configuration, with no universal application speedup guaranteed. Earlier failed runs remain available as historical evidence. <a href="{{link:docs/experiments/http-throughput}}">Read the methodology and raw samples →</a></p>
+    <p class="fine">Both ran in a custom single persistent PHP worker, not FPM or Octane, and predate the PHP 8.5 minimum. Two later attempts at a 60% socket target fell just short, with lower bounds of +59.80% and +59.39%; failed runs stay published. <a href="{{link:docs}}#performance-evidence">See all results, plans and raw samples →</a></p>
   </section>
 
   <section class="band split install">
