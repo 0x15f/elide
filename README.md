@@ -136,16 +136,18 @@ See the [pass reference](docs/reference.md#compiler-passes), [coverage and roadm
 
 ## Performance
 
-The published alpha was measured on a public synthetic Laravel application with PHP 8.4.7, Laravel 13.46, OPcache and tracing JIT, using 20 fixed fresh-process pairs per measurement:
+The [PHP 8.5 confirmation](docs/experiments/elide-60-attempt3.md) measured **+69.93% real HTTP throughput**, with a conservative 95% lower bound of **+64.40%**, passing the preregistered 60% target. All 800,000 HTTP responses and 720,000 kernel cycles passed verification. The fixed run used PHP 8.5.13, Laravel 13.46, OPcache and tracing JIT; raw samples and independent audits are published with the report.
+
+The earlier alpha.1 was measured on the same public synthetic Laravel application with PHP 8.4.7, Laravel 13.46, OPcache and tracing JIT, using 20 fixed fresh-process pairs per measurement:
 
 | Measurement | Throughput gain | One-sided 95% lower bound | 30% target |
 | --- | --- | --- | --- |
 | In-process HTTP kernel | +50.2% | +49.0% | Passed |
 | Loopback socket HTTP | +44.5% | +42.8% | Passed |
 
-Development work since then targets a 60% socket lower bound. Two locked attempts came close and both **failed**: lower bounds of +59.80% ([attempt 1](docs/experiments/elide-60-attempt1.md)) and +59.39% ([attempt 2](docs/experiments/elide-60-attempt2.md)).
+Two earlier locked attempts at a 60% socket lower bound came close and both **failed**: lower bounds of +59.80% ([attempt 1](docs/experiments/elide-60-attempt1.md)) and +59.39% ([attempt 2](docs/experiments/elide-60-attempt2.md)). Both remain published and contribute no samples to the passing PHP 8.5 run.
 
-These numbers come from a custom single persistent PHP worker. They don't establish FPM, Octane or general application speedups, and they predate the PHP 8.5 minimum. Measure your own workload. The [HTTP throughput report](docs/experiments/http-throughput.md) has the methodology, raw samples and earlier failed runs.
+All results come from a custom single persistent PHP worker. They don't establish FPM, Octane or general application speedups. The alpha.1 and first two attempts predate the PHP 8.5 minimum. Measure your own workload. The [historical HTTP report](docs/experiments/http-throughput.md) retains the earlier methodology, raw samples and failed runs.
 
 ## Documentation
 

@@ -108,23 +108,23 @@
     <div class="section-head">
       <p class="eyebrow">Performance</p>
       <h2>Measured, with limits.</h2>
-      <p>The published alpha, measured with 20 fixed fresh-process pairs on a public synthetic app (PHP 8.4.7, Laravel 13.46, OPcache and tracing JIT).</p>
+      <p>Alpha.2, measured with 20 fixed fresh-process pairs on a public synthetic app (PHP 8.5.13, Laravel 13.46, OPcache and tracing JIT).</p>
     </div>
     <div class="stats">
       <div class="stat pass-stat">
         <p class="label">In-process HTTP kernel</p>
-        <p class="num">+50.2%</p>
-        <p class="sub">throughput gain · 95% lower bound <strong>+49.0%</strong></p>
-        <p class="verdict ok">Passed the 30% target</p>
+        <p class="num">+72.6%</p>
+        <p class="sub">throughput gain · 95% lower bound <strong>+61.8%</strong></p>
+        <p class="verdict ok">Passed the 60% target</p>
       </div>
       <div class="stat pass-stat">
         <p class="label">Loopback socket HTTP</p>
-        <p class="num">+44.5%</p>
-        <p class="sub">throughput gain · 95% lower bound <strong>+42.8%</strong></p>
-        <p class="verdict ok">Passed the 30% target</p>
+        <p class="num">+69.9%</p>
+        <p class="sub">throughput gain · 95% lower bound <strong>+64.4%</strong></p>
+        <p class="verdict ok">Passed the 60% target</p>
       </div>
     </div>
-    <p class="fine">Both ran in a custom single persistent PHP worker, not FPM or Octane, and predate the PHP 8.5 minimum. Two later attempts at a 60% socket target fell just short, with lower bounds of +59.80% and +59.39%; failed runs stay published. <a href="{{link:docs}}#performance-evidence">See all results, plans and raw samples →</a></p>
+    <p class="fine">All 800,000 measured HTTP responses and 720,000 kernel cycles passed verification in a custom single persistent PHP worker. These results do not establish FPM, Octane or general application gains. Earlier PHP 8.4 attempts failed the socket target and remain published separately. <a href="{{link:docs}}#performance-evidence">See all results, plans and raw samples →</a></p>
   </section>
 
   <section class="band split install">

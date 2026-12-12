@@ -40,7 +40,7 @@ All notable changes to Elide. Elide is experimental: an implemented transformati
 
 ### Status
 
-The unreleased candidate is `0.1.0-alpha.2` with artifact format 82. Two locked confirmations against the new 60% socket throughput target failed narrowly on historical PHP 8.4.7: lower bounds of +59.80% ([attempt 1](docs/experiments/elide-60-attempt1.md), format 81) and +59.39% ([attempt 2](docs/experiments/elide-60-attempt2.md), format 82). The published alpha.1 results below stay tied to their original source and configuration.
+Version `0.1.0-alpha.2` uses artifact format 82. The [PHP 8.5 confirmation](docs/experiments/elide-60-attempt3.md) passed the 60% target: +69.93% real socket HTTP throughput, with a conservative 95% lower bound of +64.40%, and all 1,520,000 measured responses/cycles correct. Two earlier locked confirmations failed narrowly on historical PHP 8.4.7: lower bounds of +59.80% ([attempt 1](docs/experiments/elide-60-attempt1.md), format 81) and +59.39% ([attempt 2](docs/experiments/elide-60-attempt2.md), format 82). All attempts remain separate. The published alpha.1 results below stay tied to their original source and configuration.
 
 ## 0.1.0-alpha.1 — 2026-12-12
 

@@ -1,0 +1,30 @@
+{
+  "audit": "independent prestart source/design audit",
+  "utc": "2026-12-12T16:52:54.599511+00:00",
+  "candidate": "b4b856e0b25af097574bff109642efd5220554df",
+  "freeze_verified": 315,
+  "git_blobs_verified": 237,
+  "absolute_runtime_sha256": "7a80c99086627f94965e2e9dc73d0d0d8538e5826f36bb1aa568d4f053758416",
+  "ready_sha256": "88a7cd35730d2dacf8b3e9a8cfc19640e0ba4d8519976e813e7ccff0a1e1675d",
+  "startup_patches_only": true,
+  "readiness_helpers": 37,
+  "readiness_method_targets": 8,
+  "readiness_validation_paths": 5,
+  "outputs_absent": true,
+  "experimental_markers_absent": true,
+  "kernel_then_socket": true,
+  "kernel_pairs": 20,
+  "socket_pairs": 20,
+  "measured_kernel_cycles": 720000,
+  "measured_socket_responses": 800000,
+  "issues": [],
+  "approval": true,
+  "dependency_scope": "Public Composer dependencies are shared through the recorded bridge; composer.lock is frozen. No dependency mutation permitted during run.",
+  "helper_literal_check": "All37 exact lowercase fullname single-quoted PHP literals independently matched; PHP preserves the non-escape backslashes.",
+  "exact_source_ci": {
+    "run": "48999346985",
+    "candidate": "b4b856e0b25af097574bff109642efd5220554df",
+    "status": "Root-provided three-green-job evidence; independent GitHub request unavailable (network)."
+  },
+  "finalized_utc": "2026-12-12T16:53:48.967829+00:00"
+}

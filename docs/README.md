@@ -28,13 +28,15 @@ Common reference entry points:
 | [Published alpha.1](experiments/http-throughput.md) | +42.8% | +49.0% | Passed the 30% target |
 | [60% attempt 1](experiments/elide-60-attempt1.md) (format 81) | +59.80% | +64.23% | Socket failed the 60% target |
 | [60% attempt 2](experiments/elide-60-attempt2.md) (format 82) | +59.39% | +71.10% | Socket failed the 60% target |
+| [PHP 8.5 attempt 3](experiments/elide-60-attempt3.md) (format 82) | **+64.40%** | **+61.84%** | **Passed the 60% target** |
 
-All three ran on PHP 8.4.7 and Laravel 13.46 with OPcache and tracing JIT, against the public synthetic application in a custom single persistent worker. They predate the current PHP 8.5 minimum and are historical results for their exact source revisions. None of them establishes FPM, Octane or general application gains. Failed runs stay published next to passing ones.
+The first three rows ran on PHP 8.4.7 and predate the current minimum. Attempt 3 ran on PHP 8.5.13 and measured +69.93% socket throughput. All used Laravel 13.46 with OPcache and tracing JIT against the public synthetic application in a custom single persistent worker. Each result applies to its exact source and runtime; none establishes FPM, Octane or general application gains. Failed runs stay published next to passing ones, without pooling samples.
 
 ### Reports and audits
 
 - [HTTP throughput report](experiments/http-throughput.md): alpha kernel and socket confirmations, earlier failures, methodology and raw samples.
 - [60% attempt 1](experiments/elide-60-attempt1.md) and [attempt 2](experiments/elide-60-attempt2.md): independently audited confirmations with raw evidence.
+- [PHP 8.5 attempt 3](experiments/elide-60-attempt3.md): passing 60% confirmation, independent audit and verbatim evidence.
 - [Evidence audit](experiments/evidence-audit.md): recomputation of the alpha and historical results.
 - [Socket harness](../benchmarks/http.md): how the loopback HTTP benchmark runs.
 
@@ -42,8 +44,9 @@ All three ran on PHP 8.4.7 and Laravel 13.46 with OPcache and tracing JIT, again
 
 Plans are committed before measurement and are not edited afterwards.
 
-- [60% confirmation protocol](experiments/elide-60-plan.md): the fixed design both 60% attempts follow.
+- [60% confirmation protocol](experiments/elide-60-plan.md): the fixed design all three 60% attempts follow.
 - Locked plans: [attempt 1 (d936ad0)](experiments/elide-60-confirmation-d936ad0-plan.md) and [attempt 2 (893d6e0)](experiments/elide-60-confirmation-893d6e0-plan.md).
+- [Attempt 3 (b4b856e, PHP 8.5)](experiments/elide-60-confirmation-b4b856e-php85-plan.md): committed before its fixed run.
 - [Alpha confirmation plan](experiments/elide-confirmation-plan.md): the plan for the published alpha results.
 - [Earlier confirmation plan](experiments/http-confirmation-plan.md): the plan for the first, partly failed confirmations.
 - [60% exploration](experiments/elide-60-exploration.md): exploratory runs used to pick candidates. Not confirmation evidence.

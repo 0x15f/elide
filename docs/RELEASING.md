@@ -53,7 +53,7 @@ Every gate applies to the exact release candidate, including its final version a
 4. **Release notes.** Review the changelog, changesets and release notes against the evidence. Keep application source and profiles private. SDK-derived templates need the applicable notices.
 5. **Performance claims.** A numerical claim needs the exact measured SHA, runtime and SDK versions, flags, host, workload, lifecycle, timing boundaries, fixed trial order and counts, response verification, raw samples and an independent acceptance calculation. Lock a confirmation plan before measuring. Don't edit source during measurement, pool attempts or pick favorable samples. Keep failed attempts published, and never substitute kernel or DI results for socket HTTP.
 
-Both locked 60% attempts ([1](experiments/elide-60-attempt1.md), [2](experiments/elide-60-attempt2.md)) failed the socket lower-bound target on historical PHP 8.4, below the current minimum. No universal, PHP-FPM or Octane gain is established.
+The first two locked 60% attempts ([1](experiments/elide-60-attempt1.md), [2](experiments/elide-60-attempt2.md)) failed on historical PHP 8.4. [Attempt 3](experiments/elide-60-attempt3.md) passed on PHP 8.5, with +69.93% socket throughput and a +64.40% conservative lower bound. All remain published separately. No universal, PHP-FPM or Octane gain is established.
 
 ## Packagist
 
