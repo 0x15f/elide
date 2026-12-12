@@ -30,7 +30,7 @@ if (! in_array($mode, ['native', 'production', 'diagnostic'], true)) {
 }
 require $root.'/vendor/autoload.php';
 if ($mode !== 'native') {
-    Artifact::verify($root.'/.elide-ej-'.$mode);
+    Artifact::verify($root.'/.elide-ej-'.$mode, autoloadFramework: false);
     require $root.'/.elide-ej-'.$mode.'/autoload.php';
 }
 require $root.'/app/ElideEventsJobs/Fixture.php';
