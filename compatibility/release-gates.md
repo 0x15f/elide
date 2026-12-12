@@ -7,12 +7,12 @@ throughput result does not close an application-integration gate.
 | Gate | Current evidence | Remaining work |
 | --- | --- | --- |
 | Supported runtime pairs | Repository CI and paired upstream runs cover PHP 8.5 / Laravel 12, PHP 8.5 / Laravel 13, and PHP 8.6 / Laravel 13. | Keep exact runtime, dependency and source provenance current; retain skips, warnings and shared failures. |
-| Installed application with optimized execution | The [bounded installed matrix](installed-integration.json) passed all three pairs at `d55ddf5`: installed candidate archive, native/untouched-production parity, independent diagnostic parity, six actual specialized paths and separate fallbacks; manual failure/recovery statuses and fresh scopes matched. | This baseline gate has evidence for its small controlled fixture. Retain it on changes; extend application coverage before broadening the support scope. Published distribution availability remains a separate check. |
+| Installed application with optimized execution | The [fresh prepared alpha.3 matrix](installed-current-77ff46c.json) passed all three pairs at `77ff46c` (the [initial baseline](installed-integration.json) remains historical): installed candidate archive, native/untouched-production parity, independent diagnostic parity, six actual specialized paths and separate fallbacks; manual failure/recovery statuses and fresh scopes matched. | This baseline gate has evidence for its small controlled fixture. Retain it on changes; extend application coverage before broadening the support scope. Published distribution availability remains a separate check. |
 | Combined cached production boot | Installed scaffold tests cover optimized Composer autoload, package discovery and explicit generated dispatcher binding. | Add authoritative autoload, config/route caches, deferred providers and live mutations together in the installed application. |
 | Worker lifecycle and deployment | Artifact identity and release safety tests exist; the official benchmark exercises Octane request traffic. | For each claimed server mode, test actual worker resets, scoped state, callback/binding/facade mutation, exceptions and recovery. Verify release switching and worker draining without mixed artifacts. A manually reset kernel loop is insufficient. |
-| Database and security integrations | The [bounded extension matrix](installed-extensions.json) passed real request guards, policies, FormRequest callbacks, DB-free implicit binding and contextual attributes on all three pairs; 15 native/production/diagnostic requests per pair matched. | General security, login/session/CSRF, real database transactions/after-commit and external drivers remain unverified. Explicit guard/scope resets are part of this fixture's contract, not automatic daemon reset evidence. |
+| Database and security integrations | The [fresh prepared alpha.3 matrix](installed-current-77ff46c.json) and [historical extension matrix](installed-extensions.json) passed real request guards, policies, FormRequest callbacks, DB-free implicit binding and contextual attributes on all three pairs; 15 native/production/diagnostic requests per pair matched. | General security, login/session/CSRF, real database transactions/after-commit and external drivers remain unverified. Explicit guard/scope resets are part of this fixture's contract, not automatic daemon reset evidence. |
 | Synchronous events and jobs | The extension matrix passed actual SyncQueue serialization, listener order, live rebinding, enqueue intent, failure and recovery, with actual event-interface/queue-policy/job-trait counts `2/8/4`. Baseline snapshots, production artifacts and locks stayed unchanged. | Real asynchronous transports, daemon workers, retries/timeouts/signals and transactional after-commit behavior need separate evidence. |
-| Optional transformations | The map records bounded tests and fallback boundaries. | State stable versus experimental status per opt-in; require combined integration evidence before broadening support claims. |
+| Optional transformations | The map records bounded tests and fallback boundaries. Installed `controllers.lazy` passed cold visibility, owned first use, full-source identity, production parity and diagnostic accepted/fallback paths on all three pairs. | State stable versus experimental status per opt-in; require combined integration evidence before broadening support claims. |
 
 The installed-application gate must distinguish generated classes being loaded,
 optimized branches actually executing, and native fallbacks. Counter insertion
@@ -32,8 +32,9 @@ established no throughput improvement. Neither result closes the functional
 gates above.
 
 Current production proof is tracked separately in
-[`current-proof.json`](current-proof.json). It is stale for the FORMAT 83 /
-`controllers.lazy` source change until fresh three-pair repository, installed and
-upstream evidence is imported. Historical successes continue to describe their
-recorded source commits. A prepared release VERSION change also requires current
-source proof before publication.
+[`current-proof.json`](current-proof.json). Fresh three-pair repository, installed
+and reconstructed upstream evidence matches exact prepared alpha.3 / FORMAT 83
+source `77ff46c`. This closes the bounded source-refresh and installed lazy first-use
+gates; the remaining stable-release rows above retain their stated limits.
+Historical successes continue to describe their recorded source commits. Any
+later production or VERSION change requires current proof before publication.

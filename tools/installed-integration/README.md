@@ -150,3 +150,10 @@ This gate runs at release publication. Historical validation runs independently
 of consumer producers so stale evidence cannot prevent a fresh run. Real daemon
 and asynchronous worker lifecycle, database transaction semantics and cached
 production boot remain separate open gates.
+
+Large original upstream members may be retained as deterministic gzip files.
+Each descriptor explicitly records the codec, stored digest/size and exact
+original digest/size. Validation checks stored bytes first, permits at most
+64 MiB per member and 256 MiB per report, decodes in memory with an output bound,
+and rejects truncation, trailing bytes or extra gzip members before reconstructing
+the original case evidence. No decompressed raw files are created in the tree.

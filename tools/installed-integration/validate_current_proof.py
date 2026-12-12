@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import zlib
 import json
 import importlib.util
 import re
@@ -48,18 +49,38 @@ def repository_ci(ci: dict, source_commit: str) -> None:
             "Repository CI workflow/repository/event/source provenance mismatch")
 
 
+def retained_bytes(root: Path, descriptor: dict) -> bytes:
+    path = within(root, descriptor["evidence"])
+    require(descriptor.get("compression") in ("none", "gzip"), "Unknown retained evidence compression")
+    maximum = 64 * 1024 * 1024
+    for name in ("size_bytes", "original_size_bytes"):
+        require(type(descriptor.get(name)) is int and 0 <= descriptor[name] <= maximum, "Retained evidence size must be a bounded nonnegative integer")
+    require(path.stat().st_size == descriptor["size_bytes"] and sha256(path) == descriptor["sha256"], "Retained upstream artifact digest or size changed")
+    data = path.read_bytes()
+    if descriptor["compression"] == "gzip":
+        try:
+            decoder = zlib.decompressobj(wbits=31)
+            data = decoder.decompress(data, descriptor["original_size_bytes"] + 1)
+            require(decoder.eof and not decoder.unused_data and not decoder.unconsumed_tail, "Truncated, oversized or trailing-member gzip evidence")
+        except zlib.error as error:
+            raise ValueError("Corrupt or truncated retained gzip evidence") from error
+    require(len(data) == descriptor["original_size_bytes"] and hashlib.sha256(data).hexdigest() == descriptor["original_sha256"], "Retained original evidence digest or size changed")
+    return data
+
+
 def upstream_evidence(root: Path, row: dict, summary: dict) -> None:
     """Reconstruct complete case evidence from retained original CI artifact bytes."""
     retained = row.get("retained_evidence", {})
     require(isinstance(retained, dict) and "results.json" in retained, "Current upstream proof requires retained original results, JUnit, activation and process logs")
+    require(len(retained) <= 256 and all(type(value.get("original_size_bytes")) is int and value["original_size_bytes"] >= 0 for value in retained.values())
+            and sum(value["original_size_bytes"] for value in retained.values()) <= 256 * 1024 * 1024, "Retained upstream report exceeds total size bound")
     files = {}
     for name, descriptor in retained.items():
         require(not Path(name).is_absolute() and ".." not in Path(name).parts, "Unsafe upstream artifact member")
-        path = within(root, descriptor["evidence"])
-        require(sha256(path) == descriptor["sha256"], "Retained upstream artifact digest changed")
-        files[name] = path
-    require(sha256(files["results.json"]) == summary["raw_results_sha256"], "Upstream raw report identity changed")
-    raw = json.loads(files["results.json"].read_text())
+        files[name] = retained_bytes(root, descriptor)
+    require(sum(map(len, files.values())) <= 256 * 1024 * 1024, "Retained upstream report exceeds total size bound")
+    require(hashlib.sha256(files["results.json"]).hexdigest() == summary["raw_results_sha256"], "Upstream raw report identity changed")
+    raw = json.loads(files["results.json"])
     require(all(raw.get(key) == summary.get(key) for key in ("elide_commit", "upstream_commit", "php", "scope", "instrumented", "artifact_manifest_sha256", "elide_source_sha256")), "Upstream original/public identity differs")
     suites = {"full"} if row["scope"] == "full" else {"container", "pipeline", "routing", "validation", "support"}
     require(len(raw.get("runs", [])) == 2 * len(suites), "Upstream suite inventory is incomplete")
@@ -70,9 +91,9 @@ def upstream_evidence(root: Path, row: dict, summary: dict) -> None:
         exported = summaries[(run["suite"], run["mode"])]
         for key in ("stdout", "stderr", "junit", "activation_path"):
             name = run[key]
-            require(name in files and sha256(files[name]) == exported["raw_evidence_sha256"][key], "Missing or changed upstream process/JUnit/activation evidence")
+            require(name in files and hashlib.sha256(files[name]).hexdigest() == exported["raw_evidence_sha256"][key], "Missing or changed upstream process/JUnit/activation evidence")
         require(run["exit_code"] == exported["exit_code"] and run["timed_out"] is exported["timed_out"], "Upstream terminal process evidence differs")
-        tree = ET.parse(files[run["junit"]])
+        tree = ET.ElementTree(ET.fromstring(files[run["junit"]]))
         total = tree.getroot().find("testsuite")
         require(total is not None, "Upstream JUnit aggregate missing")
         aggregate = {key: int(total.get(key, "0")) for key in ("tests", "assertions", "errors", "failures", "skipped")}
@@ -85,8 +106,8 @@ def upstream_evidence(root: Path, row: dict, summary: dict) -> None:
             for case in tree.findall(".//testcase")]
         ids_hash = hashlib.sha256(("\n".join(sorted(case["id"] for case in run["case_results"])) + "\n").encode()).hexdigest()
         require(ids_hash == exported["test_ids_sha256"], "Upstream retained case IDs differ")
-        run["activation"] = json.loads(files[run["activation_path"]].read_text())
-        warnings = re.findall(r"Warnings: (\d+)", files[run["stdout"]].read_text())
+        run["activation"] = json.loads(files[run["activation_path"]])
+        warnings = re.findall(r"Warnings: (\d+)", files[run["stdout"]].decode("utf-8"))
         run["phpunit_reported_warnings"] = int(warnings[-1]) if warnings else 0
     spec = importlib.util.spec_from_file_location("upstream_comparator", root / "tools/upstream-tests/comparator.py")
     module = importlib.util.module_from_spec(spec)

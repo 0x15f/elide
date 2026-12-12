@@ -11,6 +11,9 @@ on:
     paths:
       - 'src/**'
       - 'tools/upstream-tests/**'
+      - 'tools/compatibility*.php'
+      - 'tools/test-compatibility-ci.php'
+      - 'compatibility/**'
       - '.github/workflows/upstream-laravel.yml'
 permissions:
   contents: read
@@ -26,6 +29,7 @@ jobs:
         with:
           php-version: '8.5'
           coverage: none
+      - run: php tools/test-compatibility-ci.php
       - run: php tools/compatibility.php validate --json
   upstream:
     name: Upstream differential compatibility / PHP ${{ matrix.php }} / Laravel ${{ matrix.laravel }}

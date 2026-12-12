@@ -1,0 +1,13 @@
+{
+  "allow_timing": true,
+  "candidate_commit": "77ff46ca68cc47af91559aa1fbcc01bdce8b68a2",
+  "ready_sha256": "b3d89563c285017d2647d8896a802766ef9412f5c6142aeca731cad74b4eea03",
+  "plan_sha256": "55f2d02f2fa96a04ee29f0e5f0bbbab0545eec71f0595750bbab217882e65963",
+  "preregistration_commit": "883eb3037114149616f866f7960b19db816e195a",
+  "approved_at_utc": "2026-12-12T21:14:22.775753+00:00",
+  "quiet_slot": {
+    "owned_profiling_running_containers": 0,
+    "other_agent_local_commands_held": true
+  },
+  "independent_prestart_review": "formal_audit approved exact plan/ready/runner/auditor/source inputs before timing"
+}

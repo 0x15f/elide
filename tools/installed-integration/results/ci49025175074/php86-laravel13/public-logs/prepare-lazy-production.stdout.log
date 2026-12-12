@@ -1,0 +1,718 @@
+{
+    "mode": "lazy-production",
+    "artifact": "\/home\/runner\/work\/_temp\/installed-integration\/application\/.elide-lazy-production",
+    "manifest_sha256": "e99f94a66c2da0a09ac02205b18ae2d6a711668a83b07604f042825a891c8ffd",
+    "compiler_file": "\/home\/runner\/work\/_temp\/installed-integration\/application\/vendor\/0x15f\/elide\/src\/Compiler\/Compiler.php",
+    "intrinsics": [
+        "framework.stock-helpers",
+        "graphs.stages",
+        "graphs.pure",
+        "controllers.lazy"
+    ],
+    "diagnostics": [
+        {
+            "pass": "container",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\Alpha",
+            "reason": "Constructor discovery compiled; Laravel retains resolution and lifetime policies."
+        },
+        {
+            "pass": "container",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\AlternateRoot",
+            "reason": "Constructor discovery compiled; Laravel retains resolution and lifetime policies."
+        },
+        {
+            "pass": "container",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\Beta",
+            "reason": "Constructor discovery compiled; Laravel retains resolution and lifetime policies."
+        },
+        {
+            "pass": "container",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\GraphLeaf",
+            "reason": "Constructor discovery compiled; Laravel retains resolution and lifetime policies."
+        },
+        {
+            "pass": "container",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\GraphRoot",
+            "reason": "Constructor discovery compiled; Laravel retains resolution and lifetime policies."
+        },
+        {
+            "pass": "container",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\Leaf",
+            "reason": "Constructor discovery compiled; Laravel retains resolution and lifetime policies."
+        },
+        {
+            "pass": "container",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\MethodTarget",
+            "reason": "Constructor discovery compiled; Laravel retains resolution and lifetime policies."
+        },
+        {
+            "pass": "container",
+            "status": "fallback",
+            "symbol": "App\\ElideProbe\\Port",
+            "reason": "Class is not a supported instantiable user class."
+        },
+        {
+            "pass": "container",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\ProbeController",
+            "reason": "Constructor discovery compiled; Laravel retains resolution and lifetime policies."
+        },
+        {
+            "pass": "container",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\ProbeFacade",
+            "reason": "Constructor discovery compiled; Laravel retains resolution and lifetime policies."
+        },
+        {
+            "pass": "container",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\Root",
+            "reason": "Constructor discovery compiled; Laravel retains resolution and lifetime policies."
+        },
+        {
+            "pass": "container",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\ScopedValue",
+            "reason": "Constructor discovery compiled; Laravel retains resolution and lifetime policies."
+        },
+        {
+            "pass": "container",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\Stage",
+            "reason": "Constructor discovery compiled; Laravel retains resolution and lifetime policies."
+        },
+        {
+            "pass": "container-callbacks",
+            "status": "compiled",
+            "symbol": "Illuminate\\Container\\Container::fireResolvingCallbacks",
+            "reason": "Live irrelevant callback maps skip empty dispatch frames; matches, overrides, hooks and preloaded SDK declarations retain native behavior."
+        },
+        {
+            "pass": "controllers",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\Alpha::fallbackValue",
+            "reason": "Route dependency metadata compiled; route model bindings and container resolution retained."
+        },
+        {
+            "pass": "controllers",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\Alpha::value",
+            "reason": "Route dependency metadata compiled; route model bindings and container resolution retained."
+        },
+        {
+            "pass": "controllers",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\AlternateRoot::value",
+            "reason": "Route dependency metadata compiled; route model bindings and container resolution retained."
+        },
+        {
+            "pass": "controllers",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\Beta::fallbackValue",
+            "reason": "Route dependency metadata compiled; route model bindings and container resolution retained."
+        },
+        {
+            "pass": "controllers",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\Beta::value",
+            "reason": "Route dependency metadata compiled; route model bindings and container resolution retained."
+        },
+        {
+            "pass": "controllers",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\MethodTarget::methodProbe",
+            "reason": "Route dependency metadata compiled; route model bindings and container resolution retained."
+        },
+        {
+            "pass": "controllers",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\ProbeController::callAction",
+            "reason": "Route dependency metadata compiled; route model bindings and container resolution retained."
+        },
+        {
+            "pass": "controllers",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\ProbeController::getMiddleware",
+            "reason": "Route dependency metadata compiled; route model bindings and container resolution retained."
+        },
+        {
+            "pass": "controllers",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\ProbeController::middleware",
+            "reason": "Route dependency metadata compiled; route model bindings and container resolution retained."
+        },
+        {
+            "pass": "controllers",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\ProbeController::show",
+            "reason": "Route dependency metadata compiled; route model bindings and container resolution retained."
+        },
+        {
+            "pass": "controllers",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\Root::value",
+            "reason": "Route dependency metadata compiled; route model bindings and container resolution retained."
+        },
+        {
+            "pass": "controllers",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\Stage::handle",
+            "reason": "Route dependency metadata compiled; route model bindings and container resolution retained."
+        },
+        {
+            "pass": "controllers",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\Stage::terminate",
+            "reason": "Route dependency metadata compiled; route model bindings and container resolution retained."
+        },
+        {
+            "pass": "controllers",
+            "status": "compiled",
+            "symbol": "controllers.lazy",
+            "reason": "Explicit owned generated namespace contract: controller declarations and their parent ownership guard are deferred until first use."
+        },
+        {
+            "pass": "facade-roots",
+            "status": "compiled",
+            "symbol": "Illuminate\\Support\\Facades\\Facade::getFacadeRoot",
+            "reason": "Source-proven literal accessors read live warm array entries in the original facade frame; cold, custom and substituted roots retain native lookup."
+        },
+        {
+            "pass": "framework",
+            "status": "compiled",
+            "symbol": "framework.stock-helpers",
+            "reason": "Explicit contract: owned SDK helper namespaces remain stock for the process lifetime; calls target global helpers directly."
+        },
+        {
+            "pass": "graphs",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\Alpha",
+            "reason": "Executable dependency factory with live binding, instance, extender and callback stages; dynamic pre-resolution policies retain native resolution."
+        },
+        {
+            "pass": "graphs",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\AlternateRoot",
+            "reason": "Executable dependency factory with live binding, instance, extender and callback stages; dynamic pre-resolution policies retain native resolution."
+        },
+        {
+            "pass": "graphs",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\Beta",
+            "reason": "Executable dependency factory with live binding, instance, extender and callback stages; dynamic pre-resolution policies retain native resolution."
+        },
+        {
+            "pass": "graphs",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\GraphLeaf",
+            "reason": "Executable dependency factory with live binding, instance, extender and callback stages; dynamic pre-resolution policies retain native resolution."
+        },
+        {
+            "pass": "graphs",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\GraphRoot",
+            "reason": "Executable dependency factory with live binding, instance, extender and callback stages; dynamic pre-resolution policies retain native resolution."
+        },
+        {
+            "pass": "graphs",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\Leaf",
+            "reason": "Executable dependency factory with live binding, instance, extender and callback stages; dynamic pre-resolution policies retain native resolution."
+        },
+        {
+            "pass": "graphs",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\MethodTarget",
+            "reason": "Executable dependency factory with live binding, instance, extender and callback stages; dynamic pre-resolution policies retain native resolution."
+        },
+        {
+            "pass": "graphs",
+            "status": "fallback",
+            "symbol": "App\\ElideProbe\\Port",
+            "reason": "Native graph boundary: runtime-construction."
+        },
+        {
+            "pass": "graphs",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\ProbeController",
+            "reason": "Executable dependency factory with live binding, instance, extender and callback stages; dynamic pre-resolution policies retain native resolution."
+        },
+        {
+            "pass": "graphs",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\ProbeFacade",
+            "reason": "Executable dependency factory with live binding, instance, extender and callback stages; dynamic pre-resolution policies retain native resolution."
+        },
+        {
+            "pass": "graphs",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\Root",
+            "reason": "Executable dependency factory with live binding, instance, extender and callback stages; dynamic pre-resolution policies retain native resolution."
+        },
+        {
+            "pass": "graphs",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\ScopedValue",
+            "reason": "Executable dependency factory with live binding, instance, extender and callback stages; dynamic pre-resolution policies retain native resolution."
+        },
+        {
+            "pass": "graphs",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\Stage",
+            "reason": "Executable dependency factory with live binding, instance, extender and callback stages; dynamic pre-resolution policies retain native resolution."
+        },
+        {
+            "pass": "graphs.pure",
+            "status": "skipped",
+            "symbol": "App\\ElideProbe\\Alpha",
+            "reason": "No declared constructor dependency edges; the ordinary constructor plan is retained."
+        },
+        {
+            "pass": "graphs.pure",
+            "status": "fallback",
+            "symbol": "App\\ElideProbe\\AlternateRoot",
+            "reason": "App\\ElideProbe\\Port: graph boundary runtime-construction."
+        },
+        {
+            "pass": "graphs.pure",
+            "status": "skipped",
+            "symbol": "App\\ElideProbe\\Beta",
+            "reason": "No declared constructor dependency edges; the ordinary constructor plan is retained."
+        },
+        {
+            "pass": "graphs.pure",
+            "status": "skipped",
+            "symbol": "App\\ElideProbe\\GraphLeaf",
+            "reason": "No declared constructor dependency edges; the ordinary constructor plan is retained."
+        },
+        {
+            "pass": "graphs.pure",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\GraphRoot",
+            "reason": "Warm pure constructor graph flattened into 2 direct allocations with live fallback guards."
+        },
+        {
+            "pass": "graphs.pure",
+            "status": "skipped",
+            "symbol": "App\\ElideProbe\\Leaf",
+            "reason": "A single allocation uses the ordinary constructor plan."
+        },
+        {
+            "pass": "graphs.pure",
+            "status": "skipped",
+            "symbol": "App\\ElideProbe\\MethodTarget",
+            "reason": "No declared constructor dependency edges; the ordinary constructor plan is retained."
+        },
+        {
+            "pass": "graphs.pure",
+            "status": "skipped",
+            "symbol": "App\\ElideProbe\\ProbeController",
+            "reason": "No declared constructor dependency edges; the ordinary constructor plan is retained."
+        },
+        {
+            "pass": "graphs.pure",
+            "status": "skipped",
+            "symbol": "App\\ElideProbe\\ProbeFacade",
+            "reason": "No declared constructor dependency edges; the ordinary constructor plan is retained."
+        },
+        {
+            "pass": "graphs.pure",
+            "status": "fallback",
+            "symbol": "App\\ElideProbe\\Root",
+            "reason": "App\\ElideProbe\\Port: graph boundary runtime-construction."
+        },
+        {
+            "pass": "graphs.pure",
+            "status": "skipped",
+            "symbol": "App\\ElideProbe\\ScopedValue",
+            "reason": "No declared constructor dependency edges; the ordinary constructor plan is retained."
+        },
+        {
+            "pass": "graphs.pure",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\Stage",
+            "reason": "Warm pure constructor graph flattened into 2 direct allocations with live fallback guards."
+        },
+        {
+            "pass": "methods",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\Alpha::fallbackValue",
+            "reason": "Method parameters compiled with declaring-class context, named\/type overrides and defaults; receiver-specific method bindings remain dynamic."
+        },
+        {
+            "pass": "methods",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\Alpha::value",
+            "reason": "Method parameters compiled with declaring-class context, named\/type overrides and defaults; receiver-specific method bindings remain dynamic."
+        },
+        {
+            "pass": "methods",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\AlternateRoot::value",
+            "reason": "Method parameters compiled with declaring-class context, named\/type overrides and defaults; receiver-specific method bindings remain dynamic."
+        },
+        {
+            "pass": "methods",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\Beta::fallbackValue",
+            "reason": "Method parameters compiled with declaring-class context, named\/type overrides and defaults; receiver-specific method bindings remain dynamic."
+        },
+        {
+            "pass": "methods",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\Beta::value",
+            "reason": "Method parameters compiled with declaring-class context, named\/type overrides and defaults; receiver-specific method bindings remain dynamic."
+        },
+        {
+            "pass": "methods",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\MethodTarget::methodProbe",
+            "reason": "Method parameters compiled with declaring-class context, named\/type overrides and defaults; receiver-specific method bindings remain dynamic."
+        },
+        {
+            "pass": "methods",
+            "status": "fallback",
+            "symbol": "App\\ElideProbe\\ProbeController::callAction",
+            "reason": "Inherited external methods retain native resolution to keep the generated dispatcher small; explicitly target the declaring class to specialize them."
+        },
+        {
+            "pass": "methods",
+            "status": "fallback",
+            "symbol": "App\\ElideProbe\\ProbeController::getMiddleware",
+            "reason": "Inherited external methods retain native resolution to keep the generated dispatcher small; explicitly target the declaring class to specialize them."
+        },
+        {
+            "pass": "methods",
+            "status": "fallback",
+            "symbol": "App\\ElideProbe\\ProbeController::middleware",
+            "reason": "Inherited external methods retain native resolution to keep the generated dispatcher small; explicitly target the declaring class to specialize them."
+        },
+        {
+            "pass": "methods",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\ProbeController::show",
+            "reason": "Method parameters compiled with declaring-class context, named\/type overrides and defaults; receiver-specific method bindings remain dynamic."
+        },
+        {
+            "pass": "methods",
+            "status": "fallback",
+            "symbol": "App\\ElideProbe\\ProbeFacade::clearResolvedInstance",
+            "reason": "Inherited external methods retain native resolution to keep the generated dispatcher small; explicitly target the declaring class to specialize them."
+        },
+        {
+            "pass": "methods",
+            "status": "fallback",
+            "symbol": "App\\ElideProbe\\ProbeFacade::clearResolvedInstances",
+            "reason": "Inherited external methods retain native resolution to keep the generated dispatcher small; explicitly target the declaring class to specialize them."
+        },
+        {
+            "pass": "methods",
+            "status": "fallback",
+            "symbol": "App\\ElideProbe\\ProbeFacade::defaultAliases",
+            "reason": "Inherited external methods retain native resolution to keep the generated dispatcher small; explicitly target the declaring class to specialize them."
+        },
+        {
+            "pass": "methods",
+            "status": "fallback",
+            "symbol": "App\\ElideProbe\\ProbeFacade::expects",
+            "reason": "Inherited external methods retain native resolution to keep the generated dispatcher small; explicitly target the declaring class to specialize them."
+        },
+        {
+            "pass": "methods",
+            "status": "fallback",
+            "symbol": "App\\ElideProbe\\ProbeFacade::getFacadeApplication",
+            "reason": "Inherited external methods retain native resolution to keep the generated dispatcher small; explicitly target the declaring class to specialize them."
+        },
+        {
+            "pass": "methods",
+            "status": "fallback",
+            "symbol": "App\\ElideProbe\\ProbeFacade::getFacadeRoot",
+            "reason": "Inherited external methods retain native resolution to keep the generated dispatcher small; explicitly target the declaring class to specialize them."
+        },
+        {
+            "pass": "methods",
+            "status": "fallback",
+            "symbol": "App\\ElideProbe\\ProbeFacade::isFake",
+            "reason": "Inherited external methods retain native resolution to keep the generated dispatcher small; explicitly target the declaring class to specialize them."
+        },
+        {
+            "pass": "methods",
+            "status": "fallback",
+            "symbol": "App\\ElideProbe\\ProbeFacade::partialMock",
+            "reason": "Inherited external methods retain native resolution to keep the generated dispatcher small; explicitly target the declaring class to specialize them."
+        },
+        {
+            "pass": "methods",
+            "status": "fallback",
+            "symbol": "App\\ElideProbe\\ProbeFacade::resolved",
+            "reason": "Inherited external methods retain native resolution to keep the generated dispatcher small; explicitly target the declaring class to specialize them."
+        },
+        {
+            "pass": "methods",
+            "status": "fallback",
+            "symbol": "App\\ElideProbe\\ProbeFacade::setFacadeApplication",
+            "reason": "Inherited external methods retain native resolution to keep the generated dispatcher small; explicitly target the declaring class to specialize them."
+        },
+        {
+            "pass": "methods",
+            "status": "fallback",
+            "symbol": "App\\ElideProbe\\ProbeFacade::shouldReceive",
+            "reason": "Inherited external methods retain native resolution to keep the generated dispatcher small; explicitly target the declaring class to specialize them."
+        },
+        {
+            "pass": "methods",
+            "status": "fallback",
+            "symbol": "App\\ElideProbe\\ProbeFacade::spy",
+            "reason": "Inherited external methods retain native resolution to keep the generated dispatcher small; explicitly target the declaring class to specialize them."
+        },
+        {
+            "pass": "methods",
+            "status": "fallback",
+            "symbol": "App\\ElideProbe\\ProbeFacade::swap",
+            "reason": "Inherited external methods retain native resolution to keep the generated dispatcher small; explicitly target the declaring class to specialize them."
+        },
+        {
+            "pass": "methods",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\Root::value",
+            "reason": "Method parameters compiled with declaring-class context, named\/type overrides and defaults; receiver-specific method bindings remain dynamic."
+        },
+        {
+            "pass": "methods",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\Stage::handle",
+            "reason": "Method parameters compiled with declaring-class context, named\/type overrides and defaults; receiver-specific method bindings remain dynamic."
+        },
+        {
+            "pass": "methods",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\Stage::terminate",
+            "reason": "Method parameters compiled with declaring-class context, named\/type overrides and defaults; receiver-specific method bindings remain dynamic."
+        },
+        {
+            "pass": "pipelines",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\Stage::handle",
+            "reason": "Literal middleware call in the native pipeline frame; container resolution, parameters, callables, hooks and exception policy remain live."
+        },
+        {
+            "pass": "pipelines",
+            "status": "compiled",
+            "symbol": "bounded-pipe-parses",
+            "reason": "Up to 64 immutable string parse results of at most 4096 bytes are reused under the explicit stock-helper contract; middleware resolution remains live."
+        },
+        {
+            "pass": "pipelines",
+            "status": "compiled",
+            "symbol": "literal-pipe-strings",
+            "reason": "Bare middleware class names have compiled parse results; parameterized names and custom pipeline parsers remain live."
+        },
+        {
+            "pass": "pipelines",
+            "status": "compiled",
+            "symbol": "router-middleware",
+            "reason": "Flat unaliased middleware skips collection transformations; live exclusions, mappings, subclasses and cold dependencies retain native resolution. Sorting and middleware construction remain live."
+        },
+        {
+            "pass": "routes",
+            "status": "compiled",
+            "symbol": "Illuminate\\Routing\\Controller::callAction",
+            "reason": "22 literal virtual action names retain current parameters, callAction overrides, reference packing, method resolution and native exception frames."
+        },
+        {
+            "pass": "routes",
+            "status": "compiled",
+            "symbol": "Illuminate\\Routing\\ControllerDispatcher::dispatch",
+            "reason": "22 literal virtual action names retain current parameters, callAction overrides, reference packing, method resolution and native exception frames."
+        },
+        {
+            "pass": "routes",
+            "status": "compiled",
+            "symbol": "Illuminate\\Routing\\RouteSignatureParameters::fromAction",
+            "reason": "Negative filtered signature plans retain live callback normalization, loaded definition guards and native cold-type\/enum-autoload paths."
+        },
+        {
+            "pass": "instance-dispatch",
+            "status": "dynamic",
+            "symbol": "value",
+            "reason": "Receiver type and runtime extension behavior require further proof; original call retained.",
+            "file": "app\/ElideProbe\/MethodTarget.php",
+            "line": 3
+        },
+        {
+            "pass": "instance-dispatch",
+            "status": "dynamic",
+            "symbol": "value",
+            "reason": "Receiver type and runtime extension behavior require further proof; original call retained.",
+            "file": "app\/ElideProbe\/ProbeController.php",
+            "line": 5
+        },
+        {
+            "pass": "properties",
+            "status": "dynamic",
+            "symbol": "id",
+            "reason": "Attribute\/cast\/relation or ordinary-property semantics remain with the original receiver.",
+            "file": "app\/ElideProbe\/ProbeController.php",
+            "line": 5
+        },
+        {
+            "pass": "instance-dispatch",
+            "status": "dynamic",
+            "symbol": "query",
+            "reason": "Receiver type and runtime extension behavior require further proof; original call retained.",
+            "file": "app\/ElideProbe\/ProbeController.php",
+            "line": 6
+        },
+        {
+            "pass": "instance-dispatch",
+            "status": "dynamic",
+            "symbol": "query",
+            "reason": "Receiver type and runtime extension behavior require further proof; original call retained.",
+            "file": "app\/ElideProbe\/ProbeController.php",
+            "line": 7
+        },
+        {
+            "pass": "instance-dispatch",
+            "status": "dynamic",
+            "symbol": "query",
+            "reason": "Receiver type and runtime extension behavior require further proof; original call retained.",
+            "file": "app\/ElideProbe\/ProbeController.php",
+            "line": 8
+        },
+        {
+            "pass": "facades",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\ProbeFacade::value",
+            "reason": "Literal target selected in the native facade frame when early SDK activation is available; source calls remain unchanged.",
+            "file": "app\/ElideProbe\/ProbeController.php",
+            "line": 9
+        },
+        {
+            "pass": "instance-dispatch",
+            "status": "dynamic",
+            "symbol": "json",
+            "reason": "Receiver type and runtime extension behavior require further proof; original call retained.",
+            "file": "app\/ElideProbe\/ProbeController.php",
+            "line": 9
+        },
+        {
+            "pass": "instance-dispatch",
+            "status": "dynamic",
+            "symbol": "value",
+            "reason": "Receiver type and runtime extension behavior require further proof; original call retained.",
+            "file": "app\/ElideProbe\/ProbeController.php",
+            "line": 9
+        },
+        {
+            "pass": "properties",
+            "status": "dynamic",
+            "symbol": "id",
+            "reason": "Attribute\/cast\/relation or ordinary-property semantics remain with the original receiver.",
+            "file": "app\/ElideProbe\/ProbeController.php",
+            "line": 9
+        },
+        {
+            "pass": "instance-dispatch",
+            "status": "dynamic",
+            "symbol": "value",
+            "reason": "Receiver type and runtime extension behavior require further proof; original call retained.",
+            "file": "app\/ElideProbe\/Root.php",
+            "line": 3
+        },
+        {
+            "pass": "properties",
+            "status": "dynamic",
+            "symbol": "label",
+            "reason": "Attribute\/cast\/relation or ordinary-property semantics remain with the original receiver.",
+            "file": "app\/ElideProbe\/Root.php",
+            "line": 3
+        },
+        {
+            "pass": "properties",
+            "status": "dynamic",
+            "symbol": "leaf",
+            "reason": "Attribute\/cast\/relation or ordinary-property semantics remain with the original receiver.",
+            "file": "app\/ElideProbe\/Root.php",
+            "line": 3
+        },
+        {
+            "pass": "properties",
+            "status": "dynamic",
+            "symbol": "port",
+            "reason": "Attribute\/cast\/relation or ordinary-property semantics remain with the original receiver.",
+            "file": "app\/ElideProbe\/Root.php",
+            "line": 3
+        },
+        {
+            "pass": "properties",
+            "status": "dynamic",
+            "symbol": "id",
+            "reason": "Attribute\/cast\/relation or ordinary-property semantics remain with the original receiver.",
+            "file": "app\/ElideProbe\/ScopedValue.php",
+            "line": 3
+        },
+        {
+            "pass": "facades",
+            "status": "compiled",
+            "symbol": "App\\ElideProbe\\ProbeFacade::value",
+            "reason": "Literal target selected in the native facade frame when early SDK activation is available; source calls remain unchanged.",
+            "file": "app\/ElideProbe\/Stage.php",
+            "line": 6
+        },
+        {
+            "pass": "properties",
+            "status": "dynamic",
+            "symbol": "label",
+            "reason": "Attribute\/cast\/relation or ordinary-property semantics remain with the original receiver.",
+            "file": "app\/ElideProbe\/Stage.php",
+            "line": 6
+        },
+        {
+            "pass": "properties",
+            "status": "dynamic",
+            "symbol": "leaf",
+            "reason": "Attribute\/cast\/relation or ordinary-property semantics remain with the original receiver.",
+            "file": "app\/ElideProbe\/Stage.php",
+            "line": 6
+        },
+        {
+            "pass": "instance-dispatch",
+            "status": "dynamic",
+            "symbol": "getStatusCode",
+            "reason": "Receiver type and runtime extension behavior require further proof; original call retained.",
+            "file": "app\/ElideProbe\/Stage.php",
+            "line": 8
+        },
+        {
+            "pass": "instance-dispatch",
+            "status": "dynamic",
+            "symbol": "set",
+            "reason": "Receiver type and runtime extension behavior require further proof; original call retained.",
+            "file": "app\/ElideProbe\/Stage.php",
+            "line": 9
+        },
+        {
+            "pass": "properties",
+            "status": "dynamic",
+            "symbol": "headers",
+            "reason": "Attribute\/cast\/relation or ordinary-property semantics remain with the original receiver.",
+            "file": "app\/ElideProbe\/Stage.php",
+            "line": 9
+        },
+        {
+            "pass": "instance-dispatch",
+            "status": "dynamic",
+            "symbol": "getStatusCode",
+            "reason": "Receiver type and runtime extension behavior require further proof; original call retained.",
+            "file": "app\/ElideProbe\/Stage.php",
+            "line": 12
+        }
+    ]
+}

@@ -1,0 +1,494 @@
+{
+  "scope": "Two distinct attempts; attempt1 infrastructure failed, never accepted/pooled; attempt2 primary requiredsocket60FAIL. No company/private application or upstream code bodies exported. Source-like files are public harness/proof code only.",
+  "source_candidate": "77ff46ca68cc47af91559aa1fbcc01bdce8b68a2",
+  "files": [
+    {
+      "original": "attempt2/plan.md",
+      "original_bytes": 10752,
+      "original_sha256": "e5b5b9e1da57f4275bbfa0103ef2b7e4f9c4395bde7c57a718621c366161d363",
+      "status": "VERBATIM",
+      "public_path": "attempt2/plan.md"
+    },
+    {
+      "original": "attempt2/ready.json",
+      "original_bytes": 1141329,
+      "original_sha256": "97cb4ced5851f61051d34f91872e9c9699b27ccaf7f77f3f12eeede4a85bb034",
+      "status": "ORIGINAL_WITHHELD_PRIVATE_PATHS",
+      "derived_path": "attempt2/ready.path-only-redacted.DERIVED.json",
+      "derived_bytes": 1140909,
+      "derived_sha256": "927ce0e49d0a9bfaa33896b5fe605f55019aa7b59ec73acb89bd95411d426d25",
+      "derivation": "Exact string path replacements only; original hash/size retained; not original bytes. Source-like derivatives are provenance only, not executable reproduction."
+    },
+    {
+      "original": "attempt2/run.py",
+      "original_bytes": 4856,
+      "original_sha256": "b2781df26de2b045dd139c9a198fd11f1a75c14ed51327572bc82bd1ab13b44a",
+      "status": "VERBATIM",
+      "public_path": "attempt2/run.py"
+    },
+    {
+      "original": "attempt2/audit-results.py",
+      "original_bytes": 12612,
+      "original_sha256": "7656457f8e458a557500149c9a3312976e8f5d956a4e8ab96f8bed7a306adbe9",
+      "status": "VERBATIM",
+      "public_path": "attempt2/audit-results.py"
+    },
+    {
+      "original": "attempt2/START-APPROVAL.json",
+      "original_bytes": 773,
+      "original_sha256": "fbb8bf0d17dd3c3ebf459aa22c5b1edd05cac1e2a0415766c17051ddca44b68d",
+      "status": "VERBATIM",
+      "public_path": "attempt2/START-APPROVAL.json"
+    },
+    {
+      "original": "attempt2/START-APPROVAL.schema.json",
+      "original_bytes": 610,
+      "original_sha256": "cc93abd32d68369a273cf8bbc52850c5f4ebc7d1b07a9d31fcf84057cbf00905",
+      "status": "VERBATIM",
+      "public_path": "attempt2/START-APPROVAL.schema.json"
+    },
+    {
+      "original": "attempt2/head-source-proof.json",
+      "original_bytes": 74386,
+      "original_sha256": "0765756001e32dcc46e0b9c1c9a7df78d339db02aa3f6b563edb225210021a99",
+      "status": "VERBATIM",
+      "public_path": "attempt2/head-source-proof.json"
+    },
+    {
+      "original": "attempt2/helper-proof.php",
+      "original_bytes": 1342,
+      "original_sha256": "fcbaec9f25f13a986a15b4fc1c3d4a781d2073b75b5a70f69334b151b9865451",
+      "status": "VERBATIM",
+      "public_path": "attempt2/helper-proof.php"
+    },
+    {
+      "original": "attempt2/helper-proof.json",
+      "original_bytes": 1911,
+      "original_sha256": "21cb672a37b1a0f6105a8149489179f48d3bfcb25290f3e6053399260a4eb58c",
+      "status": "VERBATIM",
+      "public_path": "attempt2/helper-proof.json"
+    },
+    {
+      "original": "attempt2/helper-proof.stderr",
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "VERBATIM",
+      "public_path": "attempt2/helper-proof.stderr"
+    },
+    {
+      "original": "attempt2/application.php.startup.patch",
+      "original_bytes": 6601,
+      "original_sha256": "6fdca17a5d1dd84bc1a57bfd872767487da9bbfb88cac053e9033fad6ce292cc",
+      "status": "ORIGINAL_WITHHELD_PRIVATE_PATHS",
+      "derived_path": "attempt2/application.php.startup.path-only-redacted.DERIVED.patch",
+      "derived_bytes": 6566,
+      "derived_sha256": "ffaa213c1d6555aa593ba180e37ccbd53a605f202ad09ec289f997b44f5b9187",
+      "derivation": "Exact string path replacements only; original hash/size retained; not original bytes. Source-like derivatives are provenance only, not executable reproduction."
+    },
+    {
+      "original": "attempt2/http.php.startup.patch",
+      "original_bytes": 2169,
+      "original_sha256": "742f64b35ff5de59cfcd636c91f8c5839b0def1d3a41831e57408108bb7c27b2",
+      "status": "VERBATIM",
+      "public_path": "attempt2/http.php.startup.patch"
+    },
+    {
+      "original": "attempt2/readiness-no-clock.php",
+      "original_bytes": 12151,
+      "original_sha256": "bad27787e64b688014a1fad1fc4279d4743a077630884cece8288a074443d7fa",
+      "status": "ORIGINAL_WITHHELD_PRIVATE_PATHS",
+      "derived_path": "attempt2/readiness-no-clock.path-only-redacted.DERIVED.php",
+      "derived_bytes": 12116,
+      "derived_sha256": "f48957457fe680c07538b1400b7626cccc0e748dc19ae7e67ed98a56601a155a",
+      "derivation": "Exact string path replacements only; original hash/size retained; not original bytes. Source-like derivatives are provenance only, not executable reproduction."
+    },
+    {
+      "original": "attempt2/startup-readiness-native.json",
+      "original_bytes": 454,
+      "original_sha256": "4ee8ac88d8d96880370d4b81089eaaeba5fd9915340af0fd3da89aa9c3aede33",
+      "status": "VERBATIM",
+      "public_path": "attempt2/startup-readiness-native.json"
+    },
+    {
+      "original": "attempt2/startup-readiness-native.stderr",
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "VERBATIM",
+      "public_path": "attempt2/startup-readiness-native.stderr"
+    },
+    {
+      "original": "attempt2/startup-readiness-stock.json",
+      "original_bytes": 1648,
+      "original_sha256": "d7503e2e7d19c176ea4aee3a739b97597bbe40bb195c1ea6b3710973115868ed",
+      "status": "VERBATIM",
+      "public_path": "attempt2/startup-readiness-stock.json"
+    },
+    {
+      "original": "attempt2/startup-readiness-stock.stderr",
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "VERBATIM",
+      "public_path": "attempt2/startup-readiness-stock.stderr"
+    },
+    {
+      "original": "attempt2/preflight-execution.json",
+      "original_bytes": 206,
+      "original_sha256": "05d8e3c79e6c5b6b9774965d33d1f52ec5813880012598d4cf8a65428640c77b",
+      "status": "VERBATIM",
+      "public_path": "attempt2/preflight-execution.json"
+    },
+    {
+      "original": "attempt2/sample-schema.json",
+      "original_bytes": 4304,
+      "original_sha256": "fe69ccacde7052bd44e92046084f47a23d884c14f77e8b426596038fec123443",
+      "status": "VERBATIM",
+      "public_path": "attempt2/sample-schema.json"
+    },
+    {
+      "original": "attempt2/kernel.json",
+      "original_bytes": 110631,
+      "original_sha256": "5577d1640452dfa7f8271e1496331437ca0e3cd6c41e5e41a1acec1867fe7387",
+      "status": "VERBATIM",
+      "public_path": "attempt2/kernel.json"
+    },
+    {
+      "original": "attempt2/kernel.err",
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "VERBATIM",
+      "public_path": "attempt2/kernel.err"
+    },
+    {
+      "original": "attempt2/socket.json",
+      "original_bytes": 108630,
+      "original_sha256": "39c2a45b48cf14e8302042e69aed0c5d88034365739de8d3a6fe55f35047dbac",
+      "status": "VERBATIM",
+      "public_path": "attempt2/socket.json"
+    },
+    {
+      "original": "attempt2/socket.err",
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "VERBATIM",
+      "public_path": "attempt2/socket.err"
+    },
+    {
+      "original": "attempt2/execution.json",
+      "original_bytes": 528,
+      "original_sha256": "c7a36a9f83145d6556d6decd770f76b870d809f854027a929cb73926b3201c62",
+      "status": "VERBATIM",
+      "public_path": "attempt2/execution.json"
+    },
+    {
+      "original": "attempt2/runner.stdout",
+      "original_bytes": 213,
+      "original_sha256": "b9494bae9db9b04ccb016195db78f85c3615248b758c3815bdc5af177f165a18",
+      "status": "VERBATIM",
+      "public_path": "attempt2/runner.stdout"
+    },
+    {
+      "original": "attempt2/runner.stderr",
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "VERBATIM",
+      "public_path": "attempt2/runner.stderr"
+    },
+    {
+      "original": "attempt2/independent-audit.json",
+      "original_bytes": 6459,
+      "original_sha256": "c6ed2e375d8a1a35456fbca0cfd78230d30829443790164720ea1acf95c9d9ce",
+      "status": "VERBATIM",
+      "public_path": "attempt2/independent-audit.json"
+    },
+    {
+      "original": "attempt2/independent-source-postproof.json",
+      "original_bytes": 625796,
+      "original_sha256": "9eaf05a496b7f1356334c7b7fe09208fd919c15227f6c23897814f6316435db2",
+      "status": "VERBATIM",
+      "public_path": "attempt2/independent-source-postproof.json"
+    },
+    {
+      "original": "attempt2/independent-direct-recompute.json",
+      "original_bytes": 2320,
+      "original_sha256": "051a2bb42c6713ec8ae2d26b97dd8753ae92e81dd46cdbd33a2c7b73cfde1335",
+      "status": "VERBATIM",
+      "public_path": "attempt2/independent-direct-recompute.json"
+    },
+    {
+      "original": "attempt2/independent-audit-execution.json",
+      "original_bytes": 334,
+      "original_sha256": "870fc4e0dfb4517c61f27ec85f62b5ff521023039b6f3b364183ef9e2ebc0fb0",
+      "status": "ORIGINAL_WITHHELD_PRIVATE_PATHS",
+      "derived_path": "attempt2/independent-audit-execution.path-only-redacted.DERIVED.json",
+      "derived_bytes": 299,
+      "derived_sha256": "f977042de29e544de1a6c780a02f4a72e538d8c2a7bf1699ecf5f8efd37d1099",
+      "derivation": "Exact string path replacements only; original hash/size retained; not original bytes. Source-like derivatives are provenance only, not executable reproduction."
+    },
+    {
+      "original": "attempt2/independent-audit-execution.stdout",
+      "original_bytes": 554,
+      "original_sha256": "a61d8ebe12a875eae52576568242b3b009cc06c02fc10749970eb4e6492aaa6c",
+      "status": "ORIGINAL_WITHHELD_PRIVATE_PATHS",
+      "derived_path": "attempt2/independent-audit-execution.path-only-redacted.DERIVED.stdout",
+      "derived_bytes": 484,
+      "derived_sha256": "a1898a76a0b7f0aaf7f28fc287b3536224305c1f7543a5af18d5aac7f99961f7",
+      "derivation": "Exact string path replacements only; original hash/size retained; not original bytes. Source-like derivatives are provenance only, not executable reproduction."
+    },
+    {
+      "original": "attempt2/independent-audit-execution.stderr",
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "VERBATIM",
+      "public_path": "attempt2/independent-audit-execution.stderr"
+    },
+    {
+      "original": "attempt2/network-preflight.json",
+      "original_bytes": 256,
+      "original_sha256": "ffe7040c21cba7350cea23e89ad5a3ca9d8ff4d4a67a32b586aa77f48a92bc14",
+      "status": "VERBATIM",
+      "public_path": "attempt2/network-preflight.json"
+    },
+    {
+      "original": "attempt2/preparation-network-preflight.json",
+      "original_bytes": 360,
+      "original_sha256": "6f5b3bb6470df0ef8caa2d2fabb30292ccf5e02de9f37cefc33128803990b1b5",
+      "status": "VERBATIM",
+      "public_path": "attempt2/preparation-network-preflight.json"
+    },
+    {
+      "original": "attempt2/launch-policy.json",
+      "original_bytes": 469,
+      "original_sha256": "0bf5b29ce7d11d03082e28cd477c19de501eeab05576be99f743252ac7e557e4",
+      "status": "VERBATIM",
+      "public_path": "attempt2/launch-policy.json"
+    },
+    {
+      "original": "attempt1-infrastructure-failed/plan.md",
+      "original_bytes": 8909,
+      "original_sha256": "55f2d02f2fa96a04ee29f0e5f0bbbab0545eec71f0595750bbab217882e65963",
+      "status": "VERBATIM",
+      "public_path": "attempt1-infrastructure-failed/plan.md"
+    },
+    {
+      "original": "attempt1-infrastructure-failed/ready.json",
+      "original_bytes": 1140967,
+      "original_sha256": "b3d89563c285017d2647d8896a802766ef9412f5c6142aeca731cad74b4eea03",
+      "status": "ORIGINAL_WITHHELD_PRIVATE_PATHS",
+      "derived_path": "attempt1-infrastructure-failed/ready.path-only-redacted.DERIVED.json",
+      "derived_bytes": 1140499,
+      "derived_sha256": "65b96a23c10089835b274a1b87666505ecc1f417fb8dba0fc4d78ab205ea0968",
+      "derivation": "Exact string path replacements only; original hash/size retained; not original bytes. Source-like derivatives are provenance only, not executable reproduction."
+    },
+    {
+      "original": "attempt1-infrastructure-failed/run.py",
+      "original_bytes": 3877,
+      "original_sha256": "1ba6f7c6cbdd7dedf7c711b5fc50e7a1e0d7d70384983d94516dc0a9b764d93f",
+      "status": "VERBATIM",
+      "public_path": "attempt1-infrastructure-failed/run.py"
+    },
+    {
+      "original": "attempt1-infrastructure-failed/audit-results.py",
+      "original_bytes": 11892,
+      "original_sha256": "525c53b9091cac0b7d5b50f13c99924ab36e0ff1e58d5778fa74200107de7e03",
+      "status": "VERBATIM",
+      "public_path": "attempt1-infrastructure-failed/audit-results.py"
+    },
+    {
+      "original": "attempt1-infrastructure-failed/START-APPROVAL.json",
+      "original_bytes": 623,
+      "original_sha256": "0e5edceef33c1b78cfbd0edf5a1245108505d310db8a563a974bdbe54dca4385",
+      "status": "VERBATIM",
+      "public_path": "attempt1-infrastructure-failed/START-APPROVAL.json"
+    },
+    {
+      "original": "attempt1-infrastructure-failed/START-APPROVAL.schema.json",
+      "original_bytes": 523,
+      "original_sha256": "c20b2a1a843c1d93c6367a0b86168cd335cee708baa7e0f78ebbbfe0b8f480be",
+      "status": "VERBATIM",
+      "public_path": "attempt1-infrastructure-failed/START-APPROVAL.schema.json"
+    },
+    {
+      "original": "attempt1-infrastructure-failed/head-source-proof.json",
+      "original_bytes": 74386,
+      "original_sha256": "0765756001e32dcc46e0b9c1c9a7df78d339db02aa3f6b563edb225210021a99",
+      "status": "VERBATIM",
+      "public_path": "attempt1-infrastructure-failed/head-source-proof.json"
+    },
+    {
+      "original": "attempt1-infrastructure-failed/helper-proof.php",
+      "original_bytes": 1342,
+      "original_sha256": "fcbaec9f25f13a986a15b4fc1c3d4a781d2073b75b5a70f69334b151b9865451",
+      "status": "VERBATIM",
+      "public_path": "attempt1-infrastructure-failed/helper-proof.php"
+    },
+    {
+      "original": "attempt1-infrastructure-failed/helper-proof.json",
+      "original_bytes": 1911,
+      "original_sha256": "68e34355da45531043e8509d7aa1c8a1299317b3b5ec688386db0292fbfce952",
+      "status": "VERBATIM",
+      "public_path": "attempt1-infrastructure-failed/helper-proof.json"
+    },
+    {
+      "original": "attempt1-infrastructure-failed/helper-proof.stderr",
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "VERBATIM",
+      "public_path": "attempt1-infrastructure-failed/helper-proof.stderr"
+    },
+    {
+      "original": "attempt1-infrastructure-failed/application.php.startup.patch",
+      "original_bytes": 6605,
+      "original_sha256": "9979574b66787115a0e65e709a7c98420931283904042397cb6a518dd1eeb4ef",
+      "status": "ORIGINAL_WITHHELD_PRIVATE_PATHS",
+      "derived_path": "attempt1-infrastructure-failed/application.php.startup.path-only-redacted.DERIVED.patch",
+      "derived_bytes": 6566,
+      "derived_sha256": "c2341592b2991f2cba225553ff8e34564f192c3187ef0e9dc675fd3dd966ae32",
+      "derivation": "Exact string path replacements only; original hash/size retained; not original bytes. Source-like derivatives are provenance only, not executable reproduction."
+    },
+    {
+      "original": "attempt1-infrastructure-failed/http.php.startup.patch",
+      "original_bytes": 2169,
+      "original_sha256": "742f64b35ff5de59cfcd636c91f8c5839b0def1d3a41831e57408108bb7c27b2",
+      "status": "VERBATIM",
+      "public_path": "attempt1-infrastructure-failed/http.php.startup.patch"
+    },
+    {
+      "original": "attempt1-infrastructure-failed/readiness-no-clock.php",
+      "original_bytes": 12155,
+      "original_sha256": "2434fdf1f6a11eedc9912ab95e8f297ed848fac1c60d99ff5388e91e44a7aa1b",
+      "status": "ORIGINAL_WITHHELD_PRIVATE_PATHS",
+      "derived_path": "attempt1-infrastructure-failed/readiness-no-clock.path-only-redacted.DERIVED.php",
+      "derived_bytes": 12116,
+      "derived_sha256": "65a809772df163770505d4bd1b058abc6d0842541ecd359288f0fe9a3c57c35b",
+      "derivation": "Exact string path replacements only; original hash/size retained; not original bytes. Source-like derivatives are provenance only, not executable reproduction."
+    },
+    {
+      "original": "attempt1-infrastructure-failed/startup-readiness-native.json",
+      "original_bytes": 454,
+      "original_sha256": "4ee8ac88d8d96880370d4b81089eaaeba5fd9915340af0fd3da89aa9c3aede33",
+      "status": "VERBATIM",
+      "public_path": "attempt1-infrastructure-failed/startup-readiness-native.json"
+    },
+    {
+      "original": "attempt1-infrastructure-failed/startup-readiness-native.stderr",
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "VERBATIM",
+      "public_path": "attempt1-infrastructure-failed/startup-readiness-native.stderr"
+    },
+    {
+      "original": "attempt1-infrastructure-failed/startup-readiness-stock.json",
+      "original_bytes": 1648,
+      "original_sha256": "d7503e2e7d19c176ea4aee3a739b97597bbe40bb195c1ea6b3710973115868ed",
+      "status": "VERBATIM",
+      "public_path": "attempt1-infrastructure-failed/startup-readiness-stock.json"
+    },
+    {
+      "original": "attempt1-infrastructure-failed/startup-readiness-stock.stderr",
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "VERBATIM",
+      "public_path": "attempt1-infrastructure-failed/startup-readiness-stock.stderr"
+    },
+    {
+      "original": "attempt1-infrastructure-failed/preflight-execution.json",
+      "original_bytes": 206,
+      "original_sha256": "05d8e3c79e6c5b6b9774965d33d1f52ec5813880012598d4cf8a65428640c77b",
+      "status": "VERBATIM",
+      "public_path": "attempt1-infrastructure-failed/preflight-execution.json"
+    },
+    {
+      "original": "attempt1-infrastructure-failed/sample-schema.json",
+      "original_bytes": 4304,
+      "original_sha256": "fe69ccacde7052bd44e92046084f47a23d884c14f77e8b426596038fec123443",
+      "status": "VERBATIM",
+      "public_path": "attempt1-infrastructure-failed/sample-schema.json"
+    },
+    {
+      "original": "attempt1-infrastructure-failed/kernel.json",
+      "original_bytes": 110624,
+      "original_sha256": "e11a8842daadf33273236ca26e19d76314cf09ecf8abf8c7591985fbb4f8a7d8",
+      "status": "VERBATIM",
+      "public_path": "attempt1-infrastructure-failed/kernel.json"
+    },
+    {
+      "original": "attempt1-infrastructure-failed/kernel.err",
+      "original_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "VERBATIM",
+      "public_path": "attempt1-infrastructure-failed/kernel.err"
+    },
+    {
+      "original": "attempt1-infrastructure-failed/socket.json",
+      "original_bytes": 1232,
+      "original_sha256": "60c8fcf6ef5bf65bc33e19982d23b3d5ec9e401b5cb165860cb46b820135c238",
+      "status": "ORIGINAL_WITHHELD_PRIVATE_PATHS",
+      "derived_path": "attempt1-infrastructure-failed/socket.path-only-redacted.DERIVED.json",
+      "derived_bytes": 959,
+      "derived_sha256": "8d53bd8c4b1fc2028e8271331dc3be658a883f729e1b4ed3cede2da463114ec5",
+      "derivation": "Exact string path replacements only; original hash/size retained; not original bytes. Source-like derivatives are provenance only, not executable reproduction."
+    },
+    {
+      "original": "attempt1-infrastructure-failed/socket.err",
+      "original_bytes": 1236,
+      "original_sha256": "36622da1c4b5bf91cae3810e10f92c99d144f7018351c26d6c81ea22c845b597",
+      "status": "ORIGINAL_WITHHELD_PRIVATE_PATHS",
+      "derived_path": "attempt1-infrastructure-failed/socket.path-only-redacted.DERIVED.err",
+      "derived_bytes": 963,
+      "derived_sha256": "dda34b850f990634e900f37aba464780d23c60ab72989edf2b2c4ec3371a2dc8",
+      "derivation": "Exact string path replacements only; original hash/size retained; not original bytes. Source-like derivatives are provenance only, not executable reproduction."
+    },
+    {
+      "original": "attempt1-infrastructure-failed/execution.json",
+      "original_bytes": 413,
+      "original_sha256": "34b32232ec446acb48f66e0c66c3e015009c787e02776b7dfdfb33e9b55d6e3a",
+      "status": "VERBATIM",
+      "public_path": "attempt1-infrastructure-failed/execution.json"
+    },
+    {
+      "original": "attempt1-infrastructure-failed/runner.stdout",
+      "original_bytes": 133,
+      "original_sha256": "3447d03beb7f3773cd8c40f390785710a97f0d64897409477351d83656ab3dbd",
+      "status": "VERBATIM",
+      "public_path": "attempt1-infrastructure-failed/runner.stdout"
+    },
+    {
+      "original": "attempt1-infrastructure-failed/runner.stderr",
+      "original_bytes": 414,
+      "original_sha256": "a6464c628497b8ebc9aa86692fa4c5b63eddcd634ca85df764ce0c9bb315cce7",
+      "status": "ORIGINAL_WITHHELD_PRIVATE_PATHS",
+      "derived_path": "attempt1-infrastructure-failed/runner.path-only-redacted.DERIVED.stderr",
+      "derived_bytes": 375,
+      "derived_sha256": "a86dd5d949026c5b92e73c969e754a7986968cddf0dcbe9c2171e30034121ee0",
+      "derivation": "Exact string path replacements only; original hash/size retained; not original bytes. Source-like derivatives are provenance only, not executable reproduction."
+    },
+    {
+      "original": "attempt1-infrastructure-failed/INFRASTRUCTURE-FAILURE.json",
+      "original_bytes": 1426,
+      "original_sha256": "4bfa9f62fa7df88243a0cf24fadff8a58754313421292951eb135f016dc1bfa8",
+      "status": "VERBATIM",
+      "public_path": "attempt1-infrastructure-failed/INFRASTRUCTURE-FAILURE.json"
+    },
+    {
+      "original": "attempt1-infrastructure-failed/independent-infrastructure-classification.json",
+      "original_bytes": 1353,
+      "original_sha256": "34aa378a8d0fd6a50c3a01e527bd7a27553ef41bd6ebf543358686ad9a600ef4",
+      "status": "VERBATIM",
+      "public_path": "attempt1-infrastructure-failed/independent-infrastructure-classification.json"
+    },
+    {
+      "original": "attempt1-infrastructure-failed/independent-invalid-kernel-only-record.json",
+      "original_bytes": 1354,
+      "original_sha256": "806b420d0d5ce87e93d82039459a3581737e1096a7db030b662222a56ad4d286",
+      "status": "VERBATIM",
+      "public_path": "attempt1-infrastructure-failed/independent-invalid-kernel-only-record.json"
+    },
+    {
+      "original": "preparation-failed/PREPARATION-FAILURE.json",
+      "original_bytes": 181,
+      "original_sha256": "56ebcd02a80344c18364616bbbcfe650b6678ec3aa127949532e83e517121c94",
+      "status": "VERBATIM",
+      "public_path": "preparation-failed/PREPARATION-FAILURE.json"
+    }
+  ]
+}

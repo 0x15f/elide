@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "OWNED_ATTEMPT1/run.py", line 30, in <module>
+    if pathlib.Path(ready['outputs'][stage]['err']).read_text(): raise RuntimeError(stage+' stderr nonempty; retained')
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: socket stderr nonempty; retained

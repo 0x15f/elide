@@ -154,12 +154,32 @@ logs are validated against production file bytes from their recorded Git commit;
 these read-only Git objects are evidence provenance, not Composer repositories.
 Current test registration is checked against the current `composer.json`.
 
-[`current-proof.json`](current-proof.json) is explicitly **stale** after the
-FORMAT 83 / `controllers.lazy` change. The earlier three-pair results remain
-bounded evidence for their original source, and do not establish the new opt-in
-feature. A release requires fresh repository tests, installed native/untouched
-production/diagnostic lazy first-use proofs, and full diagnostic plus selected
-uninstrumented upstream comparisons on all three pairs. A release VERSION change
-also changes production bytes and requires a proof refresh. The publish gate
-checks this pointer; independent consumer workflows can produce replacement
-artifacts while it is stale.
+[`current-proof.json`](current-proof.json) now links exact prepared alpha.3 /
+FORMAT 83 source `77ff46c` to successful [repository CI](https://github.com/0x15f/elide/actions/runs/49025174998),
+[installed consumers](installed-current-77ff46c.json), and
+[upstream CI](https://github.com/0x15f/elide/actions/runs/49025225673) on all three
+supported pairs. The installed opt-in `controllers.lazy` proof records cold
+controller/dispatcher declarations, owned first resolution, unchanged complete
+controller source, independent native/untouched-production parity and new
+six-family diagnostic accepted/fallback execution. Default upstream tests do not
+enable that opt-in.
+
+Full upstream native runs had no errors/failures, with 13,919 tests per mode on
+Laravel 12 and 17,192 on Laravel 13; skips, warnings and assertion deltas remain
+recorded. Uninstrumented selected Laravel 12 retained 20 shared routing errors
+in both modes. Differential success does not turn that baseline into an all-pass
+upstream result. Current proof reconstructs case outcomes from original retained
+JUnit/process/activation evidence and checks their exact hashes.
+
+[The f7426a9 bundle](proof-history/f7426a9.json) and
+[the prepared alpha.3 bundle](proof-history/77ff46c.json) retain immutable source,
+CI, report and original-byte provenance separately from the current pointer.
+Large original members use deterministic gzip with stored and original hashes
+and sizes. A later production change, including VERSION, requires a proof refresh
+before publication. Independent consumers can still run while a pointer is stale.
+This bounded compatibility evidence is separate from official published-package
+availability, broad Laravel conformance and performance claims.
+
+```sh
+python3 tools/installed-integration/validate_current_proof.py
+```

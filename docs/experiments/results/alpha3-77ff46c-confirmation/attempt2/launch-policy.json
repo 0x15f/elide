@@ -1,0 +1,11 @@
+{
+  "required_tool_sandbox_permissions": "require_escalated",
+  "prohibited": "default-sandbox formal launch",
+  "preflight": "same runner launch context; bind127.0.0.1:0 then close, no clocks or throughput",
+  "initial_escalated_tiny_probe": {
+    "exit": 0,
+    "stdout": "LOOPBACK_BIND_AND_CLOSE_PASS",
+    "formal_measurement": false
+  },
+  "prior_attempt": "infrastructure failure; kernel blind; zero successful socket startup; no acceptance; no samples pooled"
+}

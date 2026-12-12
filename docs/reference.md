@@ -110,6 +110,8 @@ Don't replace a custom or decorated dispatcher without porting its behavior. The
 
 ### Lazy controller declarations
 
+Available on `main`; this option is not included in `v0.1.0-alpha.2`.
+
 By default, activation loads the generated controller declarations eagerly. To defer them, explicitly enable this contract with the `controllers` pass:
 
 ```php

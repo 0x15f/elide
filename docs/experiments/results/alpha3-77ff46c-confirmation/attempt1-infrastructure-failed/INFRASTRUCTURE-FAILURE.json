@@ -1,0 +1,40 @@
+{
+  "status": "invalid infrastructure attempt; socket worker startup denied by sandbox; no completed socket stage",
+  "runner_exit": 1,
+  "kernel_lifecycle": "terminal0 correctness validated; performance not inspected",
+  "socket_failure": "stream_socket_server tcp://127.0.0.1:0 Operation not permitted",
+  "launch_context": "default sandbox; local TCP escalation not requested up front",
+  "rerun_or_retry": false,
+  "old_samples_pooled": false,
+  "no_statistical_claim": true,
+  "evidence": {
+    "runner.stdout": {
+      "bytes": 133,
+      "sha256": "3447d03beb7f3773cd8c40f390785710a97f0d64897409477351d83656ab3dbd"
+    },
+    "runner.stderr": {
+      "bytes": 414,
+      "sha256": "a6464c628497b8ebc9aa86692fa4c5b63eddcd634ca85df764ce0c9bb315cce7"
+    },
+    "kernel.json": {
+      "bytes": 110624,
+      "sha256": "e11a8842daadf33273236ca26e19d76314cf09ecf8abf8c7591985fbb4f8a7d8"
+    },
+    "kernel.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "socket.json": {
+      "bytes": 1232,
+      "sha256": "60c8fcf6ef5bf65bc33e19982d23b3d5ec9e401b5cb165860cb46b820135c238"
+    },
+    "socket.err": {
+      "bytes": 1236,
+      "sha256": "36622da1c4b5bf91cae3810e10f92c99d144f7018351c26d6c81ea22c845b597"
+    },
+    "execution.json": {
+      "bytes": 413,
+      "sha256": "34b32232ec446acb48f66e0c66c3e015009c787e02776b7dfdfb33e9b55d6e3a"
+    }
+  }
+}

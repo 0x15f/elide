@@ -1,0 +1,16 @@
+
+Fatal error: Uncaught JsonException: Syntax error in OWNED_ATTEMPT1/frozen/benchmarks/http.php:128
+Stack trace:
+#0 OWNED_ATTEMPT1/frozen/benchmarks/http.php(128): json_decode('In socket.php l...', true, 512, 4194304)
+#1 {main}
+
+Next RuntimeException: Worker startup failed: In socket.php line 146:
+PHP Warning:  stream_socket_server(): Unable to connect to tcp://127.0.0.1:0 (Operation not permitted) in OWNED_ATTEMPT1/execution-fixtures/elide-application-benchmark-55df20d5dc11/socket.php on line 145
+PHP Fatal error:  Uncaught RuntimeException: Loopback bind failed: Operation not permitted in OWNED_ATTEMPT1/execution-fixtures/elide-application-benchmark-55df20d5dc11/socket.php:146
+Stack trace:
+#0 {main}
+  thrown in OWNED_ATTEMPT1/execution-fixtures/elide-application-benchmark-55df20d5dc11/socket.php on line 146
+ in OWNED_ATTEMPT1/frozen/benchmarks/http.php:130
+Stack trace:
+#0 {main}
+  thrown in OWNED_ATTEMPT1/frozen/benchmarks/http.php on line 130

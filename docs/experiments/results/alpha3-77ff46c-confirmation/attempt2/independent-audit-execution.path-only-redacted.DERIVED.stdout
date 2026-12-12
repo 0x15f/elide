@@ -1,0 +1,14 @@
+{
+  "audit_file": "OWNED_ATTEMPT2/independent-audit.json",
+  "source_postproof": "OWNED_ATTEMPT2/independent-source-postproof.json",
+  "kernel_gm": 1.7164522068033727,
+  "kernel_lower": 1.644319463801201,
+  "kernel_60_pass": true,
+  "socket_gm": 1.6384275424758643,
+  "socket_lower": 1.5454794782150298,
+  "socket_60_pass": false,
+  "socket_shortfall_ratio": 0.054520521784970244,
+  "kernel_cycles": 720000,
+  "socket_responses": 800000,
+  "all_correctness_and_source_checks": true
+}

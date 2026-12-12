@@ -3,6 +3,7 @@ from __future__ import annotations
 import copy
 import json
 import hashlib
+import gzip
 from pathlib import Path
 import subprocess
 import tempfile
@@ -222,10 +223,11 @@ class CurrentBundleTests(HistoricalSourceTests):
                         content = ('<testsuites><testsuite tests="1" assertions="1" errors="0" failures="0" skipped="0"><testcase classname="Fixture" name="test_example"/></testsuite></testsuites>'
                                    if key == 'junit' else json.dumps(activation) if key == 'activation_path' else '')
                         self.write(prefix+name, content)
-                        descriptor = {'evidence':prefix+name, 'sha256':current.sha256(self.root/(prefix+name))}
+                        descriptor = self.retained_descriptor(prefix+name)
                         retained[name] = descriptor
                         exported['raw_evidence_sha256'][key] = descriptor['sha256']
-                raw_descriptor = self.save(prefix+'results.json', raw)
+                self.save(prefix+'results.json', raw)
+                raw_descriptor = self.retained_descriptor(prefix+'results.json')
                 retained['results.json'] = raw_descriptor
                 result['raw_results_sha256'] = raw_descriptor['sha256']
                 row = self.save(php+"-"+laravel+"-"+scope+".json", result) | {"php":php,"laravel":laravel,"scope":scope,"instrumented":instrumented}
@@ -236,6 +238,12 @@ class CurrentBundleTests(HistoricalSourceTests):
         self.bind_pointer()
         self.addCleanup(patch.stopall)
         patch.object(current, 'validate_installed', return_value={}).start()
+
+    def retained_descriptor(self, name):
+        data = (self.root/name).read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
+        return {'evidence':name, 'compression':'none', 'sha256':digest, 'size_bytes':len(data),
+                'original_sha256':digest, 'original_size_bytes':len(data)}
 
     def save(self, name, value):
         self.write(name, json.dumps(value))
@@ -259,7 +267,7 @@ class CurrentBundleTests(HistoricalSourceTests):
         raw = json.loads((self.root/raw_descriptor['evidence']).read_text())
         change(raw)
         (self.root/raw_descriptor['evidence']).write_text(json.dumps(raw))
-        raw_descriptor['sha256'] = current.sha256(self.root/raw_descriptor['evidence'])
+        raw_descriptor.update(self.retained_descriptor(raw_descriptor['evidence']))
         self.mutate(row, lambda summary: (change(summary), summary.update(raw_results_sha256=raw_descriptor['sha256'])))
 
     def test_complete_policy_bundle_is_accepted(self):
@@ -283,7 +291,7 @@ class CurrentBundleTests(HistoricalSourceTests):
         activation = json.loads(activation_path.read_text())
         activation['artifact_activated'] = False
         activation_path.write_text(json.dumps(activation))
-        descriptor['sha256'] = current.sha256(activation_path)
+        descriptor.update(self.retained_descriptor(descriptor['evidence']))
         overlay['raw_evidence_sha256']['activation_path'] = descriptor['sha256']
         summary_path.write_text(json.dumps(summary))
         row['sha256'] = current.sha256(summary_path)
@@ -295,6 +303,47 @@ class CurrentBundleTests(HistoricalSourceTests):
         row['retained_evidence'] = {}
         self.bind_pointer()
         with self.assertRaisesRegex(ValueError, 'retained original'): current.validate(self.root, self.pointer)
+
+    def compress_retained(self, row):
+        for descriptor in row['retained_evidence'].values():
+            original = (self.root/descriptor['evidence']).read_bytes()
+            encoded = gzip.compress(original, mtime=0)
+            self.assertEqual(encoded, gzip.compress(original, mtime=0))
+            name = descriptor['evidence']+'.gz'
+            (self.root/name).write_bytes(encoded)
+            descriptor.update(evidence=name, compression='gzip', sha256=hashlib.sha256(encoded).hexdigest(), size_bytes=len(encoded))
+        self.bind_pointer()
+
+    def test_deterministic_gzip_retains_exact_raw_upstream_evidence(self):
+        for row in self.pointer['proofs']['upstream']['reports']: self.compress_retained(row)
+        self.assertTrue(current.validate(self.root, self.pointer)['valid'])
+
+    def test_gzip_corruption_and_truncation_are_rejected_even_when_storage_hash_updated(self):
+        row = self.pointer['proofs']['upstream']['reports'][0]
+        self.compress_retained(row)
+        descriptor = row['retained_evidence']['results.json']
+        path = self.root/descriptor['evidence']
+        original = path.read_bytes()
+        for encoded in (original[:-4], original[:10]+b'corrupt'+original[17:], original+gzip.compress(b'extra',mtime=0), original+b'trailing-bytes'):
+            with self.subTest(truncated=len(encoded)<len(original)):
+                path.write_bytes(encoded)
+                descriptor.update(sha256=hashlib.sha256(encoded).hexdigest(), size_bytes=len(encoded))
+                self.bind_pointer()
+                with self.assertRaises((ValueError, OSError, EOFError)):
+                    current.validate(self.root, self.pointer)
+
+    def test_gzip_original_digest_and_declared_sizes_are_enforced(self):
+        row = self.pointer['proofs']['upstream']['reports'][0]
+        self.compress_retained(row)
+        descriptor = row['retained_evidence']['results.json']
+        pristine = copy.deepcopy(descriptor)
+        for change in ({'original_sha256':'0'*64}, {'size_bytes':pristine['size_bytes']+1},
+                       {'original_size_bytes':pristine['original_size_bytes']+1}, {'compression':'zip'},
+                       {'original_size_bytes':64*1024*1024+1}, {'size_bytes':True}, {'original_size_bytes':True}):
+            with self.subTest(change=change):
+                descriptor.clear(); descriptor.update(pristine | change)
+                self.bind_pointer()
+                with self.assertRaises(ValueError): current.validate(self.root, self.pointer)
 
     def test_missing_runtime_pair_is_rejected(self):
         self.mutate(self.pointer['proofs']['repository_ci'], lambda ci: ci['jobs'].pop())

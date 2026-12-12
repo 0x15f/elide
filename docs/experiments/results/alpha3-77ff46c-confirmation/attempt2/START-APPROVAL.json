@@ -1,0 +1,15 @@
+{
+  "allow_timing": true,
+  "candidate_commit": "77ff46ca68cc47af91559aa1fbcc01bdce8b68a2",
+  "ready_sha256": "97cb4ced5851f61051d34f91872e9c9699b27ccaf7f77f3f12eeede4a85bb034",
+  "plan_sha256": "e5b5b9e1da57f4275bbfa0103ef2b7e4f9c4395bde7c57a718621c366161d363",
+  "preregistration_commit": "4b95681ee52a3fd58cf2914913c7bfd8d4bb7fde",
+  "approved_at_utc": "2026-12-12T21:27:27.419371+00:00",
+  "launch_context": "require_escalated-local-loopback",
+  "quiet_slot": {
+    "owned_profiling_running_containers": 0,
+    "other_agent_local_commands_held": true
+  },
+  "prior_attempt": "Retained infrastructure failure; no samples reused; prior kernel performance remains blind",
+  "independent_prestart_review": "formal_audit approved exact final anchors and unchanged design"
+}

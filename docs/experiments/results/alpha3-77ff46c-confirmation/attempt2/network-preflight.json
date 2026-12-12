@@ -1,0 +1,8 @@
+{
+  "purpose": "untimed bind-and-close before any measurement under same runner launch context",
+  "exit": 0,
+  "stdout": "LOOPBACK_BIND_AND_CLOSE_PASS\n",
+  "stderr": "",
+  "launch_context": "require_escalated-local-loopback",
+  "elapsed_metrics": null
+}

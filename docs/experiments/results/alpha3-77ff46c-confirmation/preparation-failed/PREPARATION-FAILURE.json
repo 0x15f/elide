@@ -1,0 +1,5 @@
+{
+  "failure": "git archive honors export-ignore; omitted benchmarks/application.php; failed before fixture compilation or timing",
+  "timing_started": false,
+  "preserved": true
+}

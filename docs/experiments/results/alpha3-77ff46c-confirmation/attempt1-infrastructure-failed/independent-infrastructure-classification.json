@@ -1,0 +1,36 @@
+{
+  "classification": "invalid_infrastructure_attempt",
+  "reason": "Sandbox denied creation of owned loopback TCP listener at 127.0.0.1:0 during socket startup; no socket confirmation completed.",
+  "candidate_commit": "77ff46ca68cc47af91559aa1fbcc01bdce8b68a2",
+  "kernel_terminal_exit": 0,
+  "kernel_correctness_flag": true,
+  "socket_terminal_exit": 255,
+  "socket_confirmation_completed": false,
+  "kernel_performance_values_inspected": false,
+  "kernel_or_socket_ratios_inspected": false,
+  "no_statistical_acceptance_claim": true,
+  "no_samples_reused_or_pooled": true,
+  "retained_original_files": {
+    "kernel.json": {
+      "size_bytes": 110624,
+      "sha256": "e11a8842daadf33273236ca26e19d76314cf09ecf8abf8c7591985fbb4f8a7d8"
+    },
+    "kernel.err": {
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "socket.json": {
+      "size_bytes": 1232,
+      "sha256": "60c8fcf6ef5bf65bc33e19982d23b3d5ec9e401b5cb165860cb46b820135c238"
+    },
+    "socket.err": {
+      "size_bytes": 1236,
+      "sha256": "36622da1c4b5bf91cae3810e10f92c99d144f7018351c26d6c81ea22c845b597"
+    },
+    "execution.json": {
+      "size_bytes": 413,
+      "sha256": "34b32232ec446acb48f66e0c66c3e015009c787e02776b7dfdfb33e9b55d6e3a"
+    }
+  },
+  "audited_at_utc": "2026-12-12T21:19:32.389555+00:00"
+}

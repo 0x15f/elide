@@ -1,0 +1,156 @@
+{
+  "scope": "reference structural schema derived from original attempt3; old measured values omitted, no samples reused",
+  "kernel_top_level_fields": [
+    "smoke",
+    "cached_graphs",
+    "assignment_graphs",
+    "resolution",
+    "graphs",
+    "trials",
+    "requests_per_process",
+    "confirmation",
+    "results",
+    "samples"
+  ],
+  "kernel_process_fields": {
+    "formal_startup": {
+      "callback_ready": "NoneType",
+      "validation_paths5_ready": "NoneType",
+      "method_case_count": "NoneType",
+      "frozen_elide_owners": {
+        "type": "array",
+        "element": "unspecified-empty"
+      }
+    },
+    "mode": "str",
+    "constructor_ready": "NoneType",
+    "method_ready": "NoneType",
+    "graph_ready": "NoneType",
+    "validation_success_ready": "NoneType",
+    "validation_results_ready": "NoneType",
+    "cached_graph_ready": "NoneType",
+    "pure_graph_ready": "NoneType",
+    "pure_callback_boundaries": {
+      "type": "array",
+      "element": "unspecified-empty"
+    },
+    "di_transient_ns": "float",
+    "di_nested_ns": "float",
+    "di_root_build_ns": "float",
+    "root_build_callbacks": "int",
+    "di_singleton_ns": "float",
+    "php": "str",
+    "laravel": "str",
+    "runtime_flags": {
+      "opcache.enable_cli": "str",
+      "opcache.file_update_protection": "str",
+      "opcache.jit": "str",
+      "opcache.jit_buffer_size": "str"
+    },
+    "opcache": "bool",
+    "jit": "bool",
+    "requests": "int",
+    "throughput": "float",
+    "p50_us": "float",
+    "p95_us": "float",
+    "p99_us": "float",
+    "setup_ms": "float",
+    "activation_ms": "int",
+    "cold_request_ms": "float",
+    "cold_start_ms": "float",
+    "php_peak_mib": "int",
+    "rss_peak_mib": "float",
+    "opcache_mib": "float",
+    "response_hash": "str",
+    "trial": "int"
+  },
+  "socket_top_level_fields": [
+    "server",
+    "timing",
+    "options",
+    "php",
+    "smoke",
+    "diagnostics",
+    "confidence",
+    "paired_throughput_ratios",
+    "geometric_mean_ratio",
+    "conservative_lower_bound",
+    "accepted_30_percent",
+    "accepted_60_percent",
+    "execution_order",
+    "raw"
+  ],
+  "socket_worker_fields": {
+    "pair": "int",
+    "mode": "str",
+    "order": "int",
+    "started_at_utc": "str",
+    "ended_at_utc": "str",
+    "formal_startup": {
+      "callback_ready": "bool",
+      "validation_paths5_ready": "bool",
+      "method_case_count": "int",
+      "frozen_elide_owners": {
+        "Elide\\Runtime\\Artifact": "str",
+        "Elide\\Compiler\\Compiler": "str",
+        "Elide\\Support\\Filesystem": "str",
+        "Elide\\Runtime\\DefinitionPlan": "str",
+        "Elide\\Runtime\\FrameworkOverlay": "str",
+        "Elide\\Runtime\\ContainerCallbackPolicy": "str",
+        "Elide\\Runtime\\CallbackRelevance": "str",
+        "Elide\\Runtime\\AttributeCallbacks": "str",
+        "Elide\\Runtime\\GraphPolicy": "str",
+        "Elide\\Runtime\\RouteParameters": "str",
+        "Elide\\Runtime\\FunctionPlan": "str",
+        "Elide\\Runtime\\BindingRecipe": "str"
+      }
+    },
+    "constructor_ready": "bool",
+    "method_ready": "bool",
+    "graph_ready": "bool",
+    "address": "str",
+    "php": "str",
+    "laravel": "str",
+    "runtime_flags": {
+      "opcache.enable_cli": "str",
+      "opcache.file_update_protection": "str",
+      "opcache.jit": "str",
+      "opcache.jit_buffer_size": "str"
+    },
+    "opcache": "bool",
+    "jit": "bool",
+    "validation_success_ready": "bool",
+    "validation_results_ready": "bool",
+    "cached_graph_ready": "NoneType",
+    "pure_graph_ready": "NoneType",
+    "internal_warmup_requests": "int",
+    "client_diagnostics": "NoneType",
+    "server_diagnostics": {
+      "type": "array",
+      "element": "unspecified-empty"
+    },
+    "requests": "int",
+    "throughput": "float",
+    "elapsed_ms": "float",
+    "p50_us": "int",
+    "p95_us": "int",
+    "p99_us": "int",
+    "response_hash": "str"
+  },
+  "fixed_counts": {
+    "kernel_pairs": 20,
+    "socket_pairs": 20,
+    "kernel_processes": 40,
+    "socket_workers": 40,
+    "kernel_cycles": 720000,
+    "socket_responses": 800000
+  },
+  "acceptance": {
+    "socket_lower": 1.6,
+    "kernel_reported_separately": 1.6,
+    "socket_critical": 1.96,
+    "kernel_critical": 1.7291328,
+    "sample_sd_denominator": 19
+  },
+  "newly_collected_results_required": true
+}

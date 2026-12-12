@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__.'/compatibility-ci.php';
+
 /** Dependency-free validation and reporting for the bounded compatibility map. */
 function compatibilitySchema(mixed $value, array $schema, string $path, array &$errors): void
 {
@@ -148,15 +150,8 @@ try {
                     continue;
                 }
                 $ci = json_decode(file_get_contents($root.'/'.$path), true, flags: JSON_THROW_ON_ERROR);
-                if (($ci['headSha'] ?? null) !== $item->revision || ($ci['conclusion'] ?? null) !== 'success') {
-                    $errors[] = "CI evidence does not prove successful exact revision: $path.";
-                }
-                foreach ($map->supported_pairs as $pair) {
-                    $name = "PHP $pair->php / Laravel $pair->laravel";
-                    $jobs = array_values(array_filter($ci['jobs'] ?? [], static fn (array $job): bool => ($job['name'] ?? null) === $name));
-                    if (count($jobs) !== 1 || ($jobs[0]['conclusion'] ?? null) !== 'success') {
-                        $errors[] = "CI evidence lacks successful $name.";
-                    }
+                foreach (compatibilityCiErrors($ci, $item->revision, $map->supported_pairs) as $error) {
+                    $errors[] = "$error: $path.";
                 }
             }
         }

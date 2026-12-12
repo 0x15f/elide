@@ -1,0 +1,14 @@
+[
+  {
+    "mode": "native",
+    "exit": 0,
+    "untimed_no_clock": true,
+    "warmup_cycles": 1024
+  },
+  {
+    "mode": "stock",
+    "exit": 0,
+    "untimed_no_clock": true,
+    "warmup_cycles": 1024
+  }
+]

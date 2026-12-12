@@ -1,0 +1,18 @@
+{
+  "purpose": "required start authorization; absent by design until root authorizes timing",
+  "required": [
+    "allow_timing",
+    "candidate_commit",
+    "ready_sha256",
+    "plan_sha256",
+    "preregistration_commit",
+    "approved_at_utc",
+    "launch_context"
+  ],
+  "allow_timing": true,
+  "candidate_commit": "77ff46ca68cc47af91559aa1fbcc01bdce8b68a2",
+  "must_pin_current_ready_and_plan": true,
+  "preregistration_source_path": "docs/experiments/elide-60-confirmation-77ff46c-alpha3-attempt2-plan.md",
+  "root_isolation_grant_required": true,
+  "launch_context": "require_escalated-local-loopback"
+}

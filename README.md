@@ -136,7 +136,9 @@ See the [pass reference](docs/reference.md#compiler-passes), [coverage and roadm
 
 ## Performance
 
-The [PHP 8.5 confirmation](docs/experiments/elide-60-attempt3.md) measured **+69.93% real HTTP throughput**, with a conservative 95% lower bound of **+64.40%**, passing the preregistered 60% target. All 800,000 HTTP responses and 720,000 kernel cycles passed verification. The fixed run used PHP 8.5.13, Laravel 13.46, OPcache and tracing JIT; raw samples and independent audits are published with the report.
+The latest [alpha.3 confirmation](docs/experiments/elide-60-alpha3-77ff46c.md) **failed the preregistered 60% socket target**: paired gain **+63.84%**, conservative lower bound **+54.55%** against the required +60%. All 1.52 million measured responses/cycles passed correctness checks. Complete samples and the earlier infrastructure-failed attempt remain published separately.
+
+The historical [alpha.2 PHP 8.5 confirmation](docs/experiments/elide-60-attempt3.md) measured **+69.93% real HTTP throughput**, with a conservative 95% lower bound of **+64.40%**, passing its preregistered 60% target. That result applies to its recorded source/profile and is not an alpha.3 performance claim. All 800,000 HTTP responses and 720,000 kernel cycles passed verification. The fixed run used PHP 8.5.13, Laravel 13.46, OPcache and tracing JIT; raw samples and independent audits are published with the report.
 
 The earlier alpha.1 was measured on the same public synthetic Laravel application with PHP 8.4.7, Laravel 13.46, OPcache and tracing JIT, using 20 fixed fresh-process pairs per measurement:
 

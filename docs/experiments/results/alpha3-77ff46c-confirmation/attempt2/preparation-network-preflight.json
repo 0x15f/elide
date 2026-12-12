@@ -1,0 +1,10 @@
+{
+  "scope": "untimed preparation probe only; exact runner bind-close code, explicit require_escalated tool launch",
+  "exit": 0,
+  "stdout": "LOOPBACK_BIND_AND_CLOSE_PASS\n",
+  "stderr": "",
+  "passed": true,
+  "formal_measurement": false,
+  "elapsed_metrics": null,
+  "probe_code_sha256": "b016e6bdcc9b54073247101ce3ddf914914e2acf5f2e6421249382031f90ea0a"
+}
