@@ -1,0 +1,111 @@
+{
+  "exploratory_only": true,
+  "http_throughput_claim": false,
+  "formal_acceptance_claim": false,
+  "comparisons": {
+    "D": {
+      "paired_baseline_over_component_ratios": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "geometric_mean_ratio": 1.0,
+      "descriptive_familywise_one_sided95_bonferroni_t7_lower": 1.0
+    },
+    "V": {
+      "paired_baseline_over_component_ratios": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "geometric_mean_ratio": 1.0,
+      "descriptive_familywise_one_sided95_bonferroni_t7_lower": 1.0
+    },
+    "P": {
+      "paired_baseline_over_component_ratios": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "geometric_mean_ratio": 1.0,
+      "descriptive_familywise_one_sided95_bonferroni_t7_lower": 1.0
+    }
+  },
+  "shared_baseline_comparisons_correlated": true,
+  "critical_t7_probability": 0.9833333333333333,
+  "critical_t7": 2.6418596704980404,
+  "blocks": 8,
+  "workers": 32,
+  "cycles_per_worker": 5000,
+  "order": [
+    [
+      "A",
+      "D",
+      "P",
+      "V"
+    ],
+    [
+      "D",
+      "V",
+      "A",
+      "P"
+    ],
+    [
+      "V",
+      "P",
+      "D",
+      "A"
+    ],
+    [
+      "P",
+      "A",
+      "V",
+      "D"
+    ],
+    [
+      "A",
+      "D",
+      "P",
+      "V"
+    ],
+    [
+      "D",
+      "V",
+      "A",
+      "P"
+    ],
+    [
+      "V",
+      "P",
+      "D",
+      "A"
+    ],
+    [
+      "P",
+      "A",
+      "V",
+      "D"
+    ]
+  ],
+  "exclusions": 0,
+  "retries": 0,
+  "correctness": true,
+  "response_hash": "SIMULATED-RESPONSE",
+  "prepared_sha256": "892f9413dbab5597098191e6251bd84d5341c66eda259c66d31f37a2f8552993",
+  "approval_sha256": "f40fe89b321c85382e662b142d68b07b2d2ee134f47163f68a1881aa7b6f8024"
+}

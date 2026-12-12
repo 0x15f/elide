@@ -1,0 +1,1946 @@
+{
+  "schema": 1,
+  "owned_projects": [
+    "elide-bench-950c6286042c",
+    "elide-cpu-profile-8187e1650411",
+    "elide-cpu-profile-f0dc408abef6"
+  ],
+  "recognized_owned_prefixes": [
+    "elide-"
+  ],
+  "expected_containers": {
+    "3333704f620b74915c80599212c43f50e592ee8e9f6682881fe44f32ebe60325": "elide-cpu-profile-f0dc408abef6",
+    "6828c66aac88b46516925131726624aa4b7260a50520a809e1ea0f476b59ad68": "elide-cpu-profile-f0dc408abef6",
+    "21dfff63439af8ecc27bfa5960d3ac819c0a884dddd6d4090f906ded2f90ccd0": "elide-cpu-profile-f0dc408abef6",
+    "da03508cf903c5432636ea0174b41d2dd077de9ac508a5da06d06fe35bd4e706": "elide-cpu-profile-f0dc408abef6",
+    "6a35b551120567228c6670736338398c379d4a8fd96851282a42d2d89762bb7b": "elide-cpu-profile-f0dc408abef6",
+    "42cc16efda82ea3277c855b73a2939b0f278d9cb355ab35db00bb4f5780e3b24": "elide-cpu-profile-f0dc408abef6",
+    "e583b651eeca4c35567210d21dc562f763184dd96a506c9ce52b8b231a078628": "elide-cpu-profile-f0dc408abef6",
+    "78cca94980de837080cae1a2bfe9f4297eb001597785876fcdef9998ed8abdf7": "elide-cpu-profile-8187e1650411",
+    "6ff892c1e97e62221c029d0822def2ecd8fe776f038224ee32a9f6d175b72534": "elide-cpu-profile-8187e1650411",
+    "c9542c29cf42fdd094ee4c04af9e5468c3d17d6def665dc5dbe69ace01525421": "elide-cpu-profile-8187e1650411",
+    "4f1376ace67fbdf3d1dbd3762aa008a4af5a4aa5147c8047e24ef74ff0dca925": "elide-cpu-profile-8187e1650411",
+    "f1eae9752dab4362c2d4dceac6654639d52988133481d882eba11a48e8b6e7d8": "elide-cpu-profile-8187e1650411",
+    "558c48d247094dc7611b4b156427a16118bd8f93f4695c0daa90a1fde1caef88": "elide-bench-950c6286042c",
+    "b14655e2d72c04a9be82c5e851b85831c54f3914ccec4f9a63567aa08527b815": "elide-bench-950c6286042c",
+    "42314d8fe731d99ecdfb736e71e862f2a8c395089e1251df6b2916f2676ee8cf": "elide-bench-950c6286042c",
+    "3480f5c49cbf9ef50ecb462459562456599ba314095d0d30e605702e5dc1a4e5": "elide-bench-950c6286042c",
+    "1480d343b1aec52192410f76dc8ebfb698d62a98adeae704a937c53a89c983ee": "elide-bench-950c6286042c",
+    "15ff13b88664b9811dd1a4c815d4ae0034d3f3c577b2fe24fd5c11de4f6b4b3b": "elide-bench-950c6286042c",
+    "002c5ed5cd4225bbd20648a21177b57c1e676622f03eedf04f4996740b99dc62": "elide-bench-950c6286042c",
+    "3a257d4203490d0ab795b0a80cd51769ab5f5923141d3ccc6c278c4a36fd3cf6": "elide-bench-950c6286042c",
+    "e369745b18fe0e9d1a158456697a7f99aea2010774f57f86d02b0e36d815d2bd": "elide-bench-950c6286042c",
+    "d807ce20bf752f55ac59303b30b9b935190ee1823aae8b5a05097a1760fd14de": "elide-bench-950c6286042c",
+    "ffd5c8ab29e13f3e1208153b3676e54ba2d5609e7ffd0a88ac6a4bfb0f4edccb": "elide-bench-950c6286042c",
+    "4d2bd853445c531d6249a323bc877bf26966fa31b6a327397140a10d40b40da5": "elide-bench-950c6286042c",
+    "fc0a8b05adcb0e7025a2884fac63897f4c8a87c1c7e22b0d5290e01b00fafc06": "elide-bench-950c6286042c",
+    "c4dd4d7ed07799b1968b9fed7d7773568c014e640435f211788a738ad63667cb": "elide-bench-950c6286042c",
+    "9b4a2d4f6b3149db4444d45f3522790d6a70870653cd381b9457fcb2fce43200": "elide-bench-950c6286042c",
+    "ee14d08866fdd5288fc5411c7c4a2409b74bcdc750ead8f9484a178c9fe950fa": "elide-bench-950c6286042c",
+    "fe8be2419db2e4caa9124742891688a235c9705b9a7697b84fbe211921b30db8": "elide-bench-950c6286042c",
+    "b2d99867012925b237756fcb961cbc31a6e7ed680b8bdf3fa95886bc1e6f8bef": "elide-bench-950c6286042c",
+    "6d590728d255b6a49f60b6e114a48f43a277cee82f6a5b61d8712d4eb167b9c8": "elide-bench-950c6286042c",
+    "e2edfc6237950b8c7cd220eefdc824aac673db9f4e99e4e6b45f593564058abf": "elide-bench-950c6286042c",
+    "ff629c2f963aa9ae05497b0bc17d986d4a849604908c61adf6f4c0164ec607c0": "elide-bench-950c6286042c",
+    "ea3e45b55c55c1d37740d0a1a8a2327c7dadc3df11b3b00d1e61694a3baea1d4": "elide-bench-950c6286042c",
+    "da83a4e9d833a491586a0e63605625b3be8c9a9b387be0853b4b2c8760b09d2c": "elide-bench-950c6286042c",
+    "fe5fad173414bde4924ff3c178a1079f1c0c604d1983da1930a7728c99ed84f2": "elide-bench-950c6286042c",
+    "cf139220d730d74055e111526c928ef5f14b3184a87b202dc8d103f5d5a192b0": "elide-bench-950c6286042c",
+    "cd84f921131934cef32624eb380e2f4902417da8358936ea3c66b4ea94952e39": "elide-bench-950c6286042c",
+    "cfcf07248a8e41fcc153424834672d23151e200839d8acbb65d411d0a51029c1": "elide-bench-950c6286042c",
+    "04e55ffad92b7c6b984535a379ac39f93fc22e8a0e96cce1dfbcf93ec766fa7f": "elide-bench-950c6286042c",
+    "a752b1a16ba6f824bf9972debb9dcb69fd613fdad8ce3476370154436b03a0f0": "elide-bench-950c6286042c",
+    "403f88c5a1aea1e75d8c3634af97e8cc7317d87b9e301677ffee316503ac0371": "elide-bench-950c6286042c",
+    "55b63230b4aa9e3e6b09f50e9c9763c6a64e42eebdc0052dfa002a8d01e6c361": "elide-bench-950c6286042c",
+    "204024d22383392c7ea32677b5b00442e84a0a23c1ba1ce513717cf3d6880104": "elide-bench-950c6286042c",
+    "11f19ab4f3154f94df30f6407ab9ae3df9ca1e779562a11d72e5f5f133912530": "elide-bench-950c6286042c",
+    "6676c485b0faf6b6a04a532a1a2f451bd7f3e8b4e37be65ac1b01f4805245000": "elide-bench-950c6286042c",
+    "d497e3a582e32f441bcec6387cd63e97ff1d5b52e736283c5919afbe6b64d5ab": "elide-bench-950c6286042c",
+    "76375172ee1bd92d40f9cc230dc8eb4d63bfd4d9387bd7aacf4e0e22ce0ba2e4": "elide-bench-950c6286042c",
+    "e4a68cb3e442069e4511722a757b447ca010e3b80cced5d15eaa711d21ed7be4": "elide-bench-950c6286042c",
+    "87ab2daea57033dd52ea8bfe769eb87c63409ce5c2914d66b1329995a99d4e04": "elide-bench-950c6286042c",
+    "11743ae54f8d18b6700417c417e08af264f1d5e3c43ef5a9c2b49fa11d5df7aa": "elide-bench-950c6286042c",
+    "20bf5c22f85078ccc47ea1449da0550988e86ead03cf6da862482f5137077f79": "elide-bench-950c6286042c",
+    "fd44db818595256e94a8abcc5d39093ceac01ce4d6f1b289f15ea9e6b1414986": "elide-bench-950c6286042c",
+    "7c4d0434c8fc9c0a360c3efc485f2b55f9c399c2993065f12aaaf4929e23505e": "elide-bench-950c6286042c",
+    "b40c0f0912427df6d664c75d4ee841b445a6083e98aa122482e66a24776570ca": "elide-bench-950c6286042c",
+    "7bb99c3563b9da3f151eed311ddb4e8f4bea86e036bfce25b968f6ce647e209f": "elide-bench-950c6286042c",
+    "9f9884f042c1302d0cce9473b0cbff4dbd8c1434a979acface26e7d1ba3b0cdf": "elide-bench-950c6286042c",
+    "c5ca49b6768c2e5ad0f0a6d1e85c9e87e7138a503ca9af101d66d996382cf5f4": "elide-bench-950c6286042c",
+    "e06f8329969e93ffe9fa7e9109ce2e7357f4da2dd6fa552c41e474caac9229d6": "elide-bench-950c6286042c",
+    "fec7a3a14ddcab910604fd589eb0f950d4ee97cd232cba83b3a7165a047386ab": "elide-bench-950c6286042c",
+    "20cc679bb8ff123e9a9aae8ad0be311be6e63409d913b39da04947dcb7b5c8ce": "elide-bench-950c6286042c",
+    "8b2db25812347a4cbd360615c3ddbe6b9220f97313de62129524a4f095b6b831": "elide-bench-950c6286042c",
+    "79de465ca7fb62a17794cbccac260dd5ca8822f7a05fb8239607f0e08bdc99cd": "elide-bench-950c6286042c",
+    "4bc98d1712fd765a10c5162316b246166180627ce15db81825a8bfb56af2bf28": "elide-bench-950c6286042c",
+    "4d89ef4f6200881696762b70f11f98521b746aded41c07b0b94463d4dc80af14": "elide-bench-950c6286042c",
+    "0ad59f6c4cb8283dee517e069141d5e4117df7d110e7248606038ba72dbfee1b": "elide-bench-950c6286042c",
+    "e69754b09dbeab767f725ef9cd68b4c9110315971eca03032ca98aafad809db1": "elide-bench-950c6286042c",
+    "d8b7b6a7245bffe1e177899242f43cf505571e20f986d4e1fe394f19b9ca2390": "elide-bench-950c6286042c",
+    "aa6a86d3249015a5172c8c849838419e751427bd528384ef0f7340184ae870c7": "elide-bench-950c6286042c",
+    "dd99d6b522cbd819383ad6b8597c87dd65ddeafca82b601017d801cb904cd4e6": "elide-bench-950c6286042c",
+    "7c660ed53890a4f7109bf8b9ef84b2676b1a3ec05043339f2b5bf7b33cfdbae6": "elide-bench-950c6286042c",
+    "14a7e28a917070de19b56a6481619d80dbd9e97c18059286040a8b6bddfef553": "elide-bench-950c6286042c",
+    "bbb8f1f8751a45bad8f911c4483b44c8b1596d9b3f7033e7d22af3688be04487": "elide-bench-950c6286042c",
+    "e9fde3d11f6050132225f17da9756625c7897ed6866e290037d3981b4ba56d5c": "elide-bench-950c6286042c",
+    "771274c171410c752c8ab34698bd5f5980f42042ee78ef99d193c1ff4f61322b": "elide-bench-950c6286042c",
+    "057080852e3fd2b200bee7b0a47bfde2e98c5bc1d58c9c1a22dbaeb27981d4b9": "elide-bench-950c6286042c",
+    "c41309dd6899f3a64d936434871e29a90a1a3c67ba1f2b8c00732f8e6f4a2053": "elide-bench-950c6286042c",
+    "3a0f82ce63a858e5f56529df61a4687ccbc2fd69eb4716eaab37b527db5a535f": "elide-bench-950c6286042c",
+    "2cad4d8d95fcb9d82856fe1e64cd294afdd815bc4112c33676f224b2aeb36e99": "elide-bench-950c6286042c",
+    "f681c35fe00cb4b59a7f0b7b35db99982fb9e18ddcac8d32464dc003f8b0c68d": "elide-bench-950c6286042c",
+    "6f28afb605fa1b6269c5a666a580139dfe7dfca353f1c07f0c2c58ee41c0bfe3": "elide-bench-950c6286042c",
+    "c2e638c4e10cff9943405e87d089b8721e41192de3072b58883768c9e7ae5f99": "elide-bench-950c6286042c",
+    "9fd7c3c0da48ff3f6e87115bedcdb02199908b54614192492033ade9bf8271c2": "elide-bench-950c6286042c",
+    "21075395c7a2969c2bd9a79fd38e0b1ae0e594809cb8b64c30808e098db8f8ea": "elide-bench-950c6286042c",
+    "cd66914aeaa2e9496dd6ec034973719f2f46fc64a7ebee4e980e8b0059ed855f": "elide-bench-950c6286042c",
+    "2362ff087f4300f2bd0faf0c681879afc90a522b469f06e910acc7e1d9ec8a0f": "elide-bench-950c6286042c",
+    "3f2a0d5f423c5d68d7457ebcc6436a15cec17335a13e4d29dbddbeb3262f29e1": "elide-bench-950c6286042c",
+    "b3de767187665558cb86f0a163966b814d980a7f45eb7ff30077c2fb9aecdac6": "elide-bench-950c6286042c"
+  },
+  "source_pins": {
+    "A:bin/elide": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/bin/elide",
+      "sha256": "a28b4a2d5bcb1df48050e5d79e44882cddfdfa981e53e83ec21ce76c0d048f2c"
+    },
+    "A:composer.json": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/composer.json",
+      "sha256": "bb99c2e8666baaebdc3d93e20234cfdcbc6aa8704b7b0581596669d2772b621a"
+    },
+    "A:src/BuildContext.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/BuildContext.php",
+      "sha256": "66ca6aa0019c7fe827e212c7f230d8edcaeaf15923fa076657a108fbc5d1a82c"
+    },
+    "A:src/Compiler/Arguments.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/Arguments.php",
+      "sha256": "a598ea9462d041c42826d3f0c1756fe986ca52040e121dd0d70abfadf9cc100b"
+    },
+    "A:src/Compiler/BuildHelperPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/BuildHelperPolicy.php",
+      "sha256": "8fb8049190f8c4563ea39eb9d4c48808284b431f028da0ab214e2029fda1157c"
+    },
+    "A:src/Compiler/BusCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/BusCompiler.php",
+      "sha256": "98c5d4be28a6803975eedb2138fb054bb2d33dde1d5f4dfaf5e1705a875833db"
+    },
+    "A:src/Compiler/CallSyntax.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/CallSyntax.php",
+      "sha256": "f0c271f1fd58fc184785904aa9bb05aae2f5c1088898fbeef13d31b5af4bac57"
+    },
+    "A:src/Compiler/CallbackPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/CallbackPolicy.php",
+      "sha256": "32860e0d05e93c9ca7702bbcdb4fdf9fba75a77e29d001e124c73cb50b1910d3"
+    },
+    "A:src/Compiler/ClassResolutionPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/ClassResolutionPolicy.php",
+      "sha256": "a01cc3478029ce1f249eea05c4a1aa773d2d1ce29b73d7fc25f1c84935474a20"
+    },
+    "A:src/Compiler/Compiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/Compiler.php",
+      "sha256": "be49c4fdb45dfe19bcab5b12dea87f83407ad5b87fa7ec22d56d19315f4f6f76"
+    },
+    "A:src/Compiler/ConfigCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/ConfigCompiler.php",
+      "sha256": "05559d3813e08d12f4ebb41055846617f84a64044281982498639f6de0005b07"
+    },
+    "A:src/Compiler/ContainerCallbackCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/ContainerCallbackCompiler.php",
+      "sha256": "0bc615cc4df72232397d05a45f33ac15229e8f5ff755537b77e22db7c7f05ba5"
+    },
+    "A:src/Compiler/ContainerCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/ContainerCompiler.php",
+      "sha256": "3c0da2c58217a41b4d1ef2617d859d667cebfa1e3178d529d0e665f199069845"
+    },
+    "A:src/Compiler/ControllerCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/ControllerCompiler.php",
+      "sha256": "f65e823f582c938d9d93b8ca95a5dbd9f1f343196eaa91a3084915cb7c601b50"
+    },
+    "A:src/Compiler/DefaultExpression.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/DefaultExpression.php",
+      "sha256": "ef57278fcf97c84ca4209a2d3dc1b4695cc6bf73fcf35f0d9793c25d58287d7d"
+    },
+    "A:src/Compiler/DependencyGraph.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/DependencyGraph.php",
+      "sha256": "eb4cd50cad745021aeb8fcdacaf47173dd231198bc12d35750ef10aab1a46b73"
+    },
+    "A:src/Compiler/DependencyProtocol.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/DependencyProtocol.php",
+      "sha256": "025466a5bc14b2db860c5504e7bc7ba0d58e925b73c51f604d51f6625ad5315a"
+    },
+    "A:src/Compiler/EloquentPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/EloquentPass.php",
+      "sha256": "d3fe089d9cbd153c09e9d3dd92455acd41c36327daa71b4ac61faa7b3b7f4f3a"
+    },
+    "A:src/Compiler/EloquentRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/EloquentRecipe.php",
+      "sha256": "86ae9e740b5eec37a610fa767ecd08e7c62cc2bd24dea0ef5fdf10b35a3a6c92"
+    },
+    "A:src/Compiler/EventCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/EventCompiler.php",
+      "sha256": "38d4cf885ff3f835f6e7de30b5a111d43de6f0a4e43bdac3e70758b8dd500e1c"
+    },
+    "A:src/Compiler/EventInterfacesRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/EventInterfacesRecipe.php",
+      "sha256": "cacfa48f33779391b6e0320d362fc0501a9328af59427dd473fdfe43c2265d79"
+    },
+    "A:src/Compiler/FacadeCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/FacadeCompiler.php",
+      "sha256": "0eaef9b98a477d98a791ec622719e63227e7fc47a6d0c1f3ddfa23aa92e48641"
+    },
+    "A:src/Compiler/FacadePass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/FacadePass.php",
+      "sha256": "897653132e71418eea55a1b1a9ee9ce827088e35eb5d953158d980bb7aeb46ab"
+    },
+    "A:src/Compiler/FacadeRootRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/FacadeRootRecipe.php",
+      "sha256": "c8ffe123e6ab93fc320b824e22a23a611d4aa5593556cad2baca24ccd8d25198"
+    },
+    "A:src/Compiler/FormRequestAttributeRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/FormRequestAttributeRecipe.php",
+      "sha256": "4c49a2d134a73dfceaec55626b4793fd9e3723d163d5eafe5173a68839117d2e"
+    },
+    "A:src/Compiler/FormRequestCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/FormRequestCompiler.php",
+      "sha256": "cc243af108a3c02bae2eab47d89dbb8ef54aa127d5ea76a43b890ef38f0e42fd"
+    },
+    "A:src/Compiler/FrameworkClass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/FrameworkClass.php",
+      "sha256": "f02efdbd166b25221a25751bed6fce3109bddc913f7fb8afb52cc29a9e596cb3"
+    },
+    "A:src/Compiler/GeneratedSyntax.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/GeneratedSyntax.php",
+      "sha256": "e240fee9c28eecb45e64017150a0034403fdcefec3433fff547dec06b96c3b8b"
+    },
+    "A:src/Compiler/GraphCallbackRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/GraphCallbackRecipe.php",
+      "sha256": "2fecfdfcb9402b91bae0ff5686f9f9c564d98a150afd785ea291ce17e076ed2b"
+    },
+    "A:src/Compiler/GraphCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/GraphCompiler.php",
+      "sha256": "31b0e794b72b358f5ce958a43c266ad11cd6a1288adc810a8a0366ace471b4bc"
+    },
+    "A:src/Compiler/GraphStages.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/GraphStages.php",
+      "sha256": "8667264fb5810d53541a659779e1603d80921641c5d5ce9e4362516c4de1c741"
+    },
+    "A:src/Compiler/GuardedCall.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/GuardedCall.php",
+      "sha256": "a6b6aa6ac75d7b7d1c77d4bbff50a03399a9e021847ad31080f00c3af8bd9fab"
+    },
+    "A:src/Compiler/HelperPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/HelperPass.php",
+      "sha256": "0e9c019549793225b5516f1f252a9784eeaf412a2f03fb0495ab3ec64a832f1a"
+    },
+    "A:src/Compiler/HelperRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/HelperRecipe.php",
+      "sha256": "efadca893deae120b51a54f2935eb965644d6beca37356566ce22b6655048bb2"
+    },
+    "A:src/Compiler/HttpRoots.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/HttpRoots.php",
+      "sha256": "19b9d5c30217bfc59074873d48b3138fe59b8ff520d62044629b5a4ff7d875ed"
+    },
+    "A:src/Compiler/LiteralMethodCalls.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/LiteralMethodCalls.php",
+      "sha256": "0d5af40eec1c95850b5b5415e944a4c77e09bf796a5a7852a2d6b289dc3e5d29"
+    },
+    "A:src/Compiler/MacroCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/MacroCompiler.php",
+      "sha256": "14ea7d0df267d73d91b04d0857db8ec07c958f05f70dfd243cda6ea7001d624e"
+    },
+    "A:src/Compiler/MacroPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/MacroPass.php",
+      "sha256": "5355b23a78875a2d920a49b9aa90b2d2312eb2649f505a01bc3d17da55108c23"
+    },
+    "A:src/Compiler/MagicInventory.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/MagicInventory.php",
+      "sha256": "1eb8f6d3a159569b1b6105cabfb51da3ee7f8b3407f717e2151fb4507e9981a6"
+    },
+    "A:src/Compiler/MethodBodySource.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/MethodBodySource.php",
+      "sha256": "fb324b920edda0ff5e1c6c874117f34792130eab0c3474192c0cc9f2f7b74a5e"
+    },
+    "A:src/Compiler/MethodCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/MethodCompiler.php",
+      "sha256": "94baee4e20929b2a6f4038abcd1470c2e8efbe094486e8f8da7b4b4edd6177bb"
+    },
+    "A:src/Compiler/MethodPolicyProtocol.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/MethodPolicyProtocol.php",
+      "sha256": "7709c88bc18faedcb5e824813856990f88872eb66c5859162c575143e20d5981"
+    },
+    "A:src/Compiler/ModelPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/ModelPass.php",
+      "sha256": "ec6b46a88f9f015fc315a4e6a1e814eb95294bf24d82f442fea17d581077960c"
+    },
+    "A:src/Compiler/ModelPrimitiveCastRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/ModelPrimitiveCastRecipe.php",
+      "sha256": "9a816c5bf58c48aa78bda5799aa57c73f5e3401816d746988b6802f936f00c0c"
+    },
+    "A:src/Compiler/NativeExecutionPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/NativeExecutionPolicy.php",
+      "sha256": "43dd4995c8bb37ac8eb0adeab0a767c0dce755de2ec0c6426331870958c18ca0"
+    },
+    "A:src/Compiler/NativeMethod.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/NativeMethod.php",
+      "sha256": "9e669a2aa1c3a51d732a56037abe01075ff8bc1fff1f2eea286eccd872a0dc10"
+    },
+    "A:src/Compiler/NativeSerializerPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/NativeSerializerPass.php",
+      "sha256": "e04a7b125f20aa5baaf29be13de9746c5f15833669e7e98ad571d26bdf5b7a91"
+    },
+    "A:src/Compiler/NativeSerializerRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/NativeSerializerRecipe.php",
+      "sha256": "67af106c928147b861b6204a422cc5de4351e0e97e92fe364d730a79331cff4b"
+    },
+    "A:src/Compiler/PipelineArguments.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/PipelineArguments.php",
+      "sha256": "3ff9d4a3c392349da94809282272d6e54622245a21adf77ab8cbbbaabe2030f8"
+    },
+    "A:src/Compiler/PipelineCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/PipelineCompiler.php",
+      "sha256": "0030f406a0168362836eac0ae737645e38bfea4ff16feeb55dc8ea7e1154d1dc"
+    },
+    "A:src/Compiler/PipelineParseCache.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/PipelineParseCache.php",
+      "sha256": "383e737044747969badee55500c75aa79366864a7fb8499aa3800ea5b1bc30d2"
+    },
+    "A:src/Compiler/PipelineStrings.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/PipelineStrings.php",
+      "sha256": "7da33afc6ab112fc46da7178c0c638984d6f13f0c601b8195ea8e93fd806ce65"
+    },
+    "A:src/Compiler/PureConstructor.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/PureConstructor.php",
+      "sha256": "e71eb0855fbb8fb7143f23e3a70573066bf5496a19ded9e352bae6594639df3f"
+    },
+    "A:src/Compiler/PureGraphCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/PureGraphCompiler.php",
+      "sha256": "d4e35740babe9e46b638fb66edb30eceddce1ba27ccf2d4fd56077bb58a01361"
+    },
+    "A:src/Compiler/RawExpressionPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/RawExpressionPass.php",
+      "sha256": "a6225fb0e998acf55f9e97e3edae8bbf886a467d52df378496d6cbf190f3db44"
+    },
+    "A:src/Compiler/ReceiverHints.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/ReceiverHints.php",
+      "sha256": "a0a5322466443192550a9511ccbb8328ce5b7f2c41b846ed7a15a23ee88ca153"
+    },
+    "A:src/Compiler/ResolutionCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/ResolutionCompiler.php",
+      "sha256": "e5b2495bc6098a23bc75bc7f1d38039aca5d7e7fbe55e7115bcfcbd16e70cc75"
+    },
+    "A:src/Compiler/RouteCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/RouteCompiler.php",
+      "sha256": "450759ccba867202b5883cc2391d2da012e98387406b9c2e87dbe974a0d26984"
+    },
+    "A:src/Compiler/RouteSignatureRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/RouteSignatureRecipe.php",
+      "sha256": "c947c164cdd50df9e2be38aaeab68cdc0411499aaa5aff26f49b2baf64a2bb5c"
+    },
+    "A:src/Compiler/RouterMiddlewareCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/RouterMiddlewareCompiler.php",
+      "sha256": "5e1337f46d82e6f48b194384ebec7ebf830b62c50f3bb264dbf046fce5ba1bbe"
+    },
+    "A:src/Compiler/RouterMiddlewareProtocol.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/RouterMiddlewareProtocol.php",
+      "sha256": "e0ed12383505de8efe2662059c81786581c3200dc0fdd78f11f633a1552d6b89"
+    },
+    "A:src/Compiler/ScopedSerializer.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/ScopedSerializer.php",
+      "sha256": "e59ed5c6e65f4848fc689f36dca682311aca6c3d955ea1a3d1c9d51a5da5477f"
+    },
+    "A:src/Compiler/SerializerPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/SerializerPass.php",
+      "sha256": "89a466cffe2adf43cadc7d7f1c7638bbcf4ca8b19c7f947d99bf55c8e8771f1b"
+    },
+    "A:src/Compiler/SourceLocationPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/SourceLocationPass.php",
+      "sha256": "47cc06081c77b5447c415dc4eef479c1cc217c74d60c49b87f54ac324dd86c46"
+    },
+    "A:src/Compiler/ValidationPlaceholderRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/ValidationPlaceholderRecipe.php",
+      "sha256": "a5697b64747207ab52998bafbd00dc2a4294a46132d4a692a9035d3d5c17074a"
+    },
+    "A:src/Compiler/ValidationResultRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/ValidationResultRecipe.php",
+      "sha256": "ac95b5ed19ea712f4412a471676594c65ba998f8069f92b0288042ef09ce7229"
+    },
+    "A:src/Compiler/ValidationRuleParserCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/ValidationRuleParserCompiler.php",
+      "sha256": "3a7b2e5311b21e4a759304fb99b37ec654f2b9f64ff01d7218034d0b8285641b"
+    },
+    "A:src/Compiler/ValidationSetupRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/ValidationSetupRecipe.php",
+      "sha256": "89bffd14552eddaa83c544884a0c92dd32acfe47e171a4d594893a5dc60e4798"
+    },
+    "A:src/Compiler/ValidationState.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/ValidationState.php",
+      "sha256": "09cbc766267bed45cfbc9670401e19867af8ab643d0b554fb55f462821d6d20a"
+    },
+    "A:src/Compiler/ValidationSuccessRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/ValidationSuccessRecipe.php",
+      "sha256": "1c9c205b383ba57bfc81a2a8bd7271e32fd14558f60a63008b939145950ed4dc"
+    },
+    "A:src/Compiler/ValidationWildcardRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/ValidationWildcardRecipe.php",
+      "sha256": "8de3e44fadb5244a224f4ad9aad17bbff0582132fa20f85630175f5fb74ae46a"
+    },
+    "A:src/Compiler/ValidatorCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Compiler/ValidatorCompiler.php",
+      "sha256": "bfafeaf2df347e15c60e1323ce53d160710fcf24bfe8689fd0a3c09195e994ed"
+    },
+    "A:src/Configuration.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Configuration.php",
+      "sha256": "73a9dfd46a232b0c341a21313a34b3aafcbbb3d6d29074fa1fd4d9a51bce4194"
+    },
+    "A:src/Console/Application.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Console/Application.php",
+      "sha256": "c8808c468d4294c70b83222d81d7eec3fa97213f5d5984c4de244d7665e55a67"
+    },
+    "A:src/Diagnostic.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Diagnostic.php",
+      "sha256": "0700d5be0b52b0362fbcfd1cb9741835ef5b48e5d97014581b85e9c82dbd440a"
+    },
+    "A:src/Laravel/Bootstrap.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Laravel/Bootstrap.php",
+      "sha256": "29825fef549268e862e053be69b4d6b2463fff95a911def5ccd044bc011ed456"
+    },
+    "A:src/Profiling/Application.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Profiling/Application.php",
+      "sha256": "e0221fb95ed7ac71cd9f1dd663695fe9356a6b255e140e9f1292ce51a599a5d3"
+    },
+    "A:src/Profiling/CallbackName.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Profiling/CallbackName.php",
+      "sha256": "c2b9fd93b2128f830d56dd9e8fc0205f2249bee9744b94397565cc61b16870be"
+    },
+    "A:src/Profiling/Container.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Profiling/Container.php",
+      "sha256": "7447dda2aea4fb02377ce5ba7d3cde5b6cd2f00ab2cd6eed42688de10e2b83f6"
+    },
+    "A:src/Profiling/ProfilesResolution.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Profiling/ProfilesResolution.php",
+      "sha256": "2e54839c84b4b97a555edd7874c70ff67fdfc506554a557e9916ffdbaaf4a7bf"
+    },
+    "A:src/Profiling/Session.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Profiling/Session.php",
+      "sha256": "e13a7def6d5e964ccf1d7c28f1840645c991fe34cdfcc84874301e980a9ef896"
+    },
+    "A:src/Project.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Project.php",
+      "sha256": "5c245b4ab14bf062746a6ca82ecd51f5e2d5fcea2f484e5ef385f068e823ee21"
+    },
+    "A:src/Runtime/Artifact.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Runtime/Artifact.php",
+      "sha256": "40665ed6df24b92ad0d16f481bea571d99f03f71ad6783b2b6f7a56e18df6c71"
+    },
+    "A:src/Runtime/AttributeCallbacks.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Runtime/AttributeCallbacks.php",
+      "sha256": "d04b6f34654cc0e4d9a614b526d0fea04b97e701146b1c4525f53ad6e9d6deda"
+    },
+    "A:src/Runtime/BindingRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Runtime/BindingRecipe.php",
+      "sha256": "6becd86b652ba3a97c06b6bb5bd03ce780ee579709de44fb533ac229e535fc37"
+    },
+    "A:src/Runtime/BuildHelperPlan.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Runtime/BuildHelperPlan.php",
+      "sha256": "4814dafec947692f9295bc57e94b2a547d523a98690b0bcfdbae05db5772cf10"
+    },
+    "A:src/Runtime/CallbackRelevance.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Runtime/CallbackRelevance.php",
+      "sha256": "27c8cfc4426d4c03cf731548430322b536647c2bb4c9290e9e85db6ceeb607b3"
+    },
+    "A:src/Runtime/ClassAttributePlan.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Runtime/ClassAttributePlan.php",
+      "sha256": "916e741fdb5a56b1f6863193440067310be3e84e7d7772b0c6c48c5100c7b008"
+    },
+    "A:src/Runtime/ConfigStorage.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Runtime/ConfigStorage.php",
+      "sha256": "44ff52c5096476d31438b60d4820a7a15932067d8574a24ef369c6a977cc7f07"
+    },
+    "A:src/Runtime/ContainerCallbackPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Runtime/ContainerCallbackPolicy.php",
+      "sha256": "7de57bf13d94ce09ca4da103172913c1df368b933ce4ba3d004dcdf03655cb4a"
+    },
+    "A:src/Runtime/DefinitionPlan.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Runtime/DefinitionPlan.php",
+      "sha256": "9f4f65b2741f802e7848d5f5723cf06e36c5190a118628b5422bff071c5e7932"
+    },
+    "A:src/Runtime/FrameworkOverlay.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Runtime/FrameworkOverlay.php",
+      "sha256": "e0b797e5760fa8e2808f54726ff707fc4ec8243432cc33a7598cddfc60951c29"
+    },
+    "A:src/Runtime/FunctionPlan.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Runtime/FunctionPlan.php",
+      "sha256": "88f8fa262bf3beafaa67605a7e82bf4dccdc5e92eeb331f445f212221994f9e8"
+    },
+    "A:src/Runtime/GraphPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Runtime/GraphPolicy.php",
+      "sha256": "e9e46eade7676aab419e7c6413d2801e126a18ea30ce74b728871bca3400126d"
+    },
+    "A:src/Runtime/MacroRegistry.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Runtime/MacroRegistry.php",
+      "sha256": "3990c4fd05b06168115a52a9d0b4360ea07e66e0ab83249d33ea352f830a0e52"
+    },
+    "A:src/Runtime/MethodParameters.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Runtime/MethodParameters.php",
+      "sha256": "ab81acc6850ca57972f98328073f7eb1021be3fbdfcb7ae791e0cdc7c55eede0"
+    },
+    "A:src/Runtime/ModelAttributeStorage.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Runtime/ModelAttributeStorage.php",
+      "sha256": "8d8a1012e3a92ca6762a2ad022c68ea5af4c0d96371bab9e65a13f333c09bf12"
+    },
+    "A:src/Runtime/PureCallbacks.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Runtime/PureCallbacks.php",
+      "sha256": "68a0f90601fcaed3772fac1a84b559b152e86b53ff273af6c5a85c83ea3df4da"
+    },
+    "A:src/Runtime/ResolutionPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Runtime/ResolutionPolicy.php",
+      "sha256": "412757c4fb35123f0398358a72c1b3c429de63d35808d80067abf1fa7b6757f0"
+    },
+    "A:src/Runtime/RouteParameters.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Runtime/RouteParameters.php",
+      "sha256": "a1d56638681fa4975be1fa4ad4f67c11bd1c4302439e4b9ed5962e5dafe25be9"
+    },
+    "A:src/Runtime/SerializerFields.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Runtime/SerializerFields.php",
+      "sha256": "aeb85b5a6dba2d860eed674fb73b98a4401e20731819a5be208dd6ce72c2cb38"
+    },
+    "A:src/Runtime/SerializerPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Runtime/SerializerPolicy.php",
+      "sha256": "cb9fe28520abd15ff34ff1c0828a6544f4d4fcf5e6144b85d1fc1c65e2b9245f"
+    },
+    "A:src/Source/ApplicationMetadata.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Source/ApplicationMetadata.php",
+      "sha256": "72f1df30bd9e896745a543b4486ea241b6b30dce385268b0887c80404d7ec7d8"
+    },
+    "A:src/Source/Definition.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Source/Definition.php",
+      "sha256": "8c28a845fdec1a07f7d3d234afedfc687b4728fa88b84428d8c9dc53c7fed24a"
+    },
+    "A:src/Source/Index.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Source/Index.php",
+      "sha256": "3ac408a276e6f58fc48f3a2d66777182107236073f2952edf14bc507ab256b02"
+    },
+    "A:src/Source/Metadata.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Source/Metadata.php",
+      "sha256": "f33033571b57c8cf5c66ead16a5a7a232d40dbdf9c6e065ab8723cf43e797894"
+    },
+    "A:src/Source/StableClass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Source/StableClass.php",
+      "sha256": "6ebd1271db585b353b434b81541a410c129095f6de41b17b6f819e0c30fd10ac"
+    },
+    "A:src/Source/Syntax.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Source/Syntax.php",
+      "sha256": "598256872c024167a74da16bad86cf1acb5dc13de58839c3687a22f74c763f76"
+    },
+    "A:src/Support/BuildStore.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Support/BuildStore.php",
+      "sha256": "889ae02377b4b469f4e21133e4337a0dab076f4d802beacf9ed2b06ab9b84164"
+    },
+    "A:src/Support/Filesystem.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/src/Support/Filesystem.php",
+      "sha256": "62d6f95f0ded99d3fa60d73037eaf94a1340c6cd3b34cb66483b399924783df4"
+    },
+    "D:bin/elide": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/bin/elide",
+      "sha256": "a28b4a2d5bcb1df48050e5d79e44882cddfdfa981e53e83ec21ce76c0d048f2c"
+    },
+    "D:composer.json": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/composer.json",
+      "sha256": "bb99c2e8666baaebdc3d93e20234cfdcbc6aa8704b7b0581596669d2772b621a"
+    },
+    "D:src/BuildContext.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/BuildContext.php",
+      "sha256": "66ca6aa0019c7fe827e212c7f230d8edcaeaf15923fa076657a108fbc5d1a82c"
+    },
+    "D:src/Compiler/Arguments.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/Arguments.php",
+      "sha256": "a598ea9462d041c42826d3f0c1756fe986ca52040e121dd0d70abfadf9cc100b"
+    },
+    "D:src/Compiler/BuildHelperPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/BuildHelperPolicy.php",
+      "sha256": "8fb8049190f8c4563ea39eb9d4c48808284b431f028da0ab214e2029fda1157c"
+    },
+    "D:src/Compiler/BusCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/BusCompiler.php",
+      "sha256": "98c5d4be28a6803975eedb2138fb054bb2d33dde1d5f4dfaf5e1705a875833db"
+    },
+    "D:src/Compiler/CallSyntax.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/CallSyntax.php",
+      "sha256": "f0c271f1fd58fc184785904aa9bb05aae2f5c1088898fbeef13d31b5af4bac57"
+    },
+    "D:src/Compiler/CallbackPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/CallbackPolicy.php",
+      "sha256": "32860e0d05e93c9ca7702bbcdb4fdf9fba75a77e29d001e124c73cb50b1910d3"
+    },
+    "D:src/Compiler/ClassResolutionPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/ClassResolutionPolicy.php",
+      "sha256": "a01cc3478029ce1f249eea05c4a1aa773d2d1ce29b73d7fc25f1c84935474a20"
+    },
+    "D:src/Compiler/Compiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/Compiler.php",
+      "sha256": "4d2b3cfad4701276ebf4a3cb78005e499877f61d8189cf36a35513186ec8e269"
+    },
+    "D:src/Compiler/ConfigCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/ConfigCompiler.php",
+      "sha256": "05559d3813e08d12f4ebb41055846617f84a64044281982498639f6de0005b07"
+    },
+    "D:src/Compiler/ContainerCallbackCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/ContainerCallbackCompiler.php",
+      "sha256": "c8016dd59b2a1053302f0ca3c5d21be0426dcd3f9449592c30f16a56aa1d8682"
+    },
+    "D:src/Compiler/ContainerCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/ContainerCompiler.php",
+      "sha256": "3c0da2c58217a41b4d1ef2617d859d667cebfa1e3178d529d0e665f199069845"
+    },
+    "D:src/Compiler/ControllerCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/ControllerCompiler.php",
+      "sha256": "f65e823f582c938d9d93b8ca95a5dbd9f1f343196eaa91a3084915cb7c601b50"
+    },
+    "D:src/Compiler/DefaultExpression.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/DefaultExpression.php",
+      "sha256": "ef57278fcf97c84ca4209a2d3dc1b4695cc6bf73fcf35f0d9793c25d58287d7d"
+    },
+    "D:src/Compiler/DependencyGraph.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/DependencyGraph.php",
+      "sha256": "eb4cd50cad745021aeb8fcdacaf47173dd231198bc12d35750ef10aab1a46b73"
+    },
+    "D:src/Compiler/DependencyProtocol.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/DependencyProtocol.php",
+      "sha256": "025466a5bc14b2db860c5504e7bc7ba0d58e925b73c51f604d51f6625ad5315a"
+    },
+    "D:src/Compiler/EloquentPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/EloquentPass.php",
+      "sha256": "d3fe089d9cbd153c09e9d3dd92455acd41c36327daa71b4ac61faa7b3b7f4f3a"
+    },
+    "D:src/Compiler/EloquentRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/EloquentRecipe.php",
+      "sha256": "86ae9e740b5eec37a610fa767ecd08e7c62cc2bd24dea0ef5fdf10b35a3a6c92"
+    },
+    "D:src/Compiler/EventCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/EventCompiler.php",
+      "sha256": "38d4cf885ff3f835f6e7de30b5a111d43de6f0a4e43bdac3e70758b8dd500e1c"
+    },
+    "D:src/Compiler/EventInterfacesRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/EventInterfacesRecipe.php",
+      "sha256": "cacfa48f33779391b6e0320d362fc0501a9328af59427dd473fdfe43c2265d79"
+    },
+    "D:src/Compiler/FacadeCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/FacadeCompiler.php",
+      "sha256": "0eaef9b98a477d98a791ec622719e63227e7fc47a6d0c1f3ddfa23aa92e48641"
+    },
+    "D:src/Compiler/FacadePass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/FacadePass.php",
+      "sha256": "897653132e71418eea55a1b1a9ee9ce827088e35eb5d953158d980bb7aeb46ab"
+    },
+    "D:src/Compiler/FacadeRootRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/FacadeRootRecipe.php",
+      "sha256": "c8ffe123e6ab93fc320b824e22a23a611d4aa5593556cad2baca24ccd8d25198"
+    },
+    "D:src/Compiler/FormRequestAttributeRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/FormRequestAttributeRecipe.php",
+      "sha256": "4c49a2d134a73dfceaec55626b4793fd9e3723d163d5eafe5173a68839117d2e"
+    },
+    "D:src/Compiler/FormRequestCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/FormRequestCompiler.php",
+      "sha256": "cc243af108a3c02bae2eab47d89dbb8ef54aa127d5ea76a43b890ef38f0e42fd"
+    },
+    "D:src/Compiler/FrameworkClass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/FrameworkClass.php",
+      "sha256": "f02efdbd166b25221a25751bed6fce3109bddc913f7fb8afb52cc29a9e596cb3"
+    },
+    "D:src/Compiler/GeneratedSyntax.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/GeneratedSyntax.php",
+      "sha256": "e240fee9c28eecb45e64017150a0034403fdcefec3433fff547dec06b96c3b8b"
+    },
+    "D:src/Compiler/GraphCallbackRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/GraphCallbackRecipe.php",
+      "sha256": "2fecfdfcb9402b91bae0ff5686f9f9c564d98a150afd785ea291ce17e076ed2b"
+    },
+    "D:src/Compiler/GraphCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/GraphCompiler.php",
+      "sha256": "31b0e794b72b358f5ce958a43c266ad11cd6a1288adc810a8a0366ace471b4bc"
+    },
+    "D:src/Compiler/GraphStages.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/GraphStages.php",
+      "sha256": "8667264fb5810d53541a659779e1603d80921641c5d5ce9e4362516c4de1c741"
+    },
+    "D:src/Compiler/GuardedCall.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/GuardedCall.php",
+      "sha256": "a6b6aa6ac75d7b7d1c77d4bbff50a03399a9e021847ad31080f00c3af8bd9fab"
+    },
+    "D:src/Compiler/HelperPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/HelperPass.php",
+      "sha256": "0e9c019549793225b5516f1f252a9784eeaf412a2f03fb0495ab3ec64a832f1a"
+    },
+    "D:src/Compiler/HelperRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/HelperRecipe.php",
+      "sha256": "efadca893deae120b51a54f2935eb965644d6beca37356566ce22b6655048bb2"
+    },
+    "D:src/Compiler/HttpRoots.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/HttpRoots.php",
+      "sha256": "19b9d5c30217bfc59074873d48b3138fe59b8ff520d62044629b5a4ff7d875ed"
+    },
+    "D:src/Compiler/LiteralMethodCalls.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/LiteralMethodCalls.php",
+      "sha256": "0d5af40eec1c95850b5b5415e944a4c77e09bf796a5a7852a2d6b289dc3e5d29"
+    },
+    "D:src/Compiler/MacroCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/MacroCompiler.php",
+      "sha256": "14ea7d0df267d73d91b04d0857db8ec07c958f05f70dfd243cda6ea7001d624e"
+    },
+    "D:src/Compiler/MacroPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/MacroPass.php",
+      "sha256": "5355b23a78875a2d920a49b9aa90b2d2312eb2649f505a01bc3d17da55108c23"
+    },
+    "D:src/Compiler/MagicInventory.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/MagicInventory.php",
+      "sha256": "1eb8f6d3a159569b1b6105cabfb51da3ee7f8b3407f717e2151fb4507e9981a6"
+    },
+    "D:src/Compiler/MethodBodySource.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/MethodBodySource.php",
+      "sha256": "fb324b920edda0ff5e1c6c874117f34792130eab0c3474192c0cc9f2f7b74a5e"
+    },
+    "D:src/Compiler/MethodCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/MethodCompiler.php",
+      "sha256": "94baee4e20929b2a6f4038abcd1470c2e8efbe094486e8f8da7b4b4edd6177bb"
+    },
+    "D:src/Compiler/MethodPolicyProtocol.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/MethodPolicyProtocol.php",
+      "sha256": "7709c88bc18faedcb5e824813856990f88872eb66c5859162c575143e20d5981"
+    },
+    "D:src/Compiler/ModelPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/ModelPass.php",
+      "sha256": "ec6b46a88f9f015fc315a4e6a1e814eb95294bf24d82f442fea17d581077960c"
+    },
+    "D:src/Compiler/ModelPrimitiveCastRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/ModelPrimitiveCastRecipe.php",
+      "sha256": "9a816c5bf58c48aa78bda5799aa57c73f5e3401816d746988b6802f936f00c0c"
+    },
+    "D:src/Compiler/NativeExecutionPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/NativeExecutionPolicy.php",
+      "sha256": "43dd4995c8bb37ac8eb0adeab0a767c0dce755de2ec0c6426331870958c18ca0"
+    },
+    "D:src/Compiler/NativeMethod.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/NativeMethod.php",
+      "sha256": "9e669a2aa1c3a51d732a56037abe01075ff8bc1fff1f2eea286eccd872a0dc10"
+    },
+    "D:src/Compiler/NativeSerializerPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/NativeSerializerPass.php",
+      "sha256": "e04a7b125f20aa5baaf29be13de9746c5f15833669e7e98ad571d26bdf5b7a91"
+    },
+    "D:src/Compiler/NativeSerializerRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/NativeSerializerRecipe.php",
+      "sha256": "67af106c928147b861b6204a422cc5de4351e0e97e92fe364d730a79331cff4b"
+    },
+    "D:src/Compiler/PipelineArguments.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/PipelineArguments.php",
+      "sha256": "3ff9d4a3c392349da94809282272d6e54622245a21adf77ab8cbbbaabe2030f8"
+    },
+    "D:src/Compiler/PipelineCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/PipelineCompiler.php",
+      "sha256": "0030f406a0168362836eac0ae737645e38bfea4ff16feeb55dc8ea7e1154d1dc"
+    },
+    "D:src/Compiler/PipelineParseCache.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/PipelineParseCache.php",
+      "sha256": "383e737044747969badee55500c75aa79366864a7fb8499aa3800ea5b1bc30d2"
+    },
+    "D:src/Compiler/PipelineStrings.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/PipelineStrings.php",
+      "sha256": "7da33afc6ab112fc46da7178c0c638984d6f13f0c601b8195ea8e93fd806ce65"
+    },
+    "D:src/Compiler/PureConstructor.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/PureConstructor.php",
+      "sha256": "e71eb0855fbb8fb7143f23e3a70573066bf5496a19ded9e352bae6594639df3f"
+    },
+    "D:src/Compiler/PureGraphCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/PureGraphCompiler.php",
+      "sha256": "d4e35740babe9e46b638fb66edb30eceddce1ba27ccf2d4fd56077bb58a01361"
+    },
+    "D:src/Compiler/RawExpressionPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/RawExpressionPass.php",
+      "sha256": "a6225fb0e998acf55f9e97e3edae8bbf886a467d52df378496d6cbf190f3db44"
+    },
+    "D:src/Compiler/ReceiverHints.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/ReceiverHints.php",
+      "sha256": "a0a5322466443192550a9511ccbb8328ce5b7f2c41b846ed7a15a23ee88ca153"
+    },
+    "D:src/Compiler/ResolutionCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/ResolutionCompiler.php",
+      "sha256": "e5b2495bc6098a23bc75bc7f1d38039aca5d7e7fbe55e7115bcfcbd16e70cc75"
+    },
+    "D:src/Compiler/RouteCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/RouteCompiler.php",
+      "sha256": "450759ccba867202b5883cc2391d2da012e98387406b9c2e87dbe974a0d26984"
+    },
+    "D:src/Compiler/RouteSignatureRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/RouteSignatureRecipe.php",
+      "sha256": "c947c164cdd50df9e2be38aaeab68cdc0411499aaa5aff26f49b2baf64a2bb5c"
+    },
+    "D:src/Compiler/RouterMiddlewareCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/RouterMiddlewareCompiler.php",
+      "sha256": "5e1337f46d82e6f48b194384ebec7ebf830b62c50f3bb264dbf046fce5ba1bbe"
+    },
+    "D:src/Compiler/RouterMiddlewareProtocol.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/RouterMiddlewareProtocol.php",
+      "sha256": "e0ed12383505de8efe2662059c81786581c3200dc0fdd78f11f633a1552d6b89"
+    },
+    "D:src/Compiler/ScopedSerializer.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/ScopedSerializer.php",
+      "sha256": "e59ed5c6e65f4848fc689f36dca682311aca6c3d955ea1a3d1c9d51a5da5477f"
+    },
+    "D:src/Compiler/SerializerPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/SerializerPass.php",
+      "sha256": "89a466cffe2adf43cadc7d7f1c7638bbcf4ca8b19c7f947d99bf55c8e8771f1b"
+    },
+    "D:src/Compiler/SourceLocationPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/SourceLocationPass.php",
+      "sha256": "47cc06081c77b5447c415dc4eef479c1cc217c74d60c49b87f54ac324dd86c46"
+    },
+    "D:src/Compiler/ValidationPlaceholderRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/ValidationPlaceholderRecipe.php",
+      "sha256": "a5697b64747207ab52998bafbd00dc2a4294a46132d4a692a9035d3d5c17074a"
+    },
+    "D:src/Compiler/ValidationResultRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/ValidationResultRecipe.php",
+      "sha256": "ac95b5ed19ea712f4412a471676594c65ba998f8069f92b0288042ef09ce7229"
+    },
+    "D:src/Compiler/ValidationRuleParserCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/ValidationRuleParserCompiler.php",
+      "sha256": "3a7b2e5311b21e4a759304fb99b37ec654f2b9f64ff01d7218034d0b8285641b"
+    },
+    "D:src/Compiler/ValidationSetupRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/ValidationSetupRecipe.php",
+      "sha256": "89bffd14552eddaa83c544884a0c92dd32acfe47e171a4d594893a5dc60e4798"
+    },
+    "D:src/Compiler/ValidationState.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/ValidationState.php",
+      "sha256": "09cbc766267bed45cfbc9670401e19867af8ab643d0b554fb55f462821d6d20a"
+    },
+    "D:src/Compiler/ValidationSuccessRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/ValidationSuccessRecipe.php",
+      "sha256": "1c9c205b383ba57bfc81a2a8bd7271e32fd14558f60a63008b939145950ed4dc"
+    },
+    "D:src/Compiler/ValidationWildcardRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/ValidationWildcardRecipe.php",
+      "sha256": "8de3e44fadb5244a224f4ad9aad17bbff0582132fa20f85630175f5fb74ae46a"
+    },
+    "D:src/Compiler/ValidatorCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/ValidatorCompiler.php",
+      "sha256": "bfafeaf2df347e15c60e1323ce53d160710fcf24bfe8689fd0a3c09195e994ed"
+    },
+    "D:src/Configuration.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Configuration.php",
+      "sha256": "73a9dfd46a232b0c341a21313a34b3aafcbbb3d6d29074fa1fd4d9a51bce4194"
+    },
+    "D:src/Console/Application.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Console/Application.php",
+      "sha256": "c8808c468d4294c70b83222d81d7eec3fa97213f5d5984c4de244d7665e55a67"
+    },
+    "D:src/Diagnostic.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Diagnostic.php",
+      "sha256": "0700d5be0b52b0362fbcfd1cb9741835ef5b48e5d97014581b85e9c82dbd440a"
+    },
+    "D:src/Laravel/Bootstrap.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Laravel/Bootstrap.php",
+      "sha256": "29825fef549268e862e053be69b4d6b2463fff95a911def5ccd044bc011ed456"
+    },
+    "D:src/Profiling/Application.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Profiling/Application.php",
+      "sha256": "e0221fb95ed7ac71cd9f1dd663695fe9356a6b255e140e9f1292ce51a599a5d3"
+    },
+    "D:src/Profiling/CallbackName.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Profiling/CallbackName.php",
+      "sha256": "c2b9fd93b2128f830d56dd9e8fc0205f2249bee9744b94397565cc61b16870be"
+    },
+    "D:src/Profiling/Container.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Profiling/Container.php",
+      "sha256": "7447dda2aea4fb02377ce5ba7d3cde5b6cd2f00ab2cd6eed42688de10e2b83f6"
+    },
+    "D:src/Profiling/ProfilesResolution.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Profiling/ProfilesResolution.php",
+      "sha256": "2e54839c84b4b97a555edd7874c70ff67fdfc506554a557e9916ffdbaaf4a7bf"
+    },
+    "D:src/Profiling/Session.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Profiling/Session.php",
+      "sha256": "e13a7def6d5e964ccf1d7c28f1840645c991fe34cdfcc84874301e980a9ef896"
+    },
+    "D:src/Project.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Project.php",
+      "sha256": "5c245b4ab14bf062746a6ca82ecd51f5e2d5fcea2f484e5ef385f068e823ee21"
+    },
+    "D:src/Runtime/Artifact.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Runtime/Artifact.php",
+      "sha256": "40665ed6df24b92ad0d16f481bea571d99f03f71ad6783b2b6f7a56e18df6c71"
+    },
+    "D:src/Runtime/AttributeCallbacks.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Runtime/AttributeCallbacks.php",
+      "sha256": "d04b6f34654cc0e4d9a614b526d0fea04b97e701146b1c4525f53ad6e9d6deda"
+    },
+    "D:src/Runtime/BindingRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Runtime/BindingRecipe.php",
+      "sha256": "6becd86b652ba3a97c06b6bb5bd03ce780ee579709de44fb533ac229e535fc37"
+    },
+    "D:src/Runtime/BuildHelperPlan.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Runtime/BuildHelperPlan.php",
+      "sha256": "4814dafec947692f9295bc57e94b2a547d523a98690b0bcfdbae05db5772cf10"
+    },
+    "D:src/Runtime/CallbackRelevance.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Runtime/CallbackRelevance.php",
+      "sha256": "27c8cfc4426d4c03cf731548430322b536647c2bb4c9290e9e85db6ceeb607b3"
+    },
+    "D:src/Runtime/ClassAttributePlan.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Runtime/ClassAttributePlan.php",
+      "sha256": "916e741fdb5a56b1f6863193440067310be3e84e7d7772b0c6c48c5100c7b008"
+    },
+    "D:src/Runtime/ConfigStorage.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Runtime/ConfigStorage.php",
+      "sha256": "44ff52c5096476d31438b60d4820a7a15932067d8574a24ef369c6a977cc7f07"
+    },
+    "D:src/Runtime/ContainerCallbackPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Runtime/ContainerCallbackPolicy.php",
+      "sha256": "7de57bf13d94ce09ca4da103172913c1df368b933ce4ba3d004dcdf03655cb4a"
+    },
+    "D:src/Runtime/DefinitionPlan.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Runtime/DefinitionPlan.php",
+      "sha256": "9f4f65b2741f802e7848d5f5723cf06e36c5190a118628b5422bff071c5e7932"
+    },
+    "D:src/Runtime/FrameworkOverlay.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Runtime/FrameworkOverlay.php",
+      "sha256": "e0b797e5760fa8e2808f54726ff707fc4ec8243432cc33a7598cddfc60951c29"
+    },
+    "D:src/Runtime/FunctionPlan.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Runtime/FunctionPlan.php",
+      "sha256": "88f8fa262bf3beafaa67605a7e82bf4dccdc5e92eeb331f445f212221994f9e8"
+    },
+    "D:src/Runtime/GraphPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Runtime/GraphPolicy.php",
+      "sha256": "e9e46eade7676aab419e7c6413d2801e126a18ea30ce74b728871bca3400126d"
+    },
+    "D:src/Runtime/MacroRegistry.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Runtime/MacroRegistry.php",
+      "sha256": "3990c4fd05b06168115a52a9d0b4360ea07e66e0ab83249d33ea352f830a0e52"
+    },
+    "D:src/Runtime/MethodParameters.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Runtime/MethodParameters.php",
+      "sha256": "ab81acc6850ca57972f98328073f7eb1021be3fbdfcb7ae791e0cdc7c55eede0"
+    },
+    "D:src/Runtime/ModelAttributeStorage.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Runtime/ModelAttributeStorage.php",
+      "sha256": "8d8a1012e3a92ca6762a2ad022c68ea5af4c0d96371bab9e65a13f333c09bf12"
+    },
+    "D:src/Runtime/PureCallbacks.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Runtime/PureCallbacks.php",
+      "sha256": "68a0f90601fcaed3772fac1a84b559b152e86b53ff273af6c5a85c83ea3df4da"
+    },
+    "D:src/Runtime/ResolutionPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Runtime/ResolutionPolicy.php",
+      "sha256": "412757c4fb35123f0398358a72c1b3c429de63d35808d80067abf1fa7b6757f0"
+    },
+    "D:src/Runtime/RouteParameters.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Runtime/RouteParameters.php",
+      "sha256": "a1d56638681fa4975be1fa4ad4f67c11bd1c4302439e4b9ed5962e5dafe25be9"
+    },
+    "D:src/Runtime/SerializerFields.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Runtime/SerializerFields.php",
+      "sha256": "aeb85b5a6dba2d860eed674fb73b98a4401e20731819a5be208dd6ce72c2cb38"
+    },
+    "D:src/Runtime/SerializerPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Runtime/SerializerPolicy.php",
+      "sha256": "cb9fe28520abd15ff34ff1c0828a6544f4d4fcf5e6144b85d1fc1c65e2b9245f"
+    },
+    "D:src/Source/ApplicationMetadata.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Source/ApplicationMetadata.php",
+      "sha256": "72f1df30bd9e896745a543b4486ea241b6b30dce385268b0887c80404d7ec7d8"
+    },
+    "D:src/Source/Definition.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Source/Definition.php",
+      "sha256": "8c28a845fdec1a07f7d3d234afedfc687b4728fa88b84428d8c9dc53c7fed24a"
+    },
+    "D:src/Source/Index.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Source/Index.php",
+      "sha256": "3ac408a276e6f58fc48f3a2d66777182107236073f2952edf14bc507ab256b02"
+    },
+    "D:src/Source/Metadata.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Source/Metadata.php",
+      "sha256": "f33033571b57c8cf5c66ead16a5a7a232d40dbdf9c6e065ab8723cf43e797894"
+    },
+    "D:src/Source/StableClass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Source/StableClass.php",
+      "sha256": "6ebd1271db585b353b434b81541a410c129095f6de41b17b6f819e0c30fd10ac"
+    },
+    "D:src/Source/Syntax.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Source/Syntax.php",
+      "sha256": "598256872c024167a74da16bad86cf1acb5dc13de58839c3687a22f74c763f76"
+    },
+    "D:src/Support/BuildStore.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Support/BuildStore.php",
+      "sha256": "889ae02377b4b469f4e21133e4337a0dab076f4d802beacf9ed2b06ab9b84164"
+    },
+    "D:src/Support/Filesystem.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Support/Filesystem.php",
+      "sha256": "62d6f95f0ded99d3fa60d73037eaf94a1340c6cd3b34cb66483b399924783df4"
+    },
+    "D:src/Compiler/LiveInstanceCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/LiveInstanceCompiler.php",
+      "sha256": "5310c34763612b183ca834364504ebfbcb87589f516ce75baad9d832be0993e1"
+    },
+    "D:src/Compiler/LiveInstanceProtocol.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Compiler/LiveInstanceProtocol.php",
+      "sha256": "cda1ddd7a88e8d10948a5c86751867b176a88ebfc912535ace6305d5745afbf4"
+    },
+    "D:src/Runtime/LiveInstanceStorage.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-D/src/Runtime/LiveInstanceStorage.php",
+      "sha256": "408cc5203b61c5a8ac21db85f40384ebbbf4eef1f83e71894952d889e2e5feff"
+    },
+    "V:bin/elide": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/bin/elide",
+      "sha256": "a28b4a2d5bcb1df48050e5d79e44882cddfdfa981e53e83ec21ce76c0d048f2c"
+    },
+    "V:composer.json": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/composer.json",
+      "sha256": "bb99c2e8666baaebdc3d93e20234cfdcbc6aa8704b7b0581596669d2772b621a"
+    },
+    "V:src/BuildContext.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/BuildContext.php",
+      "sha256": "66ca6aa0019c7fe827e212c7f230d8edcaeaf15923fa076657a108fbc5d1a82c"
+    },
+    "V:src/Compiler/Arguments.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/Arguments.php",
+      "sha256": "a598ea9462d041c42826d3f0c1756fe986ca52040e121dd0d70abfadf9cc100b"
+    },
+    "V:src/Compiler/BuildHelperPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/BuildHelperPolicy.php",
+      "sha256": "8fb8049190f8c4563ea39eb9d4c48808284b431f028da0ab214e2029fda1157c"
+    },
+    "V:src/Compiler/BusCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/BusCompiler.php",
+      "sha256": "98c5d4be28a6803975eedb2138fb054bb2d33dde1d5f4dfaf5e1705a875833db"
+    },
+    "V:src/Compiler/CallSyntax.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/CallSyntax.php",
+      "sha256": "f0c271f1fd58fc184785904aa9bb05aae2f5c1088898fbeef13d31b5af4bac57"
+    },
+    "V:src/Compiler/CallbackPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/CallbackPolicy.php",
+      "sha256": "32860e0d05e93c9ca7702bbcdb4fdf9fba75a77e29d001e124c73cb50b1910d3"
+    },
+    "V:src/Compiler/ClassResolutionPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/ClassResolutionPolicy.php",
+      "sha256": "a01cc3478029ce1f249eea05c4a1aa773d2d1ce29b73d7fc25f1c84935474a20"
+    },
+    "V:src/Compiler/Compiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/Compiler.php",
+      "sha256": "be49c4fdb45dfe19bcab5b12dea87f83407ad5b87fa7ec22d56d19315f4f6f76"
+    },
+    "V:src/Compiler/ConfigCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/ConfigCompiler.php",
+      "sha256": "05559d3813e08d12f4ebb41055846617f84a64044281982498639f6de0005b07"
+    },
+    "V:src/Compiler/ContainerCallbackCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/ContainerCallbackCompiler.php",
+      "sha256": "0bc615cc4df72232397d05a45f33ac15229e8f5ff755537b77e22db7c7f05ba5"
+    },
+    "V:src/Compiler/ContainerCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/ContainerCompiler.php",
+      "sha256": "3c0da2c58217a41b4d1ef2617d859d667cebfa1e3178d529d0e665f199069845"
+    },
+    "V:src/Compiler/ControllerCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/ControllerCompiler.php",
+      "sha256": "f65e823f582c938d9d93b8ca95a5dbd9f1f343196eaa91a3084915cb7c601b50"
+    },
+    "V:src/Compiler/DefaultExpression.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/DefaultExpression.php",
+      "sha256": "ef57278fcf97c84ca4209a2d3dc1b4695cc6bf73fcf35f0d9793c25d58287d7d"
+    },
+    "V:src/Compiler/DependencyGraph.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/DependencyGraph.php",
+      "sha256": "eb4cd50cad745021aeb8fcdacaf47173dd231198bc12d35750ef10aab1a46b73"
+    },
+    "V:src/Compiler/DependencyProtocol.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/DependencyProtocol.php",
+      "sha256": "025466a5bc14b2db860c5504e7bc7ba0d58e925b73c51f604d51f6625ad5315a"
+    },
+    "V:src/Compiler/EloquentPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/EloquentPass.php",
+      "sha256": "d3fe089d9cbd153c09e9d3dd92455acd41c36327daa71b4ac61faa7b3b7f4f3a"
+    },
+    "V:src/Compiler/EloquentRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/EloquentRecipe.php",
+      "sha256": "86ae9e740b5eec37a610fa767ecd08e7c62cc2bd24dea0ef5fdf10b35a3a6c92"
+    },
+    "V:src/Compiler/EventCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/EventCompiler.php",
+      "sha256": "38d4cf885ff3f835f6e7de30b5a111d43de6f0a4e43bdac3e70758b8dd500e1c"
+    },
+    "V:src/Compiler/EventInterfacesRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/EventInterfacesRecipe.php",
+      "sha256": "cacfa48f33779391b6e0320d362fc0501a9328af59427dd473fdfe43c2265d79"
+    },
+    "V:src/Compiler/FacadeCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/FacadeCompiler.php",
+      "sha256": "0eaef9b98a477d98a791ec622719e63227e7fc47a6d0c1f3ddfa23aa92e48641"
+    },
+    "V:src/Compiler/FacadePass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/FacadePass.php",
+      "sha256": "897653132e71418eea55a1b1a9ee9ce827088e35eb5d953158d980bb7aeb46ab"
+    },
+    "V:src/Compiler/FacadeRootRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/FacadeRootRecipe.php",
+      "sha256": "c8ffe123e6ab93fc320b824e22a23a611d4aa5593556cad2baca24ccd8d25198"
+    },
+    "V:src/Compiler/FormRequestAttributeRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/FormRequestAttributeRecipe.php",
+      "sha256": "4c49a2d134a73dfceaec55626b4793fd9e3723d163d5eafe5173a68839117d2e"
+    },
+    "V:src/Compiler/FormRequestCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/FormRequestCompiler.php",
+      "sha256": "cc243af108a3c02bae2eab47d89dbb8ef54aa127d5ea76a43b890ef38f0e42fd"
+    },
+    "V:src/Compiler/FrameworkClass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/FrameworkClass.php",
+      "sha256": "f02efdbd166b25221a25751bed6fce3109bddc913f7fb8afb52cc29a9e596cb3"
+    },
+    "V:src/Compiler/GeneratedSyntax.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/GeneratedSyntax.php",
+      "sha256": "e240fee9c28eecb45e64017150a0034403fdcefec3433fff547dec06b96c3b8b"
+    },
+    "V:src/Compiler/GraphCallbackRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/GraphCallbackRecipe.php",
+      "sha256": "2fecfdfcb9402b91bae0ff5686f9f9c564d98a150afd785ea291ce17e076ed2b"
+    },
+    "V:src/Compiler/GraphCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/GraphCompiler.php",
+      "sha256": "31b0e794b72b358f5ce958a43c266ad11cd6a1288adc810a8a0366ace471b4bc"
+    },
+    "V:src/Compiler/GraphStages.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/GraphStages.php",
+      "sha256": "8667264fb5810d53541a659779e1603d80921641c5d5ce9e4362516c4de1c741"
+    },
+    "V:src/Compiler/GuardedCall.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/GuardedCall.php",
+      "sha256": "a6b6aa6ac75d7b7d1c77d4bbff50a03399a9e021847ad31080f00c3af8bd9fab"
+    },
+    "V:src/Compiler/HelperPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/HelperPass.php",
+      "sha256": "0e9c019549793225b5516f1f252a9784eeaf412a2f03fb0495ab3ec64a832f1a"
+    },
+    "V:src/Compiler/HelperRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/HelperRecipe.php",
+      "sha256": "efadca893deae120b51a54f2935eb965644d6beca37356566ce22b6655048bb2"
+    },
+    "V:src/Compiler/HttpRoots.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/HttpRoots.php",
+      "sha256": "19b9d5c30217bfc59074873d48b3138fe59b8ff520d62044629b5a4ff7d875ed"
+    },
+    "V:src/Compiler/LiteralMethodCalls.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/LiteralMethodCalls.php",
+      "sha256": "0d5af40eec1c95850b5b5415e944a4c77e09bf796a5a7852a2d6b289dc3e5d29"
+    },
+    "V:src/Compiler/MacroCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/MacroCompiler.php",
+      "sha256": "14ea7d0df267d73d91b04d0857db8ec07c958f05f70dfd243cda6ea7001d624e"
+    },
+    "V:src/Compiler/MacroPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/MacroPass.php",
+      "sha256": "5355b23a78875a2d920a49b9aa90b2d2312eb2649f505a01bc3d17da55108c23"
+    },
+    "V:src/Compiler/MagicInventory.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/MagicInventory.php",
+      "sha256": "1eb8f6d3a159569b1b6105cabfb51da3ee7f8b3407f717e2151fb4507e9981a6"
+    },
+    "V:src/Compiler/MethodBodySource.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/MethodBodySource.php",
+      "sha256": "fb324b920edda0ff5e1c6c874117f34792130eab0c3474192c0cc9f2f7b74a5e"
+    },
+    "V:src/Compiler/MethodCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/MethodCompiler.php",
+      "sha256": "94baee4e20929b2a6f4038abcd1470c2e8efbe094486e8f8da7b4b4edd6177bb"
+    },
+    "V:src/Compiler/MethodPolicyProtocol.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/MethodPolicyProtocol.php",
+      "sha256": "7709c88bc18faedcb5e824813856990f88872eb66c5859162c575143e20d5981"
+    },
+    "V:src/Compiler/ModelPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/ModelPass.php",
+      "sha256": "ec6b46a88f9f015fc315a4e6a1e814eb95294bf24d82f442fea17d581077960c"
+    },
+    "V:src/Compiler/ModelPrimitiveCastRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/ModelPrimitiveCastRecipe.php",
+      "sha256": "9a816c5bf58c48aa78bda5799aa57c73f5e3401816d746988b6802f936f00c0c"
+    },
+    "V:src/Compiler/NativeExecutionPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/NativeExecutionPolicy.php",
+      "sha256": "43dd4995c8bb37ac8eb0adeab0a767c0dce755de2ec0c6426331870958c18ca0"
+    },
+    "V:src/Compiler/NativeMethod.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/NativeMethod.php",
+      "sha256": "9e669a2aa1c3a51d732a56037abe01075ff8bc1fff1f2eea286eccd872a0dc10"
+    },
+    "V:src/Compiler/NativeSerializerPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/NativeSerializerPass.php",
+      "sha256": "e04a7b125f20aa5baaf29be13de9746c5f15833669e7e98ad571d26bdf5b7a91"
+    },
+    "V:src/Compiler/NativeSerializerRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/NativeSerializerRecipe.php",
+      "sha256": "67af106c928147b861b6204a422cc5de4351e0e97e92fe364d730a79331cff4b"
+    },
+    "V:src/Compiler/PipelineArguments.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/PipelineArguments.php",
+      "sha256": "3ff9d4a3c392349da94809282272d6e54622245a21adf77ab8cbbbaabe2030f8"
+    },
+    "V:src/Compiler/PipelineCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/PipelineCompiler.php",
+      "sha256": "0030f406a0168362836eac0ae737645e38bfea4ff16feeb55dc8ea7e1154d1dc"
+    },
+    "V:src/Compiler/PipelineParseCache.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/PipelineParseCache.php",
+      "sha256": "383e737044747969badee55500c75aa79366864a7fb8499aa3800ea5b1bc30d2"
+    },
+    "V:src/Compiler/PipelineStrings.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/PipelineStrings.php",
+      "sha256": "7da33afc6ab112fc46da7178c0c638984d6f13f0c601b8195ea8e93fd806ce65"
+    },
+    "V:src/Compiler/PureConstructor.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/PureConstructor.php",
+      "sha256": "e71eb0855fbb8fb7143f23e3a70573066bf5496a19ded9e352bae6594639df3f"
+    },
+    "V:src/Compiler/PureGraphCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/PureGraphCompiler.php",
+      "sha256": "d4e35740babe9e46b638fb66edb30eceddce1ba27ccf2d4fd56077bb58a01361"
+    },
+    "V:src/Compiler/RawExpressionPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/RawExpressionPass.php",
+      "sha256": "a6225fb0e998acf55f9e97e3edae8bbf886a467d52df378496d6cbf190f3db44"
+    },
+    "V:src/Compiler/ReceiverHints.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/ReceiverHints.php",
+      "sha256": "a0a5322466443192550a9511ccbb8328ce5b7f2c41b846ed7a15a23ee88ca153"
+    },
+    "V:src/Compiler/ResolutionCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/ResolutionCompiler.php",
+      "sha256": "e5b2495bc6098a23bc75bc7f1d38039aca5d7e7fbe55e7115bcfcbd16e70cc75"
+    },
+    "V:src/Compiler/RouteCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/RouteCompiler.php",
+      "sha256": "450759ccba867202b5883cc2391d2da012e98387406b9c2e87dbe974a0d26984"
+    },
+    "V:src/Compiler/RouteSignatureRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/RouteSignatureRecipe.php",
+      "sha256": "c947c164cdd50df9e2be38aaeab68cdc0411499aaa5aff26f49b2baf64a2bb5c"
+    },
+    "V:src/Compiler/RouterMiddlewareCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/RouterMiddlewareCompiler.php",
+      "sha256": "5e1337f46d82e6f48b194384ebec7ebf830b62c50f3bb264dbf046fce5ba1bbe"
+    },
+    "V:src/Compiler/RouterMiddlewareProtocol.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/RouterMiddlewareProtocol.php",
+      "sha256": "e0ed12383505de8efe2662059c81786581c3200dc0fdd78f11f633a1552d6b89"
+    },
+    "V:src/Compiler/ScopedSerializer.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/ScopedSerializer.php",
+      "sha256": "e59ed5c6e65f4848fc689f36dca682311aca6c3d955ea1a3d1c9d51a5da5477f"
+    },
+    "V:src/Compiler/SerializerPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/SerializerPass.php",
+      "sha256": "89a466cffe2adf43cadc7d7f1c7638bbcf4ca8b19c7f947d99bf55c8e8771f1b"
+    },
+    "V:src/Compiler/SourceLocationPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/SourceLocationPass.php",
+      "sha256": "47cc06081c77b5447c415dc4eef479c1cc217c74d60c49b87f54ac324dd86c46"
+    },
+    "V:src/Compiler/ValidationPlaceholderRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/ValidationPlaceholderRecipe.php",
+      "sha256": "a5697b64747207ab52998bafbd00dc2a4294a46132d4a692a9035d3d5c17074a"
+    },
+    "V:src/Compiler/ValidationResultRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/ValidationResultRecipe.php",
+      "sha256": "ac95b5ed19ea712f4412a471676594c65ba998f8069f92b0288042ef09ce7229"
+    },
+    "V:src/Compiler/ValidationRuleParserCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/ValidationRuleParserCompiler.php",
+      "sha256": "3a7b2e5311b21e4a759304fb99b37ec654f2b9f64ff01d7218034d0b8285641b"
+    },
+    "V:src/Compiler/ValidationSetupRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/ValidationSetupRecipe.php",
+      "sha256": "89bffd14552eddaa83c544884a0c92dd32acfe47e171a4d594893a5dc60e4798"
+    },
+    "V:src/Compiler/ValidationState.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/ValidationState.php",
+      "sha256": "09cbc766267bed45cfbc9670401e19867af8ab643d0b554fb55f462821d6d20a"
+    },
+    "V:src/Compiler/ValidationSuccessRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/ValidationSuccessRecipe.php",
+      "sha256": "1c9c205b383ba57bfc81a2a8bd7271e32fd14558f60a63008b939145950ed4dc"
+    },
+    "V:src/Compiler/ValidationWildcardRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/ValidationWildcardRecipe.php",
+      "sha256": "8de3e44fadb5244a224f4ad9aad17bbff0582132fa20f85630175f5fb74ae46a"
+    },
+    "V:src/Compiler/ValidatorCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/ValidatorCompiler.php",
+      "sha256": "174f51ae959394aebbf59f8fdce9a587c537b12640e517a9f0c6dd3461e62608"
+    },
+    "V:src/Configuration.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Configuration.php",
+      "sha256": "73a9dfd46a232b0c341a21313a34b3aafcbbb3d6d29074fa1fd4d9a51bce4194"
+    },
+    "V:src/Console/Application.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Console/Application.php",
+      "sha256": "c8808c468d4294c70b83222d81d7eec3fa97213f5d5984c4de244d7665e55a67"
+    },
+    "V:src/Diagnostic.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Diagnostic.php",
+      "sha256": "0700d5be0b52b0362fbcfd1cb9741835ef5b48e5d97014581b85e9c82dbd440a"
+    },
+    "V:src/Laravel/Bootstrap.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Laravel/Bootstrap.php",
+      "sha256": "29825fef549268e862e053be69b4d6b2463fff95a911def5ccd044bc011ed456"
+    },
+    "V:src/Profiling/Application.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Profiling/Application.php",
+      "sha256": "e0221fb95ed7ac71cd9f1dd663695fe9356a6b255e140e9f1292ce51a599a5d3"
+    },
+    "V:src/Profiling/CallbackName.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Profiling/CallbackName.php",
+      "sha256": "c2b9fd93b2128f830d56dd9e8fc0205f2249bee9744b94397565cc61b16870be"
+    },
+    "V:src/Profiling/Container.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Profiling/Container.php",
+      "sha256": "7447dda2aea4fb02377ce5ba7d3cde5b6cd2f00ab2cd6eed42688de10e2b83f6"
+    },
+    "V:src/Profiling/ProfilesResolution.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Profiling/ProfilesResolution.php",
+      "sha256": "2e54839c84b4b97a555edd7874c70ff67fdfc506554a557e9916ffdbaaf4a7bf"
+    },
+    "V:src/Profiling/Session.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Profiling/Session.php",
+      "sha256": "e13a7def6d5e964ccf1d7c28f1840645c991fe34cdfcc84874301e980a9ef896"
+    },
+    "V:src/Project.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Project.php",
+      "sha256": "5c245b4ab14bf062746a6ca82ecd51f5e2d5fcea2f484e5ef385f068e823ee21"
+    },
+    "V:src/Runtime/Artifact.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Runtime/Artifact.php",
+      "sha256": "40665ed6df24b92ad0d16f481bea571d99f03f71ad6783b2b6f7a56e18df6c71"
+    },
+    "V:src/Runtime/AttributeCallbacks.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Runtime/AttributeCallbacks.php",
+      "sha256": "d04b6f34654cc0e4d9a614b526d0fea04b97e701146b1c4525f53ad6e9d6deda"
+    },
+    "V:src/Runtime/BindingRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Runtime/BindingRecipe.php",
+      "sha256": "6becd86b652ba3a97c06b6bb5bd03ce780ee579709de44fb533ac229e535fc37"
+    },
+    "V:src/Runtime/BuildHelperPlan.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Runtime/BuildHelperPlan.php",
+      "sha256": "4814dafec947692f9295bc57e94b2a547d523a98690b0bcfdbae05db5772cf10"
+    },
+    "V:src/Runtime/CallbackRelevance.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Runtime/CallbackRelevance.php",
+      "sha256": "27c8cfc4426d4c03cf731548430322b536647c2bb4c9290e9e85db6ceeb607b3"
+    },
+    "V:src/Runtime/ClassAttributePlan.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Runtime/ClassAttributePlan.php",
+      "sha256": "916e741fdb5a56b1f6863193440067310be3e84e7d7772b0c6c48c5100c7b008"
+    },
+    "V:src/Runtime/ConfigStorage.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Runtime/ConfigStorage.php",
+      "sha256": "44ff52c5096476d31438b60d4820a7a15932067d8574a24ef369c6a977cc7f07"
+    },
+    "V:src/Runtime/ContainerCallbackPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Runtime/ContainerCallbackPolicy.php",
+      "sha256": "7de57bf13d94ce09ca4da103172913c1df368b933ce4ba3d004dcdf03655cb4a"
+    },
+    "V:src/Runtime/DefinitionPlan.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Runtime/DefinitionPlan.php",
+      "sha256": "9f4f65b2741f802e7848d5f5723cf06e36c5190a118628b5422bff071c5e7932"
+    },
+    "V:src/Runtime/FrameworkOverlay.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Runtime/FrameworkOverlay.php",
+      "sha256": "e0b797e5760fa8e2808f54726ff707fc4ec8243432cc33a7598cddfc60951c29"
+    },
+    "V:src/Runtime/FunctionPlan.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Runtime/FunctionPlan.php",
+      "sha256": "88f8fa262bf3beafaa67605a7e82bf4dccdc5e92eeb331f445f212221994f9e8"
+    },
+    "V:src/Runtime/GraphPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Runtime/GraphPolicy.php",
+      "sha256": "e9e46eade7676aab419e7c6413d2801e126a18ea30ce74b728871bca3400126d"
+    },
+    "V:src/Runtime/MacroRegistry.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Runtime/MacroRegistry.php",
+      "sha256": "3990c4fd05b06168115a52a9d0b4360ea07e66e0ab83249d33ea352f830a0e52"
+    },
+    "V:src/Runtime/MethodParameters.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Runtime/MethodParameters.php",
+      "sha256": "ab81acc6850ca57972f98328073f7eb1021be3fbdfcb7ae791e0cdc7c55eede0"
+    },
+    "V:src/Runtime/ModelAttributeStorage.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Runtime/ModelAttributeStorage.php",
+      "sha256": "8d8a1012e3a92ca6762a2ad022c68ea5af4c0d96371bab9e65a13f333c09bf12"
+    },
+    "V:src/Runtime/PureCallbacks.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Runtime/PureCallbacks.php",
+      "sha256": "68a0f90601fcaed3772fac1a84b559b152e86b53ff273af6c5a85c83ea3df4da"
+    },
+    "V:src/Runtime/ResolutionPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Runtime/ResolutionPolicy.php",
+      "sha256": "412757c4fb35123f0398358a72c1b3c429de63d35808d80067abf1fa7b6757f0"
+    },
+    "V:src/Runtime/RouteParameters.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Runtime/RouteParameters.php",
+      "sha256": "a1d56638681fa4975be1fa4ad4f67c11bd1c4302439e4b9ed5962e5dafe25be9"
+    },
+    "V:src/Runtime/SerializerFields.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Runtime/SerializerFields.php",
+      "sha256": "aeb85b5a6dba2d860eed674fb73b98a4401e20731819a5be208dd6ce72c2cb38"
+    },
+    "V:src/Runtime/SerializerPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Runtime/SerializerPolicy.php",
+      "sha256": "cb9fe28520abd15ff34ff1c0828a6544f4d4fcf5e6144b85d1fc1c65e2b9245f"
+    },
+    "V:src/Source/ApplicationMetadata.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Source/ApplicationMetadata.php",
+      "sha256": "72f1df30bd9e896745a543b4486ea241b6b30dce385268b0887c80404d7ec7d8"
+    },
+    "V:src/Source/Definition.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Source/Definition.php",
+      "sha256": "8c28a845fdec1a07f7d3d234afedfc687b4728fa88b84428d8c9dc53c7fed24a"
+    },
+    "V:src/Source/Index.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Source/Index.php",
+      "sha256": "3ac408a276e6f58fc48f3a2d66777182107236073f2952edf14bc507ab256b02"
+    },
+    "V:src/Source/Metadata.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Source/Metadata.php",
+      "sha256": "f33033571b57c8cf5c66ead16a5a7a232d40dbdf9c6e065ab8723cf43e797894"
+    },
+    "V:src/Source/StableClass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Source/StableClass.php",
+      "sha256": "6ebd1271db585b353b434b81541a410c129095f6de41b17b6f819e0c30fd10ac"
+    },
+    "V:src/Source/Syntax.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Source/Syntax.php",
+      "sha256": "598256872c024167a74da16bad86cf1acb5dc13de58839c3687a22f74c763f76"
+    },
+    "V:src/Support/BuildStore.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Support/BuildStore.php",
+      "sha256": "889ae02377b4b469f4e21133e4337a0dab076f4d802beacf9ed2b06ab9b84164"
+    },
+    "V:src/Support/Filesystem.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Support/Filesystem.php",
+      "sha256": "62d6f95f0ded99d3fa60d73037eaf94a1340c6cd3b34cb66483b399924783df4"
+    },
+    "V:src/Compiler/ValidationStockHelpers.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-V/src/Compiler/ValidationStockHelpers.php",
+      "sha256": "29529647ec99cfb514c1545b51853724b63ce9aca18abecb562064bd758feaf8"
+    },
+    "P:bin/elide": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/bin/elide",
+      "sha256": "a28b4a2d5bcb1df48050e5d79e44882cddfdfa981e53e83ec21ce76c0d048f2c"
+    },
+    "P:composer.json": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/composer.json",
+      "sha256": "bb99c2e8666baaebdc3d93e20234cfdcbc6aa8704b7b0581596669d2772b621a"
+    },
+    "P:src/BuildContext.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/BuildContext.php",
+      "sha256": "66ca6aa0019c7fe827e212c7f230d8edcaeaf15923fa076657a108fbc5d1a82c"
+    },
+    "P:src/Compiler/Arguments.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/Arguments.php",
+      "sha256": "a598ea9462d041c42826d3f0c1756fe986ca52040e121dd0d70abfadf9cc100b"
+    },
+    "P:src/Compiler/BuildHelperPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/BuildHelperPolicy.php",
+      "sha256": "8fb8049190f8c4563ea39eb9d4c48808284b431f028da0ab214e2029fda1157c"
+    },
+    "P:src/Compiler/BusCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/BusCompiler.php",
+      "sha256": "98c5d4be28a6803975eedb2138fb054bb2d33dde1d5f4dfaf5e1705a875833db"
+    },
+    "P:src/Compiler/CallSyntax.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/CallSyntax.php",
+      "sha256": "f0c271f1fd58fc184785904aa9bb05aae2f5c1088898fbeef13d31b5af4bac57"
+    },
+    "P:src/Compiler/CallbackPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/CallbackPolicy.php",
+      "sha256": "32860e0d05e93c9ca7702bbcdb4fdf9fba75a77e29d001e124c73cb50b1910d3"
+    },
+    "P:src/Compiler/ClassResolutionPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/ClassResolutionPolicy.php",
+      "sha256": "a01cc3478029ce1f249eea05c4a1aa773d2d1ce29b73d7fc25f1c84935474a20"
+    },
+    "P:src/Compiler/Compiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/Compiler.php",
+      "sha256": "be49c4fdb45dfe19bcab5b12dea87f83407ad5b87fa7ec22d56d19315f4f6f76"
+    },
+    "P:src/Compiler/ConfigCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/ConfigCompiler.php",
+      "sha256": "05559d3813e08d12f4ebb41055846617f84a64044281982498639f6de0005b07"
+    },
+    "P:src/Compiler/ContainerCallbackCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/ContainerCallbackCompiler.php",
+      "sha256": "0bc615cc4df72232397d05a45f33ac15229e8f5ff755537b77e22db7c7f05ba5"
+    },
+    "P:src/Compiler/ContainerCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/ContainerCompiler.php",
+      "sha256": "3c0da2c58217a41b4d1ef2617d859d667cebfa1e3178d529d0e665f199069845"
+    },
+    "P:src/Compiler/ControllerCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/ControllerCompiler.php",
+      "sha256": "f65e823f582c938d9d93b8ca95a5dbd9f1f343196eaa91a3084915cb7c601b50"
+    },
+    "P:src/Compiler/DefaultExpression.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/DefaultExpression.php",
+      "sha256": "ef57278fcf97c84ca4209a2d3dc1b4695cc6bf73fcf35f0d9793c25d58287d7d"
+    },
+    "P:src/Compiler/DependencyGraph.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/DependencyGraph.php",
+      "sha256": "eb4cd50cad745021aeb8fcdacaf47173dd231198bc12d35750ef10aab1a46b73"
+    },
+    "P:src/Compiler/DependencyProtocol.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/DependencyProtocol.php",
+      "sha256": "025466a5bc14b2db860c5504e7bc7ba0d58e925b73c51f604d51f6625ad5315a"
+    },
+    "P:src/Compiler/EloquentPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/EloquentPass.php",
+      "sha256": "d3fe089d9cbd153c09e9d3dd92455acd41c36327daa71b4ac61faa7b3b7f4f3a"
+    },
+    "P:src/Compiler/EloquentRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/EloquentRecipe.php",
+      "sha256": "86ae9e740b5eec37a610fa767ecd08e7c62cc2bd24dea0ef5fdf10b35a3a6c92"
+    },
+    "P:src/Compiler/EventCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/EventCompiler.php",
+      "sha256": "38d4cf885ff3f835f6e7de30b5a111d43de6f0a4e43bdac3e70758b8dd500e1c"
+    },
+    "P:src/Compiler/EventInterfacesRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/EventInterfacesRecipe.php",
+      "sha256": "cacfa48f33779391b6e0320d362fc0501a9328af59427dd473fdfe43c2265d79"
+    },
+    "P:src/Compiler/FacadeCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/FacadeCompiler.php",
+      "sha256": "0eaef9b98a477d98a791ec622719e63227e7fc47a6d0c1f3ddfa23aa92e48641"
+    },
+    "P:src/Compiler/FacadePass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/FacadePass.php",
+      "sha256": "897653132e71418eea55a1b1a9ee9ce827088e35eb5d953158d980bb7aeb46ab"
+    },
+    "P:src/Compiler/FacadeRootRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/FacadeRootRecipe.php",
+      "sha256": "c8ffe123e6ab93fc320b824e22a23a611d4aa5593556cad2baca24ccd8d25198"
+    },
+    "P:src/Compiler/FormRequestAttributeRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/FormRequestAttributeRecipe.php",
+      "sha256": "4c49a2d134a73dfceaec55626b4793fd9e3723d163d5eafe5173a68839117d2e"
+    },
+    "P:src/Compiler/FormRequestCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/FormRequestCompiler.php",
+      "sha256": "cc243af108a3c02bae2eab47d89dbb8ef54aa127d5ea76a43b890ef38f0e42fd"
+    },
+    "P:src/Compiler/FrameworkClass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/FrameworkClass.php",
+      "sha256": "f02efdbd166b25221a25751bed6fce3109bddc913f7fb8afb52cc29a9e596cb3"
+    },
+    "P:src/Compiler/GeneratedSyntax.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/GeneratedSyntax.php",
+      "sha256": "e240fee9c28eecb45e64017150a0034403fdcefec3433fff547dec06b96c3b8b"
+    },
+    "P:src/Compiler/GraphCallbackRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/GraphCallbackRecipe.php",
+      "sha256": "2fecfdfcb9402b91bae0ff5686f9f9c564d98a150afd785ea291ce17e076ed2b"
+    },
+    "P:src/Compiler/GraphCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/GraphCompiler.php",
+      "sha256": "31b0e794b72b358f5ce958a43c266ad11cd6a1288adc810a8a0366ace471b4bc"
+    },
+    "P:src/Compiler/GraphStages.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/GraphStages.php",
+      "sha256": "8667264fb5810d53541a659779e1603d80921641c5d5ce9e4362516c4de1c741"
+    },
+    "P:src/Compiler/GuardedCall.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/GuardedCall.php",
+      "sha256": "a6b6aa6ac75d7b7d1c77d4bbff50a03399a9e021847ad31080f00c3af8bd9fab"
+    },
+    "P:src/Compiler/HelperPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/HelperPass.php",
+      "sha256": "0e9c019549793225b5516f1f252a9784eeaf412a2f03fb0495ab3ec64a832f1a"
+    },
+    "P:src/Compiler/HelperRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/HelperRecipe.php",
+      "sha256": "efadca893deae120b51a54f2935eb965644d6beca37356566ce22b6655048bb2"
+    },
+    "P:src/Compiler/HttpRoots.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/HttpRoots.php",
+      "sha256": "19b9d5c30217bfc59074873d48b3138fe59b8ff520d62044629b5a4ff7d875ed"
+    },
+    "P:src/Compiler/LiteralMethodCalls.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/LiteralMethodCalls.php",
+      "sha256": "0d5af40eec1c95850b5b5415e944a4c77e09bf796a5a7852a2d6b289dc3e5d29"
+    },
+    "P:src/Compiler/MacroCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/MacroCompiler.php",
+      "sha256": "14ea7d0df267d73d91b04d0857db8ec07c958f05f70dfd243cda6ea7001d624e"
+    },
+    "P:src/Compiler/MacroPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/MacroPass.php",
+      "sha256": "5355b23a78875a2d920a49b9aa90b2d2312eb2649f505a01bc3d17da55108c23"
+    },
+    "P:src/Compiler/MagicInventory.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/MagicInventory.php",
+      "sha256": "1eb8f6d3a159569b1b6105cabfb51da3ee7f8b3407f717e2151fb4507e9981a6"
+    },
+    "P:src/Compiler/MethodBodySource.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/MethodBodySource.php",
+      "sha256": "fb324b920edda0ff5e1c6c874117f34792130eab0c3474192c0cc9f2f7b74a5e"
+    },
+    "P:src/Compiler/MethodCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/MethodCompiler.php",
+      "sha256": "94baee4e20929b2a6f4038abcd1470c2e8efbe094486e8f8da7b4b4edd6177bb"
+    },
+    "P:src/Compiler/MethodPolicyProtocol.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/MethodPolicyProtocol.php",
+      "sha256": "7709c88bc18faedcb5e824813856990f88872eb66c5859162c575143e20d5981"
+    },
+    "P:src/Compiler/ModelPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/ModelPass.php",
+      "sha256": "ec6b46a88f9f015fc315a4e6a1e814eb95294bf24d82f442fea17d581077960c"
+    },
+    "P:src/Compiler/ModelPrimitiveCastRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/ModelPrimitiveCastRecipe.php",
+      "sha256": "9a816c5bf58c48aa78bda5799aa57c73f5e3401816d746988b6802f936f00c0c"
+    },
+    "P:src/Compiler/NativeExecutionPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/NativeExecutionPolicy.php",
+      "sha256": "43dd4995c8bb37ac8eb0adeab0a767c0dce755de2ec0c6426331870958c18ca0"
+    },
+    "P:src/Compiler/NativeMethod.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/NativeMethod.php",
+      "sha256": "9e669a2aa1c3a51d732a56037abe01075ff8bc1fff1f2eea286eccd872a0dc10"
+    },
+    "P:src/Compiler/NativeSerializerPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/NativeSerializerPass.php",
+      "sha256": "e04a7b125f20aa5baaf29be13de9746c5f15833669e7e98ad571d26bdf5b7a91"
+    },
+    "P:src/Compiler/NativeSerializerRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/NativeSerializerRecipe.php",
+      "sha256": "67af106c928147b861b6204a422cc5de4351e0e97e92fe364d730a79331cff4b"
+    },
+    "P:src/Compiler/PipelineArguments.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/PipelineArguments.php",
+      "sha256": "3ff9d4a3c392349da94809282272d6e54622245a21adf77ab8cbbbaabe2030f8"
+    },
+    "P:src/Compiler/PipelineCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/PipelineCompiler.php",
+      "sha256": "764a444fe7484f2ae1a3ea8717dbc91bb00b5f2c622d1c0aa5bed4416827dc66"
+    },
+    "P:src/Compiler/PipelineParseCache.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/PipelineParseCache.php",
+      "sha256": "383e737044747969badee55500c75aa79366864a7fb8499aa3800ea5b1bc30d2"
+    },
+    "P:src/Compiler/PipelineStrings.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/PipelineStrings.php",
+      "sha256": "7da33afc6ab112fc46da7178c0c638984d6f13f0c601b8195ea8e93fd806ce65"
+    },
+    "P:src/Compiler/PureConstructor.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/PureConstructor.php",
+      "sha256": "e71eb0855fbb8fb7143f23e3a70573066bf5496a19ded9e352bae6594639df3f"
+    },
+    "P:src/Compiler/PureGraphCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/PureGraphCompiler.php",
+      "sha256": "d4e35740babe9e46b638fb66edb30eceddce1ba27ccf2d4fd56077bb58a01361"
+    },
+    "P:src/Compiler/RawExpressionPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/RawExpressionPass.php",
+      "sha256": "a6225fb0e998acf55f9e97e3edae8bbf886a467d52df378496d6cbf190f3db44"
+    },
+    "P:src/Compiler/ReceiverHints.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/ReceiverHints.php",
+      "sha256": "a0a5322466443192550a9511ccbb8328ce5b7f2c41b846ed7a15a23ee88ca153"
+    },
+    "P:src/Compiler/ResolutionCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/ResolutionCompiler.php",
+      "sha256": "e5b2495bc6098a23bc75bc7f1d38039aca5d7e7fbe55e7115bcfcbd16e70cc75"
+    },
+    "P:src/Compiler/RouteCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/RouteCompiler.php",
+      "sha256": "450759ccba867202b5883cc2391d2da012e98387406b9c2e87dbe974a0d26984"
+    },
+    "P:src/Compiler/RouteSignatureRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/RouteSignatureRecipe.php",
+      "sha256": "c947c164cdd50df9e2be38aaeab68cdc0411499aaa5aff26f49b2baf64a2bb5c"
+    },
+    "P:src/Compiler/RouterMiddlewareCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/RouterMiddlewareCompiler.php",
+      "sha256": "5e1337f46d82e6f48b194384ebec7ebf830b62c50f3bb264dbf046fce5ba1bbe"
+    },
+    "P:src/Compiler/RouterMiddlewareProtocol.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/RouterMiddlewareProtocol.php",
+      "sha256": "e0ed12383505de8efe2662059c81786581c3200dc0fdd78f11f633a1552d6b89"
+    },
+    "P:src/Compiler/ScopedSerializer.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/ScopedSerializer.php",
+      "sha256": "e59ed5c6e65f4848fc689f36dca682311aca6c3d955ea1a3d1c9d51a5da5477f"
+    },
+    "P:src/Compiler/SerializerPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/SerializerPass.php",
+      "sha256": "89a466cffe2adf43cadc7d7f1c7638bbcf4ca8b19c7f947d99bf55c8e8771f1b"
+    },
+    "P:src/Compiler/SourceLocationPass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/SourceLocationPass.php",
+      "sha256": "47cc06081c77b5447c415dc4eef479c1cc217c74d60c49b87f54ac324dd86c46"
+    },
+    "P:src/Compiler/ValidationPlaceholderRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/ValidationPlaceholderRecipe.php",
+      "sha256": "a5697b64747207ab52998bafbd00dc2a4294a46132d4a692a9035d3d5c17074a"
+    },
+    "P:src/Compiler/ValidationResultRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/ValidationResultRecipe.php",
+      "sha256": "ac95b5ed19ea712f4412a471676594c65ba998f8069f92b0288042ef09ce7229"
+    },
+    "P:src/Compiler/ValidationRuleParserCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/ValidationRuleParserCompiler.php",
+      "sha256": "3a7b2e5311b21e4a759304fb99b37ec654f2b9f64ff01d7218034d0b8285641b"
+    },
+    "P:src/Compiler/ValidationSetupRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/ValidationSetupRecipe.php",
+      "sha256": "89bffd14552eddaa83c544884a0c92dd32acfe47e171a4d594893a5dc60e4798"
+    },
+    "P:src/Compiler/ValidationState.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/ValidationState.php",
+      "sha256": "09cbc766267bed45cfbc9670401e19867af8ab643d0b554fb55f462821d6d20a"
+    },
+    "P:src/Compiler/ValidationSuccessRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/ValidationSuccessRecipe.php",
+      "sha256": "1c9c205b383ba57bfc81a2a8bd7271e32fd14558f60a63008b939145950ed4dc"
+    },
+    "P:src/Compiler/ValidationWildcardRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/ValidationWildcardRecipe.php",
+      "sha256": "8de3e44fadb5244a224f4ad9aad17bbff0582132fa20f85630175f5fb74ae46a"
+    },
+    "P:src/Compiler/ValidatorCompiler.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/ValidatorCompiler.php",
+      "sha256": "bfafeaf2df347e15c60e1323ce53d160710fcf24bfe8689fd0a3c09195e994ed"
+    },
+    "P:src/Configuration.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Configuration.php",
+      "sha256": "73a9dfd46a232b0c341a21313a34b3aafcbbb3d6d29074fa1fd4d9a51bce4194"
+    },
+    "P:src/Console/Application.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Console/Application.php",
+      "sha256": "c8808c468d4294c70b83222d81d7eec3fa97213f5d5984c4de244d7665e55a67"
+    },
+    "P:src/Diagnostic.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Diagnostic.php",
+      "sha256": "0700d5be0b52b0362fbcfd1cb9741835ef5b48e5d97014581b85e9c82dbd440a"
+    },
+    "P:src/Laravel/Bootstrap.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Laravel/Bootstrap.php",
+      "sha256": "29825fef549268e862e053be69b4d6b2463fff95a911def5ccd044bc011ed456"
+    },
+    "P:src/Profiling/Application.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Profiling/Application.php",
+      "sha256": "e0221fb95ed7ac71cd9f1dd663695fe9356a6b255e140e9f1292ce51a599a5d3"
+    },
+    "P:src/Profiling/CallbackName.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Profiling/CallbackName.php",
+      "sha256": "c2b9fd93b2128f830d56dd9e8fc0205f2249bee9744b94397565cc61b16870be"
+    },
+    "P:src/Profiling/Container.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Profiling/Container.php",
+      "sha256": "7447dda2aea4fb02377ce5ba7d3cde5b6cd2f00ab2cd6eed42688de10e2b83f6"
+    },
+    "P:src/Profiling/ProfilesResolution.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Profiling/ProfilesResolution.php",
+      "sha256": "2e54839c84b4b97a555edd7874c70ff67fdfc506554a557e9916ffdbaaf4a7bf"
+    },
+    "P:src/Profiling/Session.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Profiling/Session.php",
+      "sha256": "e13a7def6d5e964ccf1d7c28f1840645c991fe34cdfcc84874301e980a9ef896"
+    },
+    "P:src/Project.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Project.php",
+      "sha256": "5c245b4ab14bf062746a6ca82ecd51f5e2d5fcea2f484e5ef385f068e823ee21"
+    },
+    "P:src/Runtime/Artifact.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Runtime/Artifact.php",
+      "sha256": "40665ed6df24b92ad0d16f481bea571d99f03f71ad6783b2b6f7a56e18df6c71"
+    },
+    "P:src/Runtime/AttributeCallbacks.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Runtime/AttributeCallbacks.php",
+      "sha256": "d04b6f34654cc0e4d9a614b526d0fea04b97e701146b1c4525f53ad6e9d6deda"
+    },
+    "P:src/Runtime/BindingRecipe.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Runtime/BindingRecipe.php",
+      "sha256": "6becd86b652ba3a97c06b6bb5bd03ce780ee579709de44fb533ac229e535fc37"
+    },
+    "P:src/Runtime/BuildHelperPlan.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Runtime/BuildHelperPlan.php",
+      "sha256": "4814dafec947692f9295bc57e94b2a547d523a98690b0bcfdbae05db5772cf10"
+    },
+    "P:src/Runtime/CallbackRelevance.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Runtime/CallbackRelevance.php",
+      "sha256": "27c8cfc4426d4c03cf731548430322b536647c2bb4c9290e9e85db6ceeb607b3"
+    },
+    "P:src/Runtime/ClassAttributePlan.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Runtime/ClassAttributePlan.php",
+      "sha256": "916e741fdb5a56b1f6863193440067310be3e84e7d7772b0c6c48c5100c7b008"
+    },
+    "P:src/Runtime/ConfigStorage.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Runtime/ConfigStorage.php",
+      "sha256": "44ff52c5096476d31438b60d4820a7a15932067d8574a24ef369c6a977cc7f07"
+    },
+    "P:src/Runtime/ContainerCallbackPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Runtime/ContainerCallbackPolicy.php",
+      "sha256": "7de57bf13d94ce09ca4da103172913c1df368b933ce4ba3d004dcdf03655cb4a"
+    },
+    "P:src/Runtime/DefinitionPlan.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Runtime/DefinitionPlan.php",
+      "sha256": "9f4f65b2741f802e7848d5f5723cf06e36c5190a118628b5422bff071c5e7932"
+    },
+    "P:src/Runtime/FrameworkOverlay.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Runtime/FrameworkOverlay.php",
+      "sha256": "e0b797e5760fa8e2808f54726ff707fc4ec8243432cc33a7598cddfc60951c29"
+    },
+    "P:src/Runtime/FunctionPlan.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Runtime/FunctionPlan.php",
+      "sha256": "88f8fa262bf3beafaa67605a7e82bf4dccdc5e92eeb331f445f212221994f9e8"
+    },
+    "P:src/Runtime/GraphPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Runtime/GraphPolicy.php",
+      "sha256": "e9e46eade7676aab419e7c6413d2801e126a18ea30ce74b728871bca3400126d"
+    },
+    "P:src/Runtime/MacroRegistry.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Runtime/MacroRegistry.php",
+      "sha256": "3990c4fd05b06168115a52a9d0b4360ea07e66e0ab83249d33ea352f830a0e52"
+    },
+    "P:src/Runtime/MethodParameters.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Runtime/MethodParameters.php",
+      "sha256": "ab81acc6850ca57972f98328073f7eb1021be3fbdfcb7ae791e0cdc7c55eede0"
+    },
+    "P:src/Runtime/ModelAttributeStorage.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Runtime/ModelAttributeStorage.php",
+      "sha256": "8d8a1012e3a92ca6762a2ad022c68ea5af4c0d96371bab9e65a13f333c09bf12"
+    },
+    "P:src/Runtime/PureCallbacks.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Runtime/PureCallbacks.php",
+      "sha256": "68a0f90601fcaed3772fac1a84b559b152e86b53ff273af6c5a85c83ea3df4da"
+    },
+    "P:src/Runtime/ResolutionPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Runtime/ResolutionPolicy.php",
+      "sha256": "412757c4fb35123f0398358a72c1b3c429de63d35808d80067abf1fa7b6757f0"
+    },
+    "P:src/Runtime/RouteParameters.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Runtime/RouteParameters.php",
+      "sha256": "a1d56638681fa4975be1fa4ad4f67c11bd1c4302439e4b9ed5962e5dafe25be9"
+    },
+    "P:src/Runtime/SerializerFields.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Runtime/SerializerFields.php",
+      "sha256": "aeb85b5a6dba2d860eed674fb73b98a4401e20731819a5be208dd6ce72c2cb38"
+    },
+    "P:src/Runtime/SerializerPolicy.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Runtime/SerializerPolicy.php",
+      "sha256": "cb9fe28520abd15ff34ff1c0828a6544f4d4fcf5e6144b85d1fc1c65e2b9245f"
+    },
+    "P:src/Source/ApplicationMetadata.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Source/ApplicationMetadata.php",
+      "sha256": "72f1df30bd9e896745a543b4486ea241b6b30dce385268b0887c80404d7ec7d8"
+    },
+    "P:src/Source/Definition.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Source/Definition.php",
+      "sha256": "8c28a845fdec1a07f7d3d234afedfc687b4728fa88b84428d8c9dc53c7fed24a"
+    },
+    "P:src/Source/Index.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Source/Index.php",
+      "sha256": "3ac408a276e6f58fc48f3a2d66777182107236073f2952edf14bc507ab256b02"
+    },
+    "P:src/Source/Metadata.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Source/Metadata.php",
+      "sha256": "f33033571b57c8cf5c66ead16a5a7a232d40dbdf9c6e065ab8723cf43e797894"
+    },
+    "P:src/Source/StableClass.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Source/StableClass.php",
+      "sha256": "6ebd1271db585b353b434b81541a410c129095f6de41b17b6f819e0c30fd10ac"
+    },
+    "P:src/Source/Syntax.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Source/Syntax.php",
+      "sha256": "598256872c024167a74da16bad86cf1acb5dc13de58839c3687a22f74c763f76"
+    },
+    "P:src/Support/BuildStore.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Support/BuildStore.php",
+      "sha256": "889ae02377b4b469f4e21133e4337a0dab076f4d802beacf9ed2b06ab9b84164"
+    },
+    "P:src/Support/Filesystem.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Support/Filesystem.php",
+      "sha256": "62d6f95f0ded99d3fa60d73037eaf94a1340c6cd3b34cb66483b399924783df4"
+    },
+    "P:src/Compiler/PipelineDirectArguments.php": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-P/src/Compiler/PipelineDirectArguments.php",
+      "sha256": "62d4170ccc46e1e3d38590cf5ec776616375c7b7b39d4c17a97dd23b70773f5e"
+    },
+    "script:plan.json": {
+      "path": "{{COMPONENT_RUN}}/plan.json",
+      "sha256": "899067de9d8d06b58406518de6cde4cdbf4057c78b0a79e4e53ef8e49e180acd"
+    },
+    "script:component-source-manifest.json": {
+      "path": "{{COMPONENT_RUN}}/component-source-manifest.json",
+      "sha256": "6115d97d39965d5d3c189c908bf8ae83e1a83d1981d0f9967cb109491f96ce30"
+    },
+    "script:run.py": {
+      "path": "{{COMPONENT_RUN}}/run.py",
+      "sha256": "fd4575113117fda550da2fa04bbaf9fb7d450dd949815b026c4ebc156ef6a41a"
+    },
+    "script:worker.php": {
+      "path": "{{COMPONENT_RUN}}/worker.php",
+      "sha256": "d956f8da2bf3d6ea0e3a647fad8f5574d8089e374b3386551d038f6c8bb8d885"
+    },
+    "script:prepare.php": {
+      "path": "{{COMPONENT_RUN}}/prepare.php",
+      "sha256": "c0e400e5a49a4c07f84c18d93fa3eaf44c24bf70763dc28bc56fbf419bc0140d"
+    },
+    "script:readiness-no-clock.php": {
+      "path": "{{COMPONENT_RUN}}/readiness-no-clock.php",
+      "sha256": "f3729207ddb1de2ccc98b1e9525c6b01ec078fd8267d6ed41145e0bf0d09460c"
+    },
+    "script:readiness-wrapper.php": {
+      "path": "{{COMPONENT_RUN}}/readiness-wrapper.php",
+      "sha256": "d6306376b085ecc619d7082147061297333050bceada25ffa5c663a2845a1973"
+    },
+    "script:harness-adaptation.json": {
+      "path": "{{COMPONENT_RUN}}/harness-adaptation.json",
+      "sha256": "2418ffba35cb72b1253dcaf7dcd6c56b5dcaeceab25de3bac9f60589c0747af5"
+    },
+    "script:no-clock-adaptation.json": {
+      "path": "{{COMPONENT_RUN}}/no-clock-adaptation.json",
+      "sha256": "e2f9a9831ac5a961e3025e1b6f1a5d00cb30e32bc0135a0e7f08fca8eb9a77f0"
+    },
+    "script:functional_preflight.py": {
+      "path": "{{COMPONENT_RUN}}/functional_preflight.py",
+      "sha256": "30f70bf17526e1c7c86435fc8504e5c5c7552a18b5818c60224ce06b119bbdc0"
+    },
+    "script:diagnostics.py": {
+      "path": "{{COMPONENT_RUN}}/diagnostics.py",
+      "sha256": "f8c6ae3c45fb0f2418fc36054579151b8e487c9d331ce3f18c28a48f90617421"
+    },
+    "artifacts-attempt1/prepared.json": {
+      "path": "{{COMPONENT_RUN}}/artifacts-attempt1/prepared.json",
+      "sha256": "f6a7a3fcad9765dbbde08d64ec9baabd7984aeee47405dc32dc4f92b69fb0d27"
+    },
+    "independent-component-review.json": {
+      "path": "{{COMPONENT_RUN}}/independent-component-review.json",
+      "sha256": "ded44ff0014b2443e1768a21940cc142d1781ff6699f7e988f8f078fc00bdce2"
+    }
+  },
+  "required_hold_agents": [
+    "/root/alpha4_evidence",
+    "/root/b22_evidence_review",
+    "/root/carbon_serialization_hotpath",
+    "/root/stock_helper_residual_audit"
+  ],
+  "registry_review_complete": true,
+  "expected_context": "orbstack",
+  "recognized_owned_name_prefixes": [
+    "elide-"
+  ]
+}

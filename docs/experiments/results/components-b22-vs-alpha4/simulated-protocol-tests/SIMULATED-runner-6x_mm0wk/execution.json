@@ -1,0 +1,32 @@
+[
+  {
+    "block": 0,
+    "arm": "A",
+    "position": 0,
+    "started_at": "2026-12-12T23:30:07.912992+00:00",
+    "command": [
+      "/opt/homebrew/opt/php@8.5/bin/php",
+      "-d",
+      "opcache.enable_cli=1",
+      "-d",
+      "opcache.file_update_protection=0",
+      "-d",
+      "opcache.jit=tracing",
+      "-d",
+      "opcache.jit_buffer_size=64M",
+      "{{COMPONENT_RUN}}/SIMULATED-runner-6x_mm0wk/block00-A/worker.php",
+      "stock",
+      "full",
+      "native",
+      "graphs",
+      "transient",
+      "5000",
+      "SIMULATED-A"
+    ],
+    "status": "EXITED",
+    "ended_at": "2026-12-12T23:30:07.913455+00:00",
+    "exit_code": 0,
+    "stdout_sha256": "68262e87429a03131d70586e6472de4b269c067e6760d3406d96510e06e0998a",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

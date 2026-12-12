@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "kind": "fixed-exploratory-four-arm-component-kernel-NOT-formal-confirmation",
+  "status": "FROZEN-FOR-PREPARATION-NOT-TIMING",
+  "baseline_commit": "e799701a4302d696768024b88521693a0abcafbc",
+  "component_source_commit": "b22d5a3d059727b68c17a447927f4b8db9cd2a40",
+  "component_source_manifest_sha256": "6115d97d39965d5d3c189c908bf8ae83e1a83d1981d0f9967cb109491f96ce30",
+  "arms": [
+    "A",
+    "D",
+    "V",
+    "P"
+  ],
+  "blocks": 8,
+  "order": [
+    [
+      "A",
+      "D",
+      "P",
+      "V"
+    ],
+    [
+      "D",
+      "V",
+      "A",
+      "P"
+    ],
+    [
+      "V",
+      "P",
+      "D",
+      "A"
+    ],
+    [
+      "P",
+      "A",
+      "V",
+      "D"
+    ],
+    [
+      "A",
+      "D",
+      "P",
+      "V"
+    ],
+    [
+      "D",
+      "V",
+      "A",
+      "P"
+    ],
+    [
+      "V",
+      "P",
+      "D",
+      "A"
+    ],
+    [
+      "P",
+      "A",
+      "V",
+      "D"
+    ]
+  ],
+  "position_and_directed_neighbors_balanced": true,
+  "cycles_per_worker": 5000,
+  "warmup_cycles_per_worker": 1024,
+  "cold_cycles_per_worker": 1,
+  "fresh_processes": 32,
+  "php": "/opt/homebrew/opt/php@8.5/bin/php",
+  "php_version": "8.5.13",
+  "laravel_version": "v13.46.0",
+  "flags": [
+    "opcache.enable_cli=1",
+    "opcache.file_update_protection=0",
+    "opcache.jit=tracing",
+    "opcache.jit_buffer_size=64M"
+  ],
+  "profile": {
+    "passes": [
+      "container",
+      "methods",
+      "controllers",
+      "routes",
+      "pipelines",
+      "events",
+      "jobs",
+      "validators",
+      "graphs"
+    ],
+    "intrinsics": [
+      "framework.stock-helpers",
+      "http.middleware"
+    ],
+    "mode": [
+      "stock",
+      "full",
+      "native",
+      "graphs",
+      "transient"
+    ]
+  },
+  "statistics": "All 8 baseline/component paired ratios and geometric means. Three comparisons share baseline samples and are correlated. Report conservative Bonferroni familywise one-sided 95% t7 lower bounds as descriptive summaries only, with critical derived by exact t7 CDF inversion. No acceptance test or HTTP/60% claim; do not select a favorable arm as confirmation.",
+  "exclusions": false,
+  "retries": false,
+  "stop_on_first_failure": true,
+  "failed_runs_retained": true,
+  "previous_combined_result": "b22 combined GM0.9651671305467672 vs alpha4; fully retained; not repeated here",
+  "root_approval_required_after_all_hashes_frozen": true
+}

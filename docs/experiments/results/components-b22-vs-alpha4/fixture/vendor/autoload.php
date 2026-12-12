@@ -1,0 +1,1 @@
+<?php require_once "{{COMPONENT_RUN}}/artifacts-attempt1/sdk-A/vendor/autoload.php"; spl_autoload_register(static function ($class) { if (str_starts_with($class, 'ApplicationBenchmark\\')) { require_once __DIR__.'/../app/Workload.php'; } });

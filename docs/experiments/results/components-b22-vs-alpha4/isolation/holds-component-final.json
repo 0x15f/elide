@@ -1,0 +1,30 @@
+{
+  "observed_at_utc": "2026-12-12T23:35:01.193504+00:00",
+  "agent_acknowledgments": [
+    {
+      "agent": "/root/alpha4_evidence",
+      "held": true,
+      "basis": "Explicit hold acknowledgment; no release or new work dispatched. Other subtrees completed with no active commands."
+    },
+    {
+      "agent": "/root/b22_evidence_review",
+      "held": true,
+      "basis": "Explicit hold acknowledgment; no release or new work dispatched. Other subtrees completed with no active commands."
+    },
+    {
+      "agent": "/root/carbon_serialization_hotpath",
+      "held": true,
+      "basis": "Explicit hold acknowledgment; no release or new work dispatched. Other subtrees completed with no active commands."
+    },
+    {
+      "agent": "/root/stock_helper_residual_audit",
+      "held": true,
+      "basis": "Explicit hold acknowledgment; no release or new work dispatched. Other subtrees completed with no active commands."
+    }
+  ],
+  "local_workload_inventory_reviewed": true,
+  "no_other_owned_workloads": true,
+  "process_evidence": "component-process-pre.json",
+  "context_evidence": "component-context-pre.json",
+  "ownership_scope": "Same known88owned IDs and3projects as reviewedb22; defaultalias verified, desktop socket observation retained separately."
+}

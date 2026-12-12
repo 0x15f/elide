@@ -1,0 +1,38 @@
+{
+  "baseline_commit": "e799701a4302d696768024b88521693a0abcafbc",
+  "component_source_commit": "b22d5a3d059727b68c17a447927f4b8db9cd2a40",
+  "arms": {
+    "A": {
+      "name": "alpha4 baseline",
+      "overrides": {},
+      "all_other_production": "exact baseline Git blobs; no test-registration composer change"
+    },
+    "D": {
+      "name": "DI only",
+      "overrides": {
+        "src/Compiler/Compiler.php": "4d2b3cfad4701276ebf4a3cb78005e499877f61d8189cf36a35513186ec8e269",
+        "src/Compiler/ContainerCallbackCompiler.php": "c8016dd59b2a1053302f0ca3c5d21be0426dcd3f9449592c30f16a56aa1d8682",
+        "src/Compiler/LiveInstanceCompiler.php": "5310c34763612b183ca834364504ebfbcb87589f516ce75baad9d832be0993e1",
+        "src/Compiler/LiveInstanceProtocol.php": "cda1ddd7a88e8d10948a5c86751867b176a88ebfc912535ace6305d5745afbf4",
+        "src/Runtime/LiveInstanceStorage.php": "408cc5203b61c5a8ac21db85f40384ebbbf4eef1f83e71894952d889e2e5feff"
+      },
+      "all_other_production": "exact baseline Git blobs; no test-registration composer change"
+    },
+    "V": {
+      "name": "validation only",
+      "overrides": {
+        "src/Compiler/ValidatorCompiler.php": "174f51ae959394aebbf59f8fdce9a587c537b12640e517a9f0c6dd3461e62608",
+        "src/Compiler/ValidationStockHelpers.php": "29529647ec99cfb514c1545b51853724b63ce9aca18abecb562064bd758feaf8"
+      },
+      "all_other_production": "exact baseline Git blobs; no test-registration composer change"
+    },
+    "P": {
+      "name": "pipeline only",
+      "overrides": {
+        "src/Compiler/PipelineCompiler.php": "764a444fe7484f2ae1a3ea8717dbc91bb00b5f2c622d1c0aa5bed4416827dc66",
+        "src/Compiler/PipelineDirectArguments.php": "62d4170ccc46e1e3d38590cf5ec776616375c7b7b39d4c17a97dd23b70773f5e"
+      },
+      "all_other_production": "exact baseline Git blobs; no test-registration composer change"
+    }
+  }
+}

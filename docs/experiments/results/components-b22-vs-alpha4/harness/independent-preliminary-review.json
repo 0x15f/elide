@@ -1,0 +1,152 @@
+{
+  "source_components": {
+    "A": {
+      "production_files": 110,
+      "overrides": []
+    },
+    "D": {
+      "production_files": 113,
+      "overrides": [
+        "src/Compiler/Compiler.php",
+        "src/Compiler/ContainerCallbackCompiler.php",
+        "src/Compiler/LiveInstanceCompiler.php",
+        "src/Compiler/LiveInstanceProtocol.php",
+        "src/Runtime/LiveInstanceStorage.php"
+      ]
+    },
+    "V": {
+      "production_files": 111,
+      "overrides": [
+        "src/Compiler/ValidatorCompiler.php",
+        "src/Compiler/ValidationStockHelpers.php"
+      ]
+    },
+    "P": {
+      "production_files": 111,
+      "overrides": [
+        "src/Compiler/PipelineCompiler.php",
+        "src/Compiler/PipelineDirectArguments.php"
+      ]
+    }
+  },
+  "vendor_files": 7236,
+  "prepared_sha256": "f6a7a3fcad9765dbbde08d64ec9baabd7984aeee47405dc32dc4f92b69fb0d27",
+  "frozen_order_matches32rows": true,
+  "position_counts": {
+    "A": {
+      "0": 2,
+      "2": 2,
+      "3": 2,
+      "1": 2
+    },
+    "D": {
+      "1": 2,
+      "0": 2,
+      "2": 2,
+      "3": 2
+    },
+    "V": {
+      "3": 2,
+      "1": 2,
+      "0": 2,
+      "2": 2
+    },
+    "P": {
+      "2": 2,
+      "3": 2,
+      "1": 2,
+      "0": 2
+    }
+  },
+  "directed_neighbor_counts": [
+    {
+      "pair": [
+        "A",
+        "D"
+      ],
+      "count": 2
+    },
+    {
+      "pair": [
+        "A",
+        "P"
+      ],
+      "count": 2
+    },
+    {
+      "pair": [
+        "A",
+        "V"
+      ],
+      "count": 2
+    },
+    {
+      "pair": [
+        "D",
+        "A"
+      ],
+      "count": 2
+    },
+    {
+      "pair": [
+        "D",
+        "P"
+      ],
+      "count": 2
+    },
+    {
+      "pair": [
+        "D",
+        "V"
+      ],
+      "count": 2
+    },
+    {
+      "pair": [
+        "P",
+        "A"
+      ],
+      "count": 2
+    },
+    {
+      "pair": [
+        "P",
+        "D"
+      ],
+      "count": 2
+    },
+    {
+      "pair": [
+        "P",
+        "V"
+      ],
+      "count": 2
+    },
+    {
+      "pair": [
+        "V",
+        "A"
+      ],
+      "count": 2
+    },
+    {
+      "pair": [
+        "V",
+        "D"
+      ],
+      "count": 2
+    },
+    {
+      "pair": [
+        "V",
+        "P"
+      ],
+      "count": 2
+    }
+  ],
+  "clockless_correctness_cycles": 32800,
+  "independent_simpson_t7_bonferroni_critical": 2.641859670498434,
+  "runner_t7_critical": 2.6418596704980404,
+  "preparation_verified": true,
+  "execution_journal_exists": false
+}

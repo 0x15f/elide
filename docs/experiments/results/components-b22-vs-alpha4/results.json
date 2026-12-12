@@ -1,0 +1,111 @@
+{
+  "exploratory_only": true,
+  "http_throughput_claim": false,
+  "formal_acceptance_claim": false,
+  "comparisons": {
+    "D": {
+      "paired_baseline_over_component_ratios": [
+        0.897281197701301,
+        1.0147863533544146,
+        1.2755376398707636,
+        0.8540566269906139,
+        0.9355927505693719,
+        0.794568221518178,
+        1.068919143069792,
+        0.853481601834582
+      ],
+      "geometric_mean_ratio": 0.9516560735916555,
+      "descriptive_familywise_one_sided95_bonferroni_t7_lower": 0.8251340483267516
+    },
+    "V": {
+      "paired_baseline_over_component_ratios": [
+        1.0265058522271842,
+        1.015077605682017,
+        1.4805785123434463,
+        0.717912341803224,
+        1.0246616074785446,
+        1.02011164463847,
+        1.145729580496059,
+        0.9208529145125964
+      ],
+      "geometric_mean_ratio": 1.0253166561693574,
+      "descriptive_familywise_one_sided95_bonferroni_t7_lower": 0.8489034376787091
+    },
+    "P": {
+      "paired_baseline_over_component_ratios": [
+        0.9638375676988239,
+        0.9715510865586892,
+        1.2617299531718555,
+        0.6170199765312117,
+        0.9079139306631541,
+        1.0179541318763967,
+        1.0004464043170387,
+        0.9236342910150446
+      ],
+      "geometric_mean_ratio": 0.9424867142175168,
+      "descriptive_familywise_one_sided95_bonferroni_t7_lower": 0.7826022278346264
+    }
+  },
+  "shared_baseline_comparisons_correlated": true,
+  "critical_t7_probability": 0.9833333333333333,
+  "critical_t7": 2.6418596704980404,
+  "blocks": 8,
+  "workers": 32,
+  "cycles_per_worker": 5000,
+  "order": [
+    [
+      "A",
+      "D",
+      "P",
+      "V"
+    ],
+    [
+      "D",
+      "V",
+      "A",
+      "P"
+    ],
+    [
+      "V",
+      "P",
+      "D",
+      "A"
+    ],
+    [
+      "P",
+      "A",
+      "V",
+      "D"
+    ],
+    [
+      "A",
+      "D",
+      "P",
+      "V"
+    ],
+    [
+      "D",
+      "V",
+      "A",
+      "P"
+    ],
+    [
+      "V",
+      "P",
+      "D",
+      "A"
+    ],
+    [
+      "P",
+      "A",
+      "V",
+      "D"
+    ]
+  ],
+  "exclusions": 0,
+  "retries": 0,
+  "correctness": true,
+  "response_hash": "acf67cf83f3cbe2d3fc30139f24adabd22e8987613c8533dd0ff0672ac16e207",
+  "prepared_sha256": "f6a7a3fcad9765dbbde08d64ec9baabd7984aeee47405dc32dc4f92b69fb0d27",
+  "approval_sha256": "08e6ec762b88d5c18cf191e19836a3f0fd76c7c9aa81a637e7617911f1f4111a"
+}

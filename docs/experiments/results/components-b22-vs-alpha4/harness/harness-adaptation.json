@@ -1,0 +1,12 @@
+{
+  "timed_cycle_sha256": "c7aa8e1162f124039aa14f93543816515264132733d1d86e2d89b73e418b85a5",
+  "canonical_formal_worker_sha256": "46c115d80fdf85b34dad363c1a95ae6abd666afb92498b372df803439cabd68c",
+  "callback_worker_sha256": "a9719b31c066f5d29b8a6c3cfdd0b27c2db2919f651b96028c7872d79e9f4e7c",
+  "prepared_worker_sha256": "d956f8da2bf3d6ea0e3a647fad8f5574d8089e374b3386551d038f6c8bb8d885",
+  "adaptations": [
+    "Remove rejected callback candidate injection/cache checks",
+    "Untimed SDK owner/readiness checks",
+    "Report raw per-cycle samples and SDK ownership; remove unrelated standalone DI microbenchmarks (as earlier exploratory harness)"
+  ],
+  "measured_cycle_exactly_equal_to_canonical": true
+}

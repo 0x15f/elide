@@ -1,0 +1,365 @@
+{
+  "plan": {
+    "schema": 1,
+    "kind": "fixed-exploratory-four-arm-component-kernel-NOT-formal-confirmation",
+    "status": "FROZEN-FOR-PREPARATION-NOT-TIMING",
+    "baseline_commit": "e799701a4302d696768024b88521693a0abcafbc",
+    "component_source_commit": "b22d5a3d059727b68c17a447927f4b8db9cd2a40",
+    "component_source_manifest_sha256": "6115d97d39965d5d3c189c908bf8ae83e1a83d1981d0f9967cb109491f96ce30",
+    "arms": [
+      "A",
+      "D",
+      "V",
+      "P"
+    ],
+    "blocks": 8,
+    "order": [
+      [
+        "A",
+        "D",
+        "P",
+        "V"
+      ],
+      [
+        "D",
+        "V",
+        "A",
+        "P"
+      ],
+      [
+        "V",
+        "P",
+        "D",
+        "A"
+      ],
+      [
+        "P",
+        "A",
+        "V",
+        "D"
+      ],
+      [
+        "A",
+        "D",
+        "P",
+        "V"
+      ],
+      [
+        "D",
+        "V",
+        "A",
+        "P"
+      ],
+      [
+        "V",
+        "P",
+        "D",
+        "A"
+      ],
+      [
+        "P",
+        "A",
+        "V",
+        "D"
+      ]
+    ],
+    "position_and_directed_neighbors_balanced": true,
+    "cycles_per_worker": 5000,
+    "warmup_cycles_per_worker": 1024,
+    "cold_cycles_per_worker": 1,
+    "fresh_processes": 32,
+    "php": "/opt/homebrew/opt/php@8.5/bin/php",
+    "php_version": "8.5.13",
+    "laravel_version": "v13.46.0",
+    "flags": [
+      "opcache.enable_cli=1",
+      "opcache.file_update_protection=0",
+      "opcache.jit=tracing",
+      "opcache.jit_buffer_size=64M"
+    ],
+    "profile": {
+      "passes": [
+        "container",
+        "methods",
+        "controllers",
+        "routes",
+        "pipelines",
+        "events",
+        "jobs",
+        "validators",
+        "graphs"
+      ],
+      "intrinsics": [
+        "framework.stock-helpers",
+        "http.middleware"
+      ],
+      "mode": [
+        "stock",
+        "full",
+        "native",
+        "graphs",
+        "transient"
+      ]
+    },
+    "statistics": "All 8 baseline/component paired ratios and geometric means. Three comparisons share baseline samples and are correlated. Report conservative Bonferroni familywise one-sided 95% t7 lower bounds as descriptive summaries only, with critical derived by exact t7 CDF inversion. No acceptance test or HTTP/60% claim; do not select a favorable arm as confirmation.",
+    "exclusions": false,
+    "retries": false,
+    "stop_on_first_failure": true,
+    "failed_runs_retained": true,
+    "previous_combined_result": "b22 combined GM0.9651671305467672 vs alpha4; fully retained; not repeated here",
+    "root_approval_required_after_all_hashes_frozen": true
+  },
+  "script_pins": {
+    "plan.json": "899067de9d8d06b58406518de6cde4cdbf4057c78b0a79e4e53ef8e49e180acd",
+    "component-source-manifest.json": "6115d97d39965d5d3c189c908bf8ae83e1a83d1981d0f9967cb109491f96ce30",
+    "run.py": "fd4575113117fda550da2fa04bbaf9fb7d450dd949815b026c4ebc156ef6a41a",
+    "worker.php": "d956f8da2bf3d6ea0e3a647fad8f5574d8089e374b3386551d038f6c8bb8d885",
+    "prepare.php": "c0e400e5a49a4c07f84c18d93fa3eaf44c24bf70763dc28bc56fbf419bc0140d",
+    "readiness-no-clock.php": "f3729207ddb1de2ccc98b1e9525c6b01ec078fd8267d6ed41145e0bf0d09460c",
+    "readiness-wrapper.php": "d6306376b085ecc619d7082147061297333050bceada25ffa5c663a2845a1973",
+    "harness-adaptation.json": "2418ffba35cb72b1253dcaf7dcd6c56b5dcaeceab25de3bac9f60589c0747af5",
+    "no-clock-adaptation.json": "e2f9a9831ac5a961e3025e1b6f1a5d00cb30e32bc0135a0e7f08fca8eb9a77f0",
+    "functional_preflight.py": "30f70bf17526e1c7c86435fc8504e5c5c7552a18b5818c60224ce06b119bbdc0",
+    "diagnostics.py": "f8c6ae3c45fb0f2418fc36054579151b8e487c9d331ce3f18c28a48f90617421"
+  },
+  "workers": [
+    {
+      "block": 0,
+      "position": 0,
+      "arm": "A",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block00-A",
+      "artifact": {}
+    },
+    {
+      "block": 0,
+      "position": 1,
+      "arm": "D",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block00-D",
+      "artifact": {}
+    },
+    {
+      "block": 0,
+      "position": 2,
+      "arm": "P",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block00-P",
+      "artifact": {}
+    },
+    {
+      "block": 0,
+      "position": 3,
+      "arm": "V",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block00-V",
+      "artifact": {}
+    },
+    {
+      "block": 1,
+      "position": 0,
+      "arm": "D",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block01-D",
+      "artifact": {}
+    },
+    {
+      "block": 1,
+      "position": 1,
+      "arm": "V",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block01-V",
+      "artifact": {}
+    },
+    {
+      "block": 1,
+      "position": 2,
+      "arm": "A",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block01-A",
+      "artifact": {}
+    },
+    {
+      "block": 1,
+      "position": 3,
+      "arm": "P",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block01-P",
+      "artifact": {}
+    },
+    {
+      "block": 2,
+      "position": 0,
+      "arm": "V",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block02-V",
+      "artifact": {}
+    },
+    {
+      "block": 2,
+      "position": 1,
+      "arm": "P",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block02-P",
+      "artifact": {}
+    },
+    {
+      "block": 2,
+      "position": 2,
+      "arm": "D",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block02-D",
+      "artifact": {}
+    },
+    {
+      "block": 2,
+      "position": 3,
+      "arm": "A",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block02-A",
+      "artifact": {}
+    },
+    {
+      "block": 3,
+      "position": 0,
+      "arm": "P",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block03-P",
+      "artifact": {}
+    },
+    {
+      "block": 3,
+      "position": 1,
+      "arm": "A",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block03-A",
+      "artifact": {}
+    },
+    {
+      "block": 3,
+      "position": 2,
+      "arm": "V",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block03-V",
+      "artifact": {}
+    },
+    {
+      "block": 3,
+      "position": 3,
+      "arm": "D",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block03-D",
+      "artifact": {}
+    },
+    {
+      "block": 4,
+      "position": 0,
+      "arm": "A",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block04-A",
+      "artifact": {}
+    },
+    {
+      "block": 4,
+      "position": 1,
+      "arm": "D",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block04-D",
+      "artifact": {}
+    },
+    {
+      "block": 4,
+      "position": 2,
+      "arm": "P",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block04-P",
+      "artifact": {}
+    },
+    {
+      "block": 4,
+      "position": 3,
+      "arm": "V",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block04-V",
+      "artifact": {}
+    },
+    {
+      "block": 5,
+      "position": 0,
+      "arm": "D",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block05-D",
+      "artifact": {}
+    },
+    {
+      "block": 5,
+      "position": 1,
+      "arm": "V",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block05-V",
+      "artifact": {}
+    },
+    {
+      "block": 5,
+      "position": 2,
+      "arm": "A",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block05-A",
+      "artifact": {}
+    },
+    {
+      "block": 5,
+      "position": 3,
+      "arm": "P",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block05-P",
+      "artifact": {}
+    },
+    {
+      "block": 6,
+      "position": 0,
+      "arm": "V",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block06-V",
+      "artifact": {}
+    },
+    {
+      "block": 6,
+      "position": 1,
+      "arm": "P",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block06-P",
+      "artifact": {}
+    },
+    {
+      "block": 6,
+      "position": 2,
+      "arm": "D",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block06-D",
+      "artifact": {}
+    },
+    {
+      "block": 6,
+      "position": 3,
+      "arm": "A",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block06-A",
+      "artifact": {}
+    },
+    {
+      "block": 7,
+      "position": 0,
+      "arm": "P",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block07-P",
+      "artifact": {}
+    },
+    {
+      "block": 7,
+      "position": 1,
+      "arm": "A",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block07-A",
+      "artifact": {}
+    },
+    {
+      "block": 7,
+      "position": 2,
+      "arm": "V",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block07-V",
+      "artifact": {}
+    },
+    {
+      "block": 7,
+      "position": 3,
+      "arm": "D",
+      "root": "{{COMPONENT_RUN}}/SIMULATED-runner-5nw3i443/block07-D",
+      "artifact": {}
+    }
+  ],
+  "sdk": {
+    "A": {
+      "root": "SIMULATED-A"
+    },
+    "D": {
+      "root": "SIMULATED-D"
+    },
+    "V": {
+      "root": "SIMULATED-V"
+    },
+    "P": {
+      "root": "SIMULATED-P"
+    }
+  }
+}

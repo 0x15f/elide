@@ -1,0 +1,125 @@
+{
+  "phase": "PREPARED-AND-CLOCKLESS-PASS-NOT-MEASURED",
+  "baseline_commit": "e799701a4302d696768024b88521693a0abcafbc",
+  "component_source_commit": "b22d5a3d059727b68c17a447927f4b8db9cd2a40",
+  "production_files": {
+    "A": 110,
+    "D": 113,
+    "V": 111,
+    "P": 111
+  },
+  "component_overrides": {
+    "A": [],
+    "D": [
+      "src/Compiler/Compiler.php",
+      "src/Compiler/ContainerCallbackCompiler.php",
+      "src/Compiler/LiveInstanceCompiler.php",
+      "src/Compiler/LiveInstanceProtocol.php",
+      "src/Runtime/LiveInstanceStorage.php"
+    ],
+    "V": [
+      "src/Compiler/ValidatorCompiler.php",
+      "src/Compiler/ValidationStockHelpers.php"
+    ],
+    "P": [
+      "src/Compiler/PipelineCompiler.php",
+      "src/Compiler/PipelineDirectArguments.php"
+    ]
+  },
+  "vendor_files_identical_per_arm": 7236,
+  "vendor_storage": "Immutable hardlinks; no symlinks; exact byte hashes verified before/after. No vendor writes authorized.",
+  "dependency_lock_identical": true,
+  "workers": 32,
+  "clockless_preflight_cycles": 32800,
+  "separate_diagnostic_cycles": 3075,
+  "separate_actual_component_hits": {
+    "D": 20549,
+    "V": 1025,
+    "P": 1025
+  },
+  "timed_artifacts_modified_by_diagnostics": false,
+  "measured_cycles": 0,
+  "execution_journal_exists": false,
+  "timing_approval_exists": false,
+  "orders": [
+    [
+      "A",
+      "D",
+      "P",
+      "V"
+    ],
+    [
+      "D",
+      "V",
+      "A",
+      "P"
+    ],
+    [
+      "V",
+      "P",
+      "D",
+      "A"
+    ],
+    [
+      "P",
+      "A",
+      "V",
+      "D"
+    ],
+    [
+      "A",
+      "D",
+      "P",
+      "V"
+    ],
+    [
+      "D",
+      "V",
+      "A",
+      "P"
+    ],
+    [
+      "V",
+      "P",
+      "D",
+      "A"
+    ],
+    [
+      "P",
+      "A",
+      "V",
+      "D"
+    ]
+  ],
+  "prepared_sha256": "f6a7a3fcad9765dbbde08d64ec9baabd7984aeee47405dc32dc4f92b69fb0d27",
+  "plan_sha256": "899067de9d8d06b58406518de6cde4cdbf4057c78b0a79e4e53ef8e49e180acd",
+  "component_source_manifest_sha256": "6115d97d39965d5d3c189c908bf8ae83e1a83d1981d0f9967cb109491f96ce30",
+  "functional_preflight_sha256": "945aeb86eae44c39d52a5b5e61d65bf4ff9496f618f54ec23a4db4862d6f27ce",
+  "component_diagnostics_sha256": "ab4e924c994770640a87f35f4cae14af4d38fa97b8abd175fe1c54237577289f",
+  "canonical_timed_cycle_sha256": "c7aa8e1162f124039aa14f93543816515264132733d1d86e2d89b73e418b85a5",
+  "script_pins": {
+    "plan.json": "899067de9d8d06b58406518de6cde4cdbf4057c78b0a79e4e53ef8e49e180acd",
+    "component-source-manifest.json": "6115d97d39965d5d3c189c908bf8ae83e1a83d1981d0f9967cb109491f96ce30",
+    "run.py": "fd4575113117fda550da2fa04bbaf9fb7d450dd949815b026c4ebc156ef6a41a",
+    "worker.php": "d956f8da2bf3d6ea0e3a647fad8f5574d8089e374b3386551d038f6c8bb8d885",
+    "prepare.php": "c0e400e5a49a4c07f84c18d93fa3eaf44c24bf70763dc28bc56fbf419bc0140d",
+    "readiness-no-clock.php": "f3729207ddb1de2ccc98b1e9525c6b01ec078fd8267d6ed41145e0bf0d09460c",
+    "readiness-wrapper.php": "d6306376b085ecc619d7082147061297333050bceada25ffa5c663a2845a1973",
+    "harness-adaptation.json": "2418ffba35cb72b1253dcaf7dcd6c56b5dcaeceab25de3bac9f60589c0747af5",
+    "no-clock-adaptation.json": "e2f9a9831ac5a961e3025e1b6f1a5d00cb30e32bc0135a0e7f08fca8eb9a77f0",
+    "functional_preflight.py": "30f70bf17526e1c7c86435fc8504e5c5c7552a18b5818c60224ce06b119bbdc0",
+    "diagnostics.py": "f8c6ae3c45fb0f2418fc36054579151b8e487c9d331ce3f18c28a48f90617421"
+  },
+  "simulation_protocol_tests": {
+    "tests": 7,
+    "real_workers_executed": false,
+    "stdout_sha256": "35011cfe2e97191b6de835c34646c8149c3902a63ca706082a926172751e1c6c",
+    "stderr_sha256": "d742cface778845b7cf7c11aad728b59daa23f895fba980d876a62c405868861"
+  },
+  "statistics": "Exploratory only; three correlated baseline/component comparisons; conservative Bonferroni familywise one-sided95% t7 bounds, no acceptance/HTTP/60% claim.",
+  "approval_remaining": [
+    "Root/independent review of exact frozen artifacts and evidence",
+    "Fresh all-owned isolation audit and held-agent/local-process inventory",
+    "Exact hash-bound ROOT-APPROVED approval after all prerequisites; no automatic launch"
+  ]
+}

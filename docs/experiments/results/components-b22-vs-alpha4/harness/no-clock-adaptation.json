@@ -1,0 +1,6 @@
+{
+  "original_sha256": "bad27787e64b688014a1fad1fc4279d4743a077630884cece8288a074443d7fa",
+  "adapted_sha256": "f3729207ddb1de2ccc98b1e9525c6b01ec078fd8267d6ed41145e0bf0d09460c",
+  "only_edit": "replace fixed old frozen SDK root string with realpath(argv[7]) startup ownership assertion",
+  "contains_hrtime": false
+}

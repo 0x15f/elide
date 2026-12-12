@@ -1,0 +1,62 @@
+[
+  {
+    "block": 0,
+    "arm": "A",
+    "position": 0,
+    "started_at": "2026-12-12T23:30:07.927959+00:00",
+    "command": [
+      "/opt/homebrew/opt/php@8.5/bin/php",
+      "-d",
+      "opcache.enable_cli=1",
+      "-d",
+      "opcache.file_update_protection=0",
+      "-d",
+      "opcache.jit=tracing",
+      "-d",
+      "opcache.jit_buffer_size=64M",
+      "{{COMPONENT_RUN}}/SIMULATED-runner-ivq4fztp/block00-A/worker.php",
+      "stock",
+      "full",
+      "native",
+      "graphs",
+      "transient",
+      "5000",
+      "SIMULATED-A"
+    ],
+    "status": "EXITED",
+    "ended_at": "2026-12-12T23:30:07.928448+00:00",
+    "exit_code": 0,
+    "stdout_sha256": "6896cf3192ec0d0aa6e305c19673819124afd6eb4c0cbc9eb4d32f6b86a4935e",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "block": 0,
+    "arm": "D",
+    "position": 1,
+    "started_at": "2026-12-12T23:30:07.929103+00:00",
+    "command": [
+      "/opt/homebrew/opt/php@8.5/bin/php",
+      "-d",
+      "opcache.enable_cli=1",
+      "-d",
+      "opcache.file_update_protection=0",
+      "-d",
+      "opcache.jit=tracing",
+      "-d",
+      "opcache.jit_buffer_size=64M",
+      "{{COMPONENT_RUN}}/SIMULATED-runner-ivq4fztp/block00-D/worker.php",
+      "stock",
+      "full",
+      "native",
+      "graphs",
+      "transient",
+      "5000",
+      "SIMULATED-D"
+    ],
+    "status": "EXITED",
+    "ended_at": "2026-12-12T23:30:07.929590+00:00",
+    "exit_code": 0,
+    "stdout_sha256": "889f748089a0a58d71ec365091f23a70b48d61e5613100c30153b1990021e24e",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

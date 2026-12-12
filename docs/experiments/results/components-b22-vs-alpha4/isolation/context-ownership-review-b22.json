@@ -1,0 +1,14 @@
+{
+  "scope": "All known owned resources of this root task, reconciled with project IDs, current ownership names/labels and retained creation records.",
+  "current_context": "orbstack",
+  "default_alias": "Same 88 owned IDs as orbstack; all exited in preparation observation.",
+  "desktop_linux": "Socket absent, API connection failed. No zero-container claim. No known owned task resource was created on this unavailable endpoint; all three known owned projects and all 88 retained IDs are accounted for on orbstack.",
+  "known_owned_projects": [
+    "elide-bench-950c6286042c",
+    "elide-cpu-profile-8187e1650411",
+    "elide-cpu-profile-f0dc408abef6"
+  ],
+  "owned_containers": 88,
+  "differently_named_unlabeled_known_owned_resources": "None known; prefix and explicit expected-ID audit supplements ownership history.",
+  "limitations": "Not a claim of an idle host or exhaustive discovery of unrelated user resources; ownership completeness is an explicit root attestation."
+}

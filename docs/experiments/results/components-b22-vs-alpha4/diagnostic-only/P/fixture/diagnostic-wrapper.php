@@ -1,0 +1,1 @@
+<?php ob_start(); require __DIR__."/readiness-wrapper.php"; $data = json_decode(ob_get_clean(), true, flags: JSON_THROW_ON_ERROR); $hits = $GLOBALS["ELIDE_COMPONENT_PIPELINE_HITS"] ?? 0; if (!is_int($hits) || $hits < 1025) { throw new RuntimeException("Component path did not execute"); } $data["actual_component_path_hits"] = $hits; echo json_encode($data, JSON_THROW_ON_ERROR);
