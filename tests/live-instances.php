@@ -8,6 +8,7 @@ use Elide\Compiler\Compiler;
 use Elide\Configuration;
 use Elide\Support\Filesystem;
 use Illuminate\Container\Container;
+use Illuminate\Foundation\Application;
 
 $root = sys_get_temp_dir().'/elide-live-instances-'.bin2hex(random_bytes(6));
 mkdir($root, 0700);
@@ -44,7 +45,14 @@ class InspectApp extends \Illuminate\Foundation\Application {
  public function state():array {return ['with'=>$this->with,'resolved'=>$this->resolved,'instances'=>array_keys($this->instances),'aliases'=>$this->aliases];}
  public function setState(string $key,$value):void{$this->{$key}=$value;}
  public function unsetState(string $key):void{unset($this->{$key});}
+ public function stackPointer(){return key($this->buildStack);}
+ public function stackReference(array &$stack):void{$this->buildStack =& $stack;}
 }
+class CustomFindApp extends \Illuminate\Foundation\Application {public int $findCalls=0;protected function findInContextualBindings($abstract){$this->findCalls++;return parent::findInContextualBindings($abstract);}}
+class RedeclaredStackApp extends \Illuminate\Foundation\Application {protected $buildStack=[];}
+class RedeclaredReverseAliasesApp extends \Illuminate\Foundation\Application {protected $abstractAliases=[];}
+class HookedStackApp extends \Illuminate\Foundation\Application {protected $buildStack=[] {&get {$GLOBALS['events'][]='stack.get';return $this->buildStack;}}}
+class HookedReverseAliasesApp extends \Illuminate\Foundation\Application {protected $abstractAliases=[] {&get {$GLOBALS['events'][]='reverse.get';return $this->abstractAliases;}}}
 class ContextConsumer {public function __construct(public string $token){}}
 class DeferredProbeProvider extends \Illuminate\Support\ServiceProvider {
  public function register():void{$GLOBALS['events'][]='provider.register';$this->app->instance('deferred-probe','loaded');}
@@ -57,8 +65,11 @@ $app=appOf();$box=new ValueBox('first');$app->instance('probe',$box);$before=$ap
 $app->instance('probe',new ValueBox('second'));$results['replacement']=$app->make('probe')->label;$app->offsetUnset('probe');$results['unset']=outcome(fn()=>$app->make('probe'));
 foreach([false,0,'text',['array'=>1],null]as$i=>$value){$app->instance('scalar-'.$i,$value);$results['scalar-'.$i]=outcome(fn()=>$app->make('scalar-'.$i));}
 $shared=['n'=>1];$app->instance('array-ref',$shared);$returned=$app->make('array-ref');$returned['n']=9;$results['array_copy']=[$shared,$app->make('array-ref')];
-$app->instance('alias-value','aliased');$app->alias('alias-value','alias-key');$results['alias']=$app->make('alias-key');$app->alias('alias-key','alias-value');$results['alias-cycle']=outcome(fn()=>$app->make('alias-key'));
-foreach([CustomAliasApp::class,CustomResolveApp::class,CustomDeferredApp::class,CustomBeforeApp::class,MagicApp::class,CustomBeforeArrayApp::class,CustomContextApp::class,CustomLoadDeferredApp::class,RedeclaredStorageApp::class,HookedStorageApp::class]as$class){$custom=appOf($class);$custom->instance('custom','ok');$custom->make('custom');$results[$class]=get_object_vars($custom);}
+$app->instance('alias-value','aliased');$app->alias('alias-value','alias-key');$results['alias']=$app->make('alias-key');// Native Laravel12 recursively resolves alias cycles without a terminating error.
+// Exercise the cycle only when the exact known Laravel13 iterative protocol proves termination.
+if (\Elide\Compiler\NativeMethod::matches(\Elide\Compiler\NativeMethod::read(\Illuminate\Container\Container::class,'getAlias'),\Elide\Compiler\LiveInstanceProtocol::METHODS['Illuminate\\Container\\Container']['getAlias'])) {$app->alias('alias-key','alias-value');$results['alias-cycle']=outcome(fn()=>$app->make('alias-key'));}
+
+foreach([CustomAliasApp::class,CustomResolveApp::class,CustomDeferredApp::class,CustomBeforeApp::class,MagicApp::class,CustomBeforeArrayApp::class,CustomContextApp::class,CustomLoadDeferredApp::class,RedeclaredStorageApp::class,HookedStorageApp::class,CustomFindApp::class,RedeclaredStackApp::class,RedeclaredReverseAliasesApp::class,HookedStackApp::class,HookedReverseAliasesApp::class]as$class){$custom=appOf($class);$custom->instance('custom','ok');$customOutcome=outcome(fn()=>$custom->make('custom'));$results[$class]=['state'=>get_object_vars($custom),'outcome'=>$customOutcome];}
 $app=appOf();$app->instance('probe','old');$app->beforeResolving('probe',static function($abstract,$params,$container){$GLOBALS['events'][]='typed.before';$container->instance('probe','before-changed');});$results['before']=$app->make('probe');
 $app=appOf();$app->instance('probe','old');$app->beforeResolving(static function($abstract,$params,$container){$GLOBALS['events'][]='global.before';$container->instance('probe','global-changed');});$results['global-before']=$app->make('probe');
 $app=appOf();$app->instance(ContextConsumer::class,new ContextConsumer('existing'));$app->when(ContextConsumer::class)->needs('$token')->give('contextual');$results['contextual']=$app->makeWith(ContextConsumer::class,['token'=>'override'])->token;
@@ -85,9 +96,15 @@ class ThrowingContextApp extends \Illuminate\Foundation\Application {protected f
 $custom=appOf(ThrowingContextApp::class);$custom->instance('probe','live');$results['throwing-context-owner']=outcome(fn()=>$custom->make('probe'));
 $app=appOf();$app->instance('probe','one');$app->make('probe');$app->beforeResolving(static function($a,$p,$c){$c->instance('probe','late-global');});$results['global-after-policy']=$app->make('probe');
 $app=appOf();$app->instance('deferred-probe','one');$app->make('deferred-probe');$app->setDeferredServices(['deferred-probe'=>DeferredProbeProvider::class]);$results['deferred-map-after-policy']=$app->make('deferred-probe');$app->offsetUnset('deferred-probe');$results['deferred-map-after-unset']=$app->make('deferred-probe');
+$app=appOf();$app->instance('probe','live');$app->setState('buildStack',['one','two']);$results['nonempty-build-stack']=outcome(fn()=>$app->make('probe'));
+$app=appOf();$app->instance('probe','live');$app->setState('buildStack',new stdClass);$results['opaque-build-stack']=outcome(fn()=>$app->make('probe'));
+$app=appOf();$app->instance('probe','live');$app->setState('abstractAliases',['probe'=>['reverse-probe']]);$results['reverse-alias']=outcome(fn()=>$app->make('probe'));
+$app=appOf();$app->instance('probe','live');$app->setState('abstractAliases',new stdClass);$results['opaque-reverse-alias']=outcome(fn()=>$app->make('probe'));
+$app=appOf();$app->instance('probe','live');$sharedStack=['first','last'];$app->stackReference($sharedStack);$beforePointer=key($sharedStack);$app->make('probe');$results['shared-stack-pointer']=[$beforePointer,key($sharedStack),$app->stackPointer()];
+foreach([false,null,0,'0',[]]as$i=>$entry){$app=appOf();$app->instance('probe','live');$app->setState('abstractAliases',['probe'=>$entry]);$results['empty-reverse-entry-'.$i]=outcome(fn()=>$app->make('probe'));}
 $results['events']=$GLOBALS['events'];$results['destruct']=$GLOBALS['destruct'];$results['warnings']=$GLOBALS['warnings'];
 $policies=$mode==='candidate'?((new ReflectionMethod(\Illuminate\Container\Container::class,'make'))->getStaticVariables()['__elideLivePolicies']??[]):null;
-echo json_encode(['results'=>$results,'policy_acceptance'=>$policies,'container_file'=>(new ReflectionClass(\Illuminate\Container\Container::class))->getFileName(),'runtime_ini'=>array_combine(['opcache.enable_cli','opcache.file_update_protection','opcache.jit','opcache.jit_buffer_size'],array_map(ini_get(...),['opcache.enable_cli','opcache.file_update_protection','opcache.jit','opcache.jit_buffer_size'])),'jit_enabled'=>(opcache_get_status(false)['jit']['enabled']??false),'closure_range'=>[(new ReflectionMethod(\Illuminate\Container\Container::class,'getClosure'))->getStartLine(),(new ReflectionMethod(\Illuminate\Container\Container::class,'getClosure'))->getEndLine()]],JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR),"\n";
+echo json_encode(['framework_version'=>\Illuminate\Foundation\Application::VERSION,'results'=>$results,'policy_acceptance'=>$policies,'container_file'=>(new ReflectionClass(\Illuminate\Container\Container::class))->getFileName(),'runtime_ini'=>array_combine(['opcache.enable_cli','opcache.file_update_protection','opcache.jit','opcache.jit_buffer_size'],array_map(ini_get(...),['opcache.enable_cli','opcache.file_update_protection','opcache.jit','opcache.jit_buffer_size'])),'jit_enabled'=>(opcache_get_status(false)['jit']['enabled']??false),'closure_range'=>[(new ReflectionMethod(\Illuminate\Container\Container::class,'getClosure'))->getStartLine(),(new ReflectionMethod(\Illuminate\Container\Container::class,'getClosure'))->getEndLine()]],JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR),"\n";
 SOURCE);
     $runtimeIni = array_combine(['opcache.enable_cli', 'opcache.file_update_protection', 'opcache.jit', 'opcache.jit_buffer_size'], array_map(ini_get(...), ['opcache.enable_cli', 'opcache.file_update_protection', 'opcache.jit', 'opcache.jit_buffer_size']));
     $runtimeFlags = '';
@@ -106,9 +123,12 @@ SOURCE);
         fclose($pipes[1]);
         fclose($pipes[2]);
         if (proc_close($process) !== 0 || $stderr !== '') {
-            throw new RuntimeException('Parity worker failed: '.$stderr);
+            throw new RuntimeException('Parity worker failed: '.$stderr.' '.$stdout);
         }
         $outputs[$mode] = json_decode($stdout, true, flags: JSON_THROW_ON_ERROR);
+        if ($outputs[$mode]['framework_version'] !== Application::VERSION) {
+            throw new RuntimeException('Parity worker framework version changed.');
+        }
         if ($outputs[$mode]['runtime_ini'] !== $runtimeIni || $outputs[$mode]['jit_enabled'] !== (opcache_get_status(false)['jit']['enabled'] ?? false)) {
             throw new RuntimeException('Parity worker did not inherit OPcache/JIT settings.');
         }
@@ -122,7 +142,34 @@ SOURCE);
     if ($compiled && (($outputs['candidate']['policy_acceptance']['InspectApp'] ?? null) !== true || $outputs['candidate']['container_file'] !== $root.'/.elide/framework/Container.php')) {
         throw new RuntimeException('Live instance candidate did not activate: '.json_encode($outputs['candidate']['policy_acceptance']).' '.$outputs['candidate']['container_file']);
     }
-    echo 'live instances: '.count($outputs['native']['results']).' parity cases; '.($compiled ? 'owned overlay active' : 'unsupported native protocol fallback')."\n";
+    $applicationSource = file_get_contents((new ReflectionClass(Application::class))->getFileName());
+    $applicationSource = str_replace('return isset($this->deferredServices[$service]);', '$GLOBALS["unsupportedDeferredChecks"] = ($GLOBALS["unsupportedDeferredChecks"] ?? 0) + 1; return isset($this->deferredServices[$service]);', $applicationSource, $changed);
+    if ($changed !== 1) {
+        throw new RuntimeException('Unsupported-protocol mutation did not target the native body.');
+    }
+    Filesystem::write($root.'/UnsupportedApplication.php', $applicationSource);
+    Filesystem::write($root.'/unsupported.php', '<?php require '.var_export(dirname(__DIR__).'/vendor/autoload.php', true).';'.<<<'UNSUPPORTED'
+spl_autoload_register(static function($class){if($class==='Illuminate\\Foundation\\Application')require __DIR__.'/UnsupportedApplication.php';},true,true);
+$manifest=(new \Elide\Compiler\Compiler)->run(new \Elide\Configuration(__DIR__,output:'.unsupported',passes:['container'],intrinsics:['framework.stock-helpers']));
+$fallbacks=array_values(array_filter($manifest['diagnostics'],static fn($entry)=>$entry->pass==='container-live-instances' && $entry->status==='fallback'));
+if(count($fallbacks)!==1 || !str_contains($fallbacks[0]->reason,'isDeferredService') || str_contains(file_get_contents(__DIR__.'/.unsupported/framework/Container.php'),'__elideLivePolicies'))throw new RuntimeException('Effectful same-signature protocol was not rejected');
+$app=new \Illuminate\Foundation\Application(__DIR__);$app->instance('probe','native');$GLOBALS['unsupportedDeferredChecks']=0;
+if($app->make('probe')!=='native' || $GLOBALS['unsupportedDeferredChecks']!==2)throw new RuntimeException('Unsupported native body did not execute');
+echo "unsupported native protocol: explicit diagnostic, no prefix, native deferred checks preserved\n";
+UNSUPPORTED);
+    $process = proc_open(escapeshellarg(PHP_BINARY).$runtimeFlags.' '.escapeshellarg($root.'/unsupported.php'), [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+    if (! is_resource($process)) {
+        throw new RuntimeException('Could not start unsupported-protocol worker');
+    }
+    $stdout = stream_get_contents($pipes[1]);
+    $stderr = stream_get_contents($pipes[2]);
+    fclose($pipes[1]);
+    fclose($pipes[2]);
+    if (proc_close($process) !== 0 || $stderr !== '') {
+        throw new RuntimeException('Unsupported-protocol worker failed: '.$stderr.' '.$stdout);
+    }
+    echo $stdout;
+    echo 'live instances ('.Application::VERSION.'): '.count($outputs['native']['results']).' parity cases; '.($compiled ? 'owned overlay active' : 'unsupported native protocol fallback')."\n";
 } finally {
     Filesystem::remove($root);
 }

@@ -41,7 +41,7 @@ final class LiveInstanceStorage
                 return false;
             }
         }
-        foreach (['aliases', 'instances', 'contextual', 'globalBeforeResolvingCallbacks', 'beforeResolvingCallbacks', 'deferredServices'] as $property) {
+        foreach (['aliases', 'instances', 'contextual', 'globalBeforeResolvingCallbacks', 'beforeResolvingCallbacks', 'deferredServices', ...($policy['legacy_context'] ? ['buildStack', 'abstractAliases'] : [])] as $property) {
             $reflection = $class->getProperty($property);
             $owner = $property === 'deferredServices' ? 'Illuminate\Foundation\Application' : 'Illuminate\Container\Container';
             if ($reflection->isPrivate() || $reflection->isStatic() || $reflection->getHooks() !== [] || $reflection->getDeclaringClass()->getName() !== $owner) {
