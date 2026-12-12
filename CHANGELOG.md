@@ -4,6 +4,12 @@ All notable changes to Elide. Elide is experimental: an implemented transformati
 
 ## Unreleased
 
+## 0.1.0-alpha.4
+
+### Patch
+
+- Preserve native graph helper frames for attribute and scope hooks and reject opaque live instance storage before graph cache lookup.
+
 ## 0.1.0-alpha.3
 
 ### Patch

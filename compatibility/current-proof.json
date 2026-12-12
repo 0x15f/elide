@@ -2,7 +2,7 @@
   "format": 1,
   "status": "stale",
   "scope": "A current source support/release claim requires independent repository, installed application/extensions and upstream proofs for the exact current src/bin/composer.json inventory. Historical proofs remain valid for their recorded source commits.",
-  "reason": "Graph helper frame and live instance-storage fixes, plus registered regression tests, change production source. Fresh supported repository, installed and upstream proofs are required before publication; all prior evidence remains historical.",
+  "reason": "Prepared alpha.4 changes the compiler version, graph helper frames, live instance-storage guards and registered regression scripts. Fresh supported repository, installed and upstream proofs must match this exact production inventory before publication; prior evidence remains historical.",
   "required_runtime_pairs": [
     {
       "php": "8.5",

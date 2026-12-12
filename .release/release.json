@@ -1,13 +1,13 @@
 {
-    "version": "0.1.0-alpha.3",
-    "previous": "0.1.0-alpha.2",
+    "version": "0.1.0-alpha.4",
+    "previous": "0.1.0-alpha.3",
     "bootstrap": false,
     "changesets": {
-        "lazy-controller-declarations.json": {
+        "graph-helper-frames.json": {
             "package": "0x15f/elide",
             "type": "patch",
-            "summary": "Add default-off controllers.lazy opt-in to defer generated controller declarations and ownership checks until first use while retaining full artifact verification; artifact format 83 requires rebuilding generated artifacts."
+            "summary": "Preserve native graph helper frames for attribute and scope hooks and reject opaque live instance storage before graph cache lookup."
         }
     },
-    "notes": "## 0.1.0-alpha.3\n\n### Patch\n\n- Add default-off controllers.lazy opt-in to defer generated controller declarations and ownership checks until first use while retaining full artifact verification; artifact format 83 requires rebuilding generated artifacts."
+    "notes": "## 0.1.0-alpha.4\n\n### Patch\n\n- Preserve native graph helper frames for attribute and scope hooks and reject opaque live instance storage before graph cache lookup."
 }

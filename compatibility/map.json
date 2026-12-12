@@ -3013,7 +3013,7 @@
   "current_proof": {
     "status": "stale",
     "matrix": "compatibility/current-proof.json",
-    "sha256": "96c4d96563e326c4aeed95788a2714b3cf46982c0564b0874630b463f2dbcbce",
+    "sha256": "734389f699816a07ec2b4dc539194d589e62c8c4c778bcba1249f561e6357d53",
     "note": "Graph correctness fixes change current production source; historical evidence remains valid only for its recorded source. Fresh exact-source proof must pass before publication."
   }
 }
