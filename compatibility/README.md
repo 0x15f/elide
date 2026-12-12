@@ -39,10 +39,10 @@ helpers being invoked and native fallback being exercised are reported
 separately for each applicable feature.
 
 Repository test evidence is distinct from upstream Laravel test execution and
-from benchmarks. There are 127 Composer `test` invocations, including one
-application benchmark smoke command: 126 synthetic test invocations reference
-107 distinct scripts. Distribution is checked separately. These counts are
-derived and checked against `composer.json`, rather than presented as 127
+from benchmarks. There are 129 Composer `test` invocations, including one
+application benchmark smoke command: 128 synthetic test invocations reference
+108 distinct scripts. Distribution is checked separately. These counts are
+derived and checked against `composer.json`, rather than presented as 129
 distinct tests or assertions.
 
 Update the map when a pass, supported pair, test registration or boundary
@@ -148,3 +148,18 @@ reports, immutable snapshots, counters and every public log with:
 ```sh
 python3 tools/installed-integration/validate_extensions.py
 ```
+
+Historical evidence and current source are separate. Retained reports and their
+logs are validated against production file bytes from their recorded Git commit;
+these read-only Git objects are evidence provenance, not Composer repositories.
+Current test registration is checked against the current `composer.json`.
+
+[`current-proof.json`](current-proof.json) is explicitly **stale** after the
+FORMAT 83 / `controllers.lazy` change. The earlier three-pair results remain
+bounded evidence for their original source, and do not establish the new opt-in
+feature. A release requires fresh repository tests, installed native/untouched
+production/diagnostic lazy first-use proofs, and full diagnostic plus selected
+uninstrumented upstream comparisons on all three pairs. A release VERSION change
+also changes production bytes and requires a proof refresh. The publish gate
+checks this pointer; independent consumer workflows can produce replacement
+artifacts while it is stale.

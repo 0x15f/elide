@@ -3,7 +3,7 @@
   "package": "0x15f/elide",
   "release": "0.1.0-alpha.2",
   "source_revision": "b4b856e0b25af097574bff109642efd5220554df",
-  "scope": "Bounded guarded transformations exercised by repository differential tests; no universal Laravel conformance claim.",
+  "scope": "Historical bounded guarded transformations exercised by repository differential tests; no universal Laravel conformance claim. Current source support and release eligibility are governed separately by current_proof.",
   "supported_pairs": [
     {
       "php": "8.5",
@@ -19,9 +19,9 @@
     }
   ],
   "inventory": {
-    "composer_test_invocations": 127,
-    "synthetic_test_invocations": 126,
-    "unique_synthetic_scripts": 107,
+    "composer_test_invocations": 129,
+    "synthetic_test_invocations": 128,
+    "unique_synthetic_scripts": 108,
     "distribution_scripts": [
       "tests/distribution.php"
     ]
@@ -1304,6 +1304,37 @@
         "generated_methods": [],
         "runtime_evidence": []
       }
+    },
+    {
+      "id": "controllers-lazy",
+      "title": "Opt-in deferred generated controller declarations",
+      "passes": [
+        "controllers"
+      ],
+      "coverage": [
+        "unverified"
+      ],
+      "contracts": [
+        "controllers.lazy",
+        "controllers pass required"
+      ],
+      "tests": [
+        "tests/lazy-controllers.php"
+      ],
+      "boundary": "New FORMAT 83 opt-in; fresh source and installed first-use/ownership/fallback proof are pending. Historical eager controller counters do not establish lazy activation.",
+      "provenance": [],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Routing",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No current-source proof is asserted before the fresh supported matrix completes.",
+        "generated_classes": [],
+        "generated_methods": [],
+        "runtime_evidence": []
+      }
     }
   ],
   "upstream": {
@@ -2065,5 +2096,11 @@
     "matrix": "compatibility/installed-extensions.json",
     "sha256": "bf888e7d785bc7eb4b67a39d8c8af0dd6c146ef48bdf06d377ae5b898198a9fc",
     "note": "Separate exact-commit three-pair candidate archive evidence for real guard/policy/FormRequest, DB-free model binding/contextual attributes and synchronous event/job follow-ups. Counters prove only named controller metadata and event/job SDK branches; daemon, real DB transaction, cached boot and broad security completeness remain separate."
+  },
+  "current_proof": {
+    "status": "stale",
+    "matrix": "compatibility/current-proof.json",
+    "sha256": "1239f35bc5c68df6c2e507408c11f6923a19b22aeca3629b1540ca31607892b9",
+    "note": "Historical successes attest recorded source commits only. Current source is explicitly stale until fresh repository/installed/upstream proof inventories match it, including prepared release VERSION and controllers.lazy opt-in evidence."
   }
 }

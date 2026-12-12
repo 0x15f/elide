@@ -707,6 +707,39 @@
         "note"
       ],
       "additionalProperties": false
+    },
+    "current_proof": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "stale",
+            "current"
+          ]
+        },
+        "matrix": {
+          "type": "string",
+          "enum": [
+            "compatibility/current-proof.json"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "status",
+        "matrix",
+        "sha256",
+        "note"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [

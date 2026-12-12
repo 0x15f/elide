@@ -30,3 +30,10 @@ Performance evidence is tracked independently: the
 [official Laravel steady workload](../docs/experiments/official-laravel-steady-alpha2.md)
 established no throughput improvement. Neither result closes the functional
 gates above.
+
+Current production proof is tracked separately in
+[`current-proof.json`](current-proof.json). It is stale for the FORMAT 83 /
+`controllers.lazy` source change until fresh three-pair repository, installed and
+upstream evidence is imported. Historical successes continue to describe their
+recorded source commits. A prepared release VERSION change also requires current
+source proof before publication.

@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "status": "stale",
+  "scope": "A current source support/release claim requires independent repository, installed application/extensions and upstream proofs for the exact current src/bin/composer.json inventory. Historical proofs remain valid for their recorded source commits.",
+  "reason": "FORMAT 83 and controllers.lazy change production source; fresh supported-pair proofs and explicit installed lazy-controller first-use/ownership/fallback evidence are required. A prepared release VERSION change requires another exact-source proof refresh.",
+  "required_runtime_pairs": [
+    {
+      "php": "8.5",
+      "laravel": "12"
+    },
+    {
+      "php": "8.5",
+      "laravel": "13"
+    },
+    {
+      "php": "8.6",
+      "laravel": "13"
+    }
+  ],
+  "required_installed_features": [
+    "controllers.lazy"
+  ],
+  "proofs": {
+    "repository_ci": null,
+    "installed_extensions": null,
+    "upstream": null
+  },
+  "history": {
+    "feature_map": "compatibility/map.json",
+    "installed_baseline": "compatibility/installed-integration.json",
+    "installed_extensions": "compatibility/installed-extensions.json",
+    "upstream": "compatibility/map.json#upstream_runs"
+  },
+  "refresh_contract": {
+    "repository_ci": "source_commit + evidence path + sha256 for a GitHub API Tests run snapshot: exact repository/head_repository, workflow path, push/workflow_dispatch event, head_sha and completed success, with all three named runtime jobs.",
+    "installed_extensions": "source_commit + evidence path + sha256 for a fresh supported-three-pair matrix including baseline, extensions and each required opt-in feature gate.",
+    "upstream": "source_commit + six reports, each evidence path/sha256/php/laravel/scope/instrumented: full diagnostic and selected uninstrumented on every pair. Each report row retains original artifact members in retained_evidence {original_member_name: {evidence, sha256}}, including results.json and all stdout/stderr/JUnit/activation files; digest verification and reconstructed comparator are mandatory."
+  }
+}

@@ -15,6 +15,18 @@ on:
 permissions:
   contents: read
 jobs:
+  historical-map:
+    name: Historical compatibility evidence map
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: none
+      - run: php tools/compatibility.php validate --json
   upstream:
     name: Upstream differential compatibility / PHP ${{ matrix.php }} / Laravel ${{ matrix.laravel }}
     runs-on: ubuntu-latest
@@ -63,9 +75,6 @@ jobs:
       - name: Verify regression gate rejects incomplete or changed evidence
         if: always()
         run: python3 -m unittest discover -s tools/upstream-tests -p 'test_*.py' -v
-      - name: Validate compatibility evidence map
-        if: always()
-        run: php tools/compatibility.php validate --json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

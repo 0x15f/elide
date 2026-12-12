@@ -124,3 +124,29 @@ Successful extension transcripts stay private, with public hash/size markers
 and aggregate comparison reports. Error output uses normal path redaction for
 diagnosis. The workflow never uploads private logs. Cached boot/provider work
 remains a separate future extension.
+
+Historical and current evidence
+-------------------------------
+
+The retained baseline and extension matrices remain immutable historical proofs.
+Their source inventories are checked against exact recorded commit blobs, so
+later production changes do not erase earlier observations. They do not certify
+later source or a prepared release VERSION.
+
+`compatibility/current-proof.json` is the separate current release pointer. The
+strict publish validator requires exact current production inventory across all
+three independent producers, including explicit installed `controllers.lazy`
+cold declarations, owned first resolution, unchanged production artifacts,
+functional parity, and new diagnostic positive/fallback counters. Native and
+production runs must have empty diagnostic counters. Repository CI evidence must
+retain the exact public repository, workflow, event, commit and successful runtime
+jobs. Upstream current evidence must include the original results, process logs,
+JUnit and activation files: their digests are checked and case-level comparisons
+are reconstructed with the upstream comparator. Compact historical summaries
+alone cannot make this pointer current. Importing original artifact bodies still
+requires the normal privacy review.
+
+This gate runs at release publication. Historical validation runs independently
+of consumer producers so stale evidence cannot prevent a fresh run. Real daemon
+and asynchronous worker lifecycle, database transaction semantics and cached
+production boot remain separate open gates.

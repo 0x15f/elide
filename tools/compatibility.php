@@ -63,6 +63,28 @@ function compatibilityFile(string $root, string $path): bool
         && ! in_array('..', explode('/', $path), true) && is_file($root.'/'.$path);
 }
 
+function compatibilityHistoricalSource(string $root, string $revision): array
+{
+    static $cache = [];
+    if (isset($cache[$revision])) {
+        return $cache[$revision];
+    }
+    $process = proc_open(['python3', $root.'/tools/installed-integration/evidence_source.py', '--repo', $root, '--commit', $revision, '--metadata'],
+        [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, $root);
+    if (! is_resource($process)) {
+        throw new RuntimeException('Cannot inspect historical evidence source.');
+    }
+    $output = stream_get_contents($pipes[1]);
+    $error = stream_get_contents($pipes[2]);
+    fclose($pipes[1]);
+    fclose($pipes[2]);
+    if (proc_close($process) !== 0) {
+        throw new RuntimeException('Historical source validation requires full Git history: '.$error);
+    }
+
+    return $cache[$revision] = json_decode($output, true, flags: JSON_THROW_ON_ERROR);
+}
+
 $root = dirname(__DIR__);
 $argv = $_SERVER['argv'] ?? [];
 $command = $argv[1] ?? 'validate';
@@ -98,10 +120,9 @@ try {
     if ($pairs !== ['8.5/12', '8.5/13', '8.6/13']) {
         $errors[] = 'Supported pairs differ from the maintained CI policy.';
     }
-    $compiler = file_get_contents($root.'/src/Compiler/Compiler.php');
-    preg_match("/public const VERSION = '([^']+)'/", $compiler, $version);
-    if (($version[1] ?? null) !== $map->release) {
-        $errors[] = 'Map release differs from the compiler version.';
+    $recordedSource = compatibilityHistoricalSource($root, $map->source_revision);
+    if (($recordedSource['compiler']['version'] ?? null) !== $map->release) {
+        $errors[] = 'Historical map release differs from its recorded compiler version.';
     }
     $configuration = file_get_contents($root.'/src/Configuration.php');
     preg_match('/foreach \\(\\$passes as \\$pass\\) \\{\\s+if \\(! in_array\\(\\$pass, \\[(.*?)\\]/s', $configuration, $passMatch);
@@ -234,13 +255,9 @@ try {
             || ! str_starts_with($result['php'] ?? '', $run->php.'.') || ($result['upstream_tracked_diff'] ?? null) !== []) {
             $errors[] = "Upstream source/runtime identity mismatch: $run->id.";
         }
-        $sourceFiles = [];
-        $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root.'/src', FilesystemIterator::SKIP_DOTS));
-        foreach ($iterator as $file) {
-            if ($file->isFile() && $file->getExtension() === 'php') {
-                $sourceFiles[] = substr($file->getPathname(), strlen($root) + 1);
-            }
-        }
+        $historical = compatibilityHistoricalSource($root, $result['elide_commit']);
+        $historicalFiles = array_filter($historical['files'], static fn (string $path): bool => str_starts_with($path, 'src/') && str_ends_with($path, '.php'), ARRAY_FILTER_USE_KEY);
+        $sourceFiles = array_keys($historicalFiles);
         $declaredFiles = array_keys($result['elide_source_sha256'] ?? []);
         sort($sourceFiles);
         sort($declaredFiles);
@@ -248,8 +265,8 @@ try {
             $errors[] = "Upstream evidence lacks the complete src PHP hash inventory: $run->id.";
         }
         foreach ($result['elide_source_sha256'] ?? [] as $path => $hash) {
-            if (! compatibilityFile($root, $path) || hash_file('sha256', $root.'/'.$path) !== $hash) {
-                $errors[] = "Upstream evidence used different Elide source: $path.";
+            if (($historicalFiles[$path] ?? null) !== $hash) {
+                $errors[] = "Upstream evidence differs from its recorded Elide source: $path.";
             }
         }
         $modes = [];
@@ -404,7 +421,7 @@ try {
     if (($argv[2] ?? '') === '--json') {
         echo json_encode($command === 'report' ? $map : ['valid' => true, 'features' => count($map->features), 'passes' => count($covered), 'inventory' => $map->inventory], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)."\n";
     } elseif ($command === 'validate') {
-        echo 'PASS compatibility schema, evidence, test inventory and '.count($covered)." compiler passes.\n";
+        echo 'PASS historical compatibility source/evidence, current test inventory and '.count($covered)." compiler passes. Current support requires its separate proof gate.\n";
     } else {
         echo "# Elide compatibility map\n\n$map->scope\n\n";
         echo 'Runtime pairs: '.implode(', ', $pairs).".\n\n";

@@ -7,6 +7,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from evidence_source import source_inventory
+
 SELECTORS = {
     "container": ("constructor:App\\ElideProbe\\Root", "di:fallback"),
     "methods": ("method:methodProbe", "method:fallback"),
@@ -54,9 +56,8 @@ def validate(root: Path, matrix: dict) -> dict:
     linked = json.loads((root / "compatibility/map.json").read_text())["installed_application"]
     require(linked["status"] == "bounded_passed" and sha256(within(root, linked["matrix"])) == linked["sha256"], "Compatibility map matrix link changed")
     require({(row["php"], row["framework_version"]) for row in matrix["pairs"]} == PAIRS and len(matrix["pairs"]) == 3, "Installed matrix must cover exactly the supported three pairs")
-    production_paths = {"composer.json"}
-    for directory in ("src", "bin"):
-        production_paths.update(str(path.relative_to(root)) for path in (root / directory).rglob("*") if path.is_file())
+    historical = source_inventory(root, matrix["source_commit"])
+    production_paths = set(historical)
     verified_logs = 0
     for row in matrix["pairs"]:
         report_path = within(root, row["report"])
@@ -79,7 +80,7 @@ def validate(root: Path, matrix: dict) -> dict:
         require(set(inventory) == production_paths and len(inventory) == row["production_inventory_count"] and canonical == row["production_inventory_sha256"], "Incomplete or changed production inventory")
         require(report["package_archive"]["sha256"] == row["package_archive_sha256"], "Archive digest mismatch")
         for path, digest in inventory.items():
-            require(sha256(within(root, path)) == digest, f"Installed evidence used different production source: {path}")
+            require(historical[path] == digest, f"Installed evidence differs from its recorded source commit: {path}")
         commands = report["commands"]
         require(commands and all(command.get("exit_code") == 0 and command.get("timed_out") is False for command in commands), "Incomplete or unsuccessful command evidence")
         labels = [command["label"] for command in commands]
