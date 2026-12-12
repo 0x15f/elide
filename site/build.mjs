@@ -35,11 +35,25 @@ const NAV = [
     ],
   },
   {
+    title: 'Performance evidence',
+    pages: [
+      { src: 'docs/experiments/http-throughput.md', route: 'docs/experiments/http-throughput', title: 'HTTP throughput report' },
+      { src: 'docs/experiments/elide-60-attempt1.md', route: 'docs/experiments/elide-60-attempt1', title: '60% attempt 1' },
+      { src: 'docs/experiments/elide-60-attempt2.md', route: 'docs/experiments/elide-60-attempt2', title: '60% attempt 2' },
+      { src: 'docs/experiments/evidence-audit.md', route: 'docs/experiments/evidence-audit', title: 'Evidence audit' },
+      { src: 'benchmarks/http.md', route: 'docs/experiments/socket-harness', title: 'Socket harness' },
+      { src: 'docs/experiments/elide-60-plan.md', route: 'docs/experiments/elide-60-plan', title: '60% protocol' },
+      { src: 'docs/experiments/elide-60-confirmation-d936ad0-plan.md', route: 'docs/experiments/elide-60-confirmation-d936ad0-plan', title: 'Locked plan: attempt 1' },
+      { src: 'docs/experiments/elide-60-confirmation-893d6e0-plan.md', route: 'docs/experiments/elide-60-confirmation-893d6e0-plan', title: 'Locked plan: attempt 2' },
+      { src: 'docs/experiments/elide-confirmation-plan.md', route: 'docs/experiments/elide-confirmation-plan', title: 'Alpha confirmation plan' },
+      { src: 'docs/experiments/http-confirmation-plan.md', route: 'docs/experiments/http-confirmation-plan', title: 'Earlier confirmation plan' },
+      { src: 'docs/experiments/elide-60-exploration.md', route: 'docs/experiments/elide-60-exploration', title: '60% exploration' },
+      { src: 'docs/experiments/standard-server-plan.md', route: 'docs/experiments/standard-server-plan', title: 'Standard server feasibility' },
+    ],
+  },
+  {
     title: 'Experiments',
     pages: [
-      { src: 'docs/experiments/http-throughput.md', route: 'docs/experiments/http-throughput', title: 'HTTP throughput' },
-      { src: 'docs/experiments/http-confirmation-plan.md', route: 'docs/experiments/http-confirmation-plan', title: 'HTTP confirmation plan' },
-      { src: 'benchmarks/http.md', route: 'docs/experiments/socket-harness', title: 'Socket harness' },
       { src: 'docs/experiments/validation-success.md', route: 'docs/experiments/validation-success', title: 'Validation success' },
       { src: 'docs/experiments/cached-application.md', route: 'docs/experiments/cached-application', title: 'Cached application' },
       { src: 'docs/experiments/pure-graphs.md', route: 'docs/experiments/pure-graphs', title: 'Pure graphs' },
@@ -52,8 +66,9 @@ const NAV = [
       { src: 'CHANGELOG.md', route: 'docs/changelog', title: 'Changelog' },
       { src: 'CONTRIBUTING.md', route: 'docs/contributing', title: 'Contributing' },
       { src: 'SECURITY.md', route: 'docs/security', title: 'Security' },
-      { src: 'docs/RELEASING.md', route: 'docs/releasing', title: 'Release policy' },
-      { src: 'docs/releases/v0.1.0-alpha.1-draft.md', route: 'docs/releases/v0.1.0-alpha.1-draft', title: 'v0.1.0-alpha.1 (draft)' },
+      { src: 'docs/experiments/compatibility-expansion.md', route: 'docs/support', title: 'Support policy' },
+      { src: 'docs/RELEASING.md', route: 'docs/releasing', title: 'Release process' },
+      { src: 'docs/releases/v0.1.0-alpha.1-draft.md', route: 'docs/releases/v0.1.0-alpha.1', title: 'alpha.1 release notes' },
     ],
   },
 ];
@@ -104,24 +119,29 @@ const highlighter = await createHighlighter({
 });
 const LANG_ALIAS = { console: 'sh', zsh: 'sh', gitignore: 'text', '': 'text' };
 
-function makeMd() {
-  const md = new MarkdownIt({
-    html: true,
-    linkify: false,
-    typographer: false,
-    highlight(code, lang) {
-      let l = (lang || '').trim().toLowerCase();
-      l = LANG_ALIAS[l] ?? l;
-      if (!highlighter.getLoadedLanguages().includes(l)) l = 'text';
-      const html = highlighter.codeToHtml(code.replace(/\n$/, ''), {
-        lang: l,
-        themes: { light: 'github-light', dark: 'github-dark-dimmed' },
-        defaultColor: false,
-      });
-      const label = (lang || '').trim() || 'text';
-      return `<div class="code" data-lang="${esc(label)}"><button class="copy" type="button" aria-label="Copy code">Copy</button>${html}</div>`;
-    },
+function codeBlock(code, lang) {
+  let l = LANG_ALIAS[lang] ?? lang;
+  if (!highlighter.getLoadedLanguages().includes(l)) l = 'text';
+  const html = highlighter.codeToHtml(code, {
+    lang: l,
+    themes: { light: 'github-light', dark: 'github-dark-dimmed' },
+    defaultColor: false,
   });
+  return `<div class="code" data-lang="${esc(lang || 'text')}"><button class="copy" type="button" aria-label="Copy code">Copy</button>${html}</div>\n`;
+}
+
+function makeMd() {
+  const md = new MarkdownIt({ html: true, linkify: false, typographer: false });
+  md.renderer.rules.fence = (tokens, idx) => {
+    const token = tokens[idx];
+    const lang = (token.info || '').trim().split(/\s+/)[0].toLowerCase();
+    const code = token.content.replace(/\n$/, '');
+    if (lang === 'mermaid') {
+      md.__hasMermaid = true;
+      return `<figure class="diagram"><pre class="mermaid">${esc(code)}</pre></figure>\n`;
+    }
+    return codeBlock(code, lang);
+  };
   md.use(anchor, {
     slugify,
     level: [2, 3, 4],
@@ -182,7 +202,7 @@ function renderPage(src, route) {
       } else cur.text += ' ' + line;
     }
     sections.push(cur);
-    return { h1, html, toc, sections, raw };
+    return { h1, html, toc, sections, raw, mermaid: Boolean(md.__hasMermaid) };
   });
 }
 
@@ -248,6 +268,13 @@ function searchDialog(route) {
 </dialog>`;
 }
 
+function mermaidScript(route) {
+  const src = asset(route, 'assets/mermaid.min.js');
+  return `<script src="${src}" defer></script>
+<script defer src="${asset(route, 'assets/diagrams.js')}"></script>
+`;
+}
+
 function foot(route) {
   return `<footer class="foot">
   <div>${MARK}<span>Elide is an experimental alpha preview. MIT license, © Jake Casto.</span></div>
@@ -298,7 +325,7 @@ ${sidebar(page.route)}
 </main>
 ${toc}
 </div>
-${foot(page.route)}`;
+${r.mermaid ? mermaidScript(page.route) : ''}${foot(page.route)}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -311,6 +338,8 @@ async function build() {
   await cp(path.join(here, 'public'), dist, { recursive: true });
   await cp(path.join(here, 'theme/style.css'), path.join(dist, 'assets/style.css'));
   await cp(path.join(here, 'theme/app.js'), path.join(dist, 'assets/app.js'));
+  await cp(path.join(here, 'theme/diagrams.js'), path.join(dist, 'assets/diagrams.js'));
+  await cp(path.join(here, 'node_modules/mermaid/dist/mermaid.min.js'), path.join(dist, 'assets/mermaid.min.js'));
   const fonts = path.join(here, 'node_modules/@fontsource-variable');
   await cp(path.join(fonts, 'inter/files/inter-latin-wght-normal.woff2'), path.join(dist, 'assets/fonts/inter.woff2'));
   await cp(path.join(fonts, 'jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2'), path.join(dist, 'assets/fonts/jetbrains-mono.woff2'));

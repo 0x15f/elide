@@ -1,11 +1,13 @@
-# Security and private artifacts
+# Security
 
-Elide runs trusted PHP from the project configuration, Composer autoload and optional application bootstrap. Only compile applications you trust. It is not an execution sandbox.
+**Elide runs your code.** Configuration, Composer autoloading and (with `--boot`) your application bootstrap all execute PHP. Only compile applications you trust; Elide is not a sandbox.
 
-Builds contain rewritten application source and class/registration metadata. Keep them outside the web document root, use filesystem access controls, and never publish them as package fixtures or public build logs. Directories/files created by Elide use restrictive permissions. Staging and final build directories also ignore all their contents through a local `.gitignore`; this does not override already-tracked files or an explicit force-add. The CLI has no telemetry or remote upload feature.
+**Builds contain your source.** A build holds rewritten application code and class and registration metadata. Keep it outside the web root, restrict file access, and never publish it in package fixtures or public build logs. Elide creates its files with restrictive permissions and adds a `.gitignore` to its build directories, though that won't untrack files already committed or stop a forced add. Elide has no telemetry or upload feature.
 
-Hash verification detects changed inputs and artifacts; it is not a signature against an attacker who can rewrite the manifest. An immutable deployment and trusted artifact provenance remain necessary.
+**Fingerprints aren't signatures.** Hash checks catch changed inputs and builds, but anyone who can rewrite the manifest can rewrite the hashes too. You still need immutable deployments and a trusted build pipeline.
 
-Raw SQL intrinsics do not sanitize input. Keep values in parameter bindings and validate dynamic identifiers separately.
+**Raw SQL stays raw.** The `db.raw` intrinsic doesn't sanitize anything. Keep values in query bindings and validate dynamic identifiers yourself.
 
-For a vulnerability report, provide a minimal synthetic reproduction and affected versions. Do not include secrets or proprietary application material in a public issue.
+## Reporting a vulnerability
+
+Send a minimal synthetic reproduction and the affected versions. Don't put secrets or proprietary code in a public issue.

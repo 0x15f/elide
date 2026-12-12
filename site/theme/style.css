@@ -322,3 +322,11 @@ kbd { font-size: 11px; padding: 1px 6px; border: 1px solid var(--line); border-b
 :root[data-theme='dark'] .mascot { filter: drop-shadow(0 0 1.5px rgb(244 242 236 / .45)); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .mascot { filter: drop-shadow(0 0 1.5px rgb(244 242 236 / .45)); } }
 @media (max-width: 560px) { .hero-art { padding-top: 150px; } .mascot { width: 190px; right: 12px; } }
+
+/* Diagrams */
+.diagram { margin: 0 0 24px; padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow-x: auto; }
+.diagram pre.mermaid { margin: 0; background: none; font-family: var(--mono); font-size: 12.5px; color: var(--fg-3); white-space: pre; text-align: center; }
+.diagram pre.mermaid[data-rendered] { white-space: normal; }
+.diagram svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.prose :is(h1, h2, h3, h4):focus { outline: none; }
+.prose td code { white-space: nowrap; }

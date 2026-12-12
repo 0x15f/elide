@@ -1,39 +1,40 @@
 # Changelog
 
-Changes are recorded here before they are tagged. Elide is experimental; an implemented transformation may still retain native fallback or regress on a particular workload. See the [coverage report](docs/coverage.md) and [release policy](docs/RELEASING.md).
+All notable changes to Elide. Elide is experimental: an implemented transformation can still fall back to native behavior or regress on a particular workload. See [coverage](docs/coverage.md) and the [release process](docs/RELEASING.md).
 
 ## Unreleased
 
+### Changed
+
+- **Breaking:** Elide now requires PHP 8.5 or later. Supported combinations are Laravel 12 on PHP 8.5 and Laravel 13 on PHP 8.5–8.6 ([support policy](docs/experiments/compatibility-expansion.md)).
+- **Breaking:** constructor and method injection, and the graph factories built on them, now only compile under the `framework.stock-helpers` intrinsic. Without it they run Laravel's own code, so namespaced helper overrides and PHP's first-call helper binding behave natively. Add the intrinsic to keep the previous behavior.
+- The parser dependency is now `nikic/php-parser:^5.9`.
+
 ### Added
 
-- Event interface-list metadata caching with live listener preparation and registration.
-- Stock-helper-only Router specialization for eligible flat, unaliased middleware lists, preserving live sorting and native fallback.
-- Definition-guarded FormRequest attribute-location plans, recursive validation placeholder replacement, and negative filtered route-signature metadata plans.
-- Cached immutable DI guard decisions while retaining live container policies.
-
-- Stock-helper model primitive-cast guards that read live cast policies, warm facade-root lookup from live resolved entries, and bounded middleware string-parse caching.
-- PHP 8.6 partial-application syntax preservation; the parser dependency now requires `nikic/php-parser:^5.9`.
-- Owned container callback-body compilation skips irrelevant live callback maps while retaining native dispatch for matching callbacks and unsupported receivers.
-- Source-targeted method dispatch avoids expanding untargeted inherited external methods; bounded validation rule-path metadata reduces repeated extraction work without caching data or results.
-- Validation helper names are assembled and lowercased at compile time; the same 37 ordered helper-existence checks remain live on every validation.
+- Router middleware lists that are flat and unaliased skip collection transformations (requires `framework.stock-helpers`).
+- FormRequest attribute locations, validation placeholder replacement and empty route-signature lists are compiled behind definition guards.
+- Model primitive casts read live cast policies with less checking (requires `framework.stock-helpers`).
+- Facade calls read the warm resolved root directly.
+- Middleware string parsing is cached (at most 64 entries of 4 KB each).
+- Event dispatch caches interface lists for loaded classes.
+- DI guards cache their yes/no decisions for immutable classes.
+- Container callback bodies skip callback maps that can't apply.
+- Method dispatch no longer expands inherited external methods nobody targets.
+- Validation caches rule-path metadata, and builds and lowercases its 37 helper names at compile time. The helper checks themselves still run on every validation.
+- PHP 8.6 partial-application syntax is preserved instead of being treated as ordinary arguments.
 
 ### Fixed
 
-- Collection-eliding validation paths now verify constructor, destructor, property-hook and helper protocols before skipping allocations, preserving observable lifecycle behavior through native fallback.
-- Method-injection definition guards cache immutable receiver-class acceptance while checking live method bindings on every call; pure factories reuse already-proved root identity without caching container policies.
-- Ordinary constructor and method calls retain inherited SDK execution to preserve namespace helper effects and first-call binding. Their specialization and dependent graph factories require the explicit `framework.stock-helpers` contract.
-- Model plans decline private storage shadows and uninitialized storage before generated reads, preserving magic, warnings and lazy-object behavior.
-- Validation success paths preserve MessageBag constructor and replacement lifecycle effects; FormRequest overlays reject unsupported lexical execution hooks and unrelated declaration injection.
-- Method-digest validation recipes now also reject lexical execution hooks in SDK traits and files, preserving tick callbacks through native fallback.
+- Validation that skips Collection allocations now proves constructor, destructor, property-hook and helper behavior first, and falls back otherwise.
+- Validation success paths keep MessageBag construction and replacement side effects.
+- FormRequest overlays and validation recipes reject lexical execution hooks such as `declare(ticks=...)`, including in SDK traits and files, so tick callbacks still fire.
+- Method-injection guards still check method bindings on every call while caching per-class acceptance.
+- Model plans fall back for private storage shadows and uninitialized properties, keeping magic, warnings and lazy objects intact.
 
-Unreleased candidate identity is `0.1.0-alpha.2` with artifact format 82. The PHP requirement is `^8.5`; current supported combinations are Laravel 12 on PHP 8.5 and Laravel 13 on PHP 8.5–8.6. Earlier eight-combination CI and PHP 8.4 measurements remain historical evidence at the [compatibility checkpoint](docs/experiments/compatibility-expansion.md). The current support matrix requires its own complete checks, and the 60% HTTP lower-bound target remains unmet.
+### Status
 
-The FORMAT 81 [fixed confirmation](docs/experiments/elide-60-attempt1.md) measured
-+61.42% socket throughput with conservative lower bound +59.80%, failing the new
-60% criterion. Kernel throughput was +65.29%, with lower bound +64.23%. All
-1,520,000 measured responses/cycles passed; independent audit and raw evidence
-are retained. Later source changes require their own confirmation. Published
-alpha measurements below remain tied to their original source and configuration.
+The unreleased candidate is `0.1.0-alpha.2` with artifact format 82. Two locked confirmations against the new 60% socket throughput target failed narrowly on historical PHP 8.4.7: lower bounds of +59.80% ([attempt 1](docs/experiments/elide-60-attempt1.md), format 81) and +59.39% ([attempt 2](docs/experiments/elide-60-attempt2.md), format 82). The published alpha.1 results below stay tied to their original source and configuration.
 
 ## 0.1.0-alpha.1 — 2026-12-12
 
@@ -69,4 +70,4 @@ alpha measurements below remain tied to their original source and configuration.
 - The first kernel confirmation and earlier socket confirmation failed and remain published. The [HTTP report and raw results](docs/experiments/http-throughput.md) identify all measured sources, runtime flags, timing boundaries, trial order, and historical results. The alpha runs measured source-identical compiler and benchmark code at commit `658b6700357ace74d12f1ca773887c1ee5d02701`; subsequent release edits contain documentation and evidence only.
 - Activation must follow the documented loading order and use the deployment PHP version and final build location. Unsupported SDK revisions and dynamic behavior retain fallback; explicit intrinsics carry additional contracts. Some isolated experimental passes are slower than native Laravel.
 
-The current code is prepared as candidate `v0.1.0-alpha.1`, subject to the release gates below. Published tags and assets are listed on [GitHub Releases](https://github.com/0x15f/elide/releases).
+Published tags and assets are listed on [GitHub Releases](https://github.com/0x15f/elide/releases).
