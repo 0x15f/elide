@@ -148,7 +148,7 @@ class EvidenceBoundaryTests(unittest.TestCase):
         protocol = Path(self.temporary.name) / "protocol"
         names = ["run.py", "test_evidence.py", "test_extensions.py", "instrument.php", "README.md",
                  "assertions-design.md", "instrumentation-spec.md",
-                 "fixture/install.php", "fixture/prepare.php", "fixture/probe.php", "extension_runner.py",
+                 "fixture/install.php", "fixture/prepare.php", "fixture/probe.php", "extension_runner.py", "cached_boot_runner.py", "validate_cached_boot.py", "test_cached_boot.py",
                  "fixture/app/Probe.php.stub"]
         for name in names + ["__pycache__/run.pyc", "results/report.json"]:
             path = protocol / name

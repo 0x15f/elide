@@ -34,11 +34,14 @@ def validate(root: Path, matrix: dict) -> dict:
         baseline = json.loads(baseline_path.read_text())
         require(baseline.get("status") == "passed" and baseline["package_commit"] == matrix["source_commit"] and baseline["runs"] == report["runs"] and baseline["gates"] == report["gates"], "Baseline success/gates changed during follow-up")
         require(baseline["commands"] == report["commands"][:len(baseline["commands"])] and len(baseline["commands"]) < len(report["commands"]), "Extensions rewrote baseline command history")
-        require(set(row["extensions"]) == set(report["extensions"]) == {"security", "events-jobs"}, "Extension inventory changed")
+        require(set(row["extensions"]) == set(report["extensions"]) and {"security", "events-jobs"} <= set(report["extensions"]) <= {"security", "events-jobs", "cached-boot"}, "Extension inventory changed")
         labels = {command["label"] for command in report["commands"]}
         for name in ("security", "events-jobs"):
             expected = {"extension-" + name + "-" + suffix for suffix in ("install", "probe-native", "prepare-production", "verify-production-before", "probe-production", "prepare-diagnostic", "instrument", "verify-production-after", "verify-diagnostic", "probe-diagnostic")}
             require(expected <= labels, "Extension lacks independent mode/normal-verification commands")
+        if "cached-boot" in report["extensions"]:
+            cached_expected = {"extension-cached-boot-" + suffix for suffix in ("install", "composer-local-package", "authoritative-autoload", "package-discover", "config-cache", "route-cache", "prepare-production", "prepare-lazy-production", "prepare-diagnostic", "instrument", "probe-native", "probe-production", "probe-lazy-production", "probe-diagnostic")}
+            require(cached_expected <= labels, "Cached boot lacks independent cache/producer/probe commands")
         for command in report["commands"]:
             require(not command.get("structured_output_invalid", False), "Malformed structured output cannot pass")
             if command["label"].startswith("extension-"):
@@ -51,6 +54,11 @@ def validate(root: Path, matrix: dict) -> dict:
             require(entry["status"] == declared["status"] == "passed" and entry["integrity_errors"] == [], "Extension failed or has incomplete integrity evidence")
             for key in ("baseline_snapshot_unchanged", "baseline_artifact_unchanged", "dependency_lock_unchanged"):
                 require(entry[key] is True and declared[key] is True, "Extension changed baseline artifact/evidence or lock")
+            if name == "cached-boot":
+                from validate_cached_boot import validate_cached_boot
+                validate_cached_boot(entry, declared)
+                verified_extensions += 1
+                continue
             production, diagnostic = entry["production_pair"], entry["diagnostic_pair"]
             require(production["passed"] is True and diagnostic["passed"] is True and declared["production_parity"] is True and declared["diagnostic_parity"] is True, "Independent extension correctness gate missing")
             require(production["behavior_sha256"] == declared["production_behavior_sha256"], "Extension behavior digest mismatch")
