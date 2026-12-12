@@ -15,6 +15,7 @@
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Experimental](https://img.shields.io/badge/status-experimental-orange)](CHANGELOG.md)
 [![Release](https://img.shields.io/github/v/release/0x15f/elide?include_prereleases)](https://github.com/0x15f/elide/releases)
+[![Packagist version](https://img.shields.io/packagist/v/0x15f/elide?include_prereleases)](https://packagist.org/packages/0x15f/elide)
 
 Elide inspects a Laravel application and generates PHP for supported dependency injection, dispatch, validation and framework paths. The result runs on PHP and OPcache. Application and vendor source stay untouched; generated code lives in a separate build directory.
 
