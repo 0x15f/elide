@@ -366,7 +366,7 @@ async function build() {
   // Landing page
   const homeTpl = await readFile(path.join(here, 'theme/home.html'), 'utf8');
   const install = highlighter.codeToHtml(
-    'composer config repositories.elide vcs https://github.com/0x15f/elide\ncomposer require 0x15f/elide:dev-main\nvendor/bin/elide help',
+    "composer require '0x15f/elide:^0.1@alpha'\nvendor/bin/elide init\nvendor/bin/elide compile --boot",
     { lang: 'sh', themes: { light: 'github-light', dark: 'github-dark-dimmed' }, defaultColor: false },
   );
   const bootstrap = highlighter.codeToHtml(

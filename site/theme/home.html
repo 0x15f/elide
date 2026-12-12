@@ -4,7 +4,7 @@
     <div class="hero-copy">
       <p class="pill"><span class="dot"></span>Experimental alpha preview</p>
       <h1>Ahead-of-time transpilation for&nbsp;Laravel.</h1>
-      <p class="lede">Elide inspects a Laravel application and generates PHP for supported dependency injection, dispatch, validation and framework paths. The result runs on plain PHP and OPcache. Your application and vendor source stay untouched.</p>
+      <p class="lede">Elide reads your Laravel app and generates plain PHP for the wiring and dispatch Laravel would otherwise work out on every request. It runs on stock PHP and OPcache, and never touches your source.</p>
       <div class="actions">
         <a class="btn primary" href="{{link:docs/getting-started}}">Get started</a>
         <a class="btn" href="{{REPO}}">View on GitHub</a>
@@ -36,17 +36,17 @@
       <li>
         <span class="n">01</span>
         <h3>Analyze</h3>
-        <p>Elide reads your sources and, with <code>--boot</code>, your service providers. Reports separate compiled behavior, retained declarations, deliberate fallbacks and unresolved dynamic candidates.</p>
+        <p>Elide reads your source and, with <code>--boot</code>, your service providers. The report tells you what compiles, what stays native and why.</p>
       </li>
       <li>
         <span class="n">02</span>
         <h3>Compile</h3>
-        <p>Selected passes generate PHP into a separate build directory. Plans hold supported code and declaration metadata, never captured services or request data.</p>
+        <p>The passes you pick write PHP into <code>.elide/</code>. Builds hold code and class metadata, never your services or request data.</p>
       </li>
       <li>
         <span class="n">03</span>
         <h3>Activate</h3>
-        <p>One helper in <code>bootstrap/app.php</code> picks the generated application. The loader checks source, dependency, Composer and artifact fingerprints and rejects stale builds.</p>
+        <p>One line in <code>bootstrap/app.php</code> switches to the generated app. If anything changed since the build, it refuses to start rather than run stale code.</p>
       </li>
     </ol>
   </section>
@@ -55,38 +55,38 @@
     <div class="section-head">
       <p class="eyebrow">Compiler passes</p>
       <h2>Selective by design.</h2>
-      <p>The default configuration enables <code>container</code> and <code>facades</code>. Everything else is opt-in, with eligibility checks and a native fallback.</p>
+      <p><code>container</code> and <code>facades</code> are on by default. Everything else is opt-in, and every pass falls back to Laravel when it can't prove a call is safe.</p>
     </div>
     <div class="passes">
       <a class="pass" href="{{link:docs/reference}}#compiler-passes">
         <h3>Dependency injection</h3>
         <p class="tags"><code>container</code><code>methods</code><code>controllers</code></p>
-        <p>Supported constructor and callable wiring with live resolution policies.</p>
+        <p>Constructor and method wiring, with bindings still resolved live.</p>
       </a>
       <a class="pass" href="{{link:docs/reference}}#dependency-graphs">
         <h3>Dependency graphs</h3>
         <p class="tags"><code>graphs</code><code>resolution</code></p>
-        <p>Experimental factories and proved native resolution stages.</p>
+        <p>Experimental: whole dependency trees built in one step.</p>
       </a>
       <a class="pass" href="{{link:docs/reference}}#compiler-passes">
         <h3>Framework dispatch</h3>
         <p class="tags"><code>facades</code><code>managers</code><code>routes</code><code>pipelines</code><code>events</code><code>jobs</code></p>
-        <p>Supported installed SDK protocols with runtime guards.</p>
+        <p>Literal calls inside Laravel's own facade, router, pipeline, event and bus code.</p>
       </a>
       <a class="pass" href="{{link:docs/reference}}#validation">
         <h3>Validation</h3>
         <p class="tags"><code>validators</code></p>
-        <p>Literal builtin dispatch, eligible success paths and plain-rule setup.</p>
+        <p>Builtin rules dispatched directly, with a fast path when validation passes.</p>
       </a>
       <a class="pass" href="{{link:docs/reference}}#nested-data-serialization">
         <h3>Models and data</h3>
         <p class="tags"><code>eloquent</code><code>models</code><code>serializers</code></p>
-        <p>Selected forwarding, casts and accessors, and explicit Data contracts.</p>
+        <p>Query forwarding, casts, accessors and Spatie Data serialization.</p>
       </a>
       <a class="pass" href="{{link:docs/reference}}#literal-configuration-paths">
         <h3>Other opt-ins</h3>
         <p class="tags"><code>config</code><code>helpers</code><code>macros</code><code>raw</code></p>
-        <p>Literal paths and calls, plus documented specialization contracts.</p>
+        <p>Config lookups, <code>app()</code> calls, macros and raw SQL expressions.</p>
       </a>
     </div>
   </section>
@@ -97,10 +97,10 @@
       <h2>Conservative where it counts.</h2>
     </div>
     <ul class="guards">
-      <li><strong>Runtime stays runtime.</strong> Live bindings, callbacks, configuration, request values and service lifetimes are left to Laravel.</li>
-      <li><strong>Native fallbacks.</strong> Unsupported paths keep native behavior. <code>--strict</code> refuses a build while any fallback or unresolved candidate remains.</li>
-      <li><strong>Source untouched.</strong> Generated code lives in <code>.elide/</code>. Existing output is never overwritten silently.</li>
-      <li><strong>Nothing leaves the machine.</strong> No telemetry, source, configuration or traces are sent anywhere. Keep build artifacts private.</li>
+      <li><strong>Runtime stays runtime.</strong> Bindings, callbacks, configuration, request data and service lifetimes stay with Laravel.</li>
+      <li><strong>Native fallbacks.</strong> Anything Elide can't prove runs Laravel's own code. <code>--strict</code> refuses to build until nothing falls back.</li>
+      <li><strong>Source untouched.</strong> Generated code lives in <code>.elide/</code>, and an existing build is never overwritten.</li>
+      <li><strong>Nothing leaves your machine.</strong> No telemetry, no uploads. Builds contain your source, so keep them private.</li>
     </ul>
   </section>
 
@@ -108,20 +108,20 @@
     <div class="section-head">
       <p class="eyebrow">Performance</p>
       <h2>Measured, with limits.</h2>
-      <p>Alpha confirmations, each with fixed 20 paired trials, on PHP 8.4.7, Laravel 13.46, OPcache and tracing JIT, against a public synthetic application.</p>
+      <p>The published alpha, measured with 20 fixed fresh-process pairs on a public synthetic app (PHP 8.4.7, Laravel 13.46, OPcache and tracing JIT).</p>
     </div>
     <div class="stats">
       <div class="stat pass-stat">
         <p class="label">In-process HTTP kernel</p>
         <p class="num">+50.2%</p>
-        <p class="sub">paired throughput gain · one-sided 95% lower bound <strong>+49.0%</strong></p>
-        <p class="verdict ok">30% criterion passed for that workload</p>
+        <p class="sub">throughput gain · 95% lower bound <strong>+49.0%</strong></p>
+        <p class="verdict ok">Passed the 30% target</p>
       </div>
       <div class="stat pass-stat">
         <p class="label">Loopback socket HTTP</p>
         <p class="num">+44.5%</p>
-        <p class="sub">paired throughput gain · one-sided 95% lower bound <strong>+42.8%</strong></p>
-        <p class="verdict ok">30% criterion passed for that workload</p>
+        <p class="sub">throughput gain · 95% lower bound <strong>+42.8%</strong></p>
+        <p class="verdict ok">Passed the 30% target</p>
       </div>
     </div>
     <p class="fine">Both ran in a custom single persistent PHP worker, not FPM or Octane, and predate the PHP 8.5 minimum. Two later attempts at a 60% socket target fell just short, with lower bounds of +59.80% and +59.39%; failed runs stay published. <a href="{{link:docs}}#performance-evidence">See all results, plans and raw samples →</a></p>
@@ -130,8 +130,8 @@
   <section class="band split install">
     <div class="section-head">
       <p class="eyebrow">Install</p>
-      <h2>Try the development version.</h2>
-      <p>Install the development branch from the public VCS repository, keep Elide in production dependencies, and commit your Composer lock file. Check <a href="{{REPO}}/releases">Releases</a> for published tagged previews.</p>
+      <h2>Try the alpha.</h2>
+      <p>Install from Packagist as a production dependency, commit your lock file, and rebuild after every upgrade. Needs PHP 8.5+ with Laravel 12 or 13.</p>
       <a class="btn primary" href="{{link:docs/getting-started}}">Read the getting started guide</a>
     </div>
     <div class="snips">
