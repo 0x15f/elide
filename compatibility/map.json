@@ -2053,5 +2053,11 @@
         "github_reported_artifact_digest": "sha256:7e1533f58ddee98873177ace21512af8a728a7181fb91a68febdeb2bdf837739"
       }
     }
-  ]
+  ],
+  "installed_application": {
+    "status": "bounded_passed",
+    "matrix": "compatibility/installed-integration.json",
+    "sha256": "33fdd3938f91118a1f760875f435717bd18448599c389ac8006999de071c8ba0",
+    "note": "Separate installed candidate archive evidence on all supported pairs: untouched production parity and postguard diagnostic positive/fallback branches. Repository synthetic tests and upstream native/overlay parity retain their existing meanings; this does not close all stable-release gates."
+  }
 }

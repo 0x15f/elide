@@ -52,6 +52,16 @@ def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def protocol_snapshot(directory: Path) -> dict[str, str]:
+    """Record reviewed protocol sources, never bytecode or prior result bodies."""
+    names = ["run.py", "test_evidence.py", "instrument.php", "README.md",
+             "assertions-design.md", "instrumentation-spec.md",
+             "fixture/install.php", "fixture/prepare.php", "fixture/probe.php"]
+    files = [directory / name for name in names]
+    files.extend(sorted((directory / "fixture/app").glob("*.php.stub")))
+    return {str(path.relative_to(directory)): digest(path) for path in files}
+
+
 def validate_production_inventory(actual, expected) -> None:
     """A distribution must contain every reviewed production file, exactly."""
     actual, expected = set(actual), set(expected)
@@ -116,8 +126,7 @@ class Candidate:
             "package_mode": args.package_mode,
             "official_published_elide_dist_exercised": False,
             "published_dist_mode": "deferred; this candidate accepts only the explicitly labeled reviewed archive mode",
-            "candidate_protocol_sha256": {str(path.relative_to(Path(__file__).parent)): digest(path)
-                                           for path in Path(__file__).parent.rglob("*") if path.is_file()},
+            "candidate_protocol_sha256": protocol_snapshot(Path(__file__).parent),
         }
 
     def redact(self, value):

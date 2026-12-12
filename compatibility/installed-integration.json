@@ -1,0 +1,335 @@
+{
+  "format": 1,
+  "kind": "installed-candidate-application-integration",
+  "status": "bounded_passed",
+  "source_commit": "d55ddf58220c3934e876d1b30be38e329de90560",
+  "run_id": 49012715229,
+  "run_url": "https://github.com/0x15f/elide/actions/runs/49012715229",
+  "package_mode": "pinned-candidate-archive",
+  "official_published_elide_dist_exercised": false,
+  "scope": "Installed candidate Composer archive in an official Laravel scaffold; controlled application fixture with stock-helper and pure-graph contracts. Separate native/untouched production/diagnostic correctness and positive/fallback branch evidence.",
+  "feature_semantics": {
+    "container": "Direct generated Root construction after accepted guards.",
+    "methods": "Literal generated method-injection invocation after accepted guards.",
+    "graphs": "Successful nonnull exact GraphRoot pure helper return.",
+    "facades": "Literal ProbeFacade value dispatch arm.",
+    "pipelines": "Literal fixture Pipeline handle arm after accepted guards.",
+    "controllers": "Completed generated ProbeController::show dependency parameter plan; not route action-body specialization."
+  },
+  "limits": [
+    "Small application-owned fixture; not all Laravel applications or all feature conformance.",
+    "403/422 are manual route controls; genuine auth/policy/FormRequest validation and database/security extensions remain separate.",
+    "Kernel loop explicitly resets scopes; no FPM/Octane/real queue worker or concurrent lifecycle claim.",
+    "No claimed generated validator branch, route action-body rewrite, event/job or optional serializer coverage.",
+    "Config/route caches, real preload, provisioned external drivers and in-process hot replacement remain separate gates.",
+    "Official published Packagist Elide dist mode is not exercised by these candidate archive results."
+  ],
+  "privacy": {
+    "reviewer": "Independent export_privacy_review source review",
+    "allowlist": "All three remote report.json files and their 132 public-logs files cleared verbatim; every public log hash matches its report. No derived redactions or withheld bodies required.",
+    "files": 135,
+    "bytes": 1159096
+  },
+  "pairs": [
+    {
+      "id": "php85-laravel12",
+      "php": "8.5",
+      "actual_runtime": "8.5.13 /usr/bin/php8.5",
+      "framework_version": "12.77.0",
+      "framework_source_revision": "13b943329224ce9908dc72fadf34c1d4f90c07b9",
+      "scaffold_version": "v12.12.2",
+      "scaffold_source_revision": "945f4e5a9fd3695dc0ee512f497c650fb82cfbb8",
+      "package_archive_sha256": "28fe122430af77809b6a801195cd84c5e0dde74afe439c7b05b3625e48b428e1",
+      "production_inventory_count": 110,
+      "production_inventory_sha256": "e9de3ba49aef1e78959c4ed7820f20d682d4a8415a27650d02f3e01fae88086d",
+      "dependency_lock_sha256": "1cfc109507c2d5faae9aa7e87616965a754b31ab43e365e49bc8b65796849f91",
+      "report": "tools/installed-integration/results/ci49012715229/php85-laravel12/report.json",
+      "report_sha256": "173f2592eb9369dcc28978a5564e55f54932013c848820b2b86e4050a82bfa4a",
+      "public_log_count": 44,
+      "production_parity": true,
+      "diagnostic_parity": true,
+      "response_statuses": [
+        200,
+        422,
+        403,
+        500,
+        200
+      ],
+      "scoped_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "feature_counters": {
+        "container": {
+          "positive_selector": "constructor:App\\ElideProbe\\Root",
+          "eligible_count": 6,
+          "fallback_selector": "di:fallback",
+          "fallback_count": 2
+        },
+        "methods": {
+          "positive_selector": "method:methodProbe",
+          "eligible_count": 1,
+          "fallback_selector": "method:fallback",
+          "fallback_count": 1
+        },
+        "graphs": {
+          "positive_selector": "graph:succeeded",
+          "eligible_count": 1,
+          "fallback_selector": "graph:fallback",
+          "fallback_count": 1
+        },
+        "facades": {
+          "positive_selector": "facade:value",
+          "eligible_count": 7,
+          "fallback_selector": "facade:fallback",
+          "fallback_count": 1
+        },
+        "pipelines": {
+          "positive_selector": "pipeline:handle",
+          "eligible_count": 4,
+          "fallback_selector": "pipeline:fallback",
+          "fallback_count": 1
+        },
+        "controllers": {
+          "positive_selector": "route:show",
+          "eligible_count": 4,
+          "fallback_selector": "route:fallback",
+          "fallback_count": 1
+        }
+      },
+      "ci": {
+        "run_id": 49012715229,
+        "run_url": "https://github.com/0x15f/elide/actions/runs/49012715229",
+        "head_sha": "d55ddf58220c3934e876d1b30be38e329de90560",
+        "job_id": 150755575183,
+        "job_name": "Installed archive / PHP 8.5 / Laravel 12.77.0",
+        "job_url": "https://github.com/0x15f/elide/actions/runs/49012715229/job/150755575183",
+        "job_conclusion": "success",
+        "artifact_id": 16632923219,
+        "artifact_name": "installed-integration-php8.5-laravel12.77.0",
+        "github_reported_artifact_digest": "sha256:7798d0fb8818e37a1b225d9c8d1bfb436b86546c4d5f3942bc94fa6883dde86c",
+        "checks": [
+          {
+            "name": "Reject misleading integration evidence (Python only)",
+            "conclusion": "success"
+          },
+          {
+            "name": "Lint helpers and fixture PHP stubs explicitly",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check PHP helper formatting",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify installed archive and both independent parity gates",
+            "conclusion": "success"
+          }
+        ]
+      }
+    },
+    {
+      "id": "php85-laravel13",
+      "php": "8.5",
+      "actual_runtime": "8.5.13 /usr/bin/php8.5",
+      "framework_version": "13.46.0",
+      "framework_source_revision": "7129f8a374a0fa604800440050edb827a3d9113e",
+      "scaffold_version": "v13.11.0",
+      "scaffold_source_revision": "06d016a364a37430eec9cbc52209adce3d7667ce",
+      "package_archive_sha256": "89483f7031cbb4aa2772254025e51830fa1b38cb22ff374eaa8ea24e6b551618",
+      "production_inventory_count": 110,
+      "production_inventory_sha256": "e9de3ba49aef1e78959c4ed7820f20d682d4a8415a27650d02f3e01fae88086d",
+      "dependency_lock_sha256": "e2b3f6a3a876cb685e12bbe11c8dad0200a4754c020efb380f2f5f395c7cc8da",
+      "report": "tools/installed-integration/results/ci49012715229/php85-laravel13/report.json",
+      "report_sha256": "1d1cb8e7e8a9bdcc9ef07c04695cbbcd5979107dde4f54c16efbbc1f03e40d3e",
+      "public_log_count": 44,
+      "production_parity": true,
+      "diagnostic_parity": true,
+      "response_statuses": [
+        200,
+        422,
+        403,
+        500,
+        200
+      ],
+      "scoped_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "feature_counters": {
+        "container": {
+          "positive_selector": "constructor:App\\ElideProbe\\Root",
+          "eligible_count": 6,
+          "fallback_selector": "di:fallback",
+          "fallback_count": 2
+        },
+        "methods": {
+          "positive_selector": "method:methodProbe",
+          "eligible_count": 1,
+          "fallback_selector": "method:fallback",
+          "fallback_count": 1
+        },
+        "graphs": {
+          "positive_selector": "graph:succeeded",
+          "eligible_count": 1,
+          "fallback_selector": "graph:fallback",
+          "fallback_count": 1
+        },
+        "facades": {
+          "positive_selector": "facade:value",
+          "eligible_count": 7,
+          "fallback_selector": "facade:fallback",
+          "fallback_count": 1
+        },
+        "pipelines": {
+          "positive_selector": "pipeline:handle",
+          "eligible_count": 4,
+          "fallback_selector": "pipeline:fallback",
+          "fallback_count": 1
+        },
+        "controllers": {
+          "positive_selector": "route:show",
+          "eligible_count": 4,
+          "fallback_selector": "route:fallback",
+          "fallback_count": 1
+        }
+      },
+      "ci": {
+        "run_id": 49012715229,
+        "run_url": "https://github.com/0x15f/elide/actions/runs/49012715229",
+        "head_sha": "d55ddf58220c3934e876d1b30be38e329de90560",
+        "job_id": 150755574904,
+        "job_name": "Installed archive / PHP 8.5 / Laravel 13.46.0",
+        "job_url": "https://github.com/0x15f/elide/actions/runs/49012715229/job/150755574904",
+        "job_conclusion": "success",
+        "artifact_id": 16633586296,
+        "artifact_name": "installed-integration-php8.5-laravel13.46.0",
+        "github_reported_artifact_digest": "sha256:236642c11e282a31a43fe19c8f60e127431f66fcf338c2c17619b7e4725cdb8d",
+        "checks": [
+          {
+            "name": "Reject misleading integration evidence (Python only)",
+            "conclusion": "success"
+          },
+          {
+            "name": "Lint helpers and fixture PHP stubs explicitly",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check PHP helper formatting",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify installed archive and both independent parity gates",
+            "conclusion": "success"
+          }
+        ]
+      }
+    },
+    {
+      "id": "php86-laravel13",
+      "php": "8.6",
+      "actual_runtime": "8.6.0 /usr/bin/php8.6",
+      "framework_version": "13.46.0",
+      "framework_source_revision": "7129f8a374a0fa604800440050edb827a3d9113e",
+      "scaffold_version": "v13.11.0",
+      "scaffold_source_revision": "06d016a364a37430eec9cbc52209adce3d7667ce",
+      "package_archive_sha256": "28fe122430af77809b6a801195cd84c5e0dde74afe439c7b05b3625e48b428e1",
+      "production_inventory_count": 110,
+      "production_inventory_sha256": "e9de3ba49aef1e78959c4ed7820f20d682d4a8415a27650d02f3e01fae88086d",
+      "dependency_lock_sha256": "004ac3ad8dda3c17b7dd47cb1e70a1c374cb84860c1d56c7836233fcd4e8fdb5",
+      "report": "tools/installed-integration/results/ci49012715229/php86-laravel13/report.json",
+      "report_sha256": "be902fec42984bc6246705634406480dbab52f8c99e6fa40032d788c43425112",
+      "public_log_count": 44,
+      "production_parity": true,
+      "diagnostic_parity": true,
+      "response_statuses": [
+        200,
+        422,
+        403,
+        500,
+        200
+      ],
+      "scoped_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "feature_counters": {
+        "container": {
+          "positive_selector": "constructor:App\\ElideProbe\\Root",
+          "eligible_count": 6,
+          "fallback_selector": "di:fallback",
+          "fallback_count": 2
+        },
+        "methods": {
+          "positive_selector": "method:methodProbe",
+          "eligible_count": 1,
+          "fallback_selector": "method:fallback",
+          "fallback_count": 1
+        },
+        "graphs": {
+          "positive_selector": "graph:succeeded",
+          "eligible_count": 1,
+          "fallback_selector": "graph:fallback",
+          "fallback_count": 1
+        },
+        "facades": {
+          "positive_selector": "facade:value",
+          "eligible_count": 7,
+          "fallback_selector": "facade:fallback",
+          "fallback_count": 1
+        },
+        "pipelines": {
+          "positive_selector": "pipeline:handle",
+          "eligible_count": 4,
+          "fallback_selector": "pipeline:fallback",
+          "fallback_count": 1
+        },
+        "controllers": {
+          "positive_selector": "route:show",
+          "eligible_count": 4,
+          "fallback_selector": "route:fallback",
+          "fallback_count": 1
+        }
+      },
+      "ci": {
+        "run_id": 49012715229,
+        "run_url": "https://github.com/0x15f/elide/actions/runs/49012715229",
+        "head_sha": "d55ddf58220c3934e876d1b30be38e329de90560",
+        "job_id": 150755575155,
+        "job_name": "Installed archive / PHP 8.6 / Laravel 13.46.0",
+        "job_url": "https://github.com/0x15f/elide/actions/runs/49012715229/job/150755575155",
+        "job_conclusion": "success",
+        "artifact_id": 16633675755,
+        "artifact_name": "installed-integration-php8.6-laravel13.46.0",
+        "github_reported_artifact_digest": "sha256:7b4276aa61182915b23248f5f31885453866236a6c90ce9b2837cf11444c050b",
+        "checks": [
+          {
+            "name": "Reject misleading integration evidence (Python only)",
+            "conclusion": "success"
+          },
+          {
+            "name": "Lint helpers and fixture PHP stubs explicitly",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check PHP helper formatting",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify installed archive and both independent parity gates",
+            "conclusion": "success"
+          }
+        ]
+      }
+    }
+  ]
+}

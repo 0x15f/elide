@@ -9,6 +9,7 @@ on:
       - 'src/**'
       - 'bin/**'
       - 'composer.json'
+      - 'compatibility/**'
       - 'tools/installed-integration/**'
       - '.github/workflows/installed-integration.yml'
   pull_request:
@@ -16,11 +17,19 @@ on:
       - 'src/**'
       - 'bin/**'
       - 'composer.json'
+      - 'compatibility/**'
       - 'tools/installed-integration/**'
       - '.github/workflows/installed-integration.yml'
 permissions:
   contents: read
 jobs:
+  retained-evidence:
+    name: Retained installed application evidence
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate exact retained source and result identities
+        run: python3 tools/installed-integration/validate_results.py
   installed-integration:
     name: Installed archive / PHP ${{ matrix.php }} / Laravel ${{ matrix.framework }}
     runs-on: ubuntu-latest

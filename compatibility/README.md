@@ -81,3 +81,38 @@ Uninstrumented production runs establish parity without claiming helper
 invocation counts. Constructors, method graphs, Pipeline and Facade
 optimization remain distinct from the bounded generated helpers exercised by
 these empty application fixtures.
+
+The separate [installed application matrix](installed-integration.json) now
+records a bounded application-owned fixture in an official Laravel scaffold.
+[Run 49012715229](https://github.com/0x15f/elide/actions/runs/49012715229)
+passed all three pairs at `d55ddf58220c3934e876d1b30be38e329de90560` using an
+installed candidate Composer archive. Native behavior matched an untouched
+production artifact and, independently, a diagnostic artifact. All 110 package
+production files match the recorded archive and current source. Reports and
+132 public command logs retain exact hashes, runtime, dependencies, job and
+artifact provenance; independent privacy review cleared their exact bytes.
+
+Each pair recorded these eligible / separate fallback counts:
+
+| Generated work | Eligible | Fallback |
+| --- | ---: | ---: |
+| Root construction | 6 | 2 |
+| Method injection | 1 | 1 |
+| Exact pure GraphRoot success | 1 | 1 |
+| Literal facade dispatch | 7 | 1 |
+| Literal Pipeline handle | 4 | 1 |
+| Controller dependency plan | 4 | 1 |
+
+The controlled request sequence was `200, 422, 403, 500, 200`, with scoped
+identities `1..5`. Positive counters exclude boot and later mutation phases;
+fallback counters are not credited as optimization. Controller counts establish
+dependency metadata specialization, not action-body rewriting. Manual 403/422
+controls do not establish authentication or FormRequest integration. Real
+workers, cached boot, database/security and optional-backend gates remain open.
+This archive result also does not claim a published Packagist distribution test.
+
+Validate the linked matrix and every retained public log with:
+
+```sh
+python3 tools/installed-integration/validate_results.py
+```

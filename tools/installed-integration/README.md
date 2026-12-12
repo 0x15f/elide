@@ -1,8 +1,11 @@
 # Experimental installed-package integration
 
-This candidate has been prepared and source-reviewed only. No PHP, Composer,
-installation, generated build or integration run has been executed. Python
-syntax has only been checked with `ast.parse`.
+The bounded baseline passed all three supported pairs in
+[remote run 49012715229](https://github.com/0x15f/elide/actions/runs/49012715229)
+at `d55ddf58220c3934e876d1b30be38e329de90560`. The
+[tracked matrix](../../compatibility/installed-integration.json) records exact
+reports, positive/fallback counters and limits. This is application-fixture
+evidence, not complete stable-release or all-Laravel conformance.
 
 The implementation lives in `tools/installed-integration/` and
 `.github/workflows/installed-integration.yml`. The workflow covers PHP

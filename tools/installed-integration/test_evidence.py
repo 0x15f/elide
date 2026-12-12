@@ -144,6 +144,18 @@ class EvidenceBoundaryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "production inventory differs"):
             integration.validate_production_inventory(omitted, reviewed)
 
+    def test_protocol_inventory_excludes_bytecode_and_historical_results(self):
+        protocol = Path(self.temporary.name) / "protocol"
+        names = ["run.py", "test_evidence.py", "instrument.php", "README.md",
+                 "assertions-design.md", "instrumentation-spec.md",
+                 "fixture/install.php", "fixture/prepare.php", "fixture/probe.php",
+                 "fixture/app/Probe.php.stub"]
+        for name in names + ["__pycache__/run.pyc", "results/report.json"]:
+            path = protocol / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("synthetic public test input")
+        self.assertEqual(set(integration.protocol_snapshot(protocol)), set(names))
+
     def test_startup_or_mutation_credit_cannot_replace_eligible_phase_evidence(self):
         evidence = self.candidate.report["runs"]["instrumented"]["evidence"]
         evidence["snapshots"]["eligible"]["integration"] = {}
