@@ -1,0 +1,39 @@
+{
+  "container": "elide-bench-950c6286042c-k6-5d6e8d91ca",
+  "profile": "steady",
+  "pair": 0,
+  "mode": "elide",
+  "created_at": "2026-12-12T17:59:44.031Z",
+  "state": "completed",
+  "primary_verified": true,
+  "container_retained": false,
+  "telemetry": {
+    "status": "unavailable-until-independently-validated",
+    "pid": 33948,
+    "exit_code": 0
+  },
+  "container_id": "054b90b662c9516c3f0b1d5d2b5358119ff7190850fef60a3b75edf5490d8fc9",
+  "container_launch_utc": "2026-12-12T17:59:44.279Z",
+  "attach_exit_code": 0,
+  "container_exit_observed_utc": "2026-12-12T18:04:45.666Z",
+  "workload_exit_code": 0,
+  "oom_killed": false,
+  "primary": {
+    "gzip_integrity": true,
+    "json_structure": true,
+    "load_evidence_present": true,
+    "uncompressed_bytes": 58707471,
+    "k6_exit_code": 0,
+    "sha256": {
+      "start-utc.txt": "cd16cb1b23d2d815fa3bacdd3483a51a9e1db6c7a1daa7e6b8054d76b34ee4f8",
+      "end-utc.txt": "92172f42d5afde0d2b84d2908220ceb548503f37cb107b066d6880de33a4be21",
+      "summary.txt": "9f3d4af8130efeb973735c69f652b2dedc9fe0dbb49e46c65ae3b0cb7a5c450e",
+      "k6-version.txt": "d41f0c2e1cb60fd36979c0eb6de8ccc035bc854f532bc1c7bca011d4fe4042b4",
+      "k6-config.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "workload-exit.json": "81b18ae1934871b9ede610f0cccd9691b659174ee653f267592e99dfd92fa4e2",
+      "samples.json.gz": "2099565d6e669bd02967cbb8ab23c2d416d485b72268009aa1cd8f7c6d90e351",
+      "k6.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "finalized_at": "2026-12-12T18:04:46.562Z"
+}

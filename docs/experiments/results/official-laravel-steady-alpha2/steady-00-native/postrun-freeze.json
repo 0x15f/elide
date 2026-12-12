@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-12T17:59:37.906Z",
+  "harness_sha256": {
+    "failed-attempts.json": "3f60850fba6d1ac3f461124998c3e084312563fce4d9c2e5d75bba6e8e111990",
+    "run.py": "d6cd4a1020290b69b77b0dc7c318ab22c9f1b0dc01d8ad931de68b4905f0f1c4",
+    "Dockerfile.k6": "b6f68b44815e048c59bb504c823bc389f472452e4630051109dad0e6489bb79a",
+    "php.ini": "bd62fd4566d78af1491b14b38eea14c5a66f63b85a380c8a2082b5a44a896524",
+    "Dockerfile": "796badc4fd1ad1e0bd36031972d819813706f1da22518020d0e411615ba8e94f",
+    "baselines.json": "0a063612377bf6245aacf801a9e208a09c0f0414cd269cb578bb813c80e47962",
+    "Dockerfile.rust": "aa553e04893bf17e6202c4849c5d17935026db1cbb002ea54b7d5432ce179d4a",
+    "test_durability.py": "ef31b0470e41150e44572faf1364ae25d0f74bd29186958096f4667c457235b0",
+    "summarize.py": "5a75d4ac0dc8abf1058cf81edb7678cdf13e40edf67a4a606d8e592703072b88",
+    "NOTICE": "fa4dcb3470610055e84ae8e1887744bdc2ef4f1f88aee70f0ad5cac6fb39a869",
+    "README.md": "920d734673df71fdf807f5774b9b1842fef733663b332ea00f1612d8bbffa300",
+    "Dockerfile.go": "2bad93f62159000bcd7befe028a2dc2ae419dcf7d25a52746abe96052d0eb455",
+    "check-lock.php": "345e369c5954742ba592cae44e7cb8bb4119c4758c586291c657a177815c2615",
+    "preflight.js": "bde3ffd87c4949f8dd06efacd12943586cd8c412ece2de6cb116d1aa36033b60",
+    "activate.php": "8f9babe57a732f20552f776b922cf6eb8cd12af65f410915eba543381e3c55fb",
+    "protocol.json": "dc2ac14e3b07018594863ce2aca38b1c7493ddf4fbc9180fdb22263930f0f39c",
+    "run-baselines.py": "f9bfc041ea1a604c276b9e6b9ece51bac9c6496629249c25932b0bfea0ccf247"
+  },
+  "common_config_sha256": "11314060d137280914a0732bde542769112176b61f30ba88865c78a5451f5e54",
+  "images": {
+    "elide-bench-950c6286042c:php": "sha256:ad2442f4fac8aa10d1f520955fd839994e0d9f786ac3afc7244883bfdbbeff4c",
+    "elide-bench-950c6286042c:k6": "sha256:8f9c0097d5b86b4612e3bf33d7384caf915739aba298e4743946c44d9c16c05d",
+    "mysql:8.4": "sha256:590434b762074df697911938e0af62bcc7934bd59fd54f0436cf5154856625d5",
+    "grafana/k6:2.3.0": "sha256:0c6e79b98aff19c6f92e18fe17ac70f3dc3bb680a02ce09d126c44f2c3123b65"
+  },
+  "matches_frozen_protocol": true
+}

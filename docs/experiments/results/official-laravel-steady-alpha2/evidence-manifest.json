@@ -1,0 +1,344 @@
+{
+  "publication_status": "Public evidence export; original and derived bodies distinguished below",
+  "original_files_count": 38,
+  "verbatim_files_count": 32,
+  "withheld_original_bodies_count": 6,
+  "policy": "VERBATIM files are byte-identical originals. WITHHELD originals retain hashes and sizes. DERIVED is explicitly transformed, never verbatim. No original bytes were modified.",
+  "files": [
+    {
+      "file": "attempt-status.json",
+      "original_size_bytes": 632,
+      "original_sha256": "134ef0e4983baa14fad0a75f99f61ece8a1d491d6ea63a8a14c4dd801c91b265",
+      "classification": "WITHHELD",
+      "published_sha256": null,
+      "withheld_reason": "Contains private attempt-directory paths; original body withheld."
+    },
+    {
+      "file": "independent-steady-audit.json",
+      "original_size_bytes": 20031,
+      "original_sha256": "5c9fbbb5a9587e780736160bd348a2b3b9c3ded2be5ca1d7d84f33b723dd5d15",
+      "classification": "WITHHELD",
+      "published_sha256": null,
+      "withheld_reason": "Contains two private run_directory paths; original body withheld; linked DERIVED path-only-redacted audit provided."
+    },
+    {
+      "file": "independent-steady-audit.py",
+      "original_size_bytes": 8297,
+      "original_sha256": "cbe429c1ae088d4b42f40b100841e77578b57579297838089b98f9076ded1d44",
+      "classification": "VERBATIM",
+      "published_sha256": "cbe429c1ae088d4b42f40b100841e77578b57579297838089b98f9076ded1d44",
+      "published_size_bytes": 8297
+    },
+    {
+      "file": "postrun-freeze.json",
+      "original_size_bytes": 2126,
+      "original_sha256": "27a7bdba34f21cf9c745478a29aa118d2dbf0054cb5e1d590515300661db9b0b",
+      "classification": "VERBATIM",
+      "published_sha256": "27a7bdba34f21cf9c745478a29aa118d2dbf0054cb5e1d590515300661db9b0b",
+      "published_size_bytes": 2126
+    },
+    {
+      "file": "prerun-freeze.json",
+      "original_size_bytes": 2126,
+      "original_sha256": "6e1c9503637069dfaa6f5ab9a99737c6d83b5d4bfa8d980f5cb824afaa8c41e0",
+      "classification": "VERBATIM",
+      "published_sha256": "6e1c9503637069dfaa6f5ab9a99737c6d83b5d4bfa8d980f5cb824afaa8c41e0",
+      "published_size_bytes": 2126
+    },
+    {
+      "file": "protocol-manifest.json",
+      "original_size_bytes": 3382,
+      "original_sha256": "12fe4ec1fd18756946623fb2727eb3bd25b70c83441b36a9599167449a157a19",
+      "classification": "VERBATIM",
+      "published_sha256": "12fe4ec1fd18756946623fb2727eb3bd25b70c83441b36a9599167449a157a19",
+      "published_size_bytes": 3382
+    },
+    {
+      "file": "steady-00-elide/benchmark.js",
+      "original_size_bytes": 6862,
+      "original_sha256": "29e9c9deea8cf5d71d650011139c5f516e92e4a97418e78d97a6c0bcaa8c0ead",
+      "classification": "WITHHELD",
+      "published_sha256": null,
+      "withheld_reason": "Unchanged upstream workload body withheld under adapter redistribution policy: upstream repository has no LICENSE; source URL, commit and hash recorded instead."
+    },
+    {
+      "file": "steady-00-elide/container.stderr.txt",
+      "original_size_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "VERBATIM",
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_size_bytes": 0
+    },
+    {
+      "file": "steady-00-elide/container.stdout.txt",
+      "original_size_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "VERBATIM",
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_size_bytes": 0
+    },
+    {
+      "file": "steady-00-elide/docker-stats.raw",
+      "original_size_bytes": 541171,
+      "original_sha256": "c9b5704449e751c229308f17ef4e200bf98309789d1f4b4e8718091fa31c33fa",
+      "classification": "VERBATIM",
+      "published_sha256": "c9b5704449e751c229308f17ef4e200bf98309789d1f4b4e8718091fa31c33fa",
+      "published_size_bytes": 541171
+    },
+    {
+      "file": "steady-00-elide/docker-stats.stderr",
+      "original_size_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "VERBATIM",
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_size_bytes": 0
+    },
+    {
+      "file": "steady-00-elide/end-utc.txt",
+      "original_size_bytes": 25,
+      "original_sha256": "92172f42d5afde0d2b84d2908220ceb548503f37cb107b066d6880de33a4be21",
+      "classification": "VERBATIM",
+      "published_sha256": "92172f42d5afde0d2b84d2908220ceb548503f37cb107b066d6880de33a4be21",
+      "published_size_bytes": 25
+    },
+    {
+      "file": "steady-00-elide/generator-inspect.json",
+      "original_size_bytes": 8007,
+      "original_sha256": "478fb4c692a15bc7cc6319b32160e6ebce364758b62c356464d0eda17628695f",
+      "classification": "WITHHELD",
+      "published_sha256": null,
+      "withheld_reason": "Contains private Docker bind source paths; original body withheld."
+    },
+    {
+      "file": "steady-00-elide/k6-config.json",
+      "original_size_bytes": 3,
+      "original_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "classification": "VERBATIM",
+      "published_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "published_size_bytes": 3
+    },
+    {
+      "file": "steady-00-elide/k6-version.txt",
+      "original_size_bytes": 53,
+      "original_sha256": "d41f0c2e1cb60fd36979c0eb6de8ccc035bc854f532bc1c7bca011d4fe4042b4",
+      "classification": "VERBATIM",
+      "published_sha256": "d41f0c2e1cb60fd36979c0eb6de8ccc035bc854f532bc1c7bca011d4fe4042b4",
+      "published_size_bytes": 53
+    },
+    {
+      "file": "steady-00-elide/k6.stderr.txt",
+      "original_size_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "VERBATIM",
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_size_bytes": 0
+    },
+    {
+      "file": "steady-00-elide/postrun-freeze.json",
+      "original_size_bytes": 2126,
+      "original_sha256": "f05b2369d218664571e206bd89425640543a0e1536e7f8e49aebf01881a856ce",
+      "classification": "VERBATIM",
+      "published_sha256": "f05b2369d218664571e206bd89425640543a0e1536e7f8e49aebf01881a856ce",
+      "published_size_bytes": 2126
+    },
+    {
+      "file": "steady-00-elide/samples.json.gz",
+      "original_size_bytes": 2446124,
+      "original_sha256": "2099565d6e669bd02967cbb8ab23c2d416d485b72268009aa1cd8f7c6d90e351",
+      "classification": "VERBATIM",
+      "published_sha256": "2099565d6e669bd02967cbb8ab23c2d416d485b72268009aa1cd8f7c6d90e351",
+      "published_size_bytes": 2446124
+    },
+    {
+      "file": "steady-00-elide/start-utc.txt",
+      "original_size_bytes": 25,
+      "original_sha256": "cd16cb1b23d2d815fa3bacdd3483a51a9e1db6c7a1daa7e6b8054d76b34ee4f8",
+      "classification": "VERBATIM",
+      "published_sha256": "cd16cb1b23d2d815fa3bacdd3483a51a9e1db6c7a1daa7e6b8054d76b34ee4f8",
+      "published_size_bytes": 25
+    },
+    {
+      "file": "steady-00-elide/status.json",
+      "original_size_bytes": 1606,
+      "original_sha256": "3ae4a8de5f28f97c763941a7f52a0385162a8043c5d9970bbfc3e6ada93e7805",
+      "classification": "VERBATIM",
+      "published_sha256": "3ae4a8de5f28f97c763941a7f52a0385162a8043c5d9970bbfc3e6ada93e7805",
+      "published_size_bytes": 1606
+    },
+    {
+      "file": "steady-00-elide/summary.txt",
+      "original_size_bytes": 9477,
+      "original_sha256": "9f3d4af8130efeb973735c69f652b2dedc9fe0dbb49e46c65ae3b0cb7a5c450e",
+      "classification": "VERBATIM",
+      "published_sha256": "9f3d4af8130efeb973735c69f652b2dedc9fe0dbb49e46c65ae3b0cb7a5c450e",
+      "published_size_bytes": 9477
+    },
+    {
+      "file": "steady-00-elide/workload-exit.json",
+      "original_size_bytes": 19,
+      "original_sha256": "81b18ae1934871b9ede610f0cccd9691b659174ee653f267592e99dfd92fa4e2",
+      "classification": "VERBATIM",
+      "published_sha256": "81b18ae1934871b9ede610f0cccd9691b659174ee653f267592e99dfd92fa4e2",
+      "published_size_bytes": 19
+    },
+    {
+      "file": "steady-00-native/benchmark.js",
+      "original_size_bytes": 6862,
+      "original_sha256": "29e9c9deea8cf5d71d650011139c5f516e92e4a97418e78d97a6c0bcaa8c0ead",
+      "classification": "WITHHELD",
+      "published_sha256": null,
+      "withheld_reason": "Unchanged upstream workload body withheld under adapter redistribution policy: upstream repository has no LICENSE; source URL, commit and hash recorded instead."
+    },
+    {
+      "file": "steady-00-native/container.stderr.txt",
+      "original_size_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "VERBATIM",
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_size_bytes": 0
+    },
+    {
+      "file": "steady-00-native/container.stdout.txt",
+      "original_size_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "VERBATIM",
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_size_bytes": 0
+    },
+    {
+      "file": "steady-00-native/docker-stats.raw",
+      "original_size_bytes": 542225,
+      "original_sha256": "d5cf0397a4b1aa1ac631a6add162092f6714fcef968727dcc0f8c94ee8fe63e3",
+      "classification": "VERBATIM",
+      "published_sha256": "d5cf0397a4b1aa1ac631a6add162092f6714fcef968727dcc0f8c94ee8fe63e3",
+      "published_size_bytes": 542225
+    },
+    {
+      "file": "steady-00-native/docker-stats.stderr",
+      "original_size_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "VERBATIM",
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_size_bytes": 0
+    },
+    {
+      "file": "steady-00-native/end-utc.txt",
+      "original_size_bytes": 25,
+      "original_sha256": "5c600b16ddc05bcd479f2cff1d72fd3e8716fa8ea189072b90dc7164dd235ccb",
+      "classification": "VERBATIM",
+      "published_sha256": "5c600b16ddc05bcd479f2cff1d72fd3e8716fa8ea189072b90dc7164dd235ccb",
+      "published_size_bytes": 25
+    },
+    {
+      "file": "steady-00-native/generator-inspect.json",
+      "original_size_bytes": 8009,
+      "original_sha256": "bcb894b59e3874ac20a3e6e58fd2386a06ba8056850c7aebc1eb4d799f7539a2",
+      "classification": "WITHHELD",
+      "published_sha256": null,
+      "withheld_reason": "Contains private Docker bind source paths; original body withheld."
+    },
+    {
+      "file": "steady-00-native/k6-config.json",
+      "original_size_bytes": 3,
+      "original_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "classification": "VERBATIM",
+      "published_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "published_size_bytes": 3
+    },
+    {
+      "file": "steady-00-native/k6-version.txt",
+      "original_size_bytes": 53,
+      "original_sha256": "d41f0c2e1cb60fd36979c0eb6de8ccc035bc854f532bc1c7bca011d4fe4042b4",
+      "classification": "VERBATIM",
+      "published_sha256": "d41f0c2e1cb60fd36979c0eb6de8ccc035bc854f532bc1c7bca011d4fe4042b4",
+      "published_size_bytes": 53
+    },
+    {
+      "file": "steady-00-native/k6.stderr.txt",
+      "original_size_bytes": 0,
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "classification": "VERBATIM",
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_size_bytes": 0
+    },
+    {
+      "file": "steady-00-native/postrun-freeze.json",
+      "original_size_bytes": 2126,
+      "original_sha256": "1c1bc485d533f9b0341881324a4e77d40ea52b91ed069eed32d380918d29f80e",
+      "classification": "VERBATIM",
+      "published_sha256": "1c1bc485d533f9b0341881324a4e77d40ea52b91ed069eed32d380918d29f80e",
+      "published_size_bytes": 2126
+    },
+    {
+      "file": "steady-00-native/samples.json.gz",
+      "original_size_bytes": 2452854,
+      "original_sha256": "8bd99b9a02b1d5fef4c85c9917e972896ee4ed30884a6b710b6f17d237e0d268",
+      "classification": "VERBATIM",
+      "published_sha256": "8bd99b9a02b1d5fef4c85c9917e972896ee4ed30884a6b710b6f17d237e0d268",
+      "published_size_bytes": 2452854
+    },
+    {
+      "file": "steady-00-native/start-utc.txt",
+      "original_size_bytes": 25,
+      "original_sha256": "3ed9f7d99176713652d9b7e0f28192abce637f84615d282e0496e84697966554",
+      "classification": "VERBATIM",
+      "published_sha256": "3ed9f7d99176713652d9b7e0f28192abce637f84615d282e0496e84697966554",
+      "published_size_bytes": 25
+    },
+    {
+      "file": "steady-00-native/status.json",
+      "original_size_bytes": 1607,
+      "original_sha256": "0284962a7297c091f8211932945247d2b9730c6fb8ae274925a795040f1aa084",
+      "classification": "VERBATIM",
+      "published_sha256": "0284962a7297c091f8211932945247d2b9730c6fb8ae274925a795040f1aa084",
+      "published_size_bytes": 1607
+    },
+    {
+      "file": "steady-00-native/summary.txt",
+      "original_size_bytes": 9475,
+      "original_sha256": "ee886f59164050b8d36129f4dc7b02b352a3c7e1718ad2339b46576fd05a91b2",
+      "classification": "VERBATIM",
+      "published_sha256": "ee886f59164050b8d36129f4dc7b02b352a3c7e1718ad2339b46576fd05a91b2",
+      "published_size_bytes": 9475
+    },
+    {
+      "file": "steady-00-native/workload-exit.json",
+      "original_size_bytes": 19,
+      "original_sha256": "81b18ae1934871b9ede610f0cccd9691b659174ee653f267592e99dfd92fa4e2",
+      "classification": "VERBATIM",
+      "published_sha256": "81b18ae1934871b9ede610f0cccd9691b659174ee653f267592e99dfd92fa4e2",
+      "published_size_bytes": 19
+    }
+  ],
+  "derived_files": [
+    {
+      "file": "independent-steady-audit.path-only-redacted.DERIVED.json",
+      "classification": "DERIVED",
+      "description": "Path-only-redacted independent audit. Only two run_directory string values were replaced by relative run names; all other bytes retained.",
+      "original_file": "independent-steady-audit.json",
+      "original_sha256": "5c9fbbb5a9587e780736160bd348a2b3b9c3ded2be5ca1d7d84f33b723dd5d15",
+      "original_size_bytes": 20031,
+      "published_sha256": "e1f70b9fd90d537e7202485f88f5688092118b498d23fa8cb45597b7a163c022",
+      "published_size_bytes": 19793,
+      "transformations": [
+        {
+          "json_pointer": "/runs/0/run_directory",
+          "replacement": "steady-00-native"
+        },
+        {
+          "json_pointer": "/runs/1/run_directory",
+          "replacement": "steady-00-elide"
+        }
+      ]
+    }
+  ],
+  "failure_disclosure": "Failures, failed checks, validity limitations, and nonperformance conclusions in original evidence remain unchanged in all copies and the DERIVED audit. This export does not itself establish a valid pair or performance result.",
+  "upstream_workload_reference": {
+    "repository": "https://github.com/laravel/laravel-framework-benchmarking-2026",
+    "commit": "820bd6cde24f4b7cd7d0956874f724309ea0cb3e",
+    "sha256": "29e9c9deea8cf5d71d650011139c5f516e92e4a97418e78d97a6c0bcaa8c0ead",
+    "policy": "Workload and upstream application source bodies are not redistributed.",
+    "source_url": "https://github.com/laravel/laravel-framework-benchmarking-2026/blob/820bd6cde24f4b7cd7d0956874f724309ea0cb3e/k6/benchmark.js",
+    "size_bytes": 6862
+  }
+}

@@ -1,0 +1,686 @@
+{
+  "auditor": "independent formal_audit",
+  "audited_at_utc": "2026-12-12T18:11:43.243125+00:00",
+  "runs": [
+    {
+      "run_directory": "steady-00-native",
+      "start_utc": "2026-12-12T17:54:35.799000+00:00",
+      "end_utc": "2026-12-12T17:59:36.264000+00:00",
+      "command_wall_seconds": 300.465,
+      "full_window_count": 30,
+      "whole_run": {
+        "successful_requests": 15000,
+        "http_failures": 0,
+        "failed_checks": 0,
+        "dropped_arrivals": 0,
+        "http_5xx": 0,
+        "timeouts_error_code_1050": 0
+      },
+      "load_http_request_count": 15000,
+      "load_check_count": 30000,
+      "outside_full_windows_http_outcomes": 14,
+      "selected_window": {
+        "index": 1,
+        "successful_requests": 500,
+        "http_failures": 0,
+        "failed_checks": 0,
+        "dropped_arrivals": 0,
+        "start_utc": "2026-12-12T17:54:45.799000+00:00",
+        "end_utc": "2026-12-12T17:54:55.799000+00:00",
+        "successful_rps": 50.0,
+        "duration_samples_including_failures": 500,
+        "latency_ms_including_failures": {
+          "p50": 9.0931945,
+          "p95": 17.776108400000005,
+          "p99": 24.328925979999998
+        }
+      },
+      "whole_run_latency_ms_including_failures": {
+        "p50": 9.5414505,
+        "p95": 18.445227149999997,
+        "p99": 89.30979260000002
+      },
+      "raw_sha256": "8bd99b9a02b1d5fef4c85c9917e972896ee4ed30884a6b710b6f17d237e0d268",
+      "metric_point_counts": {
+        "http_reqs": 15002,
+        "http_req_duration": 15002,
+        "http_req_blocked": 15002,
+        "http_req_connecting": 15002,
+        "http_req_tls_handshaking": 15002,
+        "http_req_sending": 15002,
+        "http_req_waiting": 15002,
+        "http_req_receiving": 15002,
+        "http_req_failed": 15002,
+        "checks": 30002,
+        "data_sent": 15001,
+        "data_received": 15001,
+        "iteration_duration": 15000,
+        "iterations": 15000,
+        "vus": 300,
+        "vus_max": 300
+      },
+      "all_full_windows": [
+        {
+          "index": 0,
+          "successful_requests": 486,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 1,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 2,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 3,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 4,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 5,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 6,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 7,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 8,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 9,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 10,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 11,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 12,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 13,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 14,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 15,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 16,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 17,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 18,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 19,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 20,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 21,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 22,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 23,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 24,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 25,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 26,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 27,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 28,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 29,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        }
+      ]
+    },
+    {
+      "run_directory": "steady-00-elide",
+      "start_utc": "2026-12-12T17:59:44.806000+00:00",
+      "end_utc": "2026-12-12T18:04:45.121000+00:00",
+      "command_wall_seconds": 300.315,
+      "full_window_count": 30,
+      "whole_run": {
+        "successful_requests": 15000,
+        "http_failures": 0,
+        "failed_checks": 0,
+        "dropped_arrivals": 0,
+        "http_5xx": 0,
+        "timeouts_error_code_1050": 0
+      },
+      "load_http_request_count": 15000,
+      "load_check_count": 30000,
+      "outside_full_windows_http_outcomes": 9,
+      "selected_window": {
+        "index": 4,
+        "successful_requests": 571,
+        "http_failures": 0,
+        "failed_checks": 0,
+        "dropped_arrivals": 0,
+        "start_utc": "2026-12-12T18:00:24.806000+00:00",
+        "end_utc": "2026-12-12T18:00:34.806000+00:00",
+        "successful_rps": 57.1,
+        "duration_samples_including_failures": 571,
+        "latency_ms_including_failures": {
+          "p50": 10.074287,
+          "p95": 1001.9347829999999,
+          "p99": 1313.9507348999994
+        }
+      },
+      "whole_run_latency_ms_including_failures": {
+        "p50": 9.8886185,
+        "p95": 18.714847049999992,
+        "p99": 128.8435725200007
+      },
+      "raw_sha256": "2099565d6e669bd02967cbb8ab23c2d416d485b72268009aa1cd8f7c6d90e351",
+      "metric_point_counts": {
+        "http_reqs": 15002,
+        "http_req_duration": 15002,
+        "http_req_blocked": 15002,
+        "http_req_connecting": 15002,
+        "http_req_tls_handshaking": 15002,
+        "http_req_sending": 15002,
+        "http_req_waiting": 15002,
+        "http_req_receiving": 15002,
+        "http_req_failed": 15002,
+        "checks": 30002,
+        "data_sent": 15001,
+        "data_received": 15001,
+        "iteration_duration": 15000,
+        "iterations": 15000,
+        "vus": 300,
+        "vus_max": 300
+      },
+      "all_full_windows": [
+        {
+          "index": 0,
+          "successful_requests": 491,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 1,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 2,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 3,
+          "successful_requests": 429,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 4,
+          "successful_requests": 571,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 5,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 6,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 7,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 8,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 9,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 10,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 11,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 12,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 13,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 14,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 15,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 16,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 17,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 18,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 19,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 20,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 21,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 22,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 23,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 24,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 25,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 26,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 27,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 28,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 29,
+          "successful_requests": 500,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        }
+      ]
+    }
+  ],
+  "runtime": {
+    "php": "8.5.13",
+    "laravel": "v13.42.0",
+    "octane": "v2.24.0",
+    "elide": "v0.1.0-alpha.2",
+    "elide_reference": "3f99156d3a6e47edd0acbfb06f3b88b0ccbc7020",
+    "lock_sha256": "1d00eed2f6b0baba6e5608b521282295a0dcf7b06240b539f56f680a4989d9dd",
+    "original_lock_sha256": "6e32c7b2e27d5de550a6f0b99bcd0cbecd269448c81e4bace08ebcc2780c54bf",
+    "extensions": [
+      "Core",
+      "date",
+      "lexbor",
+      "openssl",
+      "pcre",
+      "sqlite3",
+      "zlib",
+      "ctype",
+      "curl",
+      "uri",
+      "json",
+      "fileinfo",
+      "filter",
+      "hash",
+      "iconv",
+      "SPL",
+      "mbstring",
+      "Zend OPcache",
+      "session",
+      "standard",
+      "PDO",
+      "pdo_sqlite",
+      "Phar",
+      "posix",
+      "random",
+      "readline",
+      "Reflection",
+      "libxml",
+      "SimpleXML",
+      "tokenizer",
+      "dom",
+      "xml",
+      "xmlreader",
+      "xmlwriter",
+      "mysqlnd",
+      "pcntl",
+      "pdo_mysql",
+      "sodium",
+      "zip"
+    ],
+    "workers": 4,
+    "max_requests": 500,
+    "opcache": "1",
+    "opcache_cli": "1",
+    "jit": "disable"
+  },
+  "manifest": {
+    "frozen_at": "2026-12-12T17:53:41.559Z",
+    "upstream_commit": "820bd6cde24f4b7cd7d0956874f724309ea0cb3e",
+    "workload_sha256": "29e9c9deea8cf5d71d650011139c5f516e92e4a97418e78d97a6c0bcaa8c0ead",
+    "harness_sha256": {
+      "failed-attempts.json": "3f60850fba6d1ac3f461124998c3e084312563fce4d9c2e5d75bba6e8e111990",
+      "run.py": "d6cd4a1020290b69b77b0dc7c318ab22c9f1b0dc01d8ad931de68b4905f0f1c4",
+      "Dockerfile.k6": "b6f68b44815e048c59bb504c823bc389f472452e4630051109dad0e6489bb79a",
+      "php.ini": "bd62fd4566d78af1491b14b38eea14c5a66f63b85a380c8a2082b5a44a896524",
+      "Dockerfile": "796badc4fd1ad1e0bd36031972d819813706f1da22518020d0e411615ba8e94f",
+      "baselines.json": "0a063612377bf6245aacf801a9e208a09c0f0414cd269cb578bb813c80e47962",
+      "Dockerfile.rust": "aa553e04893bf17e6202c4849c5d17935026db1cbb002ea54b7d5432ce179d4a",
+      "test_durability.py": "ef31b0470e41150e44572faf1364ae25d0f74bd29186958096f4667c457235b0",
+      "summarize.py": "5a75d4ac0dc8abf1058cf81edb7678cdf13e40edf67a4a606d8e592703072b88",
+      "NOTICE": "fa4dcb3470610055e84ae8e1887744bdc2ef4f1f88aee70f0ad5cac6fb39a869",
+      "README.md": "920d734673df71fdf807f5774b9b1842fef733663b332ea00f1612d8bbffa300",
+      "Dockerfile.go": "2bad93f62159000bcd7befe028a2dc2ae419dcf7d25a52746abe96052d0eb455",
+      "check-lock.php": "345e369c5954742ba592cae44e7cb8bb4119c4758c586291c657a177815c2615",
+      "preflight.js": "bde3ffd87c4949f8dd06efacd12943586cd8c412ece2de6cb116d1aa36033b60",
+      "activate.php": "8f9babe57a732f20552f776b922cf6eb8cd12af65f410915eba543381e3c55fb",
+      "protocol.json": "dc2ac14e3b07018594863ce2aca38b1c7493ddf4fbc9180fdb22263930f0f39c",
+      "run-baselines.py": "f9bfc041ea1a604c276b9e6b9ece51bac9c6496629249c25932b0bfea0ccf247"
+    },
+    "common_config_sha256": "11314060d137280914a0732bde542769112176b61f30ba88865c78a5451f5e54",
+    "images": {
+      "elide-bench-950c6286042c:php": {
+        "id": "sha256:ad2442f4fac8aa10d1f520955fd839994e0d9f786ac3afc7244883bfdbbeff4c",
+        "repo_digests": [],
+        "architecture": "arm64",
+        "os": "linux"
+      },
+      "elide-bench-950c6286042c:k6": {
+        "id": "sha256:8f9c0097d5b86b4612e3bf33d7384caf915739aba298e4743946c44d9c16c05d",
+        "repo_digests": [],
+        "architecture": "arm64",
+        "os": "linux"
+      },
+      "mysql:8.4": {
+        "id": "sha256:590434b762074df697911938e0af62bcc7934bd59fd54f0436cf5154856625d5",
+        "repo_digests": [
+          "mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378"
+        ],
+        "architecture": "arm64",
+        "os": "linux"
+      },
+      "grafana/k6:2.3.0": {
+        "id": "sha256:0c6e79b98aff19c6f92e18fe17ac70f3dc3bb680a02ce09d126c44f2c3123b65",
+        "repo_digests": [
+          "grafana/k6@sha256:2dd4756ec6e14e62778916e1eb850108e4b499304c02df56760fa0bdb0fba0b8"
+        ],
+        "architecture": "arm64",
+        "os": "linux"
+      }
+    },
+    "docker_resources": {
+      "NCPU": 5,
+      "MemTotal": 8393412608,
+      "OSType": "linux",
+      "Architecture": "aarch64",
+      "OperatingSystem": "OrbStack",
+      "KernelVersion": "7.2.9-orbstack-00391-g2b298d05fbd4",
+      "ServerVersion": "29.8.2"
+    },
+    "live_frankenphp_workers": [
+      {
+        "file_name": "/app/public/frankenphp-worker.php",
+        "num": 4
+      }
+    ],
+    "order": "pair0 native/elide; pair1 elide/native; repeat alternating",
+    "transport": "local private Docker HTTP; gzip minimum_length=1; same host app/database/generator"
+  },
+  "seed": {
+    "authors": 10,
+    "chirps": 200
+  },
+  "independent_matches_public_summarizer": true,
+  "durability_all_primary_sha256_and_status_checks_passed": true,
+  "telemetry": {
+    "availability": "UNAVAILABLE",
+    "reason": "Raw optional telemetry lacks per-sample timestamps; complete exact-window CPU/memory coverage cannot be established."
+  },
+  "scope": "One native then Elide fixed50RPS5minute pair on local same-host Docker Orb VM; not Laravel Cloud. Selected-window latency/RPS plus whole-run health do not establish peak-throughput gain or causal confidence.",
+  "auditor_script_sha256": "cbe429c1ae088d4b42f40b100841e77578b57579297838089b98f9076ded1d44",
+  "root_reported_summary_exact_match": true
+}
