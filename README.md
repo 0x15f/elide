@@ -7,8 +7,6 @@
   </a>
 </p>
 
-# Elide
-
 **Ahead-of-time transpilation for Laravel applications.**
 
 [![Tests](https://github.com/0x15f/elide/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/0x15f/elide/actions/workflows/tests.yml)
