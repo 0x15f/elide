@@ -56,7 +56,7 @@
     "Identical PHP version, extension set, INI, Octane/FrankenPHP executable, four-worker setting and worker restart policy.",
     "Identical gzip, HTTPS or HTTP transport choice, cache bypass policy and reverse-proxy settings.",
     "Identical host resource limits, database allocation, connection settings and generator placement.",
-    "Only Elide installation, generated build and activation may differ between PHP variants.",
+    "Only activation mode changes between PHP variants; installed package graph and generated build files are shared.",
     "Use an empty k6 configuration and controlled environment; record exact k6 version and effective CLI arguments.",
     "Any abbreviated smoke profile must be labeled nonofficial and must not replace ramp or steady results.",
     "Do not compare local absolute throughput with historical Laravel Cloud figures."
@@ -97,5 +97,12 @@
       "dashboard",
       "app/generator CPU and memory"
     ]
+  },
+  "evidence_durability": {
+    "output": "Unique per-attempt host directory bind-mounted read-write at /results from generator creation; no raw-data copy/export dependency.",
+    "primary": "gzip samples, summary, k6 stderr/version/config, start/end UTC, workload exit status, host attach stdout/stderr and terminal container inspection.",
+    "validation": "gzip CRC, UTF-8 JSON record/point structure, presence of load-phase HTTP outcome and duration points, k6 version, timestamps, exit status, OOM status and post-run frozen source/config/image identity. No interim performance ratios.",
+    "telemetry": "Optional raw stdout/stderr capture; parser-free during workload; bounded owned-process terminate/kill/wait; unavailable until independently validated.",
+    "cleanup": "Never overwrite attempts. Failed containers retained. Successful containers removed only after durable primary evidence verification and post-run identity validation."
   }
 }

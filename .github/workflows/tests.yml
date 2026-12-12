@@ -26,6 +26,8 @@ jobs:
       - run: php tools/release-test.php
       - run: php tools/release.php status --json
       - run: php tools/compatibility.php validate
+      - name: Benchmark evidence durability fault tests
+        run: python3 -m unittest discover -s benchmarks/upstream-laravel -p 'test_*.py' -v
       - run: composer validate --strict
       - run: composer update --with='laravel/framework:^${{ matrix.laravel }}.0' --no-interaction --prefer-dist
       - name: Record actual runtime and resolved SDK

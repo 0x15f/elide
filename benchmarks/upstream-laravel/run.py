@@ -5,13 +5,13 @@ import datetime
 import gzip
 import hashlib
 import json
+import math
 import os
 import pathlib
 import secrets
 import shutil
 import subprocess
 import tempfile
-import threading
 import time
 import urllib.request
 
@@ -205,51 +205,287 @@ def freeze(state):
     print(root / "protocol-manifest.json")
 
 
-def run(state, profile, pairs):
-    if not all((pathlib.Path(state["root"]) / name).is_file() for name in ("parity.json", "preflight.json")):
-        raise RuntimeError("Run setup, parity and preflight before timing")
-    manifest = json.loads((pathlib.Path(state["root"]) / "protocol-manifest.json").read_text())
-    for name, expected in manifest["harness_sha256"].items():
-        if hashlib.sha256((HERE / name).read_bytes()).hexdigest() != expected:
-            raise RuntimeError("Harness changed after protocol freeze: " + name)
-    if common_config_hash(state) != manifest["common_config_sha256"]:
-        raise RuntimeError("Shared server/database configuration changed after protocol freeze")
-    for image, expected in manifest["images"].items():
-        actual = command(["docker", "image", "inspect", "--format", "{{.Id}}", image], capture_output=True, text=True).stdout.strip()
-        if actual != expected["id"]:
-            raise RuntimeError("Image changed after protocol freeze: " + image)
-    for pair in range(pairs):
-        for mode in (("native", "elide") if pair % 2 == 0 else ("elide", "native")):
-            start(state, mode)
-            name = state["project"] + "-k6"
-            destination = pathlib.Path(state["root"]) / f"{profile}-{pair:02d}-{mode}"
-            destination.mkdir()
-            command(["docker", "create", "--name", name, "--network", state["project"] + "_default", "--cpus=2", "--memory=8g", "--user", "0", "--entrypoint", "sh", state["project"] + ":k6", "-c", "mkdir -p /results; echo '{}' >/results/k6-config.json; k6 version >/results/k6-version.txt; date -u +%Y-%m-%dT%H:%M:%S.%3NZ >/results/start-utc.txt; k6 run --config /results/k6-config.json --include-system-env-vars=false --quiet --no-color --summary-mode full --summary-trend-stats 'avg,min,med,max,p(50),p(90),p(95),p(99),p(99.9)' --out json=/results/samples.json.gz --env BASE_URL=http://app:8000 --env PROFILE=" + profile + " /workload.js >/results/summary.txt; status=$?; date -u +%Y-%m-%dT%H:%M:%S.%3NZ >/results/end-utc.txt; exit $status"])
+def durable_json(path, value):
+    temporary = path.with_name(path.name + ".tmp-" + secrets.token_hex(4))
+    with temporary.open("x") as stream:
+        stream.write(json.dumps(value, indent=2) + "\n")
+        stream.flush()
+        os.fsync(stream.fileno())
+    temporary.replace(path)
+
+
+def stop_optional_process(process, timeout=2):
+    """Only signal the exact Popen child; cleanup never controls primary evidence."""
+    result = {"pid": process.pid, "status": "unavailable-until-independently-validated"}
+    try:
+        if process.poll() is not None:
+            result["exit_code"] = process.wait(timeout=timeout)
+            return result
+        process.terminate()
+        try:
+            result["exit_code"] = process.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            result["forced_kill"] = True
+            process.kill()
+            result["exit_code"] = process.wait(timeout=timeout)
+    except Exception as error:
+        result["cleanup_error"] = repr(error)
+    return result
+
+
+def file_sha256(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        while block := stream.read(1024 * 1024):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def verify_primary_files(destination):
+    required = ("start-utc.txt", "end-utc.txt", "summary.txt", "k6-version.txt", "k6-config.json", "workload-exit.json", "samples.json.gz", "k6.stderr.txt")
+    for name in required:
+        if not (destination / name).is_file():
+            raise RuntimeError("Missing primary evidence: " + name)
+    for name in required:
+        with (destination / name).open("rb") as stream:
+            os.fsync(stream.fileno())
+    start_time = datetime.datetime.fromisoformat((destination / "start-utc.txt").read_text().strip().replace("Z", "+00:00"))
+    end_time = datetime.datetime.fromisoformat((destination / "end-utc.txt").read_text().strip().replace("Z", "+00:00"))
+    if start_time.tzinfo is None or end_time.tzinfo is None or end_time <= start_time:
+        raise RuntimeError("Invalid run boundaries")
+    if not (destination / "summary.txt").stat().st_size:
+        raise RuntimeError("Empty primary summary")
+    if not (destination / "k6-version.txt").read_text().startswith("k6 v2.3.0"):
+        raise RuntimeError("Unexpected k6 version")
+    if json.loads((destination / "k6-config.json").read_text()) != {}:
+        raise RuntimeError("Nonempty generator configuration")
+    workload_exit = json.loads((destination / "workload-exit.json").read_text())["k6_exit_code"]
+    total = 0
+    load_outcome = load_duration = False
+    with gzip.open(destination / "samples.json.gz", "rt", encoding="utf-8") as stream:
+        for line in stream:
+            total += len(line.encode("utf-8"))
+            if not line.strip():
+                continue
+            item = json.loads(line)
+            if not isinstance(item, dict) or item.get("type") not in ("Metric", "Point") or not isinstance(item.get("metric"), str) or not isinstance(item.get("data"), dict):
+                raise RuntimeError("Invalid k6 raw record structure")
+            if item["type"] != "Point":
+                continue
+            data = item["data"]
+            value = data.get("value")
+            timestamp = datetime.datetime.fromisoformat(data["time"].replace("Z", "+00:00"))
+            if timestamp.tzinfo is None or isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not isinstance(data.get("tags", {}), dict):
+                raise RuntimeError("Invalid k6 raw point")
+            if data.get("tags", {}).get("phase") == "load":
+                if item["metric"] == "http_req_failed":
+                    if value not in (0, 1):
+                        raise RuntimeError("Invalid HTTP outcome sample")
+                    load_outcome = True
+                if item["metric"] == "http_req_duration":
+                    if value < 0:
+                        raise RuntimeError("Invalid HTTP duration sample")
+                    load_duration = True
+    if not load_outcome or not load_duration:
+        raise RuntimeError("Missing load-phase HTTP outcome/duration evidence")
+    return {"gzip_integrity": True, "json_structure": True, "load_evidence_present": True, "uncompressed_bytes": total, "k6_exit_code": workload_exit,
+            "sha256": {name: file_sha256(destination / name) for name in required}}
+
+
+def current_freeze(state, execute=command):
+    recorded = json.loads((pathlib.Path(state["root"]) / "protocol-manifest.json").read_text())
+    current = {"at": stamp(), "harness_sha256": {}, "common_config_sha256": common_config_hash(state), "images": {}}
+    for name in recorded["harness_sha256"]:
+        current["harness_sha256"][name] = hashlib.sha256((HERE / name).read_bytes()).hexdigest()
+    for image in recorded["images"]:
+        current["images"][image] = execute(["docker", "image", "inspect", "--format", "{{.Id}}", image], capture_output=True, text=True).stdout.strip()
+    current["matches_frozen_protocol"] = (current["harness_sha256"] == recorded["harness_sha256"]
+        and current["common_config_sha256"] == recorded["common_config_sha256"]
+        and all(current["images"][image] == identity["id"] for image, identity in recorded["images"].items()))
+    return current
+
+
+def stop_failed_generator(name, execute=command):
+    """Stop only this trial's exact container, retain it, and bound every CLI call."""
+    result = {"container": name, "retained": True, "traffic_stopped": False}
+
+    def action(kind, args, timeout):
+        try:
+            execute(args, capture_output=True, text=True, timeout=timeout)
+            result[kind] = "succeeded"
+            return True
+        except Exception as error:
+            result[kind + "_error"] = repr(error)
+            return False
+
+    if not action("stop", ["docker", "stop", "--time", "5", name], 10):
+        action("kill", ["docker", "kill", name], 5)
+    for attempt in range(2):
+        try:
+            inspected = execute(["docker", "inspect", name], capture_output=True, text=True, timeout=5)
+            terminal = json.loads(inspected.stdout)[0]["State"]
+            result["terminal_state"] = terminal
+            if not terminal.get("Running", False):
+                result["traffic_stopped"] = True
+                break
+            if attempt == 0 and "kill" not in result and "kill_error" not in result:
+                action("kill", ["docker", "kill", name], 5)
+        except Exception as error:
+            result["inspect_error"] = repr(error)
+            break
+    return result
+
+
+def run_trial(state, profile, pair, mode, destination, execute=command, spawn=subprocess.Popen):
+    """Host files exist from container creation. Optional telemetry cannot discard them."""
+    destination = pathlib.Path(destination).resolve()
+    destination.mkdir(mode=0o700)  # Never overwrite any attempt, including failures.
+    name = state["project"] + "-k6-" + secrets.token_hex(5)
+    status = {"container": name, "profile": profile, "pair": pair, "mode": mode, "created_at": stamp(),
+              "state": "preparing", "primary_verified": False, "container_retained": True,
+              "telemetry": {"status": "unavailable-until-independently-validated"}}
+    durable_json(destination / "status.json", status)
+    created = False
+    stats = None
+    telemetry_streams = []
+    failure = None
+    shell = ("echo '{}' >/results/k6-config.json; k6 version >/results/k6-version.txt; "
+             "date -u +%Y-%m-%dT%H:%M:%S.%3NZ >/results/start-utc.txt; "
+             "k6 run --config /results/k6-config.json --include-system-env-vars=false --quiet --no-color "
+             "--summary-mode full --summary-trend-stats 'avg,min,med,max,p(50),p(90),p(95),p(99),p(99.9)' "
+             "--out json=/results/samples.json.gz --env BASE_URL=http://app:8000 --env PROFILE=" + profile +
+             " /workload.js >/results/summary.txt 2>/results/k6.stderr.txt; status=$?; "
+             "date -u +%Y-%m-%dT%H:%M:%S.%3NZ >/results/end-utc.txt; "
+             "printf '{\"k6_exit_code\":%s}\\n' \"$status\" >/results/workload-exit.json; exit \"$status\"")
+    try:
+        shutil.copy2(workload(state), destination / "benchmark.js")
+        creation = execute(["docker", "create", "--name", name, "--network", state["project"] + "_default",
+            "--cpus=2", "--memory=8g", "--user", "0", "--mount", "type=bind,src=" + str(destination) + ",dst=/results",
+            "--entrypoint", "sh", state["project"] + ":k6", "-c", shell], capture_output=True, text=True)
+        created = True
+        status["container_id"] = creation.stdout.strip()
+        durable_json(destination / "status.json", status)
+        execute(["docker", "cp", workload(state), name + ":/workload.js"])
+        try:
+            telemetry_streams = [(destination / "docker-stats.raw").open("wb"), (destination / "docker-stats.stderr").open("wb")]
+            stats = spawn(["docker", "stats", "--no-trunc", "--format", "{{json .}}", state["project"] + "-app-1", state["project"] + "-db-1", name], stdout=telemetry_streams[0], stderr=telemetry_streams[1])
+            status["telemetry"]["pid"] = stats.pid
+        except Exception as error:
+            status["telemetry"]["start_error"] = repr(error)
+        status["state"] = "running"
+        status["container_launch_utc"] = stamp()
+        durable_json(destination / "status.json", status)
+        with (destination / "container.stdout.txt").open("wb") as out, (destination / "container.stderr.txt").open("wb") as err:
             try:
-                command(["docker", "cp", workload(state), name + ":/workload.js"])
-                shutil.copy2(workload(state), destination / "benchmark.js")
-                (destination / "container-launch-utc.txt").write_text(stamp() + "\n")
-                stats = subprocess.Popen(["docker", "stats", "--no-trunc", "--format", "{{json .}}", state["project"] + "-app-1", state["project"] + "-db-1", name], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
-                def collect_stats():
-                    with (destination / "docker-stats.jsonl").open("w") as stream:
-                        for line in stats.stdout:
-                            stream.write(json.dumps({"received_at": stamp(), "sample": json.loads(line)}) + "\n")
-                collector = threading.Thread(target=collect_stats, daemon=True)
-                collector.start()
-                try:
-                    result = subprocess.run(["docker", "start", "-a", name])
-                finally:
-                    stats.terminate()
-                    stats.wait(timeout=10)
-                    collector.join(timeout=10)
-                (destination / "container-exit-utc.txt").write_text(stamp() + "\n")
-                command(["docker", "cp", name + ":/results/.", destination])
-                inspection = command(["docker", "inspect", name], capture_output=True, text=True).stdout
-                (destination / "generator-inspect.json").write_text(inspection)
-                if result.returncode or json.loads(inspection)[0]["State"]["ExitCode"]:
-                    raise RuntimeError("k6 failed; retained evidence at " + str(destination))
-            finally:
-                command(["docker", "rm", "-f", name])
+                result = execute(["docker", "start", "-a", name], stdout=out, stderr=err)
+                status["attach_exit_code"] = result.returncode
+            except subprocess.CalledProcessError as error:
+                status["attach_exit_code"] = error.returncode
+                status["attach_error"] = repr(error)
+            out.flush()
+            err.flush()
+            os.fsync(out.fileno())
+            os.fsync(err.fileno())
+        status["container_exit_observed_utc"] = stamp()
+        inspection = execute(["docker", "inspect", name], capture_output=True, text=True).stdout
+        durable_json(destination / "generator-inspect.json", json.loads(inspection))
+        terminal = json.loads(inspection)[0]["State"]
+        status["workload_exit_code"] = terminal["ExitCode"]
+        status["oom_killed"] = terminal.get("OOMKilled", False)
+        if status["oom_killed"]:
+            raise RuntimeError("Generator was OOM killed; retain host evidence and container")
+        if terminal.get("Running", False) or terminal.get("Status") not in ("exited", "dead"):
+            raise RuntimeError("Generator is not terminal; retain container for recovery")
+        status["primary"] = verify_primary_files(destination)
+        status["primary_verified"] = True
+        if status["attach_exit_code"] or terminal["ExitCode"] or status["primary"]["k6_exit_code"]:
+            raise RuntimeError("Generator failed; host evidence retained")
+        status["state"] = "completed"
+    except BaseException as error:
+        failure = error
+        status["state"] = "failed"
+        status["error"] = repr(error)
+    finally:
+        # Raw request evidence is already in the host bind, even if inspect fails.
+        # Never parse telemetry during a workload or make its cleanup fatal.
+        if stats is not None:
+            status["telemetry"].update(stop_optional_process(stats))
+        for stream in telemetry_streams:
+            try:
+                stream.flush()
+                os.fsync(stream.fileno())
+                stream.close()
+            except Exception as error:
+                status["telemetry"]["file_error"] = repr(error)
+        try:
+            after = current_freeze(state, execute)
+            durable_json(destination / "postrun-freeze.json", after)
+            if not after["matches_frozen_protocol"]:
+                raise RuntimeError("Postrun source/configuration/image identity changed")
+        except Exception as error:
+            status["postrun_freeze_error"] = repr(error)
+            status["state"] = "failed"
+            if failure is None:
+                failure = error
+                status["error"] = repr(error)
+        if created and failure is not None:
+            status["failed_generator_cleanup"] = stop_failed_generator(name, execute)
+        status["finalized_at"] = stamp()
+        # Persist terminal status before cleanup; a host-write failure retains container.
+        durable_json(destination / "status.json", status)
+        if created and failure is None and status["primary_verified"]:
+            try:
+                execute(["docker", "rm", name])
+                status["container_retained"] = False
+            except Exception as error:
+                status["container_cleanup_error"] = repr(error)
+            durable_json(destination / "status.json", status)
+    if failure is not None:
+        raise failure
+    return status
+
+
+def run(state, profile, pairs):
+    root = pathlib.Path(state["root"])
+    if not all((root / name).is_file() for name in ("parity.json", "preflight.json")):
+        raise RuntimeError("Run setup, parity and preflight before timing")
+    before = current_freeze(state)
+    if not before["matches_frozen_protocol"]:
+        raise RuntimeError("Source, configuration or image changed after protocol freeze")
+    attempt = root / ("attempt-" + profile + "-" + secrets.token_hex(6))
+    attempt.mkdir(mode=0o700)
+    durable_json(attempt / "prerun-freeze.json", before)
+    shutil.copy2(root / "protocol-manifest.json", attempt / "protocol-manifest.json")
+    overall = {"state": "running", "started_at": stamp(), "profile": profile, "pairs": pairs, "trials": []}
+    durable_json(attempt / "attempt-status.json", overall)
+    print("Attempt: " + str(attempt), flush=True)
+    try:
+        for pair in range(pairs):
+            for mode in (("native", "elide") if pair % 2 == 0 else ("elide", "native")):
+                start(state, mode)
+                destination = attempt / f"{profile}-{pair:02d}-{mode}"
+                trial = run_trial(state, profile, pair, mode, destination)
+                overall["trials"].append({"mode": mode, "pair": pair, "directory": str(destination), "state": trial["state"]})
+        overall["state"] = "completed"
+    except BaseException as error:
+        overall["state"] = "failed"
+        overall["error"] = repr(error)
+        raise
+    finally:
+        overall["finalized_at"] = stamp()
+        finalization_error = None
+        try:
+            after = current_freeze(state)
+            durable_json(attempt / "postrun-freeze.json", after)
+            if not after["matches_frozen_protocol"]:
+                raise RuntimeError("Post-attempt source/configuration/image identity changed")
+        except Exception as error:
+            overall["postrun_freeze_error"] = repr(error)
+            overall["state"] = "failed"
+            finalization_error = error
+        durable_json(attempt / "attempt-status.json", overall)
+        if finalization_error is not None:
+            raise finalization_error
 
 
 def main():

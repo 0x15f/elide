@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "attempts": [
+    {
+      "date": "2026-12-12",
+      "profile": "official steady, intended native/Elide AB pair",
+      "original_harness_commit": "a829348",
+      "original_frozen_manifest_sha256": "693113ced9ce012ce9d2d2f86f1dd3db5ac7fd9f03bbaee4d93873ca54b5cd9c",
+      "status": "invalid infrastructure attempt",
+      "native": "Workload process completed, but raw request output was lost when its container was removed before export. No validated request result is available.",
+      "elide": "Never started.",
+      "cause": "Optional telemetry JSON parsing failed; its cleanup then timed out and interrupted primary evidence export.",
+      "available_evidence": "Original harness, frozen manifest, archive hashes, available runner trace and failure annotations are preserved privately without overwriting.",
+      "conclusion": "No valid pair and no performance claim.",
+      "retry_policy": "Fresh attempt directory and frozen manifest, independent durability fault tests, and explicit start authorization. Preserve this failure record."
+    }
+  ]
+}
