@@ -1,0 +1,8 @@
+<?php
+namespace App\ElideCompat;
+#[\Attribute(\Attribute::TARGET_PARAMETER)]
+final class LiveValue implements \Illuminate\Contracts\Container\ContextualAttribute {
+ public function __construct(public string $key) {}
+ public static function resolve(self $attribute,$container,?\ReflectionParameter $parameter=null):mixed { $GLOBALS['compat_trace'][]=['attribute-resolve',$attribute->key,$parameter?->getName()];return $container->make('config')->get('compat.'.$attribute->key); }
+ public static function after(self $attribute,$value):void { $GLOBALS['compat_trace'][]=['attribute-after',$attribute->key,$value]; }
+}

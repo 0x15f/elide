@@ -146,9 +146,9 @@ class EvidenceBoundaryTests(unittest.TestCase):
 
     def test_protocol_inventory_excludes_bytecode_and_historical_results(self):
         protocol = Path(self.temporary.name) / "protocol"
-        names = ["run.py", "test_evidence.py", "instrument.php", "README.md",
+        names = ["run.py", "test_evidence.py", "test_extensions.py", "instrument.php", "README.md",
                  "assertions-design.md", "instrumentation-spec.md",
-                 "fixture/install.php", "fixture/prepare.php", "fixture/probe.php",
+                 "fixture/install.php", "fixture/prepare.php", "fixture/probe.php", "extension_runner.py",
                  "fixture/app/Probe.php.stub"]
         for name in names + ["__pycache__/run.pyc", "results/report.json"]:
             path = protocol / name

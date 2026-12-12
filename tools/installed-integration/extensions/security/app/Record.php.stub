@@ -1,0 +1,6 @@
+<?php
+namespace App\ElideCompat;
+final class Record extends \Illuminate\Database\Eloquent\Model {
+ public $timestamps=false;
+ public function resolveRouteBinding($value,$field=null) { $GLOBALS['compat_trace'][]=['binding',(string)$value,$field]; if((string)$value!=='7')return null; $record=new self; $record->setRawAttributes(['id'=>7]); $GLOBALS['compat_bound']=$record; return $record; }
+}

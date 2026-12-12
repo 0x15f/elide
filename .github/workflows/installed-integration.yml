@@ -58,7 +58,7 @@ jobs:
       - name: Lint helpers and fixture PHP stubs explicitly
         run: |
           find tools/installed-integration -name '*.php' -print0 | xargs -0 -r -n1 php -l
-          find tools/installed-integration/fixture/app -name '*.php.stub' -print0 | xargs -0 -r -n1 php -l
+          find tools/installed-integration -name '*.php.stub' -print0 | xargs -0 -r -n1 php -l
       - name: Install isolated formatting tool
         run: |
           mkdir -p "$RUNNER_TEMP/installed-integration-format-tools"
@@ -66,13 +66,25 @@ jobs:
       - name: Check PHP helper formatting
         id: format
         run: |
+          while IFS= read -r -d '' fixture_stub; do
+            relative_stub="${fixture_stub#tools/installed-integration/extensions/}"
+            formatted_stub="$RUNNER_TEMP/installed-integration-stub-format/${relative_stub%.stub}"
+            mkdir -p "$(dirname "$formatted_stub")"
+            cp "$fixture_stub" "$formatted_stub"
+          done < <(find tools/installed-integration/extensions -name '*.php.stub' -print0)
           mapfile -d '' helpers < <(find tools/installed-integration -name '*.php' -print0)
-          "$RUNNER_TEMP/installed-integration-format-tools/vendor/bin/pint" --test --config=pint.json "${helpers[@]}" > "$RUNNER_TEMP/installed-integration-format-check.txt" 2>&1
+          mapfile -d '' formatted_stubs < <(find "$RUNNER_TEMP/installed-integration-stub-format" -name '*.php' -print0)
+          "$RUNNER_TEMP/installed-integration-format-tools/vendor/bin/pint" --test --config=pint.json "${helpers[@]}" "${formatted_stubs[@]}" > "$RUNNER_TEMP/installed-integration-format-check.txt" 2>&1
       - name: Retain proposed formatter diff on failure
         if: always() && steps.format.outcome == 'failure'
         run: |
           mapfile -d '' helpers < <(find tools/installed-integration -name '*.php' -print0)
-          "$RUNNER_TEMP/installed-integration-format-tools/vendor/bin/pint" --config=pint.json "${helpers[@]}"
+          mapfile -d '' formatted_stubs < <(find "$RUNNER_TEMP/installed-integration-stub-format" -name '*.php' -print0)
+          "$RUNNER_TEMP/installed-integration-format-tools/vendor/bin/pint" --config=pint.json "${helpers[@]}" "${formatted_stubs[@]}"
+          while IFS= read -r -d '' fixture_stub; do
+            relative_stub="${fixture_stub#tools/installed-integration/extensions/}"
+            cp "$RUNNER_TEMP/installed-integration-stub-format/${relative_stub%.stub}" "$fixture_stub"
+          done < <(find tools/installed-integration/extensions -name '*.php.stub' -print0)
           git diff --binary -- tools/installed-integration > "$RUNNER_TEMP/installed-integration-format.patch"
       - uses: actions/upload-artifact@v4
         if: always() && steps.format.outcome == 'failure'
@@ -95,6 +107,7 @@ jobs:
           --package-mode pinned-candidate-archive
           --php-version "$REQUESTED_PHP"
           --framework-version "$REQUESTED_FRAMEWORK"
+          --extensions security events-jobs
       # Do not upload the scaffold, vendor tree, .env, generated source or raw logs.
       - uses: actions/upload-artifact@v4
         if: always()
@@ -102,5 +115,6 @@ jobs:
           name: installed-integration-php${{ matrix.php }}-laravel${{ matrix.framework }}
           path: |
             ${{ runner.temp }}/installed-integration/report.json
+            ${{ runner.temp }}/installed-integration/baseline-report.json
             ${{ runner.temp }}/installed-integration/public-logs
           if-no-files-found: error

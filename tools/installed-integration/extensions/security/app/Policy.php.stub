@@ -1,0 +1,5 @@
+<?php
+namespace App\ElideCompat;
+final class Policy {
+ public function view(\Illuminate\Contracts\Auth\Authenticatable $user, Record $record):bool { $GLOBALS['compat_trace'][]=['policy',(int)$user->getAuthIdentifier(),$record->getKey(),$record===($GLOBALS['compat_bound']??null)]; return (int)$user->getAuthIdentifier()===1 && !app('config')->get('compat.policy_deny',false); }
+}

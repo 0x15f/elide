@@ -54,9 +54,9 @@ def digest(path: Path) -> str:
 
 def protocol_snapshot(directory: Path) -> dict[str, str]:
     """Record reviewed protocol sources, never bytecode or prior result bodies."""
-    names = ["run.py", "test_evidence.py", "instrument.php", "README.md",
+    names = ["run.py", "test_evidence.py", "test_extensions.py", "instrument.php", "README.md",
              "assertions-design.md", "instrumentation-spec.md",
-             "fixture/install.php", "fixture/prepare.php", "fixture/probe.php"]
+             "fixture/install.php", "fixture/prepare.php", "fixture/probe.php", "extension_runner.py"]
     files = [directory / name for name in names]
     files.extend(sorted((directory / "fixture/app").glob("*.php.stub")))
     return {str(path.relative_to(directory)): digest(path) for path in files}
@@ -148,7 +148,7 @@ class Candidate:
     def save(self):
         (self.output / "report.json").write_text(json.dumps(self.redact(self.report), indent=2) + "\n")
 
-    def command(self, label: str, command: list[str], cwd: Path | None = None, *, timeout: int = 600) -> str:
+    def command(self, label: str, command: list[str], cwd: Path | None = None, *, timeout: int = 600, private_stdout: bool = False) -> str:
         started = now()
         try:
             process = subprocess.Popen(command, cwd=cwd or self.output, env=self.environment,
@@ -179,7 +179,10 @@ class Candidate:
             raw = self.output / "private-logs" / f"{label}.{stream}.log"
             raw.write_bytes(data)
             public = self.output / "public-logs" / raw.name
-            public.write_text(self.redact(data.decode("utf-8", "replace")))
+            if private_stdout and stream == "stdout" and process.returncode == 0 and not timed_out:
+                public.write_text(json.dumps({"private_stdout_omitted": True, "bytes": len(data), "raw_sha256": digest(raw)}) + "\n")
+            else:
+                public.write_text(self.redact(data.decode("utf-8", "replace")))
             files[stream] = {"public_path": str(public.relative_to(self.output)),
                              "raw_sha256": digest(raw), "public_sha256": digest(public)}
         self.report["commands"].append({
@@ -192,12 +195,27 @@ class Candidate:
             raise RuntimeError(f"{label} failed: exit={process.returncode}, timed_out={timed_out}; retained logs contain the command outcome")
         return stdout.decode("utf-8")
 
-    def php_script(self, label: str, script: Path, *arguments: str) -> dict:
-        text = self.command(label, [self.php, str(script), *arguments], self.app)
-        result = json.loads(text)
+    def php_script(self, label: str, script: Path, *arguments: str, private_stdout: bool = False) -> dict:
+        text = self.command(label, [self.php, str(script), *arguments], self.app, private_stdout=private_stdout)
+        try:
+            result = json.loads(text)
+        except json.JSONDecodeError:
+            self.invalid_structured_output(label, text, private_stdout)
+            raise
         if not isinstance(result, dict):
+            self.invalid_structured_output(label, text, private_stdout)
             raise ValueError(f"{label} must emit one JSON object without console prefixes")
         return result
+
+    def invalid_structured_output(self, label: str, text: str, private_stdout: bool) -> None:
+        command = next(item for item in reversed(self.report["commands"]) if item["label"] == label)
+        command["structured_output_invalid"] = True
+        if private_stdout:
+            public = self.output / command["logs"]["stdout"]["public_path"]
+            public.write_text(self.redact(text))
+            command["logs"]["stdout"]["public_sha256"] = digest(public)
+            command["stdout_diagnostic"] = "Malformed structured output published with normal path redaction; original bytes retained privately"
+        self.save()
 
     def archive(self) -> tuple[Path, dict]:
         self.report["package_commit"] = self.command("package-commit", ["git", "rev-parse", "HEAD"], self.source).strip()
@@ -420,6 +438,9 @@ class Candidate:
             archive, metadata = self.archive()
             self.install(archive, metadata)
             self.probes()
+            if self.args.extensions:
+                from extension_runner import run_extensions
+                run_extensions(self, self.args.extensions)
             self.report["status"] = "passed"
         except Exception as error:
             self.report["status"] = "failed"
@@ -438,12 +459,15 @@ def main() -> int:
     parser.add_argument("--php", default="php")
     parser.add_argument("--composer", default="/private/tmp/elide-composer-php85.phar" if Path("/private/tmp/elide-composer-php85.phar").is_file() else "composer", help="Composer PHP phar/script; always executed by --php, never its host shebang")
     parser.add_argument("--package-mode", choices=("pinned-candidate-archive",), default="pinned-candidate-archive", help="Published Packagist dist mode is explicitly deferred; no VCS repository is used")
+    parser.add_argument("--extensions", nargs="+", choices=("security", "events-jobs"), default=[], help="Opt-in follow-up gates after the complete baseline; each mode uses a fresh PHP process")
     parser.add_argument("--php-version", choices=("8.5", "8.6"), required=True)
     parser.add_argument("--framework-version", choices=("12.77.0", "13.46.0"), required=True)
     parser.add_argument("--skeleton-version", help="Optional exact reviewed laravel/laravel version; otherwise resolve and record latest stable version for the framework major")
     args = parser.parse_args()
     if (args.php_version, args.framework_version) not in PAIR_POLICY:
         parser.error("Unsupported PHP/Laravel matrix combination")
+    if len(args.extensions) != len(set(args.extensions)):
+        parser.error("An extension may only run once in a fresh consumer")
     candidate = Candidate(args)
     try:
         candidate.run()

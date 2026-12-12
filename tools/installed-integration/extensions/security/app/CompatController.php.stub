@@ -1,0 +1,7 @@
+<?php
+namespace App\ElideCompat;
+final class CompatController extends \Illuminate\Routing\Controller {
+ public function secure(Record $record, ScopedToken $scope) { $GLOBALS['compat_trace'][]=['action','secure',$record->getKey(),$scope->id]; return response()->json(['record'=>$record->getKey(),'scope'=>$scope->id]); }
+ public function submit(Input $request, ScopedToken $scope) { $GLOBALS['compat_trace'][]=['action','submit',$scope->id]; return response()->json(['validated'=>$request->validated(),'scope'=>$scope->id]); }
+ public function attributed(Record $record, #[LiveValue('prefix')] string $value, ScopedToken $scope) { $GLOBALS['compat_trace'][]=['action','attributed',$value,$scope->id]; return response()->json(['record'=>$record->getKey(),'value'=>$value,'scope'=>$scope->id]); }
+}

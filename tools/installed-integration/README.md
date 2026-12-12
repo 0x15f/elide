@@ -89,18 +89,36 @@ or overlapping coroutine safety. FormRequest authorization does not establish
 authentication guard/policy compatibility, and this fixture does not establish
 optimized event/listener execution. Proposals to cover those gaps are future
 work rather than evidence from this candidate. It intentionally uses a small controlled
-application fixture. Execution must first check that the proposed AST
-instrumentation matches generated artifacts on all supported pairs.
+application fixture. Every new selector protocol needs actual generated-artifact
+execution on all supported pairs before its claims can be broadened.
 
 `test_evidence.py` contains Python-only negative-gate regression tests for
 missing optimized counters, fallback-only execution, incorrect package/runtime
 identity, changed production bytes and omitted archive source files. Subprocess
 spawning is forbidden inside those tests. The workflow runs them before PHP
-installation. Initial execution evidence is pending; the workflow runs these gates before
-installing the application.
+installation. The baseline cases passed in the recorded run; newly added
+protocol and extension cases await their own remote execution.
 
 Follow-up gates remain explicit: genuine authentication/policies/FormRequest
 validation, model binding and contextual attributes; events and real SyncQueue
 ordering/mutations/failure recovery; and the server, cache, database/security
 limits in the [stable release checklist](../../compatibility/release-gates.md).
 These are future extensions, not passing claims from this baseline fixture.
+
+Two source-reviewed opt-in follow-ups are now available, pending actual remote
+execution on the supported matrix:
+
+```sh
+python3 tools/installed-integration/run.py ... --extensions security events-jobs
+```
+
+The [security/controller](extensions/security/README.md) and
+[events/synchronous jobs](extensions/events-jobs/README.md) gates reuse the
+newly created consumer application, isolated environment and durable logger.
+They start only after both baseline gates pass. An immutable
+`baseline-report.json` is saved before either extension; extension failures
+retain that baseline and any completed production comparison separately.
+Successful extension transcripts stay private, with public hash/size markers
+and aggregate comparison reports. Error output uses normal path redaction for
+diagnosis. The workflow never uploads private logs. Cached boot/provider work
+remains a separate future extension.

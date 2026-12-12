@@ -1,0 +1,7 @@
+<?php
+namespace App\ElideCompat;
+final class Stage {
+ public function __construct(public ScopedToken $scope){}
+ public function handle($request,\Closure $next) { $GLOBALS['compat_trace'][]=['before',$this->scope->id];$response=$next($request);$GLOBALS['compat_trace'][]=['after',$response->getStatusCode(),$this->scope->id];$response->headers->set('X-Compat','stage');return $response; }
+ public function terminate($request,$response) { $GLOBALS['compat_trace'][]=['terminate',$response->getStatusCode(),$this->scope->id]; }
+}

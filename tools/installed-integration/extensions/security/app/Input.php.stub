@@ -1,0 +1,8 @@
+<?php
+namespace App\ElideCompat;
+final class Input extends \Illuminate\Foundation\Http\FormRequest {
+ protected function prepareForValidation() { $GLOBALS['compat_trace'][]=['prepare']; if(is_string($this->input('name')))$this->merge(['name'=>trim($this->input('name'))]); }
+ public function authorize():bool { $GLOBALS['compat_trace'][]=['authorize']; return $this->query('allow')!=='no'; }
+ public function rules():array { $GLOBALS['compat_trace'][]=['rules']; return ['name'=>'required|string|min:2','items'=>'required|array','items.*.count'=>'required|integer|min:1']; }
+ public function withValidator($validator) { $validator->after(function($validator){$GLOBALS['compat_trace'][]=['validation-after'];if($this->input('name')==='banned')$validator->errors()->add('name','compat-after-denied');}); }
+}

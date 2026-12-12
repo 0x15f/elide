@@ -1,0 +1,35 @@
+<?php
+declare(strict_types=1);
+namespace App\ElideEventsJobs;
+final class Trace { public static function add(array $entry): void { $GLOBALS['ej_trace'][] = $entry; } }
+interface Marker {}
+final class Payload implements Marker { public function __construct(public string $label, public bool $queue = true) {} }
+final class Dependency { public function __construct(public string $value = 'alpha') {} }
+class Listener {
+    public function __construct(public Dependency $dependency) {}
+    public function handle(Payload $event): string { Trace::add(['listener', $event->label, $this->dependency->value]); return 'listener'; }
+    public function custom(Payload $event): string { Trace::add(['custom', $event->label]); return 'custom'; }
+}
+final class Replacement { public function handle(Payload $event): string { Trace::add(['replacement', $event->label]); return 'replacement'; } public function custom(Payload $event): string { Trace::add(['custom', $event->label]); return 'custom'; } }
+final class Wildcard { public function handle(string $name, array $payload): string { Trace::add(['wildcard', $name, $payload[0]->label]); return 'wildcard'; } }
+final class InterfaceListener { public function handle(Payload $event): string { Trace::add(['interface', $event->label]); return 'interface'; } }
+final class Stops { public function handle(Payload $event): bool { Trace::add(['stop', $event->label]); return false; } }
+final class ThrowsListener { public function handle(Payload $event): never { Trace::add(['listener-throw', $event->label]); throw new \RuntimeException('event expected failure'); } }
+final class QueuedListener implements \Illuminate\Contracts\Queue\ShouldQueue {
+    public string $connection = 'record'; public string $queue = 'emails'; public int $delay = 7;
+    public int $tries = 3; public int $timeout = 12; public int $maxExceptions = 2; public bool $afterCommit = false;
+    public function shouldQueue(Payload $event): bool { $result = $event->queue; $event->label .= '-checked'; Trace::add(['shouldQueue', $event->label, $result]); return $result; }
+    public function backoff(Payload $event): int { return 4; }
+    public function handle(Payload $event): void { Trace::add(['unexpected-queued-handle', $event->label]); }
+}
+final class WorkMiddleware {
+    public function handle(Work $work, \Closure $next): mixed { Trace::add(['before', $work->label]); try { return $next($work); } finally { Trace::add(['after', $work->label]); } }
+}
+final class Work implements \Illuminate\Contracts\Queue\ShouldQueue {
+    use \Illuminate\Bus\Queueable, \Illuminate\Queue\InteractsWithQueue;
+    public bool $handled = false;
+    public function __construct(public string $label, public bool $throws = false) {}
+    public function middleware(): array { return [new WorkMiddleware]; }
+    public function handle(Dependency $dependency): string { $this->handled = true; Trace::add(['work', $this->label, $dependency->value, $this->job instanceof \Illuminate\Queue\Jobs\SyncJob]); if ($this->throws) { throw new \RuntimeException('job expected failure'); } return $dependency->value; }
+    public function failed(?\Throwable $error): void { Trace::add(['failed-hook', $this->label, $error?->getMessage()]); }
+}
