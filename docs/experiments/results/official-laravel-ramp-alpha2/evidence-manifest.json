@@ -1,0 +1,417 @@
+{
+  "publication_status": "Public aggregate and metadata evidence; four original sample/warning files await publication authorization.",
+  "original_files_count": 44,
+  "verbatim_files_count": 32,
+  "withheld_original_bodies_count": 8,
+  "policy": "VERBATIM local files are byte-identical. EXTERNAL_PENDING_APPROVAL records identify withheld-from-Git large originals pending user approval to upload; published SHA256, size, URL and asset ID are null. WITHHELD bodies remain private with original hashes/sizes retained. DERIVED is transformed and never verbatim. No originals were modified.",
+  "files": [
+    {
+      "file": "attempt-status.json",
+      "classification": "WITHHELD",
+      "original_sha256": "e290448903ecca95a3c104246355aabcee21b6ad3afd996d759ae3ffa6940f18",
+      "original_size_bytes": 622,
+      "published_sha256": null,
+      "withheld_reason": "Private local paths; original body withheld and original hash retained."
+    },
+    {
+      "file": "elide-official-ramp-independent-audit-preannotations-9a021702.py",
+      "classification": "VERBATIM",
+      "original_sha256": "9a0217020e40749d0850ca1dc4be04ac344852a82d07ae970883dd99da1d22e7",
+      "original_size_bytes": 10649,
+      "published_sha256": "9a0217020e40749d0850ca1dc4be04ac344852a82d07ae970883dd99da1d22e7",
+      "published_size_bytes": 10649
+    },
+    {
+      "file": "elide-official-ramp-independent-audit.py",
+      "classification": "VERBATIM",
+      "original_sha256": "08b49eec43f890970868be7eb0304ee8174b9978b19bc43d899da556f880e4ad",
+      "original_size_bytes": 11763,
+      "published_sha256": "08b49eec43f890970868be7eb0304ee8174b9978b19bc43d899da556f880e4ad",
+      "published_size_bytes": 11763
+    },
+    {
+      "file": "independent-audit-execution-01.json",
+      "classification": "WITHHELD",
+      "original_sha256": "542aea4e7d5d473f6f1000e715f26690e4236afb4b94c1814ab6d38b04f021e5",
+      "original_size_bytes": 542,
+      "published_sha256": null,
+      "withheld_reason": "Private local paths; original body withheld and original hash retained."
+    },
+    {
+      "file": "independent-audit-execution-01.stderr",
+      "classification": "VERBATIM",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size_bytes": 0,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_size_bytes": 0
+    },
+    {
+      "file": "independent-audit-execution-01.stdout",
+      "classification": "WITHHELD",
+      "original_sha256": "0571e82487529923a8c559f3a4ecfcc15025419fd96de2aba6fdba75dffb318c",
+      "original_size_bytes": 3522,
+      "published_sha256": null,
+      "withheld_reason": "Private local paths; original body withheld and original hash retained."
+    },
+    {
+      "file": "independent-ramp-audit.json",
+      "classification": "WITHHELD",
+      "original_sha256": "6985e3591837c069a374452157634051bda19fa28ba46c75901de67d18a3bff4",
+      "original_size_bytes": 60827,
+      "published_sha256": null,
+      "withheld_reason": "Private local paths; original body withheld and original hash retained."
+    },
+    {
+      "file": "postrun-freeze.json",
+      "classification": "VERBATIM",
+      "original_sha256": "0ce64c9e3d2f465651abe8e215017b04efe062ef3d3cdee1f0eda9e2e8333c21",
+      "original_size_bytes": 2497,
+      "published_sha256": "0ce64c9e3d2f465651abe8e215017b04efe062ef3d3cdee1f0eda9e2e8333c21",
+      "published_size_bytes": 2497
+    },
+    {
+      "file": "prerun-freeze.json",
+      "classification": "VERBATIM",
+      "original_sha256": "a1c0cd4b915af5d3059b49e4c8237be6417af185cbf7e8e10fd75f4eeea90421",
+      "original_size_bytes": 2497,
+      "published_sha256": "a1c0cd4b915af5d3059b49e4c8237be6417af185cbf7e8e10fd75f4eeea90421",
+      "published_size_bytes": 2497
+    },
+    {
+      "file": "protocol-manifest.json",
+      "classification": "VERBATIM",
+      "original_sha256": "cb43a2b3106baa5d2eb01dc57eea8df6acfcb3b3c46a9ee1e0ee49bfd015d568",
+      "original_size_bytes": 4576,
+      "published_sha256": "cb43a2b3106baa5d2eb01dc57eea8df6acfcb3b3c46a9ee1e0ee49bfd015d568",
+      "published_size_bytes": 4576
+    },
+    {
+      "file": "ramp-00-elide/benchmark.js",
+      "classification": "WITHHELD",
+      "original_sha256": "29e9c9deea8cf5d71d650011139c5f516e92e4a97418e78d97a6c0bcaa8c0ead",
+      "original_size_bytes": 6862,
+      "published_sha256": null,
+      "withheld_reason": "Upstream workload body excluded under no-redistribution policy."
+    },
+    {
+      "file": "ramp-00-elide/container.stderr.txt",
+      "classification": "VERBATIM",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size_bytes": 0,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_size_bytes": 0
+    },
+    {
+      "file": "ramp-00-elide/container.stdout.txt",
+      "classification": "VERBATIM",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size_bytes": 0,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_size_bytes": 0
+    },
+    {
+      "file": "ramp-00-elide/docker-stats.raw",
+      "classification": "VERBATIM",
+      "original_sha256": "5f0990aa2b1bd5049cb8a98e7b39da44465b99bb47202846e025b617b72ee138",
+      "original_size_bytes": 2200295,
+      "published_sha256": "5f0990aa2b1bd5049cb8a98e7b39da44465b99bb47202846e025b617b72ee138",
+      "published_size_bytes": 2200295
+    },
+    {
+      "file": "ramp-00-elide/docker-stats.stderr",
+      "classification": "VERBATIM",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size_bytes": 0,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_size_bytes": 0
+    },
+    {
+      "file": "ramp-00-elide/end-utc.txt",
+      "classification": "VERBATIM",
+      "original_sha256": "71fd3e5a5108388a536c70147c21c278eafa91d2a21001cb37462b1a75de911a",
+      "original_size_bytes": 25,
+      "published_sha256": "71fd3e5a5108388a536c70147c21c278eafa91d2a21001cb37462b1a75de911a",
+      "published_size_bytes": 25
+    },
+    {
+      "file": "ramp-00-elide/generator-inspect.json",
+      "classification": "WITHHELD",
+      "original_sha256": "aaf4495c36bf2ea57fbc815fdb116c49e2b025553742c5f8e9a41a0b4af2cecd",
+      "original_size_bytes": 7996,
+      "published_sha256": null,
+      "withheld_reason": "Private local paths; original body withheld and original hash retained."
+    },
+    {
+      "file": "ramp-00-elide/k6-config.json",
+      "classification": "VERBATIM",
+      "original_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "original_size_bytes": 3,
+      "published_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "published_size_bytes": 3
+    },
+    {
+      "file": "ramp-00-elide/k6-version.txt",
+      "classification": "VERBATIM",
+      "original_sha256": "d41f0c2e1cb60fd36979c0eb6de8ccc035bc854f532bc1c7bca011d4fe4042b4",
+      "original_size_bytes": 53,
+      "published_sha256": "d41f0c2e1cb60fd36979c0eb6de8ccc035bc854f532bc1c7bca011d4fe4042b4",
+      "published_size_bytes": 53
+    },
+    {
+      "file": "ramp-00-elide/k6.stderr.txt",
+      "classification": "EXTERNAL_PENDING_APPROVAL",
+      "original_sha256": "0995a5f8f41628a0a36eb29a2bf64c5c5b71a2b023058670d46e742953f15b45",
+      "original_size_bytes": 35088668,
+      "published_sha256": null,
+      "asset_name": "elide-alpha2-official-laravel-ramp-5084fdd27fca-elide-k6-stderr-sha256-0995a5f8f41628a0a36eb29a2bf64c5c5b71a2b023058670d46e742953f15b45.txt",
+      "release_tag": "v0.1.0-alpha.2",
+      "publication_status": "Not uploaded; publication authorization pending.",
+      "external_byte_policy": "Proposed asset name and original hash/size identify pending exact bytes; no published bytes or URL exist.",
+      "published_size_bytes": null,
+      "published_url": null,
+      "asset_id": null
+    },
+    {
+      "file": "ramp-00-elide/logging-policy.json",
+      "classification": "VERBATIM",
+      "original_sha256": "d625c9f04ba0938a80d493f55eaaf9086056ae24eb9e91deb6f8dab809636f1f",
+      "original_size_bytes": 88,
+      "published_sha256": "d625c9f04ba0938a80d493f55eaaf9086056ae24eb9e91deb6f8dab809636f1f",
+      "published_size_bytes": 88
+    },
+    {
+      "file": "ramp-00-elide/postrun-freeze.json",
+      "classification": "VERBATIM",
+      "original_sha256": "f1314a01ee53c00024c8fa459cdabe50ec9127d17b88117e36cd8c637d265dc5",
+      "original_size_bytes": 2497,
+      "published_sha256": "f1314a01ee53c00024c8fa459cdabe50ec9127d17b88117e36cd8c637d265dc5",
+      "published_size_bytes": 2497
+    },
+    {
+      "file": "ramp-00-elide/samples.json.gz",
+      "classification": "EXTERNAL_PENDING_APPROVAL",
+      "original_sha256": "5eb52ce08e6191e9e4f8c14781c5824df499bbaef404875d747bdad30b35ba8e",
+      "original_size_bytes": 63460118,
+      "published_sha256": null,
+      "asset_name": "elide-alpha2-official-laravel-ramp-5084fdd27fca-elide-samples-sha256-5eb52ce08e6191e9e4f8c14781c5824df499bbaef404875d747bdad30b35ba8e.json.gz",
+      "release_tag": "v0.1.0-alpha.2",
+      "publication_status": "Not uploaded; publication authorization pending.",
+      "external_byte_policy": "Proposed asset name and original hash/size identify pending exact bytes; no published bytes or URL exist.",
+      "published_size_bytes": null,
+      "published_url": null,
+      "asset_id": null
+    },
+    {
+      "file": "ramp-00-elide/start-utc.txt",
+      "classification": "VERBATIM",
+      "original_sha256": "bf6fd1a927f441ac12a18862e55ae60ce1de2476b7d6f034dc55abd97cb4a15c",
+      "original_size_bytes": 25,
+      "published_sha256": "bf6fd1a927f441ac12a18862e55ae60ce1de2476b7d6f034dc55abd97cb4a15c",
+      "published_size_bytes": 25
+    },
+    {
+      "file": "ramp-00-elide/status.json",
+      "classification": "VERBATIM",
+      "original_sha256": "d1fe28d0d8f973a0a1f2ad104d0a4c2698fcba525378fa2dbf2fa23655dcccb5",
+      "original_size_bytes": 1730,
+      "published_sha256": "d1fe28d0d8f973a0a1f2ad104d0a4c2698fcba525378fa2dbf2fa23655dcccb5",
+      "published_size_bytes": 1730
+    },
+    {
+      "file": "ramp-00-elide/summary.txt",
+      "classification": "VERBATIM",
+      "original_sha256": "98bf66542673a0c331fc38dee0aaeb47a6c1bdf394288ddcbc508aed7e2c41bb",
+      "original_size_bytes": 10199,
+      "published_sha256": "98bf66542673a0c331fc38dee0aaeb47a6c1bdf394288ddcbc508aed7e2c41bb",
+      "published_size_bytes": 10199
+    },
+    {
+      "file": "ramp-00-elide/workload-exit.json",
+      "classification": "VERBATIM",
+      "original_sha256": "81b18ae1934871b9ede610f0cccd9691b659174ee653f267592e99dfd92fa4e2",
+      "original_size_bytes": 19,
+      "published_sha256": "81b18ae1934871b9ede610f0cccd9691b659174ee653f267592e99dfd92fa4e2",
+      "published_size_bytes": 19
+    },
+    {
+      "file": "ramp-00-native/benchmark.js",
+      "classification": "WITHHELD",
+      "original_sha256": "29e9c9deea8cf5d71d650011139c5f516e92e4a97418e78d97a6c0bcaa8c0ead",
+      "original_size_bytes": 6862,
+      "published_sha256": null,
+      "withheld_reason": "Upstream workload body excluded under no-redistribution policy."
+    },
+    {
+      "file": "ramp-00-native/container.stderr.txt",
+      "classification": "VERBATIM",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size_bytes": 0,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_size_bytes": 0
+    },
+    {
+      "file": "ramp-00-native/container.stdout.txt",
+      "classification": "VERBATIM",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size_bytes": 0,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_size_bytes": 0
+    },
+    {
+      "file": "ramp-00-native/docker-stats.raw",
+      "classification": "VERBATIM",
+      "original_sha256": "32c7559d1b2d22564609bedb46622858a40ced1c96d67d8c8e57b17f9fc19a1c",
+      "original_size_bytes": 2202794,
+      "published_sha256": "32c7559d1b2d22564609bedb46622858a40ced1c96d67d8c8e57b17f9fc19a1c",
+      "published_size_bytes": 2202794
+    },
+    {
+      "file": "ramp-00-native/docker-stats.stderr",
+      "classification": "VERBATIM",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_size_bytes": 0,
+      "published_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "published_size_bytes": 0
+    },
+    {
+      "file": "ramp-00-native/end-utc.txt",
+      "classification": "VERBATIM",
+      "original_sha256": "fdd0dd814497665d5adb23921adfb07ad4e5483bb9f34e235d043a3ab985dbbb",
+      "original_size_bytes": 25,
+      "published_sha256": "fdd0dd814497665d5adb23921adfb07ad4e5483bb9f34e235d043a3ab985dbbb",
+      "published_size_bytes": 25
+    },
+    {
+      "file": "ramp-00-native/generator-inspect.json",
+      "classification": "WITHHELD",
+      "original_sha256": "ccc40889e7cfbba24694d189f9390c6eb95402677530400f6be28679f8c63df1",
+      "original_size_bytes": 7998,
+      "published_sha256": null,
+      "withheld_reason": "Private local paths; original body withheld and original hash retained."
+    },
+    {
+      "file": "ramp-00-native/k6-config.json",
+      "classification": "VERBATIM",
+      "original_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "original_size_bytes": 3,
+      "published_sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+      "published_size_bytes": 3
+    },
+    {
+      "file": "ramp-00-native/k6-version.txt",
+      "classification": "VERBATIM",
+      "original_sha256": "d41f0c2e1cb60fd36979c0eb6de8ccc035bc854f532bc1c7bca011d4fe4042b4",
+      "original_size_bytes": 53,
+      "published_sha256": "d41f0c2e1cb60fd36979c0eb6de8ccc035bc854f532bc1c7bca011d4fe4042b4",
+      "published_size_bytes": 53
+    },
+    {
+      "file": "ramp-00-native/k6.stderr.txt",
+      "classification": "EXTERNAL_PENDING_APPROVAL",
+      "original_sha256": "9487bb48cad3066935b82f793d32381b63dee462fed4062cde081cedc1b3ec95",
+      "original_size_bytes": 34663230,
+      "published_sha256": null,
+      "asset_name": "elide-alpha2-official-laravel-ramp-5084fdd27fca-native-k6-stderr-sha256-9487bb48cad3066935b82f793d32381b63dee462fed4062cde081cedc1b3ec95.txt",
+      "release_tag": "v0.1.0-alpha.2",
+      "publication_status": "Not uploaded; publication authorization pending.",
+      "external_byte_policy": "Proposed asset name and original hash/size identify pending exact bytes; no published bytes or URL exist.",
+      "published_size_bytes": null,
+      "published_url": null,
+      "asset_id": null
+    },
+    {
+      "file": "ramp-00-native/logging-policy.json",
+      "classification": "VERBATIM",
+      "original_sha256": "d625c9f04ba0938a80d493f55eaaf9086056ae24eb9e91deb6f8dab809636f1f",
+      "original_size_bytes": 88,
+      "published_sha256": "d625c9f04ba0938a80d493f55eaaf9086056ae24eb9e91deb6f8dab809636f1f",
+      "published_size_bytes": 88
+    },
+    {
+      "file": "ramp-00-native/postrun-freeze.json",
+      "classification": "VERBATIM",
+      "original_sha256": "eea9ab3c019ce5b6c56fff019a4959038a80135cd6a04e44f4fab5ffadc560f2",
+      "original_size_bytes": 2497,
+      "published_sha256": "eea9ab3c019ce5b6c56fff019a4959038a80135cd6a04e44f4fab5ffadc560f2",
+      "published_size_bytes": 2497
+    },
+    {
+      "file": "ramp-00-native/samples.json.gz",
+      "classification": "EXTERNAL_PENDING_APPROVAL",
+      "original_sha256": "4c12bef0a5844c14f62d413b360d7b6854be2688d8ddeaf49114767e99ee2e9c",
+      "original_size_bytes": 62591360,
+      "published_sha256": null,
+      "asset_name": "elide-alpha2-official-laravel-ramp-5084fdd27fca-native-samples-sha256-4c12bef0a5844c14f62d413b360d7b6854be2688d8ddeaf49114767e99ee2e9c.json.gz",
+      "release_tag": "v0.1.0-alpha.2",
+      "publication_status": "Not uploaded; publication authorization pending.",
+      "external_byte_policy": "Proposed asset name and original hash/size identify pending exact bytes; no published bytes or URL exist.",
+      "published_size_bytes": null,
+      "published_url": null,
+      "asset_id": null
+    },
+    {
+      "file": "ramp-00-native/start-utc.txt",
+      "classification": "VERBATIM",
+      "original_sha256": "aecc7b2187a68cda894c29686704937dc37d8d0972b1d3005c2de03d12bc0983",
+      "original_size_bytes": 25,
+      "published_sha256": "aecc7b2187a68cda894c29686704937dc37d8d0972b1d3005c2de03d12bc0983",
+      "published_size_bytes": 25
+    },
+    {
+      "file": "ramp-00-native/status.json",
+      "classification": "VERBATIM",
+      "original_sha256": "b41b1e88c9191a20dc2fc79b5e20aa3e98326c88a70f110b4e1d278ed2058cf9",
+      "original_size_bytes": 1731,
+      "published_sha256": "b41b1e88c9191a20dc2fc79b5e20aa3e98326c88a70f110b4e1d278ed2058cf9",
+      "published_size_bytes": 1731
+    },
+    {
+      "file": "ramp-00-native/summary.txt",
+      "classification": "VERBATIM",
+      "original_sha256": "c8bd57c2818ea8cdb360178dbd117b49e38113cb68c7f7504310484d8a8b9f91",
+      "original_size_bytes": 10250,
+      "published_sha256": "c8bd57c2818ea8cdb360178dbd117b49e38113cb68c7f7504310484d8a8b9f91",
+      "published_size_bytes": 10250
+    },
+    {
+      "file": "ramp-00-native/workload-exit.json",
+      "classification": "VERBATIM",
+      "original_sha256": "81b18ae1934871b9ede610f0cccd9691b659174ee653f267592e99dfd92fa4e2",
+      "original_size_bytes": 19,
+      "published_sha256": "81b18ae1934871b9ede610f0cccd9691b659174ee653f267592e99dfd92fa4e2",
+      "published_size_bytes": 19
+    }
+  ],
+  "derived_files": [
+    {
+      "file": "independent-ramp-audit.path-only-redacted.DERIVED.json",
+      "classification": "DERIVED",
+      "description": "Only two private run_directory string values replaced by relative run names; all other bytes retained.",
+      "original_file": "independent-ramp-audit.json",
+      "original_sha256": "6985e3591837c069a374452157634051bda19fa28ba46c75901de67d18a3bff4",
+      "original_size_bytes": 60827,
+      "published_sha256": "37f83a0aa315afddb8be557694a450140d30f114b815981b654f7016dc8f1ad9",
+      "published_size_bytes": 60593,
+      "transformations": [
+        {
+          "json_pointer": "/runs/0/run_directory",
+          "replacement": "ramp-00-native"
+        },
+        {
+          "json_pointer": "/runs/1/run_directory",
+          "replacement": "ramp-00-elide"
+        }
+      ]
+    }
+  ],
+  "upstream_workload_reference": {
+    "source_url": "https://github.com/laravel/laravel-framework-benchmarking-2026/blob/820bd6cde24f4b7cd7d0956874f724309ea0cb3e/k6/benchmark.js",
+    "commit": "820bd6cde24f4b7cd7d0956874f724309ea0cb3e",
+    "sha256": "29e9c9deea8cf5d71d650011139c5f516e92e4a97418e78d97a6c0bcaa8c0ead",
+    "size_bytes": 6862,
+    "policy": "No upstream workload/application bodies redistributed."
+  },
+  "failure_disclosure": "Failures, timeout warnings, other warnings, failed checks, dropped iterations, validity limitations and all evidence remain unchanged. Both complete k6.stderr logs are external asset candidates alongside both raw samples; nothing was filtered.",
+  "external_pending_approval_files_count": 4,
+  "privacy_review": "Final privacy approval covers all 32 local files, four proposed external raw/log originals, and the derived audit; full compressed samples were scanned after decompression. This is not upload authorization."
+}

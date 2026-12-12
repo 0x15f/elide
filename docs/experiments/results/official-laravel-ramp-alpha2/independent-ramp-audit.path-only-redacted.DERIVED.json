@@ -1,0 +1,2152 @@
+{
+  "auditor": "independent formal_audit",
+  "auditor_script_sha256": "08b49eec43f890970868be7eb0304ee8174b9978b19bc43d899da556f880e4ad",
+  "audited_at_utc": "2026-12-12T19:29:45.471312+00:00",
+  "runs": [
+    {
+      "run_directory": "ramp-00-native",
+      "start_utc": "2026-12-12T18:46:07.740000+00:00",
+      "end_utc": "2026-12-12T19:06:13.379000+00:00",
+      "command_wall_seconds": 1205.639,
+      "full_window_count": 120,
+      "whole_run": {
+        "successful_requests": 59598,
+        "http_failures": 268931,
+        "failed_checks": 537862,
+        "dropped_arrivals": 872067,
+        "http_5xx": 0,
+        "timeouts_error_code_1050": 268931
+      },
+      "load_http_request_count": 328529,
+      "load_check_count": 657058,
+      "outside_full_windows_http_outcomes": 1520,
+      "outside_full_windows_by_side_and_metric": {
+        "early": {},
+        "late": {
+          "dropped_iterations": 280,
+          "http_reqs": 1520,
+          "http_req_duration": 1520,
+          "http_req_blocked": 1520,
+          "http_req_connecting": 1520,
+          "http_req_tls_handshaking": 1520,
+          "http_req_sending": 1520,
+          "http_req_waiting": 1520,
+          "http_req_receiving": 1520,
+          "http_req_failed": 1520,
+          "checks": 3040,
+          "data_sent": 1520,
+          "data_received": 1520,
+          "iteration_duration": 1520,
+          "iterations": 1520
+        }
+      },
+      "http_status_histogram": {
+        "200": 59598,
+        "0": 268931
+      },
+      "checks_by_name_and_scenario": {
+        "gzip response encoding|feed_latest": {
+          "total": 164118,
+          "failed": 137564
+        },
+        "valid full feed page|feed_latest": {
+          "total": 164118,
+          "failed": 137564
+        },
+        "gzip response encoding|feed_next": {
+          "total": 65724,
+          "failed": 55712
+        },
+        "valid full feed page|feed_next": {
+          "total": 65724,
+          "failed": 55712
+        },
+        "gzip response encoding|chirp_detail": {
+          "total": 65733,
+          "failed": 47438
+        },
+        "correct chirp detail|chirp_detail": {
+          "total": 65733,
+          "failed": 47438
+        },
+        "gzip response encoding|feed_previous": {
+          "total": 32954,
+          "failed": 28217
+        },
+        "valid full feed page|feed_previous": {
+          "total": 32954,
+          "failed": 28217
+        }
+      },
+      "dropped_arrivals_by_scenario": {
+        "feed_latest": 436181,
+        "feed_previous": 87105,
+        "feed_next": 174395,
+        "chirp_detail": 174386
+      },
+      "selected_window": {
+        "index": 10,
+        "successful_requests": 1528,
+        "http_failures": 0,
+        "failed_checks": 0,
+        "dropped_arrivals": 112,
+        "start_utc": "2026-12-12T18:47:47.740000+00:00",
+        "end_utc": "2026-12-12T18:47:57.740000+00:00",
+        "successful_rps": 152.8,
+        "duration_samples_including_failures": 1528,
+        "latency_ms_including_failures": {
+          "p50": 3583.6823055,
+          "p95": 4159.4354205,
+          "p99": 4184.12518607
+        }
+      },
+      "selection_context": {
+        "command_window_duration_seconds": 1205.639,
+        "nominal_ramp_seconds": 1200,
+        "nominal_boundary_reference": "1200 seconds after recorded generator command start; setup is inside command wall time, so this anchor does not independently establish exact load-scenario start",
+        "selection_candidate_scope": "ALL complete 10-second command-anchored windows, including any completion/drain windows; unchanged frozen selection",
+        "winner_start_elapsed_seconds": 100,
+        "winner_end_elapsed_seconds": 110,
+        "entirely_within_nominal_command_anchored_ramp": true,
+        "window_phase_by_command_anchor": "within_nominal_ramp"
+      },
+      "whole_run_latency_ms_including_failures": {
+        "p50": 5000.812319,
+        "p95": 5005.7842062,
+        "p99": 5145.053090359996
+      },
+      "raw_sha256": "4c12bef0a5844c14f62d413b360d7b6854be2688d8ddeaf49114767e99ee2e9c",
+      "metric_point_counts": {
+        "http_reqs": 328531,
+        "http_req_duration": 328531,
+        "http_req_blocked": 328531,
+        "http_req_connecting": 328531,
+        "http_req_tls_handshaking": 328531,
+        "http_req_sending": 328531,
+        "http_req_waiting": 328531,
+        "http_req_receiving": 328531,
+        "http_req_failed": 328531,
+        "checks": 657060,
+        "data_sent": 328530,
+        "data_received": 328530,
+        "vus": 1202,
+        "vus_max": 1202,
+        "iteration_duration": 328529,
+        "iterations": 328529,
+        "dropped_iterations": 872067
+      },
+      "all_full_windows": [
+        {
+          "index": 0,
+          "successful_requests": 90,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 1,
+          "successful_requests": 255,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 2,
+          "successful_requests": 425,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 3,
+          "successful_requests": 576,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 4,
+          "successful_requests": 770,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 5,
+          "successful_requests": 924,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 6,
+          "successful_requests": 994,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 7,
+          "successful_requests": 1351,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 8,
+          "successful_requests": 957,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 166
+        },
+        {
+          "index": 9,
+          "successful_requests": 880,
+          "http_failures": 83,
+          "failed_checks": 166,
+          "dropped_arrivals": 379
+        },
+        {
+          "index": 10,
+          "successful_requests": 1528,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 112
+        },
+        {
+          "index": 11,
+          "successful_requests": 746,
+          "http_failures": 727,
+          "failed_checks": 1452,
+          "dropped_arrivals": 239
+        },
+        {
+          "index": 12,
+          "successful_requests": 18,
+          "http_failures": 1564,
+          "failed_checks": 3050,
+          "dropped_arrivals": 264
+        },
+        {
+          "index": 13,
+          "successful_requests": 405,
+          "http_failures": 1407,
+          "failed_checks": 2888,
+          "dropped_arrivals": 520
+        },
+        {
+          "index": 14,
+          "successful_requests": 334,
+          "http_failures": 1838,
+          "failed_checks": 3682,
+          "dropped_arrivals": 118
+        },
+        {
+          "index": 15,
+          "successful_requests": 269,
+          "http_failures": 2126,
+          "failed_checks": 4248,
+          "dropped_arrivals": 139
+        },
+        {
+          "index": 16,
+          "successful_requests": 330,
+          "http_failures": 1352,
+          "failed_checks": 2708,
+          "dropped_arrivals": 1294
+        },
+        {
+          "index": 17,
+          "successful_requests": 684,
+          "http_failures": 1693,
+          "failed_checks": 3386,
+          "dropped_arrivals": 166
+        },
+        {
+          "index": 18,
+          "successful_requests": 171,
+          "http_failures": 2687,
+          "failed_checks": 5374,
+          "dropped_arrivals": 136
+        },
+        {
+          "index": 19,
+          "successful_requests": 117,
+          "http_failures": 2866,
+          "failed_checks": 5732,
+          "dropped_arrivals": 266
+        },
+        {
+          "index": 20,
+          "successful_requests": 184,
+          "http_failures": 2809,
+          "failed_checks": 5618,
+          "dropped_arrivals": 432
+        },
+        {
+          "index": 21,
+          "successful_requests": 272,
+          "http_failures": 2715,
+          "failed_checks": 5430,
+          "dropped_arrivals": 601
+        },
+        {
+          "index": 22,
+          "successful_requests": 242,
+          "http_failures": 2747,
+          "failed_checks": 5494,
+          "dropped_arrivals": 769
+        },
+        {
+          "index": 23,
+          "successful_requests": 304,
+          "http_failures": 2684,
+          "failed_checks": 5368,
+          "dropped_arrivals": 931
+        },
+        {
+          "index": 24,
+          "successful_requests": 302,
+          "http_failures": 2692,
+          "failed_checks": 5384,
+          "dropped_arrivals": 1094
+        },
+        {
+          "index": 25,
+          "successful_requests": 335,
+          "http_failures": 2657,
+          "failed_checks": 5314,
+          "dropped_arrivals": 1263
+        },
+        {
+          "index": 26,
+          "successful_requests": 343,
+          "http_failures": 2651,
+          "failed_checks": 5302,
+          "dropped_arrivals": 1427
+        },
+        {
+          "index": 27,
+          "successful_requests": 258,
+          "http_failures": 2739,
+          "failed_checks": 5478,
+          "dropped_arrivals": 1595
+        },
+        {
+          "index": 28,
+          "successful_requests": 287,
+          "http_failures": 2709,
+          "failed_checks": 5416,
+          "dropped_arrivals": 1758
+        },
+        {
+          "index": 29,
+          "successful_requests": 414,
+          "http_failures": 2582,
+          "failed_checks": 5166,
+          "dropped_arrivals": 1925
+        },
+        {
+          "index": 30,
+          "successful_requests": 208,
+          "http_failures": 2787,
+          "failed_checks": 5574,
+          "dropped_arrivals": 2092
+        },
+        {
+          "index": 31,
+          "successful_requests": 370,
+          "http_failures": 2629,
+          "failed_checks": 5258,
+          "dropped_arrivals": 2258
+        },
+        {
+          "index": 32,
+          "successful_requests": 393,
+          "http_failures": 2577,
+          "failed_checks": 5154,
+          "dropped_arrivals": 2480
+        },
+        {
+          "index": 33,
+          "successful_requests": 376,
+          "http_failures": 2584,
+          "failed_checks": 5168,
+          "dropped_arrivals": 2598
+        },
+        {
+          "index": 34,
+          "successful_requests": 366,
+          "http_failures": 2531,
+          "failed_checks": 5062,
+          "dropped_arrivals": 2855
+        },
+        {
+          "index": 35,
+          "successful_requests": 525,
+          "http_failures": 2477,
+          "failed_checks": 4954,
+          "dropped_arrivals": 2919
+        },
+        {
+          "index": 36,
+          "successful_requests": 337,
+          "http_failures": 2662,
+          "failed_checks": 5324,
+          "dropped_arrivals": 3090
+        },
+        {
+          "index": 37,
+          "successful_requests": 402,
+          "http_failures": 2600,
+          "failed_checks": 5200,
+          "dropped_arrivals": 3252
+        },
+        {
+          "index": 38,
+          "successful_requests": 295,
+          "http_failures": 2706,
+          "failed_checks": 5412,
+          "dropped_arrivals": 3421
+        },
+        {
+          "index": 39,
+          "successful_requests": 389,
+          "http_failures": 2611,
+          "failed_checks": 5222,
+          "dropped_arrivals": 3586
+        },
+        {
+          "index": 40,
+          "successful_requests": 485,
+          "http_failures": 2517,
+          "failed_checks": 5034,
+          "dropped_arrivals": 3752
+        },
+        {
+          "index": 41,
+          "successful_requests": 322,
+          "http_failures": 2677,
+          "failed_checks": 5354,
+          "dropped_arrivals": 3921
+        },
+        {
+          "index": 42,
+          "successful_requests": 331,
+          "http_failures": 2671,
+          "failed_checks": 5342,
+          "dropped_arrivals": 4087
+        },
+        {
+          "index": 43,
+          "successful_requests": 399,
+          "http_failures": 2601,
+          "failed_checks": 5202,
+          "dropped_arrivals": 4255
+        },
+        {
+          "index": 44,
+          "successful_requests": 360,
+          "http_failures": 2638,
+          "failed_checks": 5276,
+          "dropped_arrivals": 4420
+        },
+        {
+          "index": 45,
+          "successful_requests": 370,
+          "http_failures": 2629,
+          "failed_checks": 5258,
+          "dropped_arrivals": 4587
+        },
+        {
+          "index": 46,
+          "successful_requests": 386,
+          "http_failures": 2614,
+          "failed_checks": 5228,
+          "dropped_arrivals": 4755
+        },
+        {
+          "index": 47,
+          "successful_requests": 393,
+          "http_failures": 2610,
+          "failed_checks": 5220,
+          "dropped_arrivals": 4917
+        },
+        {
+          "index": 48,
+          "successful_requests": 363,
+          "http_failures": 2637,
+          "failed_checks": 5274,
+          "dropped_arrivals": 5086
+        },
+        {
+          "index": 49,
+          "successful_requests": 380,
+          "http_failures": 2620,
+          "failed_checks": 5240,
+          "dropped_arrivals": 5256
+        },
+        {
+          "index": 50,
+          "successful_requests": 345,
+          "http_failures": 2657,
+          "failed_checks": 5314,
+          "dropped_arrivals": 5417
+        },
+        {
+          "index": 51,
+          "successful_requests": 300,
+          "http_failures": 2700,
+          "failed_checks": 5400,
+          "dropped_arrivals": 5587
+        },
+        {
+          "index": 52,
+          "successful_requests": 478,
+          "http_failures": 2520,
+          "failed_checks": 5040,
+          "dropped_arrivals": 5755
+        },
+        {
+          "index": 53,
+          "successful_requests": 510,
+          "http_failures": 2492,
+          "failed_checks": 4984,
+          "dropped_arrivals": 5916
+        },
+        {
+          "index": 54,
+          "successful_requests": 527,
+          "http_failures": 2471,
+          "failed_checks": 4942,
+          "dropped_arrivals": 6088
+        },
+        {
+          "index": 55,
+          "successful_requests": 481,
+          "http_failures": 2519,
+          "failed_checks": 5038,
+          "dropped_arrivals": 6254
+        },
+        {
+          "index": 56,
+          "successful_requests": 539,
+          "http_failures": 2460,
+          "failed_checks": 4920,
+          "dropped_arrivals": 6423
+        },
+        {
+          "index": 57,
+          "successful_requests": 292,
+          "http_failures": 2705,
+          "failed_checks": 5410,
+          "dropped_arrivals": 6587
+        },
+        {
+          "index": 58,
+          "successful_requests": 492,
+          "http_failures": 2511,
+          "failed_checks": 5022,
+          "dropped_arrivals": 6748
+        },
+        {
+          "index": 59,
+          "successful_requests": 432,
+          "http_failures": 2570,
+          "failed_checks": 5140,
+          "dropped_arrivals": 6918
+        },
+        {
+          "index": 60,
+          "successful_requests": 517,
+          "http_failures": 2481,
+          "failed_checks": 4962,
+          "dropped_arrivals": 7087
+        },
+        {
+          "index": 61,
+          "successful_requests": 488,
+          "http_failures": 2508,
+          "failed_checks": 5016,
+          "dropped_arrivals": 7258
+        },
+        {
+          "index": 62,
+          "successful_requests": 403,
+          "http_failures": 2599,
+          "failed_checks": 5198,
+          "dropped_arrivals": 7418
+        },
+        {
+          "index": 63,
+          "successful_requests": 482,
+          "http_failures": 2515,
+          "failed_checks": 5030,
+          "dropped_arrivals": 7584
+        },
+        {
+          "index": 64,
+          "successful_requests": 473,
+          "http_failures": 2529,
+          "failed_checks": 5058,
+          "dropped_arrivals": 7752
+        },
+        {
+          "index": 65,
+          "successful_requests": 425,
+          "http_failures": 2574,
+          "failed_checks": 5148,
+          "dropped_arrivals": 7922
+        },
+        {
+          "index": 66,
+          "successful_requests": 270,
+          "http_failures": 2729,
+          "failed_checks": 5457,
+          "dropped_arrivals": 8086
+        },
+        {
+          "index": 67,
+          "successful_requests": 467,
+          "http_failures": 2528,
+          "failed_checks": 5057,
+          "dropped_arrivals": 8253
+        },
+        {
+          "index": 68,
+          "successful_requests": 376,
+          "http_failures": 2624,
+          "failed_checks": 5248,
+          "dropped_arrivals": 8418
+        },
+        {
+          "index": 69,
+          "successful_requests": 530,
+          "http_failures": 2470,
+          "failed_checks": 4940,
+          "dropped_arrivals": 8588
+        },
+        {
+          "index": 70,
+          "successful_requests": 412,
+          "http_failures": 2587,
+          "failed_checks": 5174,
+          "dropped_arrivals": 8755
+        },
+        {
+          "index": 71,
+          "successful_requests": 446,
+          "http_failures": 2548,
+          "failed_checks": 5094,
+          "dropped_arrivals": 8923
+        },
+        {
+          "index": 72,
+          "successful_requests": 420,
+          "http_failures": 2577,
+          "failed_checks": 5156,
+          "dropped_arrivals": 9090
+        },
+        {
+          "index": 73,
+          "successful_requests": 613,
+          "http_failures": 2383,
+          "failed_checks": 4766,
+          "dropped_arrivals": 9253
+        },
+        {
+          "index": 74,
+          "successful_requests": 465,
+          "http_failures": 2530,
+          "failed_checks": 5060,
+          "dropped_arrivals": 9426
+        },
+        {
+          "index": 75,
+          "successful_requests": 430,
+          "http_failures": 2560,
+          "failed_checks": 5120,
+          "dropped_arrivals": 9593
+        },
+        {
+          "index": 76,
+          "successful_requests": 478,
+          "http_failures": 2510,
+          "failed_checks": 5018,
+          "dropped_arrivals": 9764
+        },
+        {
+          "index": 77,
+          "successful_requests": 448,
+          "http_failures": 2538,
+          "failed_checks": 5078,
+          "dropped_arrivals": 9932
+        },
+        {
+          "index": 78,
+          "successful_requests": 485,
+          "http_failures": 2508,
+          "failed_checks": 5016,
+          "dropped_arrivals": 10086
+        },
+        {
+          "index": 79,
+          "successful_requests": 355,
+          "http_failures": 2636,
+          "failed_checks": 5272,
+          "dropped_arrivals": 10260
+        },
+        {
+          "index": 80,
+          "successful_requests": 427,
+          "http_failures": 2564,
+          "failed_checks": 5128,
+          "dropped_arrivals": 10430
+        },
+        {
+          "index": 81,
+          "successful_requests": 447,
+          "http_failures": 2543,
+          "failed_checks": 5086,
+          "dropped_arrivals": 10592
+        },
+        {
+          "index": 82,
+          "successful_requests": 537,
+          "http_failures": 2455,
+          "failed_checks": 4910,
+          "dropped_arrivals": 10759
+        },
+        {
+          "index": 83,
+          "successful_requests": 520,
+          "http_failures": 2461,
+          "failed_checks": 4922,
+          "dropped_arrivals": 10934
+        },
+        {
+          "index": 84,
+          "successful_requests": 571,
+          "http_failures": 2431,
+          "failed_checks": 4862,
+          "dropped_arrivals": 11083
+        },
+        {
+          "index": 85,
+          "successful_requests": 515,
+          "http_failures": 2485,
+          "failed_checks": 4970,
+          "dropped_arrivals": 11251
+        },
+        {
+          "index": 86,
+          "successful_requests": 433,
+          "http_failures": 2568,
+          "failed_checks": 5136,
+          "dropped_arrivals": 11414
+        },
+        {
+          "index": 87,
+          "successful_requests": 539,
+          "http_failures": 2457,
+          "failed_checks": 4914,
+          "dropped_arrivals": 11590
+        },
+        {
+          "index": 88,
+          "successful_requests": 529,
+          "http_failures": 2470,
+          "failed_checks": 4940,
+          "dropped_arrivals": 11749
+        },
+        {
+          "index": 89,
+          "successful_requests": 524,
+          "http_failures": 2476,
+          "failed_checks": 4952,
+          "dropped_arrivals": 11919
+        },
+        {
+          "index": 90,
+          "successful_requests": 592,
+          "http_failures": 2407,
+          "failed_checks": 4814,
+          "dropped_arrivals": 12080
+        },
+        {
+          "index": 91,
+          "successful_requests": 516,
+          "http_failures": 2485,
+          "failed_checks": 4970,
+          "dropped_arrivals": 12251
+        },
+        {
+          "index": 92,
+          "successful_requests": 523,
+          "http_failures": 2477,
+          "failed_checks": 4954,
+          "dropped_arrivals": 12415
+        },
+        {
+          "index": 93,
+          "successful_requests": 519,
+          "http_failures": 2480,
+          "failed_checks": 4960,
+          "dropped_arrivals": 12586
+        },
+        {
+          "index": 94,
+          "successful_requests": 511,
+          "http_failures": 2490,
+          "failed_checks": 4980,
+          "dropped_arrivals": 12750
+        },
+        {
+          "index": 95,
+          "successful_requests": 550,
+          "http_failures": 2448,
+          "failed_checks": 4896,
+          "dropped_arrivals": 12918
+        },
+        {
+          "index": 96,
+          "successful_requests": 503,
+          "http_failures": 2498,
+          "failed_checks": 4996,
+          "dropped_arrivals": 13077
+        },
+        {
+          "index": 97,
+          "successful_requests": 463,
+          "http_failures": 2535,
+          "failed_checks": 5070,
+          "dropped_arrivals": 13255
+        },
+        {
+          "index": 98,
+          "successful_requests": 428,
+          "http_failures": 2571,
+          "failed_checks": 5142,
+          "dropped_arrivals": 13416
+        },
+        {
+          "index": 99,
+          "successful_requests": 487,
+          "http_failures": 2512,
+          "failed_checks": 5024,
+          "dropped_arrivals": 13580
+        },
+        {
+          "index": 100,
+          "successful_requests": 565,
+          "http_failures": 2434,
+          "failed_checks": 4868,
+          "dropped_arrivals": 13754
+        },
+        {
+          "index": 101,
+          "successful_requests": 473,
+          "http_failures": 2529,
+          "failed_checks": 5058,
+          "dropped_arrivals": 13914
+        },
+        {
+          "index": 102,
+          "successful_requests": 254,
+          "http_failures": 2594,
+          "failed_checks": 3722,
+          "dropped_arrivals": 11853
+        },
+        {
+          "index": 103,
+          "successful_requests": 1029,
+          "http_failures": 1286,
+          "failed_checks": 4038,
+          "dropped_arrivals": 17317
+        },
+        {
+          "index": 104,
+          "successful_requests": 757,
+          "http_failures": 2248,
+          "failed_checks": 4496,
+          "dropped_arrivals": 14406
+        },
+        {
+          "index": 105,
+          "successful_requests": 1049,
+          "http_failures": 1979,
+          "failed_checks": 3958,
+          "dropped_arrivals": 14556
+        },
+        {
+          "index": 106,
+          "successful_requests": 751,
+          "http_failures": 2254,
+          "failed_checks": 4508,
+          "dropped_arrivals": 14742
+        },
+        {
+          "index": 107,
+          "successful_requests": 709,
+          "http_failures": 2292,
+          "failed_checks": 4584,
+          "dropped_arrivals": 14918
+        },
+        {
+          "index": 108,
+          "successful_requests": 747,
+          "http_failures": 2255,
+          "failed_checks": 4510,
+          "dropped_arrivals": 15077
+        },
+        {
+          "index": 109,
+          "successful_requests": 602,
+          "http_failures": 2398,
+          "failed_checks": 4796,
+          "dropped_arrivals": 15248
+        },
+        {
+          "index": 110,
+          "successful_requests": 593,
+          "http_failures": 2407,
+          "failed_checks": 4814,
+          "dropped_arrivals": 15419
+        },
+        {
+          "index": 111,
+          "successful_requests": 968,
+          "http_failures": 2045,
+          "failed_checks": 4090,
+          "dropped_arrivals": 15566
+        },
+        {
+          "index": 112,
+          "successful_requests": 650,
+          "http_failures": 2350,
+          "failed_checks": 4700,
+          "dropped_arrivals": 15749
+        },
+        {
+          "index": 113,
+          "successful_requests": 686,
+          "http_failures": 2317,
+          "failed_checks": 4634,
+          "dropped_arrivals": 15910
+        },
+        {
+          "index": 114,
+          "successful_requests": 591,
+          "http_failures": 2409,
+          "failed_checks": 4818,
+          "dropped_arrivals": 16083
+        },
+        {
+          "index": 115,
+          "successful_requests": 634,
+          "http_failures": 2366,
+          "failed_checks": 4732,
+          "dropped_arrivals": 16250
+        },
+        {
+          "index": 116,
+          "successful_requests": 626,
+          "http_failures": 2372,
+          "failed_checks": 4744,
+          "dropped_arrivals": 16412
+        },
+        {
+          "index": 117,
+          "successful_requests": 625,
+          "http_failures": 2381,
+          "failed_checks": 4762,
+          "dropped_arrivals": 16574
+        },
+        {
+          "index": 118,
+          "successful_requests": 574,
+          "http_failures": 2426,
+          "failed_checks": 4852,
+          "dropped_arrivals": 16751
+        },
+        {
+          "index": 119,
+          "successful_requests": 642,
+          "http_failures": 2356,
+          "failed_checks": 4712,
+          "dropped_arrivals": 16917
+        }
+      ]
+    },
+    {
+      "run_directory": "ramp-00-elide",
+      "start_utc": "2026-12-12T19:06:40.391000+00:00",
+      "end_utc": "2026-12-12T19:26:45.973000+00:00",
+      "command_wall_seconds": 1205.582,
+      "full_window_count": 120,
+      "whole_run": {
+        "successful_requests": 59326,
+        "http_failures": 272244,
+        "failed_checks": 544488,
+        "dropped_arrivals": 869027,
+        "http_5xx": 0,
+        "timeouts_error_code_1050": 272244
+      },
+      "load_http_request_count": 331570,
+      "load_check_count": 663140,
+      "outside_full_windows_http_outcomes": 1552,
+      "outside_full_windows_by_side_and_metric": {
+        "early": {},
+        "late": {
+          "dropped_iterations": 193,
+          "http_reqs": 1552,
+          "http_req_duration": 1552,
+          "http_req_blocked": 1552,
+          "http_req_connecting": 1552,
+          "http_req_tls_handshaking": 1552,
+          "http_req_sending": 1552,
+          "http_req_waiting": 1552,
+          "http_req_receiving": 1552,
+          "http_req_failed": 1552,
+          "checks": 3104,
+          "data_sent": 1552,
+          "data_received": 1552,
+          "iteration_duration": 1552,
+          "iterations": 1552
+        }
+      },
+      "http_status_histogram": {
+        "200": 59326,
+        "0": 272244
+      },
+      "checks_by_name_and_scenario": {
+        "gzip response encoding|feed_latest": {
+          "total": 165798,
+          "failed": 140386
+        },
+        "valid full feed page|feed_latest": {
+          "total": 165798,
+          "failed": 140386
+        },
+        "gzip response encoding|feed_next": {
+          "total": 66309,
+          "failed": 57268
+        },
+        "valid full feed page|feed_next": {
+          "total": 66309,
+          "failed": 57268
+        },
+        "gzip response encoding|chirp_detail": {
+          "total": 66323,
+          "failed": 45917
+        },
+        "correct chirp detail|chirp_detail": {
+          "total": 66323,
+          "failed": 45917
+        },
+        "gzip response encoding|feed_previous": {
+          "total": 33140,
+          "failed": 28673
+        },
+        "valid full feed page|feed_previous": {
+          "total": 33140,
+          "failed": 28673
+        }
+      },
+      "dropped_arrivals_by_scenario": {
+        "feed_next": 173810,
+        "feed_latest": 434502,
+        "chirp_detail": 173796,
+        "feed_previous": 86919
+      },
+      "selected_window": {
+        "index": 10,
+        "successful_requests": 1667,
+        "http_failures": 0,
+        "failed_checks": 0,
+        "dropped_arrivals": 0,
+        "start_utc": "2026-12-12T19:08:20.391000+00:00",
+        "end_utc": "2026-12-12T19:08:30.391000+00:00",
+        "successful_rps": 166.7,
+        "duration_samples_including_failures": 1667,
+        "latency_ms_including_failures": {
+          "p50": 473.022313,
+          "p95": 819.7111361000001,
+          "p99": 870.9012185
+        }
+      },
+      "selection_context": {
+        "command_window_duration_seconds": 1205.582,
+        "nominal_ramp_seconds": 1200,
+        "nominal_boundary_reference": "1200 seconds after recorded generator command start; setup is inside command wall time, so this anchor does not independently establish exact load-scenario start",
+        "selection_candidate_scope": "ALL complete 10-second command-anchored windows, including any completion/drain windows; unchanged frozen selection",
+        "winner_start_elapsed_seconds": 100,
+        "winner_end_elapsed_seconds": 110,
+        "entirely_within_nominal_command_anchored_ramp": true,
+        "window_phase_by_command_anchor": "within_nominal_ramp"
+      },
+      "whole_run_latency_ms_including_failures": {
+        "p50": 5000.86256,
+        "p95": 5003.8533927,
+        "p99": 5012.17354171
+      },
+      "raw_sha256": "5eb52ce08e6191e9e4f8c14781c5824df499bbaef404875d747bdad30b35ba8e",
+      "metric_point_counts": {
+        "http_reqs": 331572,
+        "http_req_duration": 331572,
+        "http_req_blocked": 331572,
+        "http_req_connecting": 331572,
+        "http_req_tls_handshaking": 331572,
+        "http_req_sending": 331572,
+        "http_req_waiting": 331572,
+        "http_req_receiving": 331572,
+        "http_req_failed": 331572,
+        "checks": 663142,
+        "data_sent": 331571,
+        "data_received": 331571,
+        "vus": 1205,
+        "vus_max": 1205,
+        "iteration_duration": 331570,
+        "iterations": 331570,
+        "dropped_iterations": 869027
+      },
+      "all_full_windows": [
+        {
+          "index": 0,
+          "successful_requests": 90,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 1,
+          "successful_requests": 256,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 2,
+          "successful_requests": 425,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 3,
+          "successful_requests": 590,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 4,
+          "successful_requests": 759,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 5,
+          "successful_requests": 924,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 6,
+          "successful_requests": 1090,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 7,
+          "successful_requests": 1257,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 8,
+          "successful_requests": 1423,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 9,
+          "successful_requests": 1532,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 10,
+          "successful_requests": 1667,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 0
+        },
+        {
+          "index": 11,
+          "successful_requests": 1469,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 216
+        },
+        {
+          "index": 12,
+          "successful_requests": 1407,
+          "http_failures": 0,
+          "failed_checks": 0,
+          "dropped_arrivals": 367
+        },
+        {
+          "index": 13,
+          "successful_requests": 1069,
+          "http_failures": 543,
+          "failed_checks": 1086,
+          "dropped_arrivals": 322
+        },
+        {
+          "index": 14,
+          "successful_requests": 534,
+          "http_failures": 1604,
+          "failed_checks": 3208,
+          "dropped_arrivals": 142
+        },
+        {
+          "index": 15,
+          "successful_requests": 509,
+          "http_failures": 1883,
+          "failed_checks": 3766,
+          "dropped_arrivals": 101
+        },
+        {
+          "index": 16,
+          "successful_requests": 478,
+          "http_failures": 2103,
+          "failed_checks": 4206,
+          "dropped_arrivals": 90
+        },
+        {
+          "index": 17,
+          "successful_requests": 394,
+          "http_failures": 2359,
+          "failed_checks": 4718,
+          "dropped_arrivals": 84
+        },
+        {
+          "index": 18,
+          "successful_requests": 457,
+          "http_failures": 2465,
+          "failed_checks": 4930,
+          "dropped_arrivals": 111
+        },
+        {
+          "index": 19,
+          "successful_requests": 318,
+          "http_failures": 2677,
+          "failed_checks": 5354,
+          "dropped_arrivals": 262
+        },
+        {
+          "index": 20,
+          "successful_requests": 317,
+          "http_failures": 2675,
+          "failed_checks": 5350,
+          "dropped_arrivals": 429
+        },
+        {
+          "index": 21,
+          "successful_requests": 355,
+          "http_failures": 2640,
+          "failed_checks": 5280,
+          "dropped_arrivals": 595
+        },
+        {
+          "index": 22,
+          "successful_requests": 412,
+          "http_failures": 2583,
+          "failed_checks": 5166,
+          "dropped_arrivals": 761
+        },
+        {
+          "index": 23,
+          "successful_requests": 433,
+          "http_failures": 2560,
+          "failed_checks": 5120,
+          "dropped_arrivals": 928
+        },
+        {
+          "index": 24,
+          "successful_requests": 436,
+          "http_failures": 2561,
+          "failed_checks": 5122,
+          "dropped_arrivals": 1092
+        },
+        {
+          "index": 25,
+          "successful_requests": 404,
+          "http_failures": 2594,
+          "failed_checks": 5188,
+          "dropped_arrivals": 1260
+        },
+        {
+          "index": 26,
+          "successful_requests": 412,
+          "http_failures": 2586,
+          "failed_checks": 5172,
+          "dropped_arrivals": 1425
+        },
+        {
+          "index": 27,
+          "successful_requests": 429,
+          "http_failures": 2565,
+          "failed_checks": 5130,
+          "dropped_arrivals": 1595
+        },
+        {
+          "index": 28,
+          "successful_requests": 402,
+          "http_failures": 2593,
+          "failed_checks": 5186,
+          "dropped_arrivals": 1757
+        },
+        {
+          "index": 29,
+          "successful_requests": 394,
+          "http_failures": 2602,
+          "failed_checks": 5204,
+          "dropped_arrivals": 1928
+        },
+        {
+          "index": 30,
+          "successful_requests": 401,
+          "http_failures": 2595,
+          "failed_checks": 5188,
+          "dropped_arrivals": 2094
+        },
+        {
+          "index": 31,
+          "successful_requests": 443,
+          "http_failures": 2553,
+          "failed_checks": 5108,
+          "dropped_arrivals": 2258
+        },
+        {
+          "index": 32,
+          "successful_requests": 340,
+          "http_failures": 2655,
+          "failed_checks": 5310,
+          "dropped_arrivals": 2427
+        },
+        {
+          "index": 33,
+          "successful_requests": 409,
+          "http_failures": 2585,
+          "failed_checks": 5170,
+          "dropped_arrivals": 2594
+        },
+        {
+          "index": 34,
+          "successful_requests": 415,
+          "http_failures": 2583,
+          "failed_checks": 5166,
+          "dropped_arrivals": 2759
+        },
+        {
+          "index": 35,
+          "successful_requests": 362,
+          "http_failures": 2629,
+          "failed_checks": 5258,
+          "dropped_arrivals": 2930
+        },
+        {
+          "index": 36,
+          "successful_requests": 398,
+          "http_failures": 2600,
+          "failed_checks": 5199,
+          "dropped_arrivals": 3092
+        },
+        {
+          "index": 37,
+          "successful_requests": 415,
+          "http_failures": 2580,
+          "failed_checks": 5161,
+          "dropped_arrivals": 3258
+        },
+        {
+          "index": 38,
+          "successful_requests": 337,
+          "http_failures": 2660,
+          "failed_checks": 5320,
+          "dropped_arrivals": 3423
+        },
+        {
+          "index": 39,
+          "successful_requests": 443,
+          "http_failures": 2555,
+          "failed_checks": 5110,
+          "dropped_arrivals": 3589
+        },
+        {
+          "index": 40,
+          "successful_requests": 431,
+          "http_failures": 2565,
+          "failed_checks": 5130,
+          "dropped_arrivals": 3758
+        },
+        {
+          "index": 41,
+          "successful_requests": 441,
+          "http_failures": 2555,
+          "failed_checks": 5110,
+          "dropped_arrivals": 3925
+        },
+        {
+          "index": 42,
+          "successful_requests": 347,
+          "http_failures": 2651,
+          "failed_checks": 5302,
+          "dropped_arrivals": 4090
+        },
+        {
+          "index": 43,
+          "successful_requests": 484,
+          "http_failures": 2517,
+          "failed_checks": 5034,
+          "dropped_arrivals": 4256
+        },
+        {
+          "index": 44,
+          "successful_requests": 396,
+          "http_failures": 2600,
+          "failed_checks": 5200,
+          "dropped_arrivals": 4424
+        },
+        {
+          "index": 45,
+          "successful_requests": 368,
+          "http_failures": 2628,
+          "failed_checks": 5256,
+          "dropped_arrivals": 4592
+        },
+        {
+          "index": 46,
+          "successful_requests": 430,
+          "http_failures": 2567,
+          "failed_checks": 5134,
+          "dropped_arrivals": 4756
+        },
+        {
+          "index": 47,
+          "successful_requests": 436,
+          "http_failures": 2561,
+          "failed_checks": 5122,
+          "dropped_arrivals": 4925
+        },
+        {
+          "index": 48,
+          "successful_requests": 470,
+          "http_failures": 2529,
+          "failed_checks": 5058,
+          "dropped_arrivals": 5087
+        },
+        {
+          "index": 49,
+          "successful_requests": 441,
+          "http_failures": 2558,
+          "failed_checks": 5116,
+          "dropped_arrivals": 5255
+        },
+        {
+          "index": 50,
+          "successful_requests": 439,
+          "http_failures": 2561,
+          "failed_checks": 5122,
+          "dropped_arrivals": 5420
+        },
+        {
+          "index": 51,
+          "successful_requests": 447,
+          "http_failures": 2553,
+          "failed_checks": 5106,
+          "dropped_arrivals": 5586
+        },
+        {
+          "index": 52,
+          "successful_requests": 524,
+          "http_failures": 2475,
+          "failed_checks": 4950,
+          "dropped_arrivals": 5756
+        },
+        {
+          "index": 53,
+          "successful_requests": 374,
+          "http_failures": 2623,
+          "failed_checks": 5246,
+          "dropped_arrivals": 5922
+        },
+        {
+          "index": 54,
+          "successful_requests": 421,
+          "http_failures": 2576,
+          "failed_checks": 5152,
+          "dropped_arrivals": 6090
+        },
+        {
+          "index": 55,
+          "successful_requests": 477,
+          "http_failures": 2520,
+          "failed_checks": 5040,
+          "dropped_arrivals": 6259
+        },
+        {
+          "index": 56,
+          "successful_requests": 483,
+          "http_failures": 2510,
+          "failed_checks": 5018,
+          "dropped_arrivals": 6425
+        },
+        {
+          "index": 57,
+          "successful_requests": 581,
+          "http_failures": 2416,
+          "failed_checks": 4834,
+          "dropped_arrivals": 6589
+        },
+        {
+          "index": 58,
+          "successful_requests": 407,
+          "http_failures": 2586,
+          "failed_checks": 5172,
+          "dropped_arrivals": 6762
+        },
+        {
+          "index": 59,
+          "successful_requests": 357,
+          "http_failures": 2639,
+          "failed_checks": 5278,
+          "dropped_arrivals": 6922
+        },
+        {
+          "index": 60,
+          "successful_requests": 411,
+          "http_failures": 2587,
+          "failed_checks": 5172,
+          "dropped_arrivals": 7089
+        },
+        {
+          "index": 61,
+          "successful_requests": 411,
+          "http_failures": 2582,
+          "failed_checks": 5166,
+          "dropped_arrivals": 7260
+        },
+        {
+          "index": 62,
+          "successful_requests": 390,
+          "http_failures": 2591,
+          "failed_checks": 5182,
+          "dropped_arrivals": 7407
+        },
+        {
+          "index": 63,
+          "successful_requests": 450,
+          "http_failures": 2547,
+          "failed_checks": 5094,
+          "dropped_arrivals": 7620
+        },
+        {
+          "index": 64,
+          "successful_requests": 498,
+          "http_failures": 2503,
+          "failed_checks": 5006,
+          "dropped_arrivals": 7751
+        },
+        {
+          "index": 65,
+          "successful_requests": 488,
+          "http_failures": 2511,
+          "failed_checks": 5022,
+          "dropped_arrivals": 7921
+        },
+        {
+          "index": 66,
+          "successful_requests": 359,
+          "http_failures": 2637,
+          "failed_checks": 5274,
+          "dropped_arrivals": 8090
+        },
+        {
+          "index": 67,
+          "successful_requests": 500,
+          "http_failures": 2495,
+          "failed_checks": 4990,
+          "dropped_arrivals": 8255
+        },
+        {
+          "index": 68,
+          "successful_requests": 362,
+          "http_failures": 2636,
+          "failed_checks": 5272,
+          "dropped_arrivals": 8422
+        },
+        {
+          "index": 69,
+          "successful_requests": 495,
+          "http_failures": 2503,
+          "failed_checks": 5006,
+          "dropped_arrivals": 8587
+        },
+        {
+          "index": 70,
+          "successful_requests": 389,
+          "http_failures": 2610,
+          "failed_checks": 5220,
+          "dropped_arrivals": 8754
+        },
+        {
+          "index": 71,
+          "successful_requests": 390,
+          "http_failures": 2610,
+          "failed_checks": 5220,
+          "dropped_arrivals": 8919
+        },
+        {
+          "index": 72,
+          "successful_requests": 355,
+          "http_failures": 2644,
+          "failed_checks": 5288,
+          "dropped_arrivals": 9086
+        },
+        {
+          "index": 73,
+          "successful_requests": 517,
+          "http_failures": 2480,
+          "failed_checks": 4960,
+          "dropped_arrivals": 9256
+        },
+        {
+          "index": 74,
+          "successful_requests": 460,
+          "http_failures": 2538,
+          "failed_checks": 5076,
+          "dropped_arrivals": 9420
+        },
+        {
+          "index": 75,
+          "successful_requests": 445,
+          "http_failures": 2554,
+          "failed_checks": 5108,
+          "dropped_arrivals": 9587
+        },
+        {
+          "index": 76,
+          "successful_requests": 394,
+          "http_failures": 2600,
+          "failed_checks": 5200,
+          "dropped_arrivals": 9755
+        },
+        {
+          "index": 77,
+          "successful_requests": 331,
+          "http_failures": 2663,
+          "failed_checks": 5325,
+          "dropped_arrivals": 9922
+        },
+        {
+          "index": 78,
+          "successful_requests": 450,
+          "http_failures": 2548,
+          "failed_checks": 5097,
+          "dropped_arrivals": 10090
+        },
+        {
+          "index": 79,
+          "successful_requests": 387,
+          "http_failures": 2611,
+          "failed_checks": 5222,
+          "dropped_arrivals": 10253
+        },
+        {
+          "index": 80,
+          "successful_requests": 424,
+          "http_failures": 2575,
+          "failed_checks": 5150,
+          "dropped_arrivals": 10417
+        },
+        {
+          "index": 81,
+          "successful_requests": 400,
+          "http_failures": 2598,
+          "failed_checks": 5196,
+          "dropped_arrivals": 10588
+        },
+        {
+          "index": 82,
+          "successful_requests": 437,
+          "http_failures": 2558,
+          "failed_checks": 5116,
+          "dropped_arrivals": 10753
+        },
+        {
+          "index": 83,
+          "successful_requests": 403,
+          "http_failures": 2596,
+          "failed_checks": 5192,
+          "dropped_arrivals": 10921
+        },
+        {
+          "index": 84,
+          "successful_requests": 418,
+          "http_failures": 2580,
+          "failed_checks": 5160,
+          "dropped_arrivals": 11086
+        },
+        {
+          "index": 85,
+          "successful_requests": 436,
+          "http_failures": 2564,
+          "failed_checks": 5128,
+          "dropped_arrivals": 11252
+        },
+        {
+          "index": 86,
+          "successful_requests": 463,
+          "http_failures": 2536,
+          "failed_checks": 5072,
+          "dropped_arrivals": 11416
+        },
+        {
+          "index": 87,
+          "successful_requests": 417,
+          "http_failures": 2583,
+          "failed_checks": 5166,
+          "dropped_arrivals": 11588
+        },
+        {
+          "index": 88,
+          "successful_requests": 467,
+          "http_failures": 2533,
+          "failed_checks": 5066,
+          "dropped_arrivals": 11745
+        },
+        {
+          "index": 89,
+          "successful_requests": 350,
+          "http_failures": 2652,
+          "failed_checks": 5304,
+          "dropped_arrivals": 11919
+        },
+        {
+          "index": 90,
+          "successful_requests": 428,
+          "http_failures": 2569,
+          "failed_checks": 5138,
+          "dropped_arrivals": 12087
+        },
+        {
+          "index": 91,
+          "successful_requests": 429,
+          "http_failures": 2569,
+          "failed_checks": 5138,
+          "dropped_arrivals": 12252
+        },
+        {
+          "index": 92,
+          "successful_requests": 301,
+          "http_failures": 2694,
+          "failed_checks": 5388,
+          "dropped_arrivals": 12399
+        },
+        {
+          "index": 93,
+          "successful_requests": 181,
+          "http_failures": 2818,
+          "failed_checks": 5636,
+          "dropped_arrivals": 12609
+        },
+        {
+          "index": 94,
+          "successful_requests": 497,
+          "http_failures": 2499,
+          "failed_checks": 4998,
+          "dropped_arrivals": 12755
+        },
+        {
+          "index": 95,
+          "successful_requests": 306,
+          "http_failures": 2691,
+          "failed_checks": 5382,
+          "dropped_arrivals": 12916
+        },
+        {
+          "index": 96,
+          "successful_requests": 190,
+          "http_failures": 2810,
+          "failed_checks": 5620,
+          "dropped_arrivals": 13084
+        },
+        {
+          "index": 97,
+          "successful_requests": 334,
+          "http_failures": 2666,
+          "failed_checks": 5332,
+          "dropped_arrivals": 13250
+        },
+        {
+          "index": 98,
+          "successful_requests": 519,
+          "http_failures": 2481,
+          "failed_checks": 4962,
+          "dropped_arrivals": 13418
+        },
+        {
+          "index": 99,
+          "successful_requests": 430,
+          "http_failures": 2570,
+          "failed_checks": 5140,
+          "dropped_arrivals": 13580
+        },
+        {
+          "index": 100,
+          "successful_requests": 455,
+          "http_failures": 2548,
+          "failed_checks": 5096,
+          "dropped_arrivals": 13750
+        },
+        {
+          "index": 101,
+          "successful_requests": 568,
+          "http_failures": 2431,
+          "failed_checks": 4862,
+          "dropped_arrivals": 13914
+        },
+        {
+          "index": 102,
+          "successful_requests": 456,
+          "http_failures": 2544,
+          "failed_checks": 5088,
+          "dropped_arrivals": 14082
+        },
+        {
+          "index": 103,
+          "successful_requests": 509,
+          "http_failures": 2491,
+          "failed_checks": 4980,
+          "dropped_arrivals": 14253
+        },
+        {
+          "index": 104,
+          "successful_requests": 408,
+          "http_failures": 2592,
+          "failed_checks": 5186,
+          "dropped_arrivals": 14413
+        },
+        {
+          "index": 105,
+          "successful_requests": 558,
+          "http_failures": 2441,
+          "failed_checks": 4882,
+          "dropped_arrivals": 14585
+        },
+        {
+          "index": 106,
+          "successful_requests": 399,
+          "http_failures": 2601,
+          "failed_checks": 5202,
+          "dropped_arrivals": 14749
+        },
+        {
+          "index": 107,
+          "successful_requests": 520,
+          "http_failures": 2480,
+          "failed_checks": 4960,
+          "dropped_arrivals": 14915
+        },
+        {
+          "index": 108,
+          "successful_requests": 468,
+          "http_failures": 2532,
+          "failed_checks": 5064,
+          "dropped_arrivals": 15084
+        },
+        {
+          "index": 109,
+          "successful_requests": 484,
+          "http_failures": 2514,
+          "failed_checks": 5028,
+          "dropped_arrivals": 15246
+        },
+        {
+          "index": 110,
+          "successful_requests": 364,
+          "http_failures": 2635,
+          "failed_checks": 5270,
+          "dropped_arrivals": 15419
+        },
+        {
+          "index": 111,
+          "successful_requests": 516,
+          "http_failures": 2484,
+          "failed_checks": 4968,
+          "dropped_arrivals": 15584
+        },
+        {
+          "index": 112,
+          "successful_requests": 538,
+          "http_failures": 2461,
+          "failed_checks": 4922,
+          "dropped_arrivals": 15750
+        },
+        {
+          "index": 113,
+          "successful_requests": 480,
+          "http_failures": 2519,
+          "failed_checks": 5038,
+          "dropped_arrivals": 15915
+        },
+        {
+          "index": 114,
+          "successful_requests": 452,
+          "http_failures": 2548,
+          "failed_checks": 5096,
+          "dropped_arrivals": 16082
+        },
+        {
+          "index": 115,
+          "successful_requests": 464,
+          "http_failures": 2535,
+          "failed_checks": 5070,
+          "dropped_arrivals": 16247
+        },
+        {
+          "index": 116,
+          "successful_requests": 414,
+          "http_failures": 2569,
+          "failed_checks": 5138,
+          "dropped_arrivals": 16432
+        },
+        {
+          "index": 117,
+          "successful_requests": 431,
+          "http_failures": 2568,
+          "failed_checks": 5136,
+          "dropped_arrivals": 16586
+        },
+        {
+          "index": 118,
+          "successful_requests": 429,
+          "http_failures": 2571,
+          "failed_checks": 5142,
+          "dropped_arrivals": 16746
+        },
+        {
+          "index": 119,
+          "successful_requests": 405,
+          "http_failures": 2595,
+          "failed_checks": 5190,
+          "dropped_arrivals": 16915
+        }
+      ]
+    }
+  ],
+  "runtime": {
+    "php": "8.5.13",
+    "laravel": "v13.42.0",
+    "octane": "v2.24.0",
+    "elide": "v0.1.0-alpha.2",
+    "elide_reference": "3f99156d3a6e47edd0acbfb06f3b88b0ccbc7020",
+    "lock_sha256": "1d00eed2f6b0baba6e5608b521282295a0dcf7b06240b539f56f680a4989d9dd",
+    "original_lock_sha256": "6e32c7b2e27d5de550a6f0b99bcd0cbecd269448c81e4bace08ebcc2780c54bf",
+    "extensions": [
+      "Core",
+      "date",
+      "lexbor",
+      "openssl",
+      "pcre",
+      "sqlite3",
+      "zlib",
+      "ctype",
+      "curl",
+      "uri",
+      "json",
+      "fileinfo",
+      "filter",
+      "hash",
+      "iconv",
+      "SPL",
+      "mbstring",
+      "Zend OPcache",
+      "session",
+      "standard",
+      "PDO",
+      "pdo_sqlite",
+      "Phar",
+      "posix",
+      "random",
+      "readline",
+      "Reflection",
+      "libxml",
+      "SimpleXML",
+      "tokenizer",
+      "dom",
+      "xml",
+      "xmlreader",
+      "xmlwriter",
+      "mysqlnd",
+      "pcntl",
+      "pdo_mysql",
+      "sodium",
+      "zip"
+    ],
+    "workers": 4,
+    "max_requests": 500,
+    "opcache": "1",
+    "opcache_cli": "1",
+    "jit": "disable"
+  },
+  "manifest": {
+    "frozen_at": "2026-12-12T18:45:24.695Z",
+    "upstream_commit": "820bd6cde24f4b7cd7d0956874f724309ea0cb3e",
+    "workload_sha256": "29e9c9deea8cf5d71d650011139c5f516e92e4a97418e78d97a6c0bcaa8c0ead",
+    "harness_sha256": {
+      "failed-attempts.json": "3f60850fba6d1ac3f461124998c3e084312563fce4d9c2e5d75bba6e8e111990",
+      "run.py": "484dc5a345e6599586932ca2371b002efca6ec72b553bdde99e6aa7b00b56731",
+      "Dockerfile.k6": "b6f68b44815e048c59bb504c823bc389f472452e4630051109dad0e6489bb79a",
+      "php.ini": "bd62fd4566d78af1491b14b38eea14c5a66f63b85a380c8a2082b5a44a896524",
+      "Dockerfile": "796badc4fd1ad1e0bd36031972d819813706f1da22518020d0e411615ba8e94f",
+      "baselines.json": "0a063612377bf6245aacf801a9e208a09c0f0414cd269cb578bb813c80e47962",
+      "Dockerfile.rust": "aa553e04893bf17e6202c4849c5d17935026db1cbb002ea54b7d5432ce179d4a",
+      "test_durability.py": "a0baac6daaaf54f8fa12fe291b986bd41d8937dc8be5830846bb3f0584cfcd31",
+      "summarize.py": "5a75d4ac0dc8abf1058cf81edb7678cdf13e40edf67a4a606d8e592703072b88",
+      "NOTICE": "fa4dcb3470610055e84ae8e1887744bdc2ef4f1f88aee70f0ad5cac6fb39a869",
+      "README.md": "12a41fe63bdf7bbd7223013bf63597e8ad59e02242e029d6e9b88f22267c6d29",
+      "Dockerfile.go": "2bad93f62159000bcd7befe028a2dc2ae419dcf7d25a52746abe96052d0eb455",
+      "check-lock.php": "345e369c5954742ba592cae44e7cb8bb4119c4758c586291c657a177815c2615",
+      "preflight.js": "bde3ffd87c4949f8dd06efacd12943586cd8c412ece2de6cb116d1aa36033b60",
+      "test_logging_policy.py": "2a93bb9edd724db64c53d7d04af31f063507333dbb615892b72babd14143c149",
+      "activate.php": "8f9babe57a732f20552f776b922cf6eb8cd12af65f410915eba543381e3c55fb",
+      "protocol.json": "b04b94bc44c40a9dc6b2c9cdefc890a13c8a0714a9ff8caef53fdc139724726b",
+      "run-baselines.py": "f9bfc041ea1a604c276b9e6b9ece51bac9c6496629249c25932b0bfea0ccf247"
+    },
+    "common_config_sha256": "02a85d86ea80b4d0c568bce1d9e342c776b88e8c744f7fed008244211b0e11d5",
+    "images": {
+      "elide-bench-950c6286042c:php": {
+        "id": "sha256:ad2442f4fac8aa10d1f520955fd839994e0d9f786ac3afc7244883bfdbbeff4c",
+        "repo_digests": [],
+        "architecture": "arm64",
+        "os": "linux"
+      },
+      "elide-bench-950c6286042c:k6": {
+        "id": "sha256:8f9c0097d5b86b4612e3bf33d7384caf915739aba298e4743946c44d9c16c05d",
+        "repo_digests": [],
+        "architecture": "arm64",
+        "os": "linux"
+      },
+      "mysql:8.4": {
+        "id": "sha256:590434b762074df697911938e0af62bcc7934bd59fd54f0436cf5154856625d5",
+        "repo_digests": [
+          "mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378"
+        ],
+        "architecture": "arm64",
+        "os": "linux"
+      },
+      "grafana/k6:2.3.0": {
+        "id": "sha256:0c6e79b98aff19c6f92e18fe17ac70f3dc3bb680a02ce09d126c44f2c3123b65",
+        "repo_digests": [
+          "grafana/k6@sha256:2dd4756ec6e14e62778916e1eb850108e4b499304c02df56760fa0bdb0fba0b8"
+        ],
+        "architecture": "arm64",
+        "os": "linux"
+      }
+    },
+    "docker_resources": {
+      "NCPU": 5,
+      "MemTotal": 8393412608,
+      "OSType": "linux",
+      "Architecture": "aarch64",
+      "OperatingSystem": "OrbStack",
+      "KernelVersion": "7.2.9-orbstack-00391-g2b298d05fbd4",
+      "ServerVersion": "29.8.2"
+    },
+    "live_frankenphp_workers": [
+      {
+        "file_name": "/app/public/frankenphp-worker.php",
+        "num": 4
+      }
+    ],
+    "order": "pair0 native/elide; pair1 elide/native; repeat alternating",
+    "transport": "local private Docker HTTP; gzip minimum_length=1; same host app/database/generator",
+    "profile_change": "Docker diagnostic logging policy only; workload/runtime/primary evidence unchanged",
+    "predecessor_manifest_sha256": "12fe4ec1fd18756946623fb2727eb3bd25b70c83441b36a9599167449a157a19",
+    "docker_logging": {
+      "expected": {
+        "driver": "json-file",
+        "options": {
+          "max-size": "10m",
+          "max-file": "3"
+        }
+      },
+      "effective": {
+        "app": {
+          "Type": "json-file",
+          "Config": {
+            "max-file": "3",
+            "max-size": "10m"
+          }
+        },
+        "db": {
+          "Type": "json-file",
+          "Config": {
+            "max-file": "3",
+            "max-size": "10m"
+          }
+        },
+        "generator-native": {
+          "Type": "json-file",
+          "Config": {
+            "max-file": "3",
+            "max-size": "10m"
+          }
+        },
+        "generator-elide": {
+          "Type": "json-file",
+          "Config": {
+            "max-file": "3",
+            "max-size": "10m"
+          }
+        }
+      },
+      "limitation": "Server diagnostics may rotate; HTTP outcomes/checks/drops come exclusively from uncapped primary k6 evidence"
+    }
+  },
+  "seed": {
+    "authors": 10,
+    "chirps": 200
+  },
+  "independent_matches_public_summarizer": true,
+  "durability_all_primary_sha256_and_status_checks_passed": true,
+  "frozen_ramp_assumptions": {
+    "profile": "ramp",
+    "nominal_start_rps": 1,
+    "nominal_end_rps": 2000,
+    "duration_seconds": 1200,
+    "nominal_integrated_arrivals_per_variant": 1200600,
+    "window_seconds": 10,
+    "eligibility": "zero HTTP failures only; failed response checks and dropped arrivals reported separately",
+    "tie_break": "earliest complete window",
+    "percentiles": "linear interpolation at (n-1)*p/100; includes failure durations",
+    "candidate_window_scope": "all full command-anchored windows including post-nominal completion/drain; no post-freeze exclusion",
+    "original_failed_steady_attempt_excluded": true,
+    "later_valid_steady_pair_separate": true
+  },
+  "telemetry": {
+    "availability": "UNAVAILABLE",
+    "reason": "Raw optional telemetry lacks per-sample timestamps; complete exact-window CPU/memory coverage cannot be established."
+  },
+  "scope": "One native then Elide 20-minute 1-to-2000RPS ramp per variant on shared local Docker Orb VM, not Laravel Cloud. Observed highest successful completion count per full10s zero-HTTP-failure window follows official selection; failed response checks and drops remain separate. Highest successful completion-window RPS is not sustainable throughput or capacity. No confidence interval or causal conclusion from one ordered pair; shape/ID/gzip checks do not establish exact payload equality for every response."
+}

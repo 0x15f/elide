@@ -1,0 +1,115 @@
+{
+  "frozen_at": "2026-12-12T18:45:24.695Z",
+  "upstream_commit": "820bd6cde24f4b7cd7d0956874f724309ea0cb3e",
+  "workload_sha256": "29e9c9deea8cf5d71d650011139c5f516e92e4a97418e78d97a6c0bcaa8c0ead",
+  "harness_sha256": {
+    "failed-attempts.json": "3f60850fba6d1ac3f461124998c3e084312563fce4d9c2e5d75bba6e8e111990",
+    "run.py": "484dc5a345e6599586932ca2371b002efca6ec72b553bdde99e6aa7b00b56731",
+    "Dockerfile.k6": "b6f68b44815e048c59bb504c823bc389f472452e4630051109dad0e6489bb79a",
+    "php.ini": "bd62fd4566d78af1491b14b38eea14c5a66f63b85a380c8a2082b5a44a896524",
+    "Dockerfile": "796badc4fd1ad1e0bd36031972d819813706f1da22518020d0e411615ba8e94f",
+    "baselines.json": "0a063612377bf6245aacf801a9e208a09c0f0414cd269cb578bb813c80e47962",
+    "Dockerfile.rust": "aa553e04893bf17e6202c4849c5d17935026db1cbb002ea54b7d5432ce179d4a",
+    "test_durability.py": "a0baac6daaaf54f8fa12fe291b986bd41d8937dc8be5830846bb3f0584cfcd31",
+    "summarize.py": "5a75d4ac0dc8abf1058cf81edb7678cdf13e40edf67a4a606d8e592703072b88",
+    "NOTICE": "fa4dcb3470610055e84ae8e1887744bdc2ef4f1f88aee70f0ad5cac6fb39a869",
+    "README.md": "12a41fe63bdf7bbd7223013bf63597e8ad59e02242e029d6e9b88f22267c6d29",
+    "Dockerfile.go": "2bad93f62159000bcd7befe028a2dc2ae419dcf7d25a52746abe96052d0eb455",
+    "check-lock.php": "345e369c5954742ba592cae44e7cb8bb4119c4758c586291c657a177815c2615",
+    "preflight.js": "bde3ffd87c4949f8dd06efacd12943586cd8c412ece2de6cb116d1aa36033b60",
+    "test_logging_policy.py": "2a93bb9edd724db64c53d7d04af31f063507333dbb615892b72babd14143c149",
+    "activate.php": "8f9babe57a732f20552f776b922cf6eb8cd12af65f410915eba543381e3c55fb",
+    "protocol.json": "b04b94bc44c40a9dc6b2c9cdefc890a13c8a0714a9ff8caef53fdc139724726b",
+    "run-baselines.py": "f9bfc041ea1a604c276b9e6b9ece51bac9c6496629249c25932b0bfea0ccf247"
+  },
+  "common_config_sha256": "02a85d86ea80b4d0c568bce1d9e342c776b88e8c744f7fed008244211b0e11d5",
+  "images": {
+    "elide-bench-950c6286042c:php": {
+      "id": "sha256:ad2442f4fac8aa10d1f520955fd839994e0d9f786ac3afc7244883bfdbbeff4c",
+      "repo_digests": [],
+      "architecture": "arm64",
+      "os": "linux"
+    },
+    "elide-bench-950c6286042c:k6": {
+      "id": "sha256:8f9c0097d5b86b4612e3bf33d7384caf915739aba298e4743946c44d9c16c05d",
+      "repo_digests": [],
+      "architecture": "arm64",
+      "os": "linux"
+    },
+    "mysql:8.4": {
+      "id": "sha256:590434b762074df697911938e0af62bcc7934bd59fd54f0436cf5154856625d5",
+      "repo_digests": [
+        "mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378"
+      ],
+      "architecture": "arm64",
+      "os": "linux"
+    },
+    "grafana/k6:2.3.0": {
+      "id": "sha256:0c6e79b98aff19c6f92e18fe17ac70f3dc3bb680a02ce09d126c44f2c3123b65",
+      "repo_digests": [
+        "grafana/k6@sha256:2dd4756ec6e14e62778916e1eb850108e4b499304c02df56760fa0bdb0fba0b8"
+      ],
+      "architecture": "arm64",
+      "os": "linux"
+    }
+  },
+  "docker_resources": {
+    "NCPU": 5,
+    "MemTotal": 8393412608,
+    "OSType": "linux",
+    "Architecture": "aarch64",
+    "OperatingSystem": "OrbStack",
+    "KernelVersion": "7.2.9-orbstack-00391-g2b298d05fbd4",
+    "ServerVersion": "29.8.2"
+  },
+  "live_frankenphp_workers": [
+    {
+      "file_name": "/app/public/frankenphp-worker.php",
+      "num": 4
+    }
+  ],
+  "order": "pair0 native/elide; pair1 elide/native; repeat alternating",
+  "transport": "local private Docker HTTP; gzip minimum_length=1; same host app/database/generator",
+  "profile_change": "Docker diagnostic logging policy only; workload/runtime/primary evidence unchanged",
+  "predecessor_manifest_sha256": "12fe4ec1fd18756946623fb2727eb3bd25b70c83441b36a9599167449a157a19",
+  "docker_logging": {
+    "expected": {
+      "driver": "json-file",
+      "options": {
+        "max-size": "10m",
+        "max-file": "3"
+      }
+    },
+    "effective": {
+      "app": {
+        "Type": "json-file",
+        "Config": {
+          "max-file": "3",
+          "max-size": "10m"
+        }
+      },
+      "db": {
+        "Type": "json-file",
+        "Config": {
+          "max-file": "3",
+          "max-size": "10m"
+        }
+      },
+      "generator-native": {
+        "Type": "json-file",
+        "Config": {
+          "max-file": "3",
+          "max-size": "10m"
+        }
+      },
+      "generator-elide": {
+        "Type": "json-file",
+        "Config": {
+          "max-file": "3",
+          "max-size": "10m"
+        }
+      }
+    },
+    "limitation": "Server diagnostics may rotate; HTTP outcomes/checks/drops come exclusively from uncapped primary k6 evidence"
+  }
+}
