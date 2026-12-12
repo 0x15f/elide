@@ -11,6 +11,7 @@ use ContainerCallbackFixture\Root;
 use ContainerCallbackFixture\Target;
 use Elide\Compiler\Compiler;
 use Elide\Compiler\ContainerCallbackCompiler;
+use Elide\Compiler\LiveInstanceCompiler;
 use Elide\Configuration;
 use Elide\Support\Filesystem;
 use Illuminate\Container\Container;
@@ -43,7 +44,8 @@ SOURCE);
     $metadata->bind(Port::class, Leaf::class);
     $manifest = (new Compiler)->run(new Configuration($root, classes: $classes, passes: ['container', 'methods', 'graphs'], intrinsics: ['framework.stock-helpers']), application: $metadata);
     $compiler = new ContainerCallbackCompiler;
-    $sdk = $compiler->compile($root);
+    $makePrefix = (new LiveInstanceCompiler)->prefix($root, true);
+    $sdk = $compiler->compile($root, makePrefix: $makePrefix);
     if ($sdk['files'] === []) {
         throw new RuntimeException('Stock SDK callback body did not compile: '.json_encode($compiler->diagnostics));
     }

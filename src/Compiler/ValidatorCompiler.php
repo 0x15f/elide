@@ -35,16 +35,16 @@ final class ValidatorCompiler
         if ($success) {
             $passes = $framework->declaration->getMethod('passes');
             array_unshift($passes->stmts, GeneratedSyntax::method('public function guard() { if ($this->__elide_builtinSuccess()) { foreach ($this->after as $after) { $after(); } return $this->messages->isEmpty(); } }')->stmts[0]);
-            $framework->declaration->stmts[] = ValidationSuccessRecipe::method($root);
+            $framework->declaration->stmts[] = ValidationStockHelpers::specialize(ValidationSuccessRecipe::method($root), $stockHelpers);
             if (ValidationSetupRecipe::supported()) {
-                $setup = ValidationSetupRecipe::prefix($root)->stmts;
+                $setup = ValidationStockHelpers::specialize(ValidationSetupRecipe::prefix($root), $stockHelpers)->stmts;
                 $framework->declaration->getMethod('setRules')->stmts = [...$setup, ...$framework->declaration->getMethod('setRules')->stmts];
             }
         }
         $wildcards = ValidationWildcardRecipe::supported();
         if ($wildcards) {
             $addRules = $framework->declaration->getMethod('addRules');
-            $addRules->stmts = [...ValidationWildcardRecipe::prefix($root)->stmts, ...$addRules->stmts];
+            $addRules->stmts = [...ValidationStockHelpers::specialize(ValidationWildcardRecipe::prefix($root), $stockHelpers)->stmts, ...$addRules->stmts];
             $framework->declaration->stmts = [...$framework->declaration->stmts, ...ValidationWildcardRecipe::helpers()];
         }
         $this->diagnostics[] = new Diagnostic('validation-wildcards', $wildcards ? 'compiled' : 'fallback', 'addRules',
@@ -52,14 +52,14 @@ final class ValidatorCompiler
         $placeholders = ValidationPlaceholderRecipe::supported();
         if ($placeholders) {
             $replacement = $framework->declaration->getMethod('replacePlaceholders');
-            $replacement->stmts = [...ValidationPlaceholderRecipe::prefix()->stmts, ...$replacement->stmts];
+            $replacement->stmts = [...ValidationStockHelpers::specialize(ValidationPlaceholderRecipe::prefix(), $stockHelpers)->stmts, ...$replacement->stmts];
             $framework->declaration->stmts[] = ValidationPlaceholderRecipe::helper();
         }
         $this->diagnostics[] = new Diagnostic('validation-placeholders', $placeholders ? 'compiled' : 'fallback', 'replacePlaceholders',
             $placeholders ? 'Verified recursive copies build placeholder needles once from live native state; helper effects and subclasses remain native.' : 'Installed placeholder protocol is unsupported; native replacement remains live.');
         $results = ValidationResultRecipe::supported();
         if ($results) {
-            $framework->declaration->getMethod('validated')->stmts = ValidationResultRecipe::method($root)->stmts;
+            $framework->declaration->getMethod('validated')->stmts = ValidationStockHelpers::specialize(ValidationResultRecipe::method($root), $stockHelpers)->stmts;
         }
         $this->diagnostics[] = new Diagnostic('validation-results', $results ? 'compiled' : 'fallback', 'validated',
             $results ? 'Verified plain-array extraction keeps live exclusions, native dotted writes, placeholder replacement and effectful lookup fallback.' : 'Installed result-extraction protocol is unsupported; native extraction remains live.');

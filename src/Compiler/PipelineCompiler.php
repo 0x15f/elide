@@ -63,6 +63,7 @@ final class PipelineCompiler
         if ($carry === null || $carry->stmts === null) {
             throw new LogicException('Installed pipeline carry method is unavailable.');
         }
+        $directCarry = PipelineDirectArguments::supports($carry);
         $proof = static fn (string $class, string $group): string => '(\\Elide\\Generated\\PipelinePlans::$accepted['.var_export($class, true).'] ??= \\Elide\\Runtime\\DefinitionPlan::accepts('.var_export($class, true).', \\Elide\\Generated\\PipelinePlans::'.$group.'['.var_export($class, true).']))';
         $native = '(method_exists($pipe, $this->method) ? $pipe->{$this->method}(...$parameters) : $pipe(...$parameters))';
         $arms = [];
@@ -133,6 +134,26 @@ final class PipelineCompiler
         $parseCache = PipelineParseCache::specialize($framework->declaration, $pipelines, $stockHelpers);
         $this->diagnostics[] = new Diagnostic('pipelines', $parseCache ? 'compiled' : 'fallback', 'bounded-pipe-parses',
             $parseCache ? 'Up to 64 immutable string parse results of at most 4096 bytes are reused under the explicit stock-helper contract; middleware resolution remains live.' : 'Bounded pipe parsing requires a supported SDK and the explicit stock-helper contract.');
+        if ($stockHelpers && $directCarry) {
+            $directPipes = [];
+            foreach (array_keys($pipes) as $class) {
+                $handle = (new ReflectionClass($class))->getMethod('handle');
+                if ($handle->returnsReference() || $handle->isStatic() || array_any($handle->getParameters(), static fn ($parameter) => $parameter->isPassedByReference())) {
+                    continue;
+                }
+                $directPipes[] = var_export($class, true).' => '.$proof($class, 'PIPES');
+            }
+            if ($directPipes !== []) {
+                $directPipes[] = 'default => false';
+                $eligible = 'match (\\get_debug_type($pipe)) {'.implode(',', $directPipes).'}';
+                $directPipelines = [];
+                foreach (array_keys($pipelines) as $class) {
+                    $directPipelines[] = var_export($class, true).' => '.$proof($class, 'PIPELINES').' && isset($this->method) && $this->method === \'handle\' && '.$eligible;
+                }
+                $directPipelines[] = 'default => false';
+                PipelineDirectArguments::specialize($framework->declaration, 'match ($this::class) {'.implode(',', $directPipelines).'}');
+            }
+        }
         if ($stockHelpers) {
             PipelineArguments::specialize($framework->declaration);
         }

@@ -63,6 +63,11 @@ class HookedPipeline extends \Illuminate\Pipeline\Pipeline {
     protected function handleException($passable, \Throwable $error) { $GLOBALS['events'][] = ['caught', $passable, $error::class]; return 'caught:'.$error->getMessage(); }
     protected function parsePipeString($pipe) { $GLOBALS['events'][] = ['parse', $pipe]; return parent::parsePipeString($pipe); }
 }
+class MalformedParser extends \Illuminate\Pipeline\Pipeline {
+    public $parsed = null;
+    protected function parsePipeString($pipe) { return [Stage::class, $this->parsed]; }
+}
+
 SOURCE);
     Filesystem::write($root.'/vendor/autoload.php', '<?php require_once '.var_export(dirname(__DIR__).'/vendor/autoload.php', true).'; spl_autoload_register(static function ($class) { if (str_starts_with($class, \'PipelineFixture\\\\\')) { require_once __DIR__.\'/../app/Stages.php\'; } });');
     $config = new Configuration($root, classes: ['PipelineFixture\\Stage:argument'], passes: ['pipelines', 'serializers'], intrinsics: ['data.scope', ...($stock ? ['framework.stock-helpers'] : [])]);
@@ -132,6 +137,29 @@ $container->bind(PipelineFixture\Stage::class, fn () => new PipelineFixture\Alte
 $run(new \Illuminate\Pipeline\Pipeline($container), [PipelineFixture\Stage::class.':live']);
 $container->bind(PipelineFixture\Stage::class, fn () => new PipelineFixture\Stage);
 $run(new \Illuminate\Pipeline\Pipeline($container), [PipelineFixture\Stage::class]);
+
+foreach ([null, 7, 'params', new \ArrayIterator(['x']), ['unknown' => 'value'], ['unknown' => 'value', 0 => 'positional']] as $malformed) {
+    $custom = new PipelineFixture\MalformedParser($container);
+    $custom->parsed = $malformed;
+    $run($custom, [PipelineFixture\Stage::class]);
+}
+foreach (['other', 'unknown', '', null, [], new \stdClass] as $method) {
+    set_error_handler(static function($level, $message) { $GLOBALS['events'][] = ['warning', $level, $message]; return true; });
+    $run(new \Illuminate\Pipeline\Pipeline($container), [new PipelineFixture\Stage], $method);
+    restore_error_handler();
+}
+$mutated = new \Illuminate\Pipeline\Pipeline($container);
+$container->bind(PipelineFixture\Stage::class, function () use ($mutated) { $mutated->via('other'); return new PipelineFixture\Stage; });
+$run($mutated, [PipelineFixture\Stage::class]);
+$container->bind(PipelineFixture\Stage::class, fn () => new PipelineFixture\Stage);
+$unsetMethod = new \Illuminate\Pipeline\Pipeline($container);
+(function () { unset($this->method); })->call($unsetMethod);
+set_error_handler(static function($level, $message) { $GLOBALS['events'][] = ['warning', $level, $message]; return true; });
+$GLOBALS['events'] = [];
+try { $result = $unsetMethod->send(1)->through([new PipelineFixture\Stage])->thenReturn(); }
+catch (\Throwable $error) { $result = [$error::class, $error->getMessage()]; }
+$results[] = [$result, $GLOBALS['events']];
+restore_error_handler();
 for ($i = 0; $i < 512; $i++) { (new \Illuminate\Pipeline\Pipeline($container))->send(1)->through([PipelineFixture\Stage::class])->thenReturn(); }
 if ($compiled) {
     if ((new ReflectionClass(\Illuminate\Pipeline\Pipeline::class))->getFileName() !== __DIR__.'/.elide/framework/Pipeline.php') { throw new RuntimeException('Pipeline overlay did not load.'); }

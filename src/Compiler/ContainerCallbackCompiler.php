@@ -17,11 +17,11 @@ final class ContainerCallbackCompiler
     public array $diagnostics = [];
 
     /** @param null|list<Node\Stmt> $resolveBody A separately source-proved resolver recipe. */
-    public function compile(string $root, ?array $resolveBody = null, bool $callbacks = true): array
+    public function compile(string $root, ?array $resolveBody = null, bool $callbacks = true, ?string $makePrefix = null): array
     {
         $class = 'Illuminate\\Container\\Container';
         $empty = ['files' => [], 'map' => []];
-        if (! $callbacks && $resolveBody === null) {
+        if (! $callbacks && $resolveBody === null && $makePrefix === null) {
             return $empty;
         }
         try {
@@ -57,7 +57,7 @@ final class ContainerCallbackCompiler
             $interfaces = array_map(static fn ($interface) => $interface->toString(), $framework->declaration->implements);
             $guard = '\\Elide\\Runtime\\FrameworkOverlay::prepare('.var_export($class, true).', '.var_export($original, true).', '.var_export($traits, true).', '.$definition.', '.var_export($interfaces, true).')';
             $source = MethodBodySource::render($file, $class, bodies: $resolveBody === null ? [] : ['resolve' => $resolveBody],
-                prefixes: $callbacks ? ['fireResolvingCallbacks' => $prefix] : [], guard: $guard);
+                prefixes: ($callbacks ? ['fireResolvingCallbacks' => $prefix] : []) + ($makePrefix === null ? [] : ['make' => $makePrefix]), guard: $guard);
             if ($callbacks) {
                 $this->diagnostics[] = new Diagnostic('container-callbacks', 'compiled', $class.'::fireResolvingCallbacks',
                     'Live irrelevant callback maps skip empty dispatch frames; matches, overrides, hooks and preloaded SDK declarations retain native behavior.');

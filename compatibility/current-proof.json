@@ -1,8 +1,8 @@
 {
   "format": 1,
-  "status": "current",
+  "status": "stale",
   "scope": "A current source support/release claim requires independent repository, installed application/extensions and upstream proofs for the exact current src/bin/composer.json inventory. Historical proofs remain valid for their recorded source commits.",
-  "reason": "Exact alpha.4 production inventory matches fresh successful repository, installed and upstream three-pair CI evidence; historical bounded results remain separate.",
+  "reason": "Unreleased DI live-instance and stock validation specializations change production source and register new regressions. Fresh repository, installed and upstream exact-source proofs are required before publication; alpha.4 evidence remains historical.",
   "required_runtime_pairs": [
     {
       "php": "8.5",

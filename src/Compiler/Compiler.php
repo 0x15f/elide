@@ -267,7 +267,10 @@ final class Compiler
         }
         if (in_array('container', $config->passes, true)) {
             $callbacks = new ContainerCallbackCompiler;
-            $callbackFiles = $callbacks->compile($config->root);
+            $liveInstances = new LiveInstanceCompiler;
+            $makePrefix = $liveInstances->prefix($config->root, $stockHelpers);
+            $callbackFiles = $callbacks->compile($config->root, makePrefix: $makePrefix);
+            $diagnostics = [...$diagnostics, ...$liveInstances->diagnostics];
             $frameworkOverlays['map'] += $callbackFiles['map'];
             $generated += $callbackFiles['files'];
             $diagnostics = [...$diagnostics, ...$callbacks->diagnostics];

@@ -19,9 +19,9 @@
     }
   ],
   "inventory": {
-    "composer_test_invocations": 133,
-    "synthetic_test_invocations": 132,
-    "unique_synthetic_scripts": 110,
+    "composer_test_invocations": 135,
+    "synthetic_test_invocations": 134,
+    "unique_synthetic_scripts": 112,
     "distribution_scripts": [
       "tests/distribution.php"
     ]
@@ -3424,9 +3424,9 @@
     "note": "Separate exact-commit three-pair candidate archive evidence for real guard/policy/FormRequest, DB-free model binding/contextual attributes and synchronous event/job follow-ups. Counters prove only named controller metadata and event/job SDK branches; daemon, real DB transaction, cached boot and broad security completeness remain separate."
   },
   "current_proof": {
-    "status": "current",
+    "status": "stale",
     "matrix": "compatibility/current-proof.json",
-    "sha256": "f9507d116ac99e23f68473451eac4caefdb789053ecd6714db81ed960bdf3ae0",
-    "note": "Graph correctness fixes change current production source; historical evidence remains valid only for its recorded source. Fresh exact-source proof must pass before publication."
+    "sha256": "7a30580cf5182e4cbbba77f325d550378ba867dbfcee199a533ae65d10499698",
+    "note": "Unreleased DI and validation specialization changes require fresh exact-source evidence before release; alpha.4 proofs remain historical."
   }
 }
