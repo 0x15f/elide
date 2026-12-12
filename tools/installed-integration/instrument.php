@@ -50,7 +50,9 @@ foreach (['BuildsServices.php', 'CallsServices.php', 'GraphFactories.php', 'Cont
     $visitor = new class($relative, $report['injections']) extends NodeVisitorAbstract
     {
         private array $methods = [];
+
         private array $cases = [];
+
         private const PREFIX = 'App\\ElideProbe\\';
 
         public function __construct(private string $file, private array &$injections) {}
