@@ -51,7 +51,7 @@ final class SerializerPass extends NodeVisitorAbstract
                 throw new \LogicException('Class attributes require the original serializer.');
             }
             foreach ($reflection->getProperties() as $property) {
-                if (method_exists($property, 'getHooks') && $property->getHooks() !== []) {
+                if ($property->getHooks() !== []) {
                     throw new \LogicException('Property hooks retain the original serializer.');
                 }
             }
@@ -68,7 +68,7 @@ final class SerializerPass extends NodeVisitorAbstract
                 $layout = new ReflectionClass($owner);
                 foreach ($properties as $name) {
                     if (! $layout->hasProperty($name) || $layout->getProperty($name)->getDeclaringClass()->getName() !== $owner
-                        || (method_exists($layout->getProperty($name), 'getHooks') && $layout->getProperty($name)->getHooks() !== [])) {
+                        || $layout->getProperty($name)->getHooks() !== []) {
                         throw new \LogicException('Installed serializer policy layout is unsupported.');
                     }
                 }
@@ -85,7 +85,7 @@ final class SerializerPass extends NodeVisitorAbstract
                 $type = $property->getType();
                 if (! $type instanceof ReflectionNamedType || ! $type->isBuiltin()
                     || ! in_array($type->getName(), ['int', 'string', 'bool', 'float', 'null', 'array'], true)
-                    || $property->getAttributes() !== [] || (method_exists($property, 'getHooks') && $property->getHooks() !== [])) {
+                    || $property->getAttributes() !== [] || $property->getHooks() !== []) {
                     throw new \LogicException('Only declared native scalar/array properties without attributes/hooks are specialized.');
                 }
                 if ($type->getName() === 'array') {

@@ -1,6 +1,6 @@
 # Supported-runtime compatibility
 
-Elide targets PHP releases and Laravel majors that still receive upstream active
+Elide requires PHP 8.5 or later and targets PHP releases and Laravel majors that still receive upstream active
 or security maintenance. End-of-life branches are outside the support policy;
 retaining older experimental backends is not a goal.
 
@@ -8,15 +8,15 @@ retaining older experimental backends is not a goal.
 
 | Laravel | Supported PHP versions | Laravel security support through |
 | --- | --- | --- |
-| 12 | 8.2, 8.3, 8.4, 8.5 | February 24, 2027 |
-| 13 | 8.3, 8.4, 8.5, 8.6 | March 17, 2028 |
+| 12 | 8.5 | February 24, 2027 |
+| 13 | 8.5, 8.6 | March 17, 2028 |
 
-These are eight combinations, rather than a full cross-product. Laravel 13 with
-PHP 8.2 and Laravel 12 with PHP 8.6 are outside Laravel's supported ranges. Laravel
+These are three combinations, rather than a full cross-product. PHP below 8.5
+is outside Elide's current target; Laravel 12 with PHP 8.6 is outside Laravel's supported range. Laravel
 10 and 11 are end-of-life and are not targets. Review the matrix and package
 constraints as upstream maintenance windows change.
 
-The package requires `php:^8.2` and `nikic/php-parser:^5.9`. The parser minimum
+The package requires `php:^8.5` and `nikic/php-parser:^5.9`. The parser minimum
 includes PHP 8.6 partial-application syntax. Generated code must still be built
 and deployed with the same PHP version; recognition of syntax is not permission
 to execute it on an older engine.
@@ -24,7 +24,11 @@ to execute it on an older engine.
 See the official [Laravel support policy](https://laravel.com/docs/13.x/releases#support-policy)
 and [PHP supported versions](https://www.php.net/supported-versions.php).
 
-## Recorded execution evidence
+## Historical execution evidence
+
+The following eight-combination results record the previous compatibility scope.
+They do not expand the current PHP 8.5 minimum or prove a new candidate passed.
+PHP 8.4 performance measurements are historical, not current supported-runtime claims.
 
 All eight jobs passed for checkpoint
 [`be9dde3582146b9b9f15a331e3a6c332d6fddbff`](https://github.com/0x15f/elide/tree/be9dde3582146b9b9f15a331e3a6c332d6fddbff):
@@ -40,8 +44,8 @@ version-labelled binaries that resolved to PHP 8.4.7 were not counted as PHP 8.2
 execution evidence.
 
 At that checkpoint the PHP 8.2 job temporarily adjusted its package requirement
-before installation. The package now declares `php:^8.2` directly; the workflow
-uses the unchanged manifest for every supported combination, with no provisional
+before installation. At the later historical checkpoint the package declared `php:^8.2` directly; the workflow
+used the unchanged manifest for each then-supported combination, with no provisional
 labels or requirement rewrite. The updated candidate must pass its own full run;
 a prior green checkpoint does not validate later source changes.
 

@@ -12,7 +12,7 @@ final class ValidationState
     public static function plain(ReflectionClass $validator): bool
     {
         foreach ($validator->getProperties() as $property) {
-            if (method_exists($property, 'getHooks') && $property->getHooks() !== []) {
+            if ($property->getHooks() !== []) {
                 return false;
             }
         }

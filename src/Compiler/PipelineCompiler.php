@@ -53,7 +53,7 @@ final class PipelineCompiler
             $reflection = new ReflectionClass($class);
             if ($reflection->getProperty('method')->getDeclaringClass()->getName() !== 'Illuminate\\Pipeline\\Pipeline'
                 || $reflection->hasMethod('__get') || $reflection->hasMethod('__isset')
-                || (method_exists($reflection->getProperty('method'), 'getHooks') && $reflection->getProperty('method')->getHooks() !== [])) {
+                || $reflection->getProperty('method')->getHooks() !== []) {
                 throw new LogicException('Pipeline method selection requires a stock property without magic access.');
             }
             $pipelines[$class] = Definition::of($reflection, $root);

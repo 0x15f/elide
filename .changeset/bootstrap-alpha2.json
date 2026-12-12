@@ -1,0 +1,5 @@
+{
+    "package": "0x15f/elide",
+    "type": "minor",
+    "summary": "Require PHP 8.5+, expand guarded Laravel compilation and document reproducible HTTP performance evidence."
+}

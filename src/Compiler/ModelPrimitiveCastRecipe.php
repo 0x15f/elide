@@ -34,14 +34,14 @@ final class ModelPrimitiveCastRecipe
             $property = $class->getProperty($name);
             if ($property->isStatic() !== ($name === 'castTypeCache')
                 || ($name === 'castTypeCache' && ! $property->hasDefaultValue())
-                || (method_exists($property, 'getHooks') && $property->getHooks() !== [])) {
+                || $property->getHooks() !== []) {
                 return null;
             }
         }
         // Other hooks are rejected by ModelPass too; do not make this predicate a
         // route around that policy when it is used independently by another pass.
         foreach ($class->getProperties() as $property) {
-            if (method_exists($property, 'getHooks') && $property->getHooks() !== []) {
+            if ($property->getHooks() !== []) {
                 return null;
             }
         }
@@ -82,7 +82,7 @@ final class ModelPrimitiveCastRecipe
                 }
                 $property = $reflection->getProperty($name);
                 if ($property->isPrivate() || $property->isStatic() !== in_array($name, ['castTypeCache', 'primitiveCastTypes'], true)
-                    || (method_exists($property, 'getHooks') && $property->getHooks() !== [])) {
+                    || $property->getHooks() !== []) {
                     return false;
                 }
             }

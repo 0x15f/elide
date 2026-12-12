@@ -12,11 +12,12 @@
 **Ahead-of-time transpilation for Laravel applications.**
 
 [![Tests](https://github.com/0x15f/elide/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/0x15f/elide/actions/workflows/tests.yml)
-[![PHP 8.2–8.6](https://img.shields.io/badge/PHP-8.2--8.6-777BB4?logo=php&logoColor=white)](composer.json)
+[![PHP 8.5–8.6](https://img.shields.io/badge/PHP-8.5--8.6-777BB4?logo=php&logoColor=white)](composer.json)
 [![Laravel 12 / 13](https://img.shields.io/badge/Laravel-12%20%2F%2013-FF2D20?logo=laravel&logoColor=white)](.github/workflows/tests.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Experimental](https://img.shields.io/badge/status-experimental-orange)](CHANGELOG.md)
 [![Release](https://img.shields.io/github/v/release/0x15f/elide?include_prereleases)](https://github.com/0x15f/elide/releases)
+[![Packagist version](https://img.shields.io/packagist/v/0x15f/elide?include_prereleases)](https://packagist.org/packages/0x15f/elide)
 
 Elide inspects a Laravel application and generates PHP for supported dependency injection, dispatch, validation and framework paths. The result runs on PHP and OPcache. Application and vendor source stay untouched; generated code lives in a separate build directory.
 
@@ -24,26 +25,27 @@ Elide inspects a Laravel application and generates PHP for supported dependency 
 
 **[Docs site](https://0x15f.github.io/elide/)** · [Getting started](docs/getting-started.md) · [Documentation](docs/README.md) · [Technical reference](docs/reference.md) · [Coverage](docs/coverage.md)
 
-## Install the development version
+## Install
 
-Requirements: **PHP ^8.2** and a **Laravel 12 or 13** application, using an officially supported combination:
+Requirements: **PHP ^8.5** and a **Laravel 12 or 13** application, using an officially supported combination:
 
 | Laravel | PHP versions |
 | --- | --- |
-| 12 | 8.2, 8.3, 8.4, 8.5 |
-| 13 | 8.3, 8.4, 8.5, 8.6 |
+| 12 | 8.5 |
+| 13 | 8.5, 8.6 |
 
-Support follows upstream active or security maintenance; end-of-life releases are outside the target. All eight combinations run the full compatibility workflow. See the [support policy and recorded CI evidence](docs/experiments/compatibility-expansion.md).
+Support follows upstream active or security maintenance; end-of-life releases are outside the target. The supported combinations run the full compatibility workflow. See the [support policy and recorded CI evidence](docs/experiments/compatibility-expansion.md).
 
-Install the development branch from the public VCS repository:
+Install the published alpha through Composer:
 
 ```sh
-composer config repositories.elide vcs https://github.com/0x15f/elide
-composer require 0x15f/elide:dev-main
+composer require '0x15f/elide:^0.1@alpha'
 vendor/bin/elide help
 ```
 
-Keep Elide in production dependencies: generated bootstraps use its runtime loader. Commit your application's Composer lock file and rebuild artifacts when upgrading. No Packagist release or stability guarantee is implied by `dev-main`.
+Elide is [available on Packagist](https://packagist.org/packages/0x15f/elide). No custom VCS repository or downloaded ZIP is needed. The currently published preview is alpha.1; pin it with `composer require '0x15f/elide:0.1.0-alpha.1'`. New development requirements below apply to upcoming releases; inspect the selected tag's Composer requirements when installing a historical preview.
+
+Keep Elide in production dependencies: generated bootstraps use its runtime loader. Commit your application's Composer lock file and rebuild artifacts when upgrading. Alpha releases remain experimental.
 
 ## Analyze, compile, verify
 
@@ -132,7 +134,9 @@ Reports distinguish compiled behavior, retained declarations, deliberate fallbac
 
 See the [pass reference](docs/reference.md#compiler-passes), [coverage and roadmap](docs/coverage.md), and [architecture](docs/architecture.md).
 
-## Performance: measured, with limits
+## Historical performance measurements
+
+The retained PHP 8.4 measurements below predate the current PHP 8.5 minimum. They are historical evidence for their exact revisions, not performance claims for the currently supported runtime matrix.
 
 The alpha confirmation used PHP 8.4.7, Laravel 13.46, OPcache and tracing JIT on a public synthetic application. Each measurement completed its fixed 20 paired trials:
 

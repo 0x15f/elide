@@ -8,7 +8,7 @@ Elide is an experimental PHP CLI for ahead-of-time transpilation of supported La
 
 | Document | Purpose |
 | --- | --- |
-| [Getting started](getting-started.md) | Install `dev-main`, configure, analyze, compile, activate and rebuild |
+| [Getting started](getting-started.md) | Install a tagged Composer alpha, configure, analyze, compile, activate and rebuild |
 | [Technical reference](reference.md) | Complete pass details, profiling, deployment contracts and integration boundaries |
 | [Coverage and roadmap](coverage.md) | Supported behavior, conservative fallbacks and work still open |
 | [Architecture](architecture.md) | Source analysis, generated code, artifacts and runtime checks |
@@ -27,7 +27,7 @@ The technical reference preserves the advanced material previously held in the p
 
 ## Experiments and evidence
 
-These documents report synthetic workloads and specific source/runtime configurations. A local microbenchmark or an in-process kernel result is not a production HTTP throughput guarantee. Failed and slower controls remain part of the evidence.
+The retained PHP 8.4 measurements predate the current PHP 8.5 minimum and remain historical evidence. These documents report synthetic workloads and specific source/runtime configurations. A local microbenchmark or an in-process kernel result is not a production HTTP throughput guarantee. Failed and slower controls remain part of the evidence.
 
 | Document | Scope |
 | --- | --- |
@@ -57,4 +57,4 @@ The [first locked 60% attempt](experiments/elide-60-attempt1.md) completed both
 - [Changelog](../CHANGELOG.md): implemented changes and current status.
 - [License](../LICENSE) and [third-party notices](../THIRD_PARTY_NOTICES.md).
 
-The live [Tests workflow](https://github.com/0x15f/elide/actions/workflows/tests.yml) is the source for CI status. Its eight-combination matrix covers Laravel 12 on PHP 8.2–8.5 and Laravel 13 on PHP 8.3–8.6, following upstream active or security support. See the [support policy and recorded full-run evidence](experiments/compatibility-expansion.md); configuration alone does not prove a later candidate passed.
+The live [Tests workflow](https://github.com/0x15f/elide/actions/workflows/tests.yml) is the source for CI status. The current policy requires three combinations: Laravel 12 on PHP 8.5 and Laravel 13 on PHP 8.5–8.6, following upstream active or security support. See the [support policy and recorded full-run evidence](experiments/compatibility-expansion.md); configuration alone does not prove a later candidate passed.

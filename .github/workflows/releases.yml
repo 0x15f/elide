@@ -1,0 +1,130 @@
+name: Releases
+on:
+  workflow_run:
+    workflows: [Tests]
+    types: [completed]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+jobs:
+  gate:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.head_branch == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.gate.outputs.sha }}
+      action: ${{ steps.gate.outputs.action }}
+    steps:
+      - uses: actions/github-script@v7
+        id: gate
+        with:
+          script: |
+            const run = context.payload.workflow_run;
+            const main = await github.rest.repos.getBranch({...context.repo, branch: context.payload.repository.default_branch});
+            if (main.data.commit.sha !== run.head_sha) { core.notice('Superseded main SHA; no release.'); return; }
+            const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, {...context.repo, run_id: run.id, filter: 'latest', per_page: 100});
+            for (const pair of ['8.5/12','8.5/13','8.6/13']) {
+              const [php, laravel] = pair.split('/');
+              const matches = jobs.filter(j => j.name === 'PHP '+php+' / Laravel '+laravel);
+              if (matches.length !== 1 || matches[0].conclusion !== 'success') throw new Error('Missing successful supported job '+pair);
+            }
+            const commit = await github.rest.repos.getCommit({...context.repo, ref: run.head_sha});
+            core.setOutput('sha', run.head_sha);
+            core.setOutput('action', commit.data.files.some(f => f.filename === '.release/release.json') ? 'publish' : 'prepare');
+  prepare:
+    needs: gate
+    if: needs.gate.outputs.action == 'prepare'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.gate.outputs.sha }}
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: none
+      - id: pending
+        run: |
+          php tools/release.php status > /tmp/release-status.json
+          php -r '$s=json_decode(file_get_contents("/tmp/release-status.json"),true,512,JSON_THROW_ON_ERROR); echo "count=".$s["pending"].PHP_EOL;' >> "$GITHUB_OUTPUT"
+      - if: steps.pending.outputs.count != '0'
+        run: php tools/release.php prepare
+      - uses: peter-evans/create-pull-request@v7
+        if: steps.pending.outputs.count != '0'
+        id: pr
+        with:
+          branch: automation/release
+          base: ${{ github.event.repository.default_branch }}
+          title: 'chore(release): prepare next Elide version'
+          commit-message: 'chore(release): prepare next Elide version'
+          body: |
+            Aggregate PHP-native changesets into a reviewed version, changelog and release record.
+            Tags require the exact merged commit to pass the complete supported CI matrix.
+          delete-branch: true
+          add-paths: |
+            .changeset/*.json
+            .release/release.json
+            src/Compiler/Compiler.php
+            CHANGELOG.md
+      # GITHUB_TOKEN pushes do not trigger push/PR workflows. Dispatch explicitly.
+      - uses: actions/github-script@v7
+        if: steps.pr.outputs.pull-request-operation == 'created' || steps.pr.outputs.pull-request-operation == 'updated'
+        with:
+          script: |
+            await github.rest.actions.createWorkflowDispatch({...context.repo, workflow_id: 'tests.yml', ref: 'automation/release'});
+  publish:
+    needs: gate
+    if: needs.gate.outputs.action == 'publish'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.gate.outputs.sha }}
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: none
+      - run: php tools/release.php check > /tmp/elide-release.json
+      - uses: actions/github-script@v7
+        env:
+          RELEASE_SHA: ${{ needs.gate.outputs.sha }}
+        with:
+          script: |
+            const fs = require('fs');
+            const r = JSON.parse(fs.readFileSync('/tmp/elide-release.json', 'utf8'));
+            const tag = 'v'+r.version;
+            const sha = process.env.RELEASE_SHA;
+            const main = await github.rest.repos.getBranch({...context.repo, branch: context.payload.repository.default_branch});
+            if (main.data.commit.sha !== sha) throw new Error('Main advanced; refuse publication.');
+            try {
+              const ref = await github.rest.git.getRef({...context.repo, ref: 'tags/'+tag});
+              if (ref.data.object.type !== 'commit' || ref.data.object.sha !== sha) throw new Error('Existing tag points elsewhere.');
+            } catch (e) {
+              if (e.status !== 404) throw e;
+              await github.rest.git.createRef({...context.repo, ref: 'refs/tags/'+tag, sha});
+            }
+            try {
+              const existing = await github.rest.repos.getReleaseByTag({...context.repo, tag});
+              if (existing.data.draft || existing.data.prerelease !== r.version.includes('-') || existing.data.name !== 'Elide '+r.version || existing.data.body !== r.notes) throw new Error('Existing release metadata disagrees.');
+            } catch (e) {
+              if (e.status !== 404) throw e;
+              await github.rest.repos.createRelease({...context.repo, tag_name: tag, target_commitish: sha, name: 'Elide '+r.version, body: r.notes, prerelease: r.version.includes('-'), make_latest: r.version.includes('-') ? 'false' : 'true'});
+            }
+      # Packagist updates normally use its GitHub webhook without repository secrets.
+      - name: Optional Packagist refresh
+        env:
+          PACKAGIST_USERNAME: ${{ secrets.PACKAGIST_USERNAME }}
+          PACKAGIST_TOKEN: ${{ secrets.PACKAGIST_TOKEN }}
+        run: php tools/packagist-refresh.php

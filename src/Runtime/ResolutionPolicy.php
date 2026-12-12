@@ -38,7 +38,7 @@ final class ResolutionPolicy
         foreach ($expected['properties'] as $name) {
             $property = $class->getProperty($name);
             if ($property->getDeclaringClass()->getName() !== 'Illuminate\\Container\\Container'
-                || (method_exists($property, 'getHooks') && $property->getHooks() !== [])) {
+                || $property->getHooks() !== []) {
                 return false;
             }
         }

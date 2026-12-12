@@ -22,6 +22,6 @@ final class ConfigStorage
 
         return $property->getDeclaringClass()->getName() === 'Illuminate\\Config\\Repository'
             && ! $property->isStatic()
-            && (! method_exists($property, 'getHooks') || $property->getHooks() === []);
+            && $property->getHooks() === [];
     }
 }

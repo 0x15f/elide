@@ -1,20 +1,19 @@
 # Getting started
 
-This guide integrates Elide into an existing Laravel application. Elide is an experimental development preview; use the development branch deliberately and keep the application's Composer lock file under version control.
+This guide integrates Elide into an existing Laravel application. Elide is an experimental development preview; choose a tagged alpha deliberately and keep the application's Composer lock file under version control.
 
 [Documentation index](README.md) · [Full reference](reference.md) · [Project overview](../README.md)
 
 ## 1. Install
 
-You need PHP ^8.2 with a supported Laravel combination: Laravel 12 on PHP 8.2–8.5, or Laravel 13 on PHP 8.3–8.6. Only upstream active- or security-maintained releases are targets; see the [support policy](experiments/compatibility-expansion.md). Build and deploy with the same PHP version. Elide's generated loader is a runtime dependency, so install the package without `--dev`:
+You need PHP ^8.5 with a supported Laravel combination: Laravel 12 on PHP 8.5, or Laravel 13 on PHP 8.5–8.6. Only upstream active- or security-maintained releases are targets; see the [support policy](experiments/compatibility-expansion.md). Build and deploy with the same PHP version. Elide's generated loader is a runtime dependency, so install the package without `--dev`:
 
 ```sh
-composer config repositories.elide vcs https://github.com/0x15f/elide
-composer require 0x15f/elide:dev-main
+composer require '0x15f/elide:^0.1@alpha'
 vendor/bin/elide help
 ```
 
-This VCS installation does not require a Packagist release. `dev-main` is a moving development branch; the lock file records the chosen revision. See the [release policy](RELEASING.md) for the project's publishing requirements.
+Elide is [available on Packagist](https://packagist.org/packages/0x15f/elide); no VCS repository configuration or manual ZIP installation is required. The currently published preview is alpha.1. To select one published preview exactly, use `composer require '0x15f/elide:0.1.0-alpha.1'`. Commit the application's lock file, review upgrades deliberately and rebuild generated artifacts after a package change. See the [release policy](RELEASING.md) for publishing requirements.
 
 ## 2. Create configuration
 
@@ -158,7 +157,7 @@ vendor/bin/elide profile --boot --runner=tools/profile.php
 
 The [profiling reference](reference.md#profile-actual-resolutions) explains bootstrap/workload separation and report fields. Keep profiling instrumentation out of normal production execution.
 
-Performance depends on the chosen passes, SDK, workload and deployment lifecycle. The alpha [HTTP confirmation](experiments/http-throughput.md) completed fixed 20-pair runs on PHP 8.4.7 / Laravel 13.46 with OPcache and tracing JIT: kernel throughput increased **50.2%** (one-sided 95% lower bound **49.0%**), and socket throughput increased **44.5%** (lower bound **42.8%**). Both passed the 30% criterion; all 800,000 measured socket responses were correct. The socket test uses a custom single persistent PHP worker, so it does not establish FPM, Octane or universal application speedups. Results apply to the recorded source and configuration; earlier results remain historical evidence.
+Performance depends on the chosen passes, SDK, workload and deployment lifecycle. The retained PHP 8.4 results below predate the current PHP 8.5 minimum and are historical evidence, not a supported-runtime performance claim. The alpha [HTTP confirmation](experiments/http-throughput.md) completed fixed 20-pair runs on PHP 8.4.7 / Laravel 13.46 with OPcache and tracing JIT: kernel throughput increased **50.2%** (one-sided 95% lower bound **49.0%**), and socket throughput increased **44.5%** (lower bound **42.8%**). Both passed the 30% criterion; all 800,000 measured socket responses were correct. The socket test uses a custom single persistent PHP worker, so it does not establish FPM, Octane or universal application speedups. Results apply to the recorded source and configuration; earlier results remain historical evidence.
 
 ## Next steps
 

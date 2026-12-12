@@ -45,14 +45,14 @@ final class GraphPolicy
                 }
             }
             $property = $class->getProperty('deferredServices');
-            if ($property->getDeclaringClass()->getName() !== $owner || (method_exists($property, 'getHooks') && $property->getHooks() !== [])) {
+            if ($property->getDeclaringClass()->getName() !== $owner || $property->getHooks() !== []) {
                 return false;
             }
         }
         foreach ($policy['properties'] as $property) {
             $reflection = $class->getProperty($property);
             if ($reflection->isPrivate() || $reflection->isStatic() || $reflection->getDeclaringClass()->getName() !== 'Illuminate\\Container\\Container'
-                || (method_exists($reflection, 'getHooks') && $reflection->getHooks() !== [])) {
+                || $reflection->getHooks() !== []) {
                 return false;
             }
         }

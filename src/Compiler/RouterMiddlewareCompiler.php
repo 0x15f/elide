@@ -37,7 +37,7 @@ final class RouterMiddlewareCompiler
                     throw new LogicException('Router middleware requires ordinary mapping and priority properties.');
                 }
                 $storage = $reflection->getProperty($property);
-                if ($storage->isStatic() || (method_exists($storage, 'getHooks') && $storage->getHooks() !== [])) {
+                if ($storage->isStatic() || $storage->getHooks() !== []) {
                     throw new LogicException('Router middleware requires ordinary mapping and priority properties.');
                 }
             }

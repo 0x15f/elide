@@ -38,7 +38,7 @@ final class PureConstructor
             }
         }
         foreach ($class->getProperties() as $property) {
-            if ($property->getAttributes() !== [] || (method_exists($property, 'getHooks') && $property->getHooks() !== [])) {
+            if ($property->getAttributes() !== [] || $property->getHooks() !== []) {
                 return 'Property $'.$property->getName().' is attributed or has hooks.';
             }
         }
@@ -108,7 +108,7 @@ final class PureConstructor
     private static function restrictedWrite(\ReflectionProperty $property, string $scope): bool
     {
         return $property->getDeclaringClass()->getName() !== $scope
-            && ($property->isReadOnly() || (method_exists($property, 'isPrivateSet') && $property->isPrivateSet()));
+            && ($property->isReadOnly() || $property->isPrivateSet());
     }
 
     /** Omit literal primitive defaults; the engine initializes them at each call. */

@@ -1,6 +1,6 @@
 parameters:
     level: 5
-    phpVersion: 80300
+    phpVersion: 80500
     paths:
         - src
     tmpDir: .cache/phpstan

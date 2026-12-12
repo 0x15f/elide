@@ -7,3 +7,6 @@
 /.gitattributes export-ignore
 /.elide* export-ignore
 /build export-ignore
+/tools export-ignore
+/.changeset export-ignore
+/.release export-ignore

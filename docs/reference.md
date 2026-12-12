@@ -10,17 +10,16 @@ Elide is a PHP CLI that inspects an application, generates constructor and metho
 
 ## Installation
 
-PHP ^8.2. Supported Laravel combinations are Laravel 12 on PHP 8.2–8.5 and Laravel 13 on PHP 8.3–8.6. Support follows upstream active or security maintenance. All eight combinations have passed full CI at the recorded checkpoint; see the [support policy and exact evidence](experiments/compatibility-expansion.md). Eligibility still depends on supported installed SDK protocols and runtime state.
+PHP ^8.5. Supported Laravel combinations are Laravel 12 on PHP 8.5 and Laravel 13 on PHP 8.5–8.6. Support follows upstream active or security maintenance. Historical eight-combination CI checkpoints predate this narrowed minimum; see the [support policy and exact evidence](experiments/compatibility-expansion.md). Eligibility still depends on supported installed SDK protocols and runtime state.
 
-The source is public; there is no tagged Packagist release yet. To install the development version into an existing application:
+Install a tagged alpha from Packagist into an existing application:
 
 ```sh
-composer config repositories.elide vcs https://github.com/0x15f/elide
-composer require 0x15f/elide:dev-main
+composer require '0x15f/elide:^0.1@alpha'
 vendor/bin/elide help
 ```
 
-Keep Elide in production dependencies: generated bootstraps use its runtime artifact loader. The development branch can change; commit your application's Composer lock file and rebuild generated code when upgrading.
+Keep Elide in production dependencies: generated bootstraps use its runtime artifact loader. The currently published preview is alpha.1; upcoming releases use the PHP 8.5 minimum. Inspect historical tag requirements when selecting an older preview. Commit your application's Composer lock file and rebuild generated code when upgrading.
 
 To work on the compiler itself:
 

@@ -28,7 +28,7 @@ final class RouterMiddlewareProtocol
         $reflection = new ReflectionClass($collection);
         $items = $reflection->getProperty('items');
         if ($reflection->hasMethod('__destruct')
-            || (method_exists($items, 'getHooks') && $items->getHooks() !== [])) {
+            || $items->getHooks() !== []) {
             throw new LogicException('Flat middleware requires ordinary collection storage and destruction.');
         }
         $recipes = [

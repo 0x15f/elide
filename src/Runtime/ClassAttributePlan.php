@@ -31,7 +31,7 @@ final class ClassAttributePlan
 
         return $property->getDeclaringClass()->getName() === 'Illuminate\\Container\\Container'
             && ! $property->isPrivate() && ! $property->isStatic()
-            && (! method_exists($property, 'getHooks') || $property->getHooks() === []);
+            && $property->getHooks() === [];
     }
 
     public static function inert(string $class, array $attributes): bool

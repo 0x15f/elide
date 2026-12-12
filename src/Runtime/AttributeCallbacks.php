@@ -35,7 +35,7 @@ final class AttributeCallbacks
                 }
                 $property = $class->getProperty($name);
                 if ($property->getDeclaringClass()->getName() !== 'Illuminate\\Container\\Container' || $property->isPrivate() || $property->isStatic()
-                    || (method_exists($property, 'getHooks') && $property->getHooks() !== [])) {
+                    || $property->getHooks() !== []) {
                     return false;
                 }
             }

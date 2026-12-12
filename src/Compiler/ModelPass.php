@@ -60,7 +60,7 @@ final class ModelPass extends NodeVisitorAbstract
             }
         }
         foreach ($reflection->getProperties() as $property) {
-            if (method_exists($property, 'getHooks') && $property->getHooks() !== []) {
+            if ($property->getHooks() !== []) {
                 $this->diagnostics[] = new Diagnostic('models', 'fallback', $class,
                     'Property hooks retain the original attribute pipeline.', $this->file, $node->getStartLine());
 

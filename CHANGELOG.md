@@ -26,7 +26,7 @@ Changes are recorded here before they are tagged. Elide is experimental; an impl
 - Validation success paths preserve MessageBag constructor and replacement lifecycle effects; FormRequest overlays reject unsupported lexical execution hooks and unrelated declaration injection.
 - Method-digest validation recipes now also reject lexical execution hooks in SDK traits and files, preserving tick callbacks through native fallback.
 
-Unreleased candidate identity is `0.1.0-alpha.2` with artifact format 82. The PHP requirement is `^8.2`; supported combinations follow upstream maintenance: Laravel 12 on PHP 8.2–8.5 and Laravel 13 on PHP 8.3–8.6. FORMAT 81 passed all eight combinations at the recorded [compatibility checkpoint](docs/experiments/compatibility-expansion.md); this new candidate requires its own full matrix run and confirmation before release.
+Unreleased candidate identity is `0.1.0-alpha.2` with artifact format 82. The PHP requirement is `^8.5`; current supported combinations are Laravel 12 on PHP 8.5 and Laravel 13 on PHP 8.5–8.6. Earlier eight-combination CI and PHP 8.4 measurements remain historical evidence at the [compatibility checkpoint](docs/experiments/compatibility-expansion.md). The current support matrix requires its own complete checks, and the 60% HTTP lower-bound target remains unmet.
 
 The FORMAT 81 [fixed confirmation](docs/experiments/elide-60-attempt1.md) measured
 +61.42% socket throughput with conservative lower bound +59.80%, failing the new
