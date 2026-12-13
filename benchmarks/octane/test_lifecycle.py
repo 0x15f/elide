@@ -73,6 +73,23 @@ class LifecycleTests(unittest.TestCase):
         self.root = Path(temporary.name)
         self.enterContext(patch.dict(os.environ, OCTANE_EXTENSION='swoole'))
 
+    def test_manifest_only_exports_verified_hashes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / 'source/app').mkdir(parents=True)
+            artifacts = {}
+            for name in ('source/app/Workload.php', 'source/app/Lifecycle.php'):
+                (root / name).write_text(name)
+                artifacts[name] = lc.digest(name.encode())
+            lc.write(root / 'manifest.json', {'artifacts': artifacts, 'unrelated': 'not exported'})
+            hashes = lc.compiled_sources(root)
+            self.assertEqual(set(hashes), {'Workload.php', 'Lifecycle.php'})
+            with self.assertRaisesRegex(ValueError, 'Unexpected candidate'):
+                lc.check_compiled({'workloads': {'elide': '0' * 64}}, hashes)
+            (root / 'source/app/Lifecycle.php').write_text('changed')
+            with self.assertRaisesRegex(ValueError, 'differs from manifest'):
+                lc.compiled_sources(root)
+
     def test_sequence_and_expected_bodies(self):
         self.assertEqual(lc.expected(3, 'fail'), (
             b'{"request":"q0003","phase":"fail","scope":"q0003","same_scope":true,"graph":21,'

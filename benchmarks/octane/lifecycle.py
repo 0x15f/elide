@@ -166,6 +166,22 @@ def inputs(work):
     return image
 
 
+def compiled_sources(directory):
+    artifacts = read(directory / 'manifest.json')['artifacts']
+    result = {}
+    for name in ('Workload.php', 'Lifecycle.php'):
+        relative = 'source/app/' + name
+        result[name] = digest((directory / relative).read_bytes())
+        check(result[name] == artifacts[relative], 'Compiled source differs from manifest')
+    return result
+
+
+def check_compiled(summary, hashes):
+    check(set(hashes) == {'Workload.php', 'Lifecycle.php'} and
+          all(re.fullmatch('[0-9a-f]{64}', value) for value in hashes.values()), 'Invalid artifact hashes')
+    check(summary['workloads']['elide'] == hashes['Workload.php'], 'Unexpected candidate workload')
+
+
 def run(work):
     image = inputs(work)
     results = work / 'results'
@@ -193,20 +209,28 @@ def run(work):
         status.check_returncode()
     check(all(digest(db.read_bytes()) == checksum for db in dbs), 'Database changed')
     summary = replay(results)
-    check(summary['workloads']['elide'] ==
-          read(work / 'apps/elide/.elide/manifest.json')['artifacts']['source/app/Workload.php'],
-          'Unexpected candidate workload')
+    # The private build directory belongs to the setup container. Check the
+    # original files with its image and expose only the two verified hashes.
+    hashes = json.loads(subprocess.check_output([
+        'docker', 'run', '--rm', '--network=none', '--read-only',
+        '-v', f'{work}:/work:ro', '-v', f'{HERE}:/scripts:ro', image,
+        'python3', '-B', '/scripts/lifecycle.py', 'manifest', '/work/apps/elide/.elide',
+    ]))
+    check_compiled(summary, hashes)
+    write(results / 'compiled.json', hashes)
     write(results / 'summary.json', summary)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['run', 'verify', 'worker'])
+    parser.add_argument('mode', choices=['run', 'verify', 'worker', 'manifest'])
     parser.add_argument('directory', type=Path)
     parser.add_argument('--arm', choices=ARMS)
     args = parser.parse_args()
     directory = args.directory.resolve()
-    if args.mode == 'worker':
+    if args.mode == 'manifest':
+        print(json.dumps(compiled_sources(directory)))
+    elif args.mode == 'worker':
         if not args.arm:
             parser.error('--arm required for worker')
         worker(args.arm, directory)
@@ -215,5 +239,6 @@ if __name__ == '__main__':
     else:
         inputs(directory)
         result = replay(directory / 'results')
+        check_compiled(result, read(directory / 'results/compiled.json'))
         check(result == read(directory / 'results/summary.json'), 'Incorrect summary')
         print(json.dumps(result, indent=2))
