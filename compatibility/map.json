@@ -1506,7 +1506,13 @@
       "tools/upstream-tests/results/ci49046216191-php8.5-laravel13-full.json",
       "tools/upstream-tests/results/ci49046216191-php8.5-laravel13-production-selected.json",
       "tools/upstream-tests/results/ci49046216191-php8.6-laravel13-full.json",
-      "tools/upstream-tests/results/ci49046216191-php8.6-laravel13-production-selected.json"
+      "tools/upstream-tests/results/ci49046216191-php8.6-laravel13-production-selected.json",
+      "tools/upstream-tests/results/ci49049950735-php8.5-laravel12-full.json",
+      "tools/upstream-tests/results/ci49049950735-php8.5-laravel12-production-selected.json",
+      "tools/upstream-tests/results/ci49049950735-php8.5-laravel13-full.json",
+      "tools/upstream-tests/results/ci49049950735-php8.5-laravel13-production-selected.json",
+      "tools/upstream-tests/results/ci49049950735-php8.6-laravel13-full.json",
+      "tools/upstream-tests/results/ci49049950735-php8.6-laravel13-production-selected.json"
     ],
     "runner": "tools/upstream-tests/run.py",
     "result_contract": "Per-suite native/compiled results must record source revision, actual PHP/framework versions, command, exit, JUnit counts, logs and activation evidence. Planned CI or a runner is not a passing result.",
@@ -4274,6 +4280,413 @@
         "github_reported_artifact_digest": "sha256:2fb2607cf8a9ee2add1976bf50065c5853bc8198951a67a0bed56fe60d7e7cb5",
         "phpunit_version": "13.4.8"
       }
+    },
+    {
+      "id": "ci49049950735-php8.5-laravel12-full",
+      "php": "8.5",
+      "laravel": "12",
+      "scope": "full",
+      "status": "paired_no_new_failures",
+      "upstream_revision": "13b943329224ce9908dc72fadf34c1d4f90c07b9",
+      "evidence": "tools/upstream-tests/results/ci49049950735-php8.5-laravel12-full.json",
+      "sha256": "46b66c3ec146f91bace1117aff2b55d3706c4ffb2d3dece289d45e0f700cef19",
+      "tests_per_mode": 13919,
+      "shared_errors": 0,
+      "shared_failures": 0,
+      "shared_skipped": 684,
+      "assertion_count_delta": 0,
+      "instrumented": true,
+      "note": "Completed exact-commit CI differential result; native process outcomes, shared baseline errors/failures/skips/warnings and generated execution limits are separate. Dependency versions and exact job/artifact identities are retained in the referenced export.",
+      "generated_method_invocations": [
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_builtinSuccess#entry",
+          "count": 3900
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_builtinSuccess#return_false",
+          "count": 3841
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_builtinSuccess#return_true",
+          "count": 59
+        }
+      ],
+      "loaded_generated_classes": [
+        "Illuminate\\Config\\Repository",
+        "Illuminate\\Container\\Container",
+        "Illuminate\\Events\\Dispatcher",
+        "Illuminate\\Validation\\Validator"
+      ],
+      "validation_builtin_success": 59,
+      "validation_builtin_fallback": 3841,
+      "native_processes_passed": true,
+      "all_processes_passed": true,
+      "reported_native_warnings": 3,
+      "php_runtime": "8.5.13 /usr/bin/php8.5",
+      "ci": {
+        "run_id": 49049950735,
+        "run_url": "https://github.com/0x15f/elide/actions/runs/49049950735",
+        "head_sha": "1c86a9aa85365d96454e21c4ef94d44f02039fac",
+        "job_id": 150876371771,
+        "job_url": "https://github.com/0x15f/elide/actions/runs/49049950735/job/150876371771",
+        "artifact_id": 16649610124,
+        "framework_version": "12.77.0",
+        "dependency_lock_sha256": "94b40b678cf4c428b8592de1eb5173b9244e49240d3908d2abb6a380aec35685",
+        "github_reported_artifact_digest": "sha256:c80b31e643878feffb45813c4fa54c53cab427e77866a72bd1e4afd532306ada",
+        "phpunit_version": "12.5.48"
+      }
+    },
+    {
+      "id": "ci49049950735-php8.5-laravel12-production-selected",
+      "php": "8.5",
+      "laravel": "12",
+      "scope": "selected",
+      "status": "paired_no_new_failures",
+      "upstream_revision": "13b943329224ce9908dc72fadf34c1d4f90c07b9",
+      "evidence": "tools/upstream-tests/results/ci49049950735-php8.5-laravel12-production-selected.json",
+      "sha256": "97b67686087e977224ad65faf749594d9d70f26f103761bf7fe89860e4a038fe",
+      "tests_per_mode": 3885,
+      "shared_errors": 20,
+      "shared_failures": 0,
+      "shared_skipped": 1,
+      "assertion_count_delta": 0,
+      "instrumented": false,
+      "note": "Completed exact-commit CI differential result; native process outcomes, shared baseline errors/failures/skips/warnings and generated execution limits are separate. Dependency versions and exact job/artifact identities are retained in the referenced export.",
+      "generated_method_invocations": [],
+      "loaded_generated_classes": [
+        "Illuminate\\Config\\Repository",
+        "Illuminate\\Container\\Container",
+        "Illuminate\\Events\\Dispatcher",
+        "Illuminate\\Validation\\Validator"
+      ],
+      "validation_builtin_success": 0,
+      "validation_builtin_fallback": 0,
+      "native_processes_passed": false,
+      "all_processes_passed": false,
+      "reported_native_warnings": 1,
+      "php_runtime": "8.5.13 /usr/bin/php8.5",
+      "ci": {
+        "run_id": 49049950735,
+        "run_url": "https://github.com/0x15f/elide/actions/runs/49049950735",
+        "head_sha": "1c86a9aa85365d96454e21c4ef94d44f02039fac",
+        "job_id": 150876371771,
+        "job_url": "https://github.com/0x15f/elide/actions/runs/49049950735/job/150876371771",
+        "artifact_id": 16649610124,
+        "framework_version": "12.77.0",
+        "dependency_lock_sha256": "94b40b678cf4c428b8592de1eb5173b9244e49240d3908d2abb6a380aec35685",
+        "github_reported_artifact_digest": "sha256:c80b31e643878feffb45813c4fa54c53cab427e77866a72bd1e4afd532306ada",
+        "phpunit_version": "12.5.48"
+      }
+    },
+    {
+      "id": "ci49049950735-php8.5-laravel13-full",
+      "php": "8.5",
+      "laravel": "13",
+      "scope": "full",
+      "status": "paired_no_new_failures",
+      "upstream_revision": "7129f8a374a0fa604800440050edb827a3d9113e",
+      "evidence": "tools/upstream-tests/results/ci49049950735-php8.5-laravel13-full.json",
+      "sha256": "f0d60c533096756e0185b8fedc92d8b878f9c12c34747d3cdf8b7cca76625f9d",
+      "tests_per_mode": 17192,
+      "shared_errors": 0,
+      "shared_failures": 0,
+      "shared_skipped": 901,
+      "assertion_count_delta": -1,
+      "instrumented": true,
+      "note": "Completed exact-commit CI differential result; native process outcomes, shared baseline errors/failures/skips/warnings and generated execution limits are separate. Dependency versions and exact job/artifact identities are retained in the referenced export.",
+      "generated_method_invocations": [
+        {
+          "method": "Illuminate\\Routing\\RouteSignatureParameters::__elide_filteredSignature#entry",
+          "count": 10
+        },
+        {
+          "method": "Illuminate\\Routing\\RouteSignatureParameters::__elide_filteredSignature#return_dynamic",
+          "count": 10
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_builtinSuccess#entry",
+          "count": 4417
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_builtinSuccess#return_false",
+          "count": 4345
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_builtinSuccess#return_true",
+          "count": 72
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_plainWildcardAttribute#entry",
+          "count": 2445
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_plainWildcardAttribute#return_false",
+          "count": 7
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_plainWildcardAttribute#return_true",
+          "count": 2438
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_plainWildcardData#entry",
+          "count": 2821
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_plainWildcardData#return_false",
+          "count": 170
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_plainWildcardData#return_true",
+          "count": 2651
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_replacePlaceholders#entry",
+          "count": 219
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_replacePlaceholders#return_dynamic",
+          "count": 219
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_wildcardKeys#entry",
+          "count": 959
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_wildcardKeys#return_dynamic",
+          "count": 390
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_wildcardKeys#return_false",
+          "count": 75
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_wildcardKeys#return_true",
+          "count": 494
+        }
+      ],
+      "loaded_generated_classes": [
+        "Illuminate\\Config\\Repository",
+        "Illuminate\\Container\\Container",
+        "Illuminate\\Events\\Dispatcher",
+        "Illuminate\\Routing\\RouteSignatureParameters",
+        "Illuminate\\Validation\\Validator"
+      ],
+      "validation_builtin_success": 72,
+      "validation_builtin_fallback": 4345,
+      "native_processes_passed": true,
+      "all_processes_passed": true,
+      "reported_native_warnings": 3,
+      "php_runtime": "8.5.13 /usr/bin/php8.5",
+      "ci": {
+        "run_id": 49049950735,
+        "run_url": "https://github.com/0x15f/elide/actions/runs/49049950735",
+        "head_sha": "1c86a9aa85365d96454e21c4ef94d44f02039fac",
+        "job_id": 150876371920,
+        "job_url": "https://github.com/0x15f/elide/actions/runs/49049950735/job/150876371920",
+        "artifact_id": 16648614696,
+        "framework_version": "13.46.0",
+        "dependency_lock_sha256": "e0a2d364ea2645409f11a43719bbb66ba405a56b42bb68e278cb2b944ee7bded",
+        "github_reported_artifact_digest": "sha256:1c89a66e36f38573ed4408553d3838f758753fe08f1b6f6e9dd47c80713602f8",
+        "phpunit_version": "13.4.8"
+      }
+    },
+    {
+      "id": "ci49049950735-php8.5-laravel13-production-selected",
+      "php": "8.5",
+      "laravel": "13",
+      "scope": "selected",
+      "status": "paired_no_new_failures",
+      "upstream_revision": "7129f8a374a0fa604800440050edb827a3d9113e",
+      "evidence": "tools/upstream-tests/results/ci49049950735-php8.5-laravel13-production-selected.json",
+      "sha256": "bdb41be975463af897c8018aec5116cab4ec7b9dac459648828d845acaa8db8b",
+      "tests_per_mode": 4428,
+      "shared_errors": 0,
+      "shared_failures": 0,
+      "shared_skipped": 1,
+      "assertion_count_delta": 0,
+      "instrumented": false,
+      "note": "Completed exact-commit CI differential result; native process outcomes, shared baseline errors/failures/skips/warnings and generated execution limits are separate. Dependency versions and exact job/artifact identities are retained in the referenced export.",
+      "generated_method_invocations": [],
+      "loaded_generated_classes": [
+        "Illuminate\\Config\\Repository",
+        "Illuminate\\Container\\Container",
+        "Illuminate\\Events\\Dispatcher",
+        "Illuminate\\Routing\\RouteSignatureParameters",
+        "Illuminate\\Validation\\Validator"
+      ],
+      "validation_builtin_success": 0,
+      "validation_builtin_fallback": 0,
+      "native_processes_passed": true,
+      "all_processes_passed": true,
+      "reported_native_warnings": 1,
+      "php_runtime": "8.5.13 /usr/bin/php8.5",
+      "ci": {
+        "run_id": 49049950735,
+        "run_url": "https://github.com/0x15f/elide/actions/runs/49049950735",
+        "head_sha": "1c86a9aa85365d96454e21c4ef94d44f02039fac",
+        "job_id": 150876371920,
+        "job_url": "https://github.com/0x15f/elide/actions/runs/49049950735/job/150876371920",
+        "artifact_id": 16648614696,
+        "framework_version": "13.46.0",
+        "dependency_lock_sha256": "e0a2d364ea2645409f11a43719bbb66ba405a56b42bb68e278cb2b944ee7bded",
+        "github_reported_artifact_digest": "sha256:1c89a66e36f38573ed4408553d3838f758753fe08f1b6f6e9dd47c80713602f8",
+        "phpunit_version": "13.4.8"
+      }
+    },
+    {
+      "id": "ci49049950735-php8.6-laravel13-full",
+      "php": "8.6",
+      "laravel": "13",
+      "scope": "full",
+      "status": "paired_no_new_failures",
+      "upstream_revision": "7129f8a374a0fa604800440050edb827a3d9113e",
+      "evidence": "tools/upstream-tests/results/ci49049950735-php8.6-laravel13-full.json",
+      "sha256": "5aeb4a2ffb3373c1e3b3f600731bdda861c6759303f20e89f81bc8d8e36cddc0",
+      "tests_per_mode": 17192,
+      "shared_errors": 0,
+      "shared_failures": 0,
+      "shared_skipped": 901,
+      "assertion_count_delta": 2,
+      "instrumented": true,
+      "note": "Completed exact-commit CI differential result; native process outcomes, shared baseline errors/failures/skips/warnings and generated execution limits are separate. Dependency versions and exact job/artifact identities are retained in the referenced export.",
+      "generated_method_invocations": [
+        {
+          "method": "Illuminate\\Routing\\RouteSignatureParameters::__elide_filteredSignature#entry",
+          "count": 10
+        },
+        {
+          "method": "Illuminate\\Routing\\RouteSignatureParameters::__elide_filteredSignature#return_dynamic",
+          "count": 10
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_builtinSuccess#entry",
+          "count": 4417
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_builtinSuccess#return_false",
+          "count": 4345
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_builtinSuccess#return_true",
+          "count": 72
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_plainWildcardAttribute#entry",
+          "count": 2445
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_plainWildcardAttribute#return_false",
+          "count": 7
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_plainWildcardAttribute#return_true",
+          "count": 2438
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_plainWildcardData#entry",
+          "count": 2821
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_plainWildcardData#return_false",
+          "count": 170
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_plainWildcardData#return_true",
+          "count": 2651
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_replacePlaceholders#entry",
+          "count": 219
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_replacePlaceholders#return_dynamic",
+          "count": 219
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_wildcardKeys#entry",
+          "count": 959
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_wildcardKeys#return_dynamic",
+          "count": 390
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_wildcardKeys#return_false",
+          "count": 75
+        },
+        {
+          "method": "Illuminate\\Validation\\Validator::__elide_wildcardKeys#return_true",
+          "count": 494
+        }
+      ],
+      "loaded_generated_classes": [
+        "Illuminate\\Config\\Repository",
+        "Illuminate\\Container\\Container",
+        "Illuminate\\Events\\Dispatcher",
+        "Illuminate\\Routing\\RouteSignatureParameters",
+        "Illuminate\\Validation\\Validator"
+      ],
+      "validation_builtin_success": 72,
+      "validation_builtin_fallback": 4345,
+      "native_processes_passed": true,
+      "all_processes_passed": true,
+      "reported_native_warnings": 5,
+      "php_runtime": "8.6.0 /usr/bin/php8.6",
+      "ci": {
+        "run_id": 49049950735,
+        "run_url": "https://github.com/0x15f/elide/actions/runs/49049950735",
+        "head_sha": "1c86a9aa85365d96454e21c4ef94d44f02039fac",
+        "job_id": 150876371805,
+        "job_url": "https://github.com/0x15f/elide/actions/runs/49049950735/job/150876371805",
+        "artifact_id": 16649605361,
+        "framework_version": "13.46.0",
+        "dependency_lock_sha256": "e0a2d364ea2645409f11a43719bbb66ba405a56b42bb68e278cb2b944ee7bded",
+        "github_reported_artifact_digest": "sha256:5bc37ea3bcb898f06a6171aff9a43878abec65a260804b7b5d9081aa39a20b77",
+        "phpunit_version": "13.4.8"
+      }
+    },
+    {
+      "id": "ci49049950735-php8.6-laravel13-production-selected",
+      "php": "8.6",
+      "laravel": "13",
+      "scope": "selected",
+      "status": "paired_no_new_failures",
+      "upstream_revision": "7129f8a374a0fa604800440050edb827a3d9113e",
+      "evidence": "tools/upstream-tests/results/ci49049950735-php8.6-laravel13-production-selected.json",
+      "sha256": "2d53c03b01912b814b9ae14cf224309a63c80b6f5ca0779f010bb9c3b105a649",
+      "tests_per_mode": 4428,
+      "shared_errors": 0,
+      "shared_failures": 0,
+      "shared_skipped": 1,
+      "assertion_count_delta": 0,
+      "instrumented": false,
+      "note": "Completed exact-commit CI differential result; native process outcomes, shared baseline errors/failures/skips/warnings and generated execution limits are separate. Dependency versions and exact job/artifact identities are retained in the referenced export.",
+      "generated_method_invocations": [],
+      "loaded_generated_classes": [
+        "Illuminate\\Config\\Repository",
+        "Illuminate\\Container\\Container",
+        "Illuminate\\Events\\Dispatcher",
+        "Illuminate\\Routing\\RouteSignatureParameters",
+        "Illuminate\\Validation\\Validator"
+      ],
+      "validation_builtin_success": 0,
+      "validation_builtin_fallback": 0,
+      "native_processes_passed": true,
+      "all_processes_passed": true,
+      "reported_native_warnings": 1,
+      "php_runtime": "8.6.0 /usr/bin/php8.6",
+      "ci": {
+        "run_id": 49049950735,
+        "run_url": "https://github.com/0x15f/elide/actions/runs/49049950735",
+        "head_sha": "1c86a9aa85365d96454e21c4ef94d44f02039fac",
+        "job_id": 150876371805,
+        "job_url": "https://github.com/0x15f/elide/actions/runs/49049950735/job/150876371805",
+        "artifact_id": 16649605361,
+        "framework_version": "13.46.0",
+        "dependency_lock_sha256": "e0a2d364ea2645409f11a43719bbb66ba405a56b42bb68e278cb2b944ee7bded",
+        "github_reported_artifact_digest": "sha256:5bc37ea3bcb898f06a6171aff9a43878abec65a260804b7b5d9081aa39a20b77",
+        "phpunit_version": "13.4.8"
+      }
     }
   ],
   "installed_application": {
@@ -4289,9 +4702,9 @@
     "note": "Separate exact-commit three-pair candidate archive evidence for real guard/policy/FormRequest, DB-free model binding/contextual attributes and synchronous event/job follow-ups. Counters prove only named controller metadata and event/job SDK branches; daemon, real DB transaction, cached boot and broad security completeness remain separate."
   },
   "current_proof": {
-    "status": "stale",
+    "status": "current",
     "matrix": "compatibility/current-proof.json",
-    "sha256": "afaaf1b5bf99461533207c75d0ddbe4580a826a7080d6f88b4334f2598723d1e",
-    "note": "Production changed after historical f1317c6 proof to preserve Carbon PCRE effects, cover guarded native Laravel Carbon date serialization and compile bounded Route exclusion metadata; fresh exact-source proof is required."
+    "sha256": "72b30015dca75d40fe6d8d821cd54b0fe09c06e2aa261f7d26c13e0b986b7abf",
+    "note": "Fresh exact-source 1c86a9a bounded repository, installed and upstream evidence; unreleased post-alpha.4 source, not the published alpha.4 tag. Earlier source proofs remain historical; new route-exclusion branch has no inherited generated-execution claim."
   }
 }

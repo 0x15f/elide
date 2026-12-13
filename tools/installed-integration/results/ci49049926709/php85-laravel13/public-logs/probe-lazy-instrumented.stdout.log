@@ -1,0 +1,425 @@
+{
+    "behavior": {
+        "direct": [
+            "leaf",
+            "alpha"
+        ],
+        "method": [
+            "leaf",
+            "alpha"
+        ],
+        "facade-cold": "alpha",
+        "facade-warm": "alpha",
+        "graph": "graph-leaf",
+        "override": [
+            "override",
+            "alpha"
+        ],
+        "method-rebound": [
+            "method-rebound"
+        ],
+        "graph-mutated": "graph-leaf",
+        "facade-fallback": "fallback-alpha",
+        "runtime-root": "leaf",
+        "runtime-route": "runtime-action",
+        "runtime-pipeline": "runtime|runtime-stage",
+        "binding-mutated": [
+            "leaf",
+            "beta"
+        ],
+        "contextual": [
+            "leaf",
+            "alpha"
+        ],
+        "facade-swapped": "beta",
+        "responses": [
+            [
+                200,
+                {
+                    "root": [
+                        "leaf",
+                        "alpha"
+                    ],
+                    "scope": 1,
+                    "facade": "alpha"
+                },
+                "stage"
+            ],
+            [
+                422,
+                {
+                    "message": "probe-invalid",
+                    "errors": {
+                        "probe": [
+                            "probe-invalid"
+                        ]
+                    }
+                },
+                "stage"
+            ],
+            [
+                403,
+                {
+                    "message": "probe-denied"
+                },
+                "stage"
+            ],
+            [
+                500,
+                {
+                    "message": "Server Error"
+                },
+                "stage"
+            ],
+            [
+                200,
+                {
+                    "root": [
+                        "leaf",
+                        "beta"
+                    ],
+                    "scope": 5,
+                    "facade": "beta"
+                },
+                "stage"
+            ]
+        ],
+        "trace": [
+            [
+                "graph-callback"
+            ],
+            [
+                "middleware-before",
+                "leaf",
+                "alpha"
+            ],
+            [
+                "controller",
+                [
+                    "leaf",
+                    "alpha"
+                ],
+                1
+            ],
+            [
+                "middleware-after",
+                200
+            ],
+            [
+                "terminate",
+                200
+            ],
+            [
+                "middleware-before",
+                "leaf",
+                "alpha"
+            ],
+            [
+                "controller",
+                [
+                    "leaf",
+                    "alpha"
+                ],
+                2
+            ],
+            [
+                "middleware-after",
+                422
+            ],
+            [
+                "terminate",
+                422
+            ],
+            [
+                "middleware-before",
+                "leaf",
+                "alpha"
+            ],
+            [
+                "controller",
+                [
+                    "leaf",
+                    "alpha"
+                ],
+                3
+            ],
+            [
+                "middleware-after",
+                403
+            ],
+            [
+                "terminate",
+                403
+            ],
+            [
+                "middleware-before",
+                "leaf",
+                "alpha"
+            ],
+            [
+                "controller",
+                [
+                    "leaf",
+                    "alpha"
+                ],
+                4
+            ],
+            [
+                "middleware-after",
+                500
+            ],
+            [
+                "terminate",
+                500
+            ],
+            [
+                "resolving",
+                [
+                    "leaf",
+                    "beta"
+                ]
+            ],
+            [
+                "resolving",
+                [
+                    "leaf",
+                    "alpha"
+                ]
+            ],
+            [
+                "middleware-before",
+                "leaf",
+                "beta"
+            ],
+            [
+                "resolving",
+                [
+                    "leaf",
+                    "beta"
+                ]
+            ],
+            [
+                "controller",
+                [
+                    "leaf",
+                    "beta"
+                ],
+                5
+            ],
+            [
+                "middleware-after",
+                200
+            ],
+            [
+                "terminate",
+                200
+            ]
+        ],
+        "scope_ids": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ]
+    },
+    "evidence": {
+        "mode": "lazy-instrumented",
+        "php_version": "8.5.13",
+        "framework_version": "13.46.0",
+        "installed_elide_file": "<APP>/vendor/0x15f/elide/src/Compiler/Compiler.php",
+        "artifact_dir": "<APP>/.elide-lazy-instrumented",
+        "classes": {
+            "Elide\\Compiler\\Compiler": {
+                "file": "<APP>/vendor/0x15f/elide/src/Compiler/Compiler.php",
+                "generated": false
+            },
+            "Elide\\Generated\\Application": {
+                "file": "<APP>/.elide-lazy-instrumented/Application.php",
+                "generated": true
+            },
+            "App\\ElideProbe\\Root": {
+                "file": "<APP>/.elide-lazy-instrumented/source/app/ElideProbe/Root.php",
+                "generated": true
+            },
+            "App\\ElideProbe\\MethodTarget": {
+                "file": "<APP>/.elide-lazy-instrumented/source/app/ElideProbe/MethodTarget.php",
+                "generated": true
+            },
+            "App\\ElideProbe\\GraphRoot": {
+                "file": "<APP>/.elide-lazy-instrumented/source/app/ElideProbe/GraphRoot.php",
+                "generated": true
+            },
+            "App\\ElideProbe\\ProbeController": {
+                "file": "<APP>/.elide-lazy-instrumented/source/app/ElideProbe/ProbeController.php",
+                "generated": true
+            },
+            "App\\ElideProbe\\Stage": {
+                "file": "<APP>/.elide-lazy-instrumented/source/app/ElideProbe/Stage.php",
+                "generated": true
+            },
+            "App\\ElideProbe\\ProbeFacade": {
+                "file": "<APP>/.elide-lazy-instrumented/source/app/ElideProbe/ProbeFacade.php",
+                "generated": true
+            },
+            "Illuminate\\Pipeline\\Pipeline": {
+                "file": "<APP>/.elide-lazy-instrumented/framework/Pipeline.php",
+                "generated": true
+            },
+            "Illuminate\\Support\\Facades\\Facade": {
+                "file": "<APP>/.elide-lazy-instrumented/framework/Facade.php",
+                "generated": true
+            },
+            "Illuminate\\Routing\\Controller": {
+                "file": "<APP>/.elide-lazy-instrumented/framework/Controller.php",
+                "generated": true
+            },
+            "Illuminate\\Routing\\ControllerDispatcher": {
+                "file": "<APP>/.elide-lazy-instrumented/framework/ControllerDispatcher.php",
+                "generated": true
+            },
+            "Elide\\Generated\\ControllerDispatcher": {
+                "file": "<APP>/.elide-lazy-instrumented/ControllerDispatcher.php",
+                "generated": true
+            }
+        },
+        "counters": {
+            "eligible": {
+                "constructor:App\\ElideProbe\\Leaf": 6,
+                "constructor:App\\ElideProbe\\Alpha": 7,
+                "constructor:App\\ElideProbe\\Root": 6,
+                "method:methodProbe": 1,
+                "facade:value": 7,
+                "constructor:App\\ElideProbe\\GraphRoot": 1,
+                "graph:succeeded": 1,
+                "constructor:App\\ElideProbe\\Stage": 8,
+                "pipeline:handle": 4,
+                "constructor:App\\ElideProbe\\ProbeController": 1,
+                "constructor:App\\ElideProbe\\ScopedValue": 4,
+                "route:show": 4
+            },
+            "fallback": {
+                "di:fallback": 2,
+                "constructor:App\\ElideProbe\\Alpha": 1,
+                "method:fallback": 1,
+                "graph:fallback": 1,
+                "constructor:App\\ElideProbe\\GraphLeaf": 1,
+                "constructor:App\\ElideProbe\\GraphRoot": 1,
+                "facade:fallback": 1,
+                "constructor:App\\ElideProbe\\Leaf": 1,
+                "route:fallback": 1,
+                "pipeline:fallback": 1
+            }
+        },
+        "snapshots": {
+            "eligible": {
+                "integration": {
+                    "constructor:App\\ElideProbe\\Leaf": 2,
+                    "constructor:App\\ElideProbe\\Alpha": 3,
+                    "constructor:App\\ElideProbe\\Root": 2,
+                    "method:methodProbe": 1,
+                    "facade:value": 2,
+                    "constructor:App\\ElideProbe\\GraphRoot": 1,
+                    "graph:succeeded": 1
+                },
+                "probe": []
+            },
+            "constructor-override-fallback": {
+                "integration": {
+                    "di:fallback": 1,
+                    "constructor:App\\ElideProbe\\Alpha": 1
+                },
+                "probe": []
+            },
+            "method-rebound-fallback": {
+                "integration": {
+                    "di:fallback": 1,
+                    "constructor:App\\ElideProbe\\Alpha": 1,
+                    "method:fallback": 1
+                },
+                "probe": []
+            },
+            "graph-fallback": {
+                "integration": {
+                    "di:fallback": 1,
+                    "constructor:App\\ElideProbe\\Alpha": 1,
+                    "method:fallback": 1,
+                    "graph:fallback": 1,
+                    "constructor:App\\ElideProbe\\GraphLeaf": 1,
+                    "constructor:App\\ElideProbe\\GraphRoot": 1
+                },
+                "probe": []
+            },
+            "dynamic-fallbacks": {
+                "integration": {
+                    "di:fallback": 2,
+                    "constructor:App\\ElideProbe\\Alpha": 1,
+                    "method:fallback": 1,
+                    "graph:fallback": 1,
+                    "constructor:App\\ElideProbe\\GraphLeaf": 1,
+                    "constructor:App\\ElideProbe\\GraphRoot": 1,
+                    "facade:fallback": 1,
+                    "constructor:App\\ElideProbe\\Leaf": 1,
+                    "route:fallback": 1,
+                    "pipeline:fallback": 1
+                },
+                "probe": []
+            },
+            "http": {
+                "integration": {
+                    "constructor:App\\ElideProbe\\Stage": 8,
+                    "pipeline:handle": 4,
+                    "facade:value": 5,
+                    "constructor:App\\ElideProbe\\ProbeController": 1,
+                    "constructor:App\\ElideProbe\\Leaf": 4,
+                    "constructor:App\\ElideProbe\\Alpha": 4,
+                    "constructor:App\\ElideProbe\\Root": 4,
+                    "constructor:App\\ElideProbe\\ScopedValue": 4,
+                    "route:show": 4
+                },
+                "probe": []
+            },
+            "mutated": {
+                "integration": {
+                    "constructor:App\\ElideProbe\\Leaf": 5,
+                    "constructor:App\\ElideProbe\\Beta": 2,
+                    "constructor:App\\ElideProbe\\Root": 2,
+                    "constructor:App\\ElideProbe\\Alpha": 1,
+                    "constructor:App\\ElideProbe\\AlternateRoot": 1,
+                    "facade:value": 3,
+                    "constructor:App\\ElideProbe\\Stage": 2,
+                    "pipeline:handle": 1,
+                    "constructor:App\\ElideProbe\\ScopedValue": 1,
+                    "route:show": 1
+                },
+                "probe": []
+            }
+        },
+        "controllers_lazy": {
+            "after_activation": {
+                "definitions": false,
+                "dispatcher": false
+            },
+            "before_first_resolution": {
+                "definitions": false,
+                "dispatcher": false
+            },
+            "after_first_resolution": {
+                "definitions": true,
+                "dispatcher": true
+            },
+            "bound_class": "Elide\\Generated\\ControllerDispatcher",
+            "first_dispatcher_file": "<APP>/.elide-lazy-instrumented/ControllerDispatcher.php",
+            "first_definitions_file": "<APP>/.elide-lazy-instrumented/ControllerDispatcher.php",
+            "intrinsics": [
+                "framework.stock-helpers",
+                "graphs.stages",
+                "graphs.pure",
+                "controllers.lazy"
+            ],
+            "autoload_sha256": "5d10990c8ce3a18159912a9b939547b7e19042e1d483c502aba4090f7aa0dbe6",
+            "controller_sha256": "e669b7e12a97f873440edd45aa2169b054fb657b9019361640463352598e4239",
+            "normal_verified": true
+        }
+    }
+}
