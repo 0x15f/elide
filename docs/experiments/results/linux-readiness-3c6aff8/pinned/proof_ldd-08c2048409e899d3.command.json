@@ -1,0 +1,7 @@
+{
+  "command": [
+    "ldd",
+    "/usr/local/lib/php/extensions/no-debug-non-zts-20250925/sodium.so"
+  ],
+  "exit": 0
+}

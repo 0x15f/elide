@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "image_id": "sha256:4df411df6676a7b381e983201554f933ab1b23f971eae20205675877ed00ea61",
+  "base_child_digest": "sha256:feab1da432e89e2de60c795400be1f4b00d6bc76f50c79c0692c186fa3cce0b1",
+  "dockerfile_sha256": "45a21dc6fdb7305c2b2b45dc0f5e9f3d47fb67e08d6f4f6c166e972b7126ec10",
+  "build_log_sha256": "f2c9465b1ec7f2f039d38e278d0f0077bca68af02660ba64b9d319c4621ff9e1",
+  "packages_sha256": "5d3dc540d2d815a1908b83fd46c13481cc8aa5d46f2c7b58283c4eff6caf8133",
+  "image_config_sha256": "c4ca09686e630f6a1262f8a811097b5271841bc82f69829c57e517a6f79b41b0",
+  "image_inspection": {
+    "Id": "sha256:4df411df6676a7b381e983201554f933ab1b23f971eae20205675877ed00ea61",
+    "RepoTags": [],
+    "RepoDigests": [],
+    "Parent": "",
+    "Comment": "buildkit.dockerfile.v0",
+    "Created": "2026-12-13T01:10:48.627706056Z",
+    "DockerVersion": "",
+    "Author": "",
+    "Config": {
+      "Hostname": "",
+      "Domainname": "",
+      "User": "",
+      "AttachStdin": false,
+      "AttachStdout": false,
+      "AttachStderr": false,
+      "Tty": false,
+      "OpenStdin": false,
+      "StdinOnce": false,
+      "Env": [
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "PHPIZE_DEPS=autoconf \t\tdpkg-dev \t\tfile \t\tg++ \t\tgcc \t\tlibc-dev \t\tmake \t\tpkg-config \t\tre2c",
+        "PHP_INI_DIR=/usr/local/etc/php",
+        "PHP_CFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64",
+        "PHP_CPPFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64",
+        "PHP_LDFLAGS=-Wl,-O1 -pie",
+        "GPG_KEYS=1198C0117593497A5EC5C199286AF1F9897469DC 49D9AF6BC72A80D6691719C8AA23F5BE9C7097D4 D95C03BC702BE9515344AE3374E44BC9067701A5",
+        "PHP_VERSION=8.5.13",
+        "PHP_URL=https://www.php.net/distributions/php-8.5.13.tar.xz",
+        "PHP_ASC_URL=https://www.php.net/distributions/php-8.5.13.tar.xz.asc",
+        "PHP_SHA256=607602acaf0c3061818e9916ec44a058e8b3d43959a83862b9cd3ec7bf5b785f"
+      ],
+      "Cmd": null,
+      "Image": "",
+      "Volumes": null,
+      "WorkingDir": "",
+      "Entrypoint": [
+        "python3"
+      ],
+      "OnBuild": null,
+      "Labels": null
+    },
+    "Architecture": "amd64",
+    "Os": "linux",
+    "Size": 642288930,
+    "GraphDriver": {
+      "Data": {
+        "LowerDir": "/var/lib/docker/overlay2/14a6fb91b0d80125877ba31d6277cdc148eca467ec948713a02614c7ea509d96/diff:/var/lib/docker/overlay2/c27a0430c5c174f7b2948c76027899c8756abb86f621f0964c86b8c762dae0b7/diff:/var/lib/docker/overlay2/5139b7cb61c4c8374491d59bf5b3dee800edbb7e5d95aee370651d8578b41d3f/diff:/var/lib/docker/overlay2/e45333b422fafeae2fe10147b2d69be57a0544be648573b5f642ddd4eb6aced5/diff:/var/lib/docker/overlay2/f8d86fe1d977c0a77b43ef0b98698fa0235a79aa5b6861c59d4f3c3f120b26b1/diff:/var/lib/docker/overlay2/e6c0423b35609f3200d63d2fec4347f16ba3da332896474f279e7b4eedbad7c9/diff:/var/lib/docker/overlay2/0d47ac01d0db12ad33681c4c3a5baa8625263881c8642f1099748f3605445e1d/diff:/var/lib/docker/overlay2/0d30e9618163a4b37782dfeeecf3c4dda53a3e29ae55150db4c0796d6fffe260/diff:/var/lib/docker/overlay2/82631fd5287592153c4452d121a435284b767dc8023bde063d99bd9dfd216a02/diff",
+        "MergedDir": "/var/lib/docker/overlay2/enwkbzg51aoh53ne0jy3tmi8m/merged",
+        "UpperDir": "/var/lib/docker/overlay2/enwkbzg51aoh53ne0jy3tmi8m/diff",
+        "WorkDir": "/var/lib/docker/overlay2/enwkbzg51aoh53ne0jy3tmi8m/work"
+      },
+      "Name": "overlay2"
+    },
+    "RootFS": {
+      "Type": "layers",
+      "Layers": [
+        "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+        "sha256:2c0db256aec04fbaff589ee16e10e1cfd933ec4bfe424efb839405b94bee7de6",
+        "sha256:bc85ed35653f0d767d702489b8960b6ad72ee723cd7931db8d14bb58539330f7",
+        "sha256:413deb211a84a0951ada11611ef779b593824cb20d1e88f3a63f568138c52dcd",
+        "sha256:f54fa945676eac510f55b851b6b6b68527cac6ece08af69dea471a2542658b0a",
+        "sha256:cfb165dce585c310d9330ca84e68f0ccd17baff096060e89bc4981144bd56c1d",
+        "sha256:22b4c95ca0530e0a2ac4c02dfbd198d026e71d57a4954cba84d95acada85d1bc",
+        "sha256:5ad907f17c554bdaef6b03a23222161f9b6f2e8fa94cec000471b239b6ff4a8e",
+        "sha256:26dcfe63683e7a98fe0e80b554625463fa43fc98bf86bcf82b8d2d65a335703f",
+        "sha256:06fd7979f07ba33302748e0e821a1b69dc897b0216a86bdb124efe67b506fed1"
+      ]
+    },
+    "Metadata": {
+      "LastTagTime": "0001-01-01T00:00:00Z"
+    }
+  },
+  "claim": "Frozen actual local image identity; apt rebuild is not byte reproducible without snapshot/deb pins",
+  "packages_observed_in_exact_image": true
+}

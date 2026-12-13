@@ -1,0 +1,208 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 863B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/php@sha256:feab1da432e89e2de60c795400be1f4b00d6bc76f50c79c0692c186fa3cce0b1
+#2 ...
+
+#3 [auth] library/php:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/php@sha256:feab1da432e89e2de60c795400be1f4b00d6bc76f50c79c0692c186fa3cce0b1
+#2 DONE 0.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/2] FROM docker.io/library/php@sha256:feab1da432e89e2de60c795400be1f4b00d6bc76f50c79c0692c186fa3cce0b1
+#5 resolve docker.io/library/php@sha256:feab1da432e89e2de60c795400be1f4b00d6bc76f50c79c0692c186fa3cce0b1 done
+#5 sha256:feab1da432e89e2de60c795400be1f4b00d6bc76f50c79c0692c186fa3cce0b1 2.68kB / 2.68kB done
+#5 sha256:71f2fb6403a3e7da105ba8ba33c5633c3bf23a71539f9a7fa63fdec55457218d 8.75kB / 8.75kB done
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0B / 29.84MB 0.1s
+#5 sha256:ec84627466425733e15486983d7c9562082bc7e39c6e39f36fc72182090b66ce 223B / 223B 0.1s done
+#5 sha256:73ee7b12ebfd9f004e75d6656eec881d8fcd3d79bc19059a69dcfcec79090fb5 0B / 117.84MB 0.1s
+#5 sha256:3507836ac28045b5090dfb82e1c75846cf2d381a9a7c38d36069e972d11ab2f1 0B / 222B 0.1s
+#5 sha256:73ee7b12ebfd9f004e75d6656eec881d8fcd3d79bc19059a69dcfcec79090fb5 37.75MB / 117.84MB 0.3s
+#5 sha256:3507836ac28045b5090dfb82e1c75846cf2d381a9a7c38d36069e972d11ab2f1 222B / 222B 0.3s done
+#5 sha256:026c4913e21bbc811a74b1a15a58eb8cf54505c60faf422f944055d07d277f5d 0B / 14.75MB 0.3s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 0.4s done
+#5 sha256:73ee7b12ebfd9f004e75d6656eec881d8fcd3d79bc19059a69dcfcec79090fb5 68.16MB / 117.84MB 0.4s
+#5 sha256:026c4913e21bbc811a74b1a15a58eb8cf54505c60faf422f944055d07d277f5d 2.10MB / 14.75MB 0.4s
+#5 sha256:8e7df1dc544be98f50c76ef2ab8e6f3456cd682b27262e1ab6f07e01f757c756 0B / 483B 0.4s
+#5 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+#5 sha256:73ee7b12ebfd9f004e75d6656eec881d8fcd3d79bc19059a69dcfcec79090fb5 95.42MB / 117.84MB 0.5s
+#5 sha256:026c4913e21bbc811a74b1a15a58eb8cf54505c60faf422f944055d07d277f5d 14.75MB / 14.75MB 0.4s done
+#5 sha256:8e7df1dc544be98f50c76ef2ab8e6f3456cd682b27262e1ab6f07e01f757c756 483B / 483B 0.5s done
+#5 sha256:af7539e0dad69a64098cb78db7ee2c25fc43f8cb65b75c5040aa36e7996c141a 0B / 27.21MB 0.5s
+#5 sha256:f85ee603b80c69a889138f95d4279fb298465b0a2adfa07ce0475dbcab4ddaa4 0B / 2.45kB 0.5s
+#5 sha256:73ee7b12ebfd9f004e75d6656eec881d8fcd3d79bc19059a69dcfcec79090fb5 117.84MB / 117.84MB 0.6s
+#5 sha256:af7539e0dad69a64098cb78db7ee2c25fc43f8cb65b75c5040aa36e7996c141a 22.02MB / 27.21MB 0.6s
+#5 sha256:f85ee603b80c69a889138f95d4279fb298465b0a2adfa07ce0475dbcab4ddaa4 2.45kB / 2.45kB 0.6s done
+#5 sha256:ebe82d2c6aacc55e12d9d07c730c558eb148788aba33ee77c802f1891ae2f794 0B / 245B 0.6s
+#5 sha256:73ee7b12ebfd9f004e75d6656eec881d8fcd3d79bc19059a69dcfcec79090fb5 117.84MB / 117.84MB 0.6s done
+#5 sha256:af7539e0dad69a64098cb78db7ee2c25fc43f8cb65b75c5040aa36e7996c141a 27.21MB / 27.21MB 0.7s done
+#5 sha256:ebe82d2c6aacc55e12d9d07c730c558eb148788aba33ee77c802f1891ae2f794 245B / 245B 0.7s done
+#5 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0.9s done
+#5 extracting sha256:ec84627466425733e15486983d7c9562082bc7e39c6e39f36fc72182090b66ce
+#5 extracting sha256:ec84627466425733e15486983d7c9562082bc7e39c6e39f36fc72182090b66ce done
+#5 extracting sha256:73ee7b12ebfd9f004e75d6656eec881d8fcd3d79bc19059a69dcfcec79090fb5
+#5 extracting sha256:73ee7b12ebfd9f004e75d6656eec881d8fcd3d79bc19059a69dcfcec79090fb5 3.1s done
+#5 extracting sha256:3507836ac28045b5090dfb82e1c75846cf2d381a9a7c38d36069e972d11ab2f1
+#5 extracting sha256:3507836ac28045b5090dfb82e1c75846cf2d381a9a7c38d36069e972d11ab2f1 done
+#5 extracting sha256:026c4913e21bbc811a74b1a15a58eb8cf54505c60faf422f944055d07d277f5d 0.1s done
+#5 extracting sha256:8e7df1dc544be98f50c76ef2ab8e6f3456cd682b27262e1ab6f07e01f757c756 done
+#5 extracting sha256:af7539e0dad69a64098cb78db7ee2c25fc43f8cb65b75c5040aa36e7996c141a
+#5 extracting sha256:af7539e0dad69a64098cb78db7ee2c25fc43f8cb65b75c5040aa36e7996c141a 0.6s done
+#5 extracting sha256:f85ee603b80c69a889138f95d4279fb298465b0a2adfa07ce0475dbcab4ddaa4
+#5 extracting sha256:f85ee603b80c69a889138f95d4279fb298465b0a2adfa07ce0475dbcab4ddaa4 done
+#5 extracting sha256:ebe82d2c6aacc55e12d9d07c730c558eb148788aba33ee77c802f1891ae2f794 done
+#5 DONE 6.4s
+
+#6 [2/2] RUN apt-get update && apt-get install -y --no-install-recommends python3 git unzip ca-certificates  && dpkg-query -W -f='${Package}\t${Version}\t${Architecture}\n' > /usr/local/share/elide-dpkg.tsv  && rm -rf /var/lib/apt/lists/*
+#6 0.183 Hit:1 http://deb.debian.org/debian trixie InRelease
+#6 0.183 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#6 0.190 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#6 0.205 Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+#6 0.274 Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+#6 0.275 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [329 kB]
+#6 0.924 Fetched 10.1 MB in 1s (13.2 MB/s)
+#6 0.924 Reading package lists...
+#6 1.425 Reading package lists...
+#6 1.938 Building dependency tree...
+#6 2.058 Reading state information...
+#6 2.186 ca-certificates is already the newest version (20250419+deb13u1).
+#6 2.186 The following additional packages will be installed:
+#6 2.186   git-man libcurl3t64-gnutls liberror-perl libexpat1 libncursesw6 libngtcp2-16
+#6 2.187   libngtcp2-crypto-gnutls8 libpython3-stdlib libpython3.13-minimal
+#6 2.187   libpython3.13-stdlib media-types netbase python3-minimal python3.13
+#6 2.187   python3.13-minimal
+#6 2.188 Suggested packages:
+#6 2.188   gettext-base git-doc git-email git-gui gitk gitweb git-cvs git-mediawiki
+#6 2.188   git-svn python3-doc python3-tk python3-venv python3.13-venv python3.13-doc
+#6 2.188   binfmt-support zip
+#6 2.188 Recommended packages:
+#6 2.188   less ssh-client libgpm2
+#6 2.308 The following NEW packages will be installed:
+#6 2.309   git git-man libcurl3t64-gnutls liberror-perl libexpat1 libncursesw6
+#6 2.309   libngtcp2-16 libngtcp2-crypto-gnutls8 libpython3-stdlib
+#6 2.309   libpython3.13-minimal libpython3.13-stdlib media-types netbase python3
+#6 2.309   python3-minimal python3.13 python3.13-minimal unzip
+#6 2.347 0 upgraded, 18 newly installed, 0 to remove and 11 not upgraded.
+#6 2.347 Need to get 18.0 MB of archives.
+#6 2.347 After this operation, 78.3 MB of additional disk space will be used.
+#6 2.347 Get:1 http://deb.debian.org/debian trixie/main amd64 libexpat1 amd64 2.9.0-1~deb13u1 [126 kB]
+#6 2.360 Get:2 http://deb.debian.org/debian trixie/main amd64 libpython3.13-minimal amd64 3.13.5-2+deb13u5 [863 kB]
+#6 2.373 Get:3 http://deb.debian.org/debian trixie/main amd64 python3.13-minimal amd64 3.13.5-2+deb13u5 [2225 kB]
+#6 2.383 Get:4 http://deb.debian.org/debian trixie/main amd64 python3-minimal amd64 3.13.5-1 [27.2 kB]
+#6 2.384 Get:5 http://deb.debian.org/debian trixie/main amd64 media-types all 13.0.0 [29.3 kB]
+#6 2.385 Get:6 http://deb.debian.org/debian trixie/main amd64 netbase all 6.5 [12.4 kB]
+#6 2.385 Get:7 http://deb.debian.org/debian trixie/main amd64 libncursesw6 amd64 6.5+20250216-2 [135 kB]
+#6 2.385 Get:8 http://deb.debian.org/debian trixie/main amd64 libpython3.13-stdlib amd64 3.13.5-2+deb13u5 [1959 kB]
+#6 2.390 Get:9 http://deb.debian.org/debian trixie/main amd64 python3.13 amd64 3.13.5-2+deb13u5 [757 kB]
+#6 2.393 Get:10 http://deb.debian.org/debian trixie/main amd64 libpython3-stdlib amd64 3.13.5-1 [10.2 kB]
+#6 2.393 Get:11 http://deb.debian.org/debian trixie/main amd64 python3 amd64 3.13.5-1 [28.2 kB]
+#6 2.394 Get:12 http://deb.debian.org/debian trixie/main amd64 libngtcp2-16 amd64 1.11.0-1+deb13u1 [132 kB]
+#6 2.394 Get:13 http://deb.debian.org/debian trixie/main amd64 libngtcp2-crypto-gnutls8 amd64 1.11.0-1+deb13u1 [29.5 kB]
+#6 2.395 Get:14 http://deb.debian.org/debian trixie/main amd64 libcurl3t64-gnutls amd64 8.14.1-2+deb13u7 [385 kB]
+#6 2.396 Get:15 http://deb.debian.org/debian trixie/main amd64 liberror-perl all 0.17030-1 [26.9 kB]
+#6 2.397 Get:16 http://deb.debian.org/debian trixie/main amd64 git-man all 1:2.47.3-0+deb13u1 [2205 kB]
+#6 2.404 Get:17 http://deb.debian.org/debian trixie/main amd64 git amd64 1:2.47.3-0+deb13u1 [8862 kB]
+#6 2.430 Get:18 http://deb.debian.org/debian trixie/main amd64 unzip amd64 6.0-29+deb13u1 [173 kB]
+#6 2.568 debconf: unable to initialize frontend: Dialog
+#6 2.568 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#6 2.568 debconf: falling back to frontend: Readline
+#6 2.574 debconf: unable to initialize frontend: Readline
+#6 2.574 debconf: (This frontend requires a controlling tty.)
+#6 2.574 debconf: falling back to frontend: Teletype
+#6 2.578 debconf: unable to initialize frontend: Teletype
+#6 2.578 debconf: (This frontend requires a controlling tty.)
+#6 2.578 debconf: falling back to frontend: Noninteractive
+#6 3.125 Fetched 18.0 MB in 0s (163 MB/s)
+#6 3.140 Selecting previously unselected package libexpat1:amd64.
+#6 3.140 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 14656 files and directories currently installed.)
+#6 3.150 Preparing to unpack .../libexpat1_2.9.0-1~deb13u1_amd64.deb ...
+#6 3.152 Unpacking libexpat1:amd64 (2.9.0-1~deb13u1) ...
+#6 3.171 Selecting previously unselected package libpython3.13-minimal:amd64.
+#6 3.173 Preparing to unpack .../libpython3.13-minimal_3.13.5-2+deb13u5_amd64.deb ...
+#6 3.174 Unpacking libpython3.13-minimal:amd64 (3.13.5-2+deb13u5) ...
+#6 3.245 Selecting previously unselected package python3.13-minimal.
+#6 3.247 Preparing to unpack .../python3.13-minimal_3.13.5-2+deb13u5_amd64.deb ...
+#6 3.250 Unpacking python3.13-minimal (3.13.5-2+deb13u5) ...
+#6 3.363 Setting up libpython3.13-minimal:amd64 (3.13.5-2+deb13u5) ...
+#6 3.367 Setting up libexpat1:amd64 (2.9.0-1~deb13u1) ...
+#6 3.370 Setting up python3.13-minimal (3.13.5-2+deb13u5) ...
+#6 4.017 Selecting previously unselected package python3-minimal.
+#6 4.017 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 14990 files and directories currently installed.)
+#6 4.026 Preparing to unpack .../0-python3-minimal_3.13.5-1_amd64.deb ...
+#6 4.027 Unpacking python3-minimal (3.13.5-1) ...
+#6 4.041 Selecting previously unselected package media-types.
+#6 4.043 Preparing to unpack .../1-media-types_13.0.0_all.deb ...
+#6 4.043 Unpacking media-types (13.0.0) ...
+#6 4.058 Selecting previously unselected package netbase.
+#6 4.059 Preparing to unpack .../2-netbase_6.5_all.deb ...
+#6 4.060 Unpacking netbase (6.5) ...
+#6 4.074 Selecting previously unselected package libncursesw6:amd64.
+#6 4.076 Preparing to unpack .../3-libncursesw6_6.5+20250216-2_amd64.deb ...
+#6 4.077 Unpacking libncursesw6:amd64 (6.5+20250216-2) ...
+#6 4.095 Selecting previously unselected package libpython3.13-stdlib:amd64.
+#6 4.097 Preparing to unpack .../4-libpython3.13-stdlib_3.13.5-2+deb13u5_amd64.deb ...
+#6 4.098 Unpacking libpython3.13-stdlib:amd64 (3.13.5-2+deb13u5) ...
+#6 4.206 Selecting previously unselected package python3.13.
+#6 4.208 Preparing to unpack .../5-python3.13_3.13.5-2+deb13u5_amd64.deb ...
+#6 4.209 Unpacking python3.13 (3.13.5-2+deb13u5) ...
+#6 4.227 Selecting previously unselected package libpython3-stdlib:amd64.
+#6 4.229 Preparing to unpack .../6-libpython3-stdlib_3.13.5-1_amd64.deb ...
+#6 4.230 Unpacking libpython3-stdlib:amd64 (3.13.5-1) ...
+#6 4.253 Setting up python3-minimal (3.13.5-1) ...
+#6 4.372 Selecting previously unselected package python3.
+#6 4.372 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 15460 files and directories currently installed.)
+#6 4.382 Preparing to unpack .../0-python3_3.13.5-1_amd64.deb ...
+#6 4.385 Unpacking python3 (3.13.5-1) ...
+#6 4.401 Selecting previously unselected package libngtcp2-16:amd64.
+#6 4.402 Preparing to unpack .../1-libngtcp2-16_1.11.0-1+deb13u1_amd64.deb ...
+#6 4.403 Unpacking libngtcp2-16:amd64 (1.11.0-1+deb13u1) ...
+#6 4.422 Selecting previously unselected package libngtcp2-crypto-gnutls8:amd64.
+#6 4.424 Preparing to unpack .../2-libngtcp2-crypto-gnutls8_1.11.0-1+deb13u1_amd64.deb ...
+#6 4.425 Unpacking libngtcp2-crypto-gnutls8:amd64 (1.11.0-1+deb13u1) ...
+#6 4.439 Selecting previously unselected package libcurl3t64-gnutls:amd64.
+#6 4.441 Preparing to unpack .../3-libcurl3t64-gnutls_8.14.1-2+deb13u7_amd64.deb ...
+#6 4.442 Unpacking libcurl3t64-gnutls:amd64 (8.14.1-2+deb13u7) ...
+#6 4.475 Selecting previously unselected package liberror-perl.
+#6 4.477 Preparing to unpack .../4-liberror-perl_0.17030-1_all.deb ...
+#6 4.478 Unpacking liberror-perl (0.17030-1) ...
+#6 4.491 Selecting previously unselected package git-man.
+#6 4.493 Preparing to unpack .../5-git-man_1%3a2.47.3-0+deb13u1_all.deb ...
+#6 4.494 Unpacking git-man (1:2.47.3-0+deb13u1) ...
+#6 4.544 Selecting previously unselected package git.
+#6 4.546 Preparing to unpack .../6-git_1%3a2.47.3-0+deb13u1_amd64.deb ...
+#6 4.551 Unpacking git (1:2.47.3-0+deb13u1) ...
+#6 4.810 Selecting previously unselected package unzip.
+#6 4.812 Preparing to unpack .../7-unzip_6.0-29+deb13u1_amd64.deb ...
+#6 4.813 Unpacking unzip (6.0-29+deb13u1) ...
+#6 4.839 Setting up media-types (13.0.0) ...
+#6 4.842 Setting up unzip (6.0-29+deb13u1) ...
+#6 4.844 Setting up liberror-perl (0.17030-1) ...
+#6 4.846 Setting up libncursesw6:amd64 (6.5+20250216-2) ...
+#6 4.849 Setting up git-man (1:2.47.3-0+deb13u1) ...
+#6 4.851 Setting up netbase (6.5) ...
+#6 4.857 Setting up libngtcp2-16:amd64 (1.11.0-1+deb13u1) ...
+#6 4.860 Setting up libpython3.13-stdlib:amd64 (3.13.5-2+deb13u5) ...
+#6 4.862 Setting up libngtcp2-crypto-gnutls8:amd64 (1.11.0-1+deb13u1) ...
+#6 4.864 Setting up libpython3-stdlib:amd64 (3.13.5-1) ...
+#6 4.866 Setting up python3.13 (3.13.5-2+deb13u5) ...
+#6 5.560 Setting up libcurl3t64-gnutls:amd64 (8.14.1-2+deb13u7) ...
+#6 5.562 Setting up python3 (3.13.5-1) ...
+#6 5.569 running python rtupdate hooks for python3.13...
+#6 5.569 running python post-rtupdate hooks for python3.13...
+#6 5.640 Setting up git (1:2.47.3-0+deb13u1) ...
+#6 5.648 Processing triggers for libc-bin (2.41-12+deb13u5) ...
+#6 DONE 5.7s
+
+#7 exporting to image
+#7 exporting layers
+#7 exporting layers 0.8s done
+#7 writing image sha256:4df411df6676a7b381e983201554f933ab1b23f971eae20205675877ed00ea61 done
+#7 DONE 0.8s

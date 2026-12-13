@@ -1,0 +1,1 @@
+<?php require_once '/home/runner/work/_temp/elide-confirmation-49049640600-1/preparation/frozen/vendor/autoload.php'; spl_autoload_register(static function ($class) { if (str_starts_with($class, 'ApplicationBenchmark\\')) { require_once __DIR__.'/../app/Workload.php'; } });

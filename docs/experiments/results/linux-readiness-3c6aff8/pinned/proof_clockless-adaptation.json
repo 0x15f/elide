@@ -1,0 +1,10 @@
+{
+  "input_sha256": "30f92b2373c630a0b0a9329dd03c70d86458eafa2b1fe1f1bfd446aa03dd7a12",
+  "output_sha256": "b6ec968149b77cd6f9d0c7e8531dbce8f3ea9401880f9caf2cb5deb76aafef22",
+  "clock_reads_replaced": 8,
+  "measured_sample_count": 0,
+  "changes": [
+    "all eight hrtime(true) reads replaced with integer0",
+    "metrics report replaced by functional proof; no timing arithmetic evaluated"
+  ]
+}

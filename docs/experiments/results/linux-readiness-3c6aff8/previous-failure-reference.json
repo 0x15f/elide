@@ -1,0 +1,11 @@
+{
+  "run_id": 49049263944,
+  "run_url": "https://github.com/0x15f/elide/actions/runs/49049263944",
+  "candidate_commit": "3c6aff8e778191729673c1df6cb2bed8a51e0c8f",
+  "preregistration_commit": "d4a39bdaf0e1e5766d1d7b0b874a9406154d24aa",
+  "classification": "FAILED_RETAINED_UNTIMED_ADAPTER_FAILURE",
+  "failure": "Line122 owner-list mapping expansion rejected a list; partial native/stock/helper37 exit0 did not produce a complete freeze/readiness proof.",
+  "timing_started": false,
+  "retention": "Separate independently reviewed failure evidence is preserved; do not omit this predecessor or pool its partial outputs into this successful readiness.",
+  "failure_export_manifest_sha256": "57df3e53a0c07a7798b6ba4b48355fecf5399dbe8e7d83997baadaa104853f5f"
+}

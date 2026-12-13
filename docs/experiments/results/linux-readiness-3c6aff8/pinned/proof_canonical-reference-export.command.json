@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/usr/local/bin/php",
+    "-d",
+    "opcache.enable_cli=1",
+    "-d",
+    "opcache.file_update_protection=0",
+    "-d",
+    "opcache.jit=tracing",
+    "-d",
+    "opcache.jit_buffer_size=64M",
+    "/home/runner/work/_temp/elide-confirmation-49049640600-1/preparation/frozen/benchmarks/application.php",
+    "--cached-graphs",
+    "--export-fixture"
+  ],
+  "exit": 0
+}
