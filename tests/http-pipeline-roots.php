@@ -174,3 +174,4 @@ echo "PASS: discovered HTTP pipeline plans, real middleware bodies, native/sourc
 require __DIR__.'/cors-paths.php';
 require __DIR__.'/kernel-termination.php';
 require __DIR__.'/deferred-callbacks.php';
+require __DIR__.'/request-cleanup.php';

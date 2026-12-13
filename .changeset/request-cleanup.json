@@ -1,0 +1,5 @@
+{
+    "package": "0x15f/elide",
+    "type": "patch",
+    "summary": "Compile default trim exclusion patterns and warm scalar request cleanup on reviewed Laravel middleware. Preserve live exclusions, nested key limits and callback behavior."
+}
