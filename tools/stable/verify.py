@@ -29,18 +29,39 @@ def identity(record, commit):
     return pair
 
 
-def verify(folder, commit):
+PUBLISHED = {
+    'fd37cc58190e9729d04c0572aeeae1a89d7718d9': {
+        ('8.5', '12.77.0'): '30e23342901767d1b532028a3ba7e16d1b5c01142c743e7bd2ff8f04f7926d77',
+        ('8.5', '13.46.0'): '5dae6a9c9011b235f2e6dc62d887bce04c0fc727053423deeb383d64e8bd230d',
+        ('8.6', '13.46.0'): 'a703ec577acdfacfc107f87387766a254b132e073383d0b7de6c11c2f92562c7',
+    },
+}
+
+
+def verify(folder, commit, published=False):
     expected = {'manifest.json'} | {name + '.json' for name in SCENARIOS}
     require({f.name for f in folder.iterdir()} == expected
             and all(f.is_file() and not f.is_symlink() for f in folder.iterdir()), 'Unexpected proof files')
-    record = json.loads((folder / 'manifest.json').read_bytes())
+    manifest = (folder / 'manifest.json').read_bytes()
+    record = json.loads(manifest)
     pair = identity(record, commit)
+    if published:
+        require(hashlib.sha256(manifest).hexdigest() == PUBLISHED.get(commit, {}).get(pair),
+                'Unrecognized published manifest')
+    source = (ROOT / 'src/Compiler/Compiler.php').read_text()
+    artifact_format = int(re.search(r'public const FORMAT = ([0-9]+);', source).group(1))
     for name in SCENARIOS:
         raw = (folder / (name + '.json')).read_bytes()
         require(record['scenarios'][name] == {'status': 'pass', 'sha256': hashlib.sha256(raw).hexdigest()},
                 'Scenario evidence changed')
         report = json.loads(raw)
         require(report['status'] == 'pass', 'Incomplete scenario')
+        build = report
+        if name in ('web', 'transactions'):
+            build = report['preparation']
+        elif name == 'queue':
+            build = report['arms']['production']['compiler']
+        require(build['format'] == artifact_format, 'Artifact format mismatch')
         version = report
         if name in ('transactions', 'web'):
             version = report['arms']['native']
@@ -52,8 +73,8 @@ def verify(folder, commit):
     return pair
 
 
-def matrix(folders, commit):
-    pairs = [verify(folder, commit) for folder in folders]
+def matrix(folders, commit, published=False):
+    pairs = [verify(folder, commit, published) for folder in folders]
     require(len(pairs) == len(PAIRS) and set(pairs) == set(PAIRS), 'Incomplete or duplicate runtime matrix')
 
 
@@ -62,10 +83,11 @@ if __name__ == '__main__':
     parser.add_argument('--commit', required=True)
     parser.add_argument('--matrix', action='store_true')
     parser.add_argument('folders', type=Path, nargs='+')
+    parser.add_argument('--published', action='store_true')
     args = parser.parse_args()
     if args.matrix:
-        matrix(args.folders, args.commit)
+        matrix(args.folders, args.commit, args.published)
     else:
         for folder in args.folders:
-            print(verify(folder, args.commit))
+            print(verify(folder, args.commit, args.published))
     print('Verified installed scenario evidence')

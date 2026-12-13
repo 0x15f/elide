@@ -30,7 +30,7 @@ class ProofControls(unittest.TestCase):
 
     def test_rejects_incomplete_and_duplicate_pairs(self):
         pairs = list(PAIRS)
-        with patch('verify.verify', side_effect=lambda pair, _: pair):
+        with patch('verify.verify', side_effect=lambda pair, *_: pair):
             matrix(pairs, self.commit)
             for invalid in ([], pairs[:-1], pairs + pairs[:1], pairs[:-1] + pairs[:1]):
                 with self.assertRaises(ValueError):
