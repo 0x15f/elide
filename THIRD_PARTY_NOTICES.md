@@ -51,3 +51,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
+
+## 0x15f/rawdog
+
+The optional compatibility function in `src/Runtime/rawdog.php` comes from [0x15f/rawdog 0.1.0](https://github.com/0x15f/php-rawdog/blob/610797b932b207f5347c78c2f6b03ebb03682345/src/functions.php). Only PHPDoc formatting differs. Its [MIT license](LICENSE), including the copyright notice, is identical to Elide's.
+
+Copyright (c) 2026 Jake Casto

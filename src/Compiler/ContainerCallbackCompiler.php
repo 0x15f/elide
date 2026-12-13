@@ -82,15 +82,21 @@ final class ContainerCallbackCompiler
             }
 
             $entry = ['file' => 'framework/Container.php', 'original' => $original, 'allow_loaded' => true];
+            $builtins = ['is_null', 'class_exists'];
             // The live prefix is emitted only under the stock-helper contract.
             if ($makePrefix !== null && in_array(Syntax::digest($file), [
                 'fae6eca6d7d0421c9d9d237349eb91ecdd5b33caebfa6fe3befc019f5f57daf8',
                 'f9d84127dfb36836a5b54c6c1620f12cfb8a794e516e3c2b2f9c06999c9c359f',
-            ], true) && FrameworkOverlay::stockBuiltins($class, ['is_null'])) {
-                $entry['builtins'] = ['is_null'];
+            ], true) && FrameworkOverlay::stockBuiltins($class, $builtins)) {
+                $entry['builtins'] = $builtins;
                 $source = str_replace('namespace Illuminate\\Container;', 'namespace Illuminate\\Container; use function is_null;', $source, $replacements);
                 if ($replacements !== 1) {
                     throw new LogicException('Ambiguous builtin specialization site.');
+                }
+                // Retain isShared's live autoload and scope checks in their original order.
+                $source = str_replace('if (! class_exists($abstract)) {', 'if (! \\class_exists($abstract)) {', $source, $lookups);
+                if ($lookups !== 1) {
+                    throw new LogicException('Ambiguous shared-service class lookup.');
                 }
             }
 

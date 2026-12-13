@@ -513,7 +513,7 @@
         "tests/cli.php",
         "tests/partial-applications.php"
       ],
-      "boundary": "DB::raw and rawdog 0.1.0 have separate opt-ins. The CLI test exercises imported and fully qualified simple rawdog calls with no helper installed, plus fallback diagnostics for unsupported calls. The new import path awaits exact-source CI. The rawdog.inline contract additionally excludes helper namespace overrides and caller-sensitive constructors. A loaded argument-count substitute retains the native helper.",
+      "boundary": "DB::raw and rawdog 0.1.0 have separate opt-ins. The CLI test exercises imported and fully qualified simple rawdog calls with no helper installed, plus fallback diagnostics for unsupported calls. The optional registrar supplies the 0.1.0 helper for native calls and leaves an existing function untouched. The rawdog.inline contract additionally excludes helper namespace overrides and caller-sensitive constructors. A loaded argument-count substitute retains the native helper.",
       "provenance": [
         "candidate-ci",
         "prepared-alpha3-ci-77ff46c"
@@ -653,7 +653,7 @@
         "tests/events.php",
         "tests/event-interfaces.php"
       ],
-      "boundary": "Live listeners, queue choices, wildcard order, hooks and substituted definitions remain native or guarded. The separate installed_extensions matrix additionally proves named event-interface and loaded queue-policy branches in a real installed fixture. Only the native class_implements function can populate the interface cache. Replaced helpers must run on each lookup.",
+      "boundary": "With framework.stock-helpers, the verified dispatcher can construct object payloads directly after native parsing on first use. Live listeners, queue choices, wildcard order, hooks and substituted definitions remain native or guarded. The separate installed_extensions matrix additionally proves named event-interface and loaded queue-policy branches in a real installed fixture. Only the native class_implements function can populate the interface cache. Replaced helpers must run on each lookup.",
       "provenance": [
         "candidate-ci",
         "prepared-alpha3-ci-77ff46c"
@@ -4885,9 +4885,9 @@
     "note": "Separate exact-commit three-pair candidate archive evidence for real guard/policy/FormRequest, DB-free model binding/contextual attributes and synchronous event/job follow-ups. Counters prove only named controller metadata and event/job SDK branches; daemon, real DB transaction, cached boot and broad security completeness remain separate."
   },
   "current_proof": {
-    "status": "current",
+    "status": "stale",
     "matrix": "compatibility/current-proof.json",
-    "sha256": "ffeef0e4fc65fb9cff15527bd4789a10537c7c1c83a26f9ef38c0ba4be766d3b",
-    "note": "All three producers tested a7e952c. Test outcomes include native skips and shared errors. Individual branch coverage and HTTP performance require separate evidence."
+    "sha256": "0dcbf7e2d1ffa009403233848a7bdcd23449ff06391332640ae940fccb581c41",
+    "note": "The previous evidence covers format 92. Refresh the installed and upstream comparisons for format 93."
   }
 }

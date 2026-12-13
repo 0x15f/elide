@@ -1,0 +1,5 @@
+{
+    "package": "0x15f/elide",
+    "type": "patch",
+    "summary": "Build single-object event payloads directly after Laravel handles the first object event and the dispatcher and array helper pass identity checks. Keep deferred events, transaction hooks and listeners live."
+}

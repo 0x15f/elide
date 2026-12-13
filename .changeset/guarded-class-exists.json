@@ -1,0 +1,5 @@
+{
+    "package": "0x15f/elide",
+    "type": "patch",
+    "summary": "Use the verified built-in class lookup when Laravel checks whether a binding is shared. Preserve autoload order, custom helpers and live scope checks."
+}

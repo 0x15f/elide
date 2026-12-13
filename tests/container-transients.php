@@ -23,6 +23,14 @@ try {
     if (str_contains(file_get_contents($root.'/.guarded/framework/Container.php'), '__elideTransientPolicies')) {
         throw new RuntimeException('Transient protocol needs the explicit stock-helper contract.');
     }
+    $lookup = 'if (! \\class_exists($abstract)) {';
+    $imports = $manifest['framework_overlays'][Container::class]['builtins'] ?? [];
+    $qualified = in_array('class_exists', $imports, true);
+    if (($qualified !== (substr_count(file_get_contents($root.'/.elide/framework/Container.php'), $lookup) === 1))
+        || str_contains(file_get_contents($root.'/.guarded/framework/Container.php'), $lookup)
+        || (! $qualified && in_array(Application::VERSION, ['12.77.0', '13.46.0'], true))) {
+        throw new RuntimeException('Unexpected stock class lookup in the container.');
+    }
     $source = <<<'SOURCE'
 use Illuminate\Container\Container;
 if ($argv[1] === 'shadow') {
@@ -32,6 +40,10 @@ if ($argv[1] === 'shadow') {
 if ($argv[1] === 'preloaded') { class_exists(Container::class); }
 if ($argv[1] !== 'native') { require __DIR__.'/.elide/autoload.php'; }
 
+if ($argv[1] === 'class-shadow') {
+    eval('namespace Illuminate\\Container; function class_exists($name, $autoload = true) { ++$GLOBALS["lookupCalls"]; return \\class_exists($name, $autoload); }');
+    $GLOBALS['lookupCalls'] = 0;
+}
 class Probe extends Container {
     public array $observed = [];
     public function put($key, $value) { $this->$key = $value; }
@@ -151,6 +163,18 @@ foreach (['plain','alias','parameter','instance','scoped','singleton','nested','
     }
     $cases[$scenario]=[$result,$c->observed,$c->state()];
 }
+$autoloaded = [];
+spl_autoload_register(static function ($name) use (&$autoloaded) {
+    if ($name === 'LazySingleton') {
+        $autoloaded[] = $name;
+        eval('#[\\Illuminate\\Container\\Attributes\\Singleton] class LazySingleton {}');
+    }
+});
+$c = new Probe;
+if (!$c->isShared('LazySingleton') || !$c->isShared('LazySingleton') || $autoloaded !== ['LazySingleton']) {
+    throw new RuntimeException('Shared lookup did not retain autoload and scope detection.');
+}
+if ($argv[1] === 'class-shadow' && !$GLOBALS['lookupCalls']) { throw new RuntimeException('No native class lookup calls.'); }
 if ($argv[1] === 'shadow' && !$GLOBALS['nullCalls']) { throw new RuntimeException('No native helper calls.'); }
 $policy=(new ReflectionMethod(Container::class,'resolve'))->getStaticVariables()['__elideTransientPolicies']??[];
 echo json_encode([$cases,$policy,(new ReflectionClass(Container::class))->getFileName(),opcache_get_status(false)['jit']['on']??false], JSON_THROW_ON_ERROR);
@@ -159,7 +183,9 @@ SOURCE;
     $cases = $policies = $owners = [];
     $jit = opcache_get_status(false)['jit']['on'] ?? false;
     $variants = ['candidate', 'preloaded'];
-    $imports = $manifest['framework_overlays'][Container::class]['builtins'] ?? [];
+    if ($qualified) {
+        $variants[] = 'class-shadow';
+    }
     if (in_array('is_null', $imports, true)) {
         $variants[] = 'shadow';
     }
@@ -192,8 +218,22 @@ SOURCE;
             throw new RuntimeException("Transient $mode worker JIT state changed.");
         }
     }
-    if (isset($owners['shadow']) && ($owners['shadow'] !== $owners['native'] || $policies['shadow'] !== [])) {
-        throw new RuntimeException('Overridden helper did not select native container.');
+    foreach (['shadow', 'class-shadow'] as $mode) {
+        if (isset($owners[$mode]) && ($owners[$mode] !== $owners['native'] || $policies[$mode] !== [])) {
+            throw new RuntimeException("Overridden helper in $mode did not select native container.");
+        }
+    }
+    // Composer itself requires class_exists, so test the declaration guard before bootstrap.
+    $disabled = <<<'PHP'
+require $argv[1];
+$allowed = static fn () => Elide\Runtime\FrameworkOverlay::stockBuiltins(Illuminate\Container\Container::class, ['class_exists']);
+if (function_exists('class_exists') || $allowed()) { exit(1); }
+eval('function class_exists($name, $autoload = true) { return true; }');
+if (!function_exists('class_exists') || $allowed()) { exit(2); }
+PHP;
+    $process = proc_open([PHP_BINARY, '-d', 'disable_functions=class_exists', '-r', $disabled, dirname(__DIR__).'/src/Runtime/FrameworkOverlay.php'], [], $pipes);
+    if (! is_resource($process) || proc_close($process) !== 0) {
+        throw new RuntimeException('Disabled or user-defined class_exists accepted as a stock builtin.');
     }
     if ($jit && ($owners['fresh'] !== $owners['native'] || $policies['fresh'] !== [])) {
         throw new RuntimeException('Fresh JIT worker did not use the native container.');
@@ -208,6 +248,14 @@ SOURCE;
     $expectedPolicies = $active ? ['Probe' => true, 'CustomAlias' => false, 'CustomContext' => false, 'CustomBefore' => false, 'CustomBeforeArray' => false, 'CustomIsset' => false, 'CustomGet' => false, 'CustomStorage' => false, 'HookedContext' => false, 'Hooked' => true, 'CustomConcrete' => true, 'CustomShared' => true, 'CustomScopes' => true, 'CustomExtenders' => true] : [];
     if ($policies['preloaded'] !== [] || $policies['candidate'] !== $expectedPolicies) {
         throw new RuntimeException('Unexpected transient policy '.json_encode($policies));
+    }
+    if ($qualified) {
+        eval('namespace Illuminate\\Container; function class_exists($name, $autoload = true) { return \\class_exists($name, $autoload); }');
+        $shadow = (new Compiler)->run(new Configuration($root, passes: ['container'], output: '.shadow', intrinsics: ['framework.stock-helpers']));
+        if (in_array('class_exists', $shadow['framework_overlays'][Container::class]['builtins'] ?? [], true)
+            || str_contains(file_get_contents($root.'/.shadow/framework/Container.php'), $lookup)) {
+            throw new RuntimeException('Preexisting class lookup override was specialized.');
+        }
     }
     echo count($cases['native']).' transient parity cases, '.($active ? 'active' : 'native fallback')."\n";
 } finally {

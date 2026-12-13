@@ -83,6 +83,14 @@ try {
 <?php
 require __DIR__.'/vendor/autoload.php';
 require __DIR__.'/.elide/autoload.php';
+if (function_exists('Rawdog\rawdog')) {
+    throw new RuntimeException('The optional helper was registered automatically.');
+}
+\Elide\Rawdog::register();
+$helper = new ReflectionFunction('Rawdog\rawdog');
+if ($helper->getFileName() !== realpath(__DIR__.'/vendor/0x15f/elide/src/Runtime/rawdog.php')) {
+    throw new RuntimeException('The optional helper was not loaded from the installed package.');
+}
 $class = new ReflectionClass(\DistributionFixture\Greeting::class);
 $compiler = new ReflectionClass(\Elide\Compiler\Compiler::class);
 if (!str_starts_with($class->getFileName(), __DIR__.'/.elide/source/')

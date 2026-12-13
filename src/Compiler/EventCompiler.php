@@ -78,6 +78,9 @@ final class EventCompiler
             }
             $method->stmts[] = $node;
         }
+        if ($stockHelpers && EventPayloadRecipe::apply($framework->declaration, $root)) {
+            $this->diagnostics[] = new Diagnostic('events', 'compiled', 'dispatch', 'Stock object events use their concrete class and single-object payload after native helper and definition checks.');
+        }
         Metadata::useClass(new ReflectionClass('Illuminate\\Events\\Dispatcher'));
         $this->diagnostics[] = new Diagnostic('events', 'compiled', 'handlerShouldBeQueued', 'Loaded class/interface queries use the native relationship predicate; cold symbols, non-class inputs and reflection failures retain the original path. Queue preferences, bindings and delivery remain native.');
 

@@ -1,8 +1,8 @@
 {
   "format": 1,
-  "status": "current",
+  "status": "stale",
   "scope": "A current source support/release claim requires independent repository, installed application/extensions and upstream proofs for the exact current src/bin/composer.json inventory. Historical proofs remain valid for their recorded source commits.",
-  "reason": "Repository, installed-package and upstream checks passed for unreleased source a7e952c, artifact format 92. The earlier Laravel 12 strict compilation failures on 80a2ad4 and d5c4c86 remain separate. This evidence covers the tested behaviors only.",
+  "reason": "Format 93 changes compiler and runtime behavior. Retained format 92 evidence covers a7e952c. Refresh the source proof before release.",
   "required_runtime_pairs": [
     {
       "php": "8.5",

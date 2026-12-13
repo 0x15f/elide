@@ -20,9 +20,9 @@ use PhpParser\NodeVisitor\CloningVisitor;
 use PhpParser\NodeVisitorAbstract;
 use PhpParser\PrettyPrinter\Standard;
 
-function eventChild(string $script, string $mode, bool $ignore = false): array
+function eventChild(string $script, string $mode, bool $ignore = false, array $options = []): array
 {
-    $command = [PHP_BINARY];
+    $command = [PHP_BINARY, ...$options];
     foreach (['opcache.enable_cli', 'opcache.jit', 'opcache.jit_buffer_size'] as $option) {
         $command = [...$command, '-d', $option.'='.ini_get($option)];
     }
@@ -170,6 +170,155 @@ SOURCE);
         [$code, $actual, $error] = eventChild($root.'/run.php', 'helper');
         if ($code !== 0 || $actual !== 'helper' || $error !== '') {
             throw new RuntimeException('Event helper contract failed: '.$actual.$error);
+        }
+    }
+    Filesystem::write($root.'/payload.php', <<<'SOURCE'
+<?php
+use Illuminate\Container\Container;
+use Illuminate\Events\Dispatcher;
+use Illuminate\Foundation\Events\Dispatchable;
+
+[$mode, $stock, $variant] = explode(':', $argv[1]);
+if ($variant === 'global') {
+    function function_exists($name) {
+        $GLOBALS['trace'][] = $name;
+        try { new ReflectionFunction($name); return true; } catch (ReflectionException) { return false; }
+    }
+}
+require __DIR__.'/vendor/autoload.php';
+$GLOBALS['trace'] = [];
+if ($variant === 'alias') {
+    class AliasArr {
+        public static function wrap($value) { $GLOBALS['trace'][] = 'alias'; return [$value[0], 'extra']; }
+    }
+    if (!class_alias(AliasArr::class, Illuminate\Support\Arr::class)) { throw new RuntimeException('Could not install Arr alias.'); }
+}
+$helper = 'namespace Illuminate\Support; function is_null($value) { $GLOBALS["trace"][] = "shadow"; return \is_null($value); }';
+if ($variant === 'early') { eval($helper); }
+if ($mode === 'compiled') { require __DIR__.'/.elide/autoload.php'; }
+class ObjectEvent {
+    use Dispatchable;
+    public function __construct(public string $tag) { $GLOBALS['trace'][] = ['construct', $tag]; }
+    public function __destruct() { $GLOBALS['trace'][] = ['destroy', $this->tag]; }
+}
+class IgnoredPayload {
+    public function __destruct() { $GLOBALS['trace'][] = 'payload-destroyed'; }
+}
+class TransactionEvent extends ObjectEvent implements Illuminate\Contracts\Events\ShouldDispatchAfterCommit {}
+class OverrideEvents extends Dispatcher {
+    protected function parseEventAndPayload($event, $payload) {
+        $GLOBALS['trace'][] = 'override';
+        return [ObjectEvent::class, [new ObjectEvent('parsed')]];
+    }
+}
+$container = new Container;
+Container::setInstance($container);
+$events = new Dispatcher($container);
+$container->instance('events', $events);
+if ($variant === 'global') {
+    class_exists(Illuminate\Support\Arr::class);
+    (new ReflectionProperty($events, 'deferringEvents'))->setValue($events, true);
+    $GLOBALS['trace'] = [];
+    $events->dispatch(new stdClass);
+    echo json_encode($GLOBALS['trace'], JSON_THROW_ON_ERROR);
+    exit;
+}
+$rows = [$events->dispatch(new ObjectEvent('cold'))];
+if ($variant === 'late') { eval($helper); }
+$listener = static function (ObjectEvent $event, ...$other) {
+    $GLOBALS['trace'][] = ['listener', $event->tag, $other];
+    return $event->tag;
+};
+$events->listen(ObjectEvent::class, $listener);
+$rows[] = $events->dispatch(new ObjectEvent('warm'), new IgnoredPayload);
+$rows[] = $events->until(new ObjectEvent('halt'));
+if ($variant !== 'alias') {
+    class_alias(ObjectEvent::class, 'ObjectAlias');
+    $rows[] = $events->dispatch(new ObjectAlias('alias'), ['ignored']);
+    $rows[] = ObjectEvent::dispatch('trait');
+    $rows[] = $events->dispatch(ObjectEvent::class, [new ObjectEvent('string')]);
+    $override = new OverrideEvents($container);
+    $override->listen(ObjectEvent::class, $listener);
+    $rows[] = $override->dispatch(new ObjectEvent('subclass'));
+    $transactions = new class {
+        public Closure $callback;
+        public function addCallback(Closure $callback) { $this->callback = $callback; }
+    };
+    $events->setTransactionManagerResolver(static fn () => $transactions);
+    $rows[] = $events->dispatch(new TransactionEvent('commit'));
+    $events->listen(TransactionEvent::class, $listener);
+    ($transactions->callback)();
+    unset($transactions->callback);
+    $events->defer(static function () use ($events) {
+        $events->dispatch(new ObjectEvent('deferred'), new IgnoredPayload);
+        $events->listen('Object*', static function ($name, $args) { $GLOBALS['trace'][] = ['wildcard', $name, $args[0]->tag]; });
+    });
+    $events->forget('Object*');
+    $rc = new ReflectionClass(ObjectEvent::class);
+    $ghost = $rc->newLazyGhost(static fn (ObjectEvent $event) => $event->__construct('lazy'));
+    $rows[] = $rc->isUninitializedLazyObject($ghost);
+    $rows[] = $events->dispatch($ghost);
+    $rows[] = $rc->isUninitializedLazyObject($ghost);
+    unset($ghost);
+}
+$state = (new ReflectionMethod($events, 'dispatch'))->getStaticVariables()['__elideObjectPayload'] ?? null;
+$expected = $mode === 'compiled' && $stock === 'stock' ? !in_array($variant, ['early', 'alias'], true) : null;
+if ($state !== $expected) { throw new RuntimeException('Unexpected payload policy for '.$argv[1]); }
+echo json_encode([$rows, $GLOBALS['trace']], JSON_THROW_ON_ERROR);
+SOURCE);
+    $variants = ['ordinary', 'early', 'late', 'alias'];
+    if ($stock) {
+        $variants[] = 'global';
+    }
+    foreach ($variants as $variant) {
+        $options = $variant === 'global' ? ['-d', 'disable_functions=function_exists'] : [];
+        $suffix = ($stock ? ':stock:' : ':guarded:').$variant;
+        [$nativeCode, $native, $nativeError] = eventChild($root.'/payload.php', 'native'.$suffix, options: $options);
+        [$code, $actual, $error] = eventChild($root.'/payload.php', 'compiled'.$suffix, options: $options);
+        if ($nativeCode !== 0 || $code !== 0 || $native !== $actual || $nativeError !== '' || $error !== '') {
+            throw new RuntimeException('Payload parity failed for '.$variant.': '.$nativeError.$error.' native='.$native.' compiled='.$actual);
+        }
+    }
+    if ($stock) {
+        Filesystem::write($root.'/custom-arr.php', <<<'SOURCE'
+<?php
+namespace EventPayloadScope {
+    function is_array($value) { $GLOBALS['calls']++; return \is_array($value); }
+    class ParentHelpers {
+        public static function wrap($value) {
+            if (is_null($value)) { return []; }
+            return is_array($value) ? $value : [$value];
+        }
+    }
+}
+namespace Illuminate\Support {
+    class Arr extends \EventPayloadScope\ParentHelpers {}
+}
+namespace {
+    require __DIR__.'/vendor/autoload.php';
+    if ($argv[1] === 'compiled') {
+        require __DIR__.'/.elide/autoload.php';
+    } else {
+        $result = (new Elide\Compiler\EventCompiler)->compile(__DIR__, true);
+        if (str_contains($result['files']['framework/Dispatcher.php'], '__elideObjectPayload')) {
+            throw new RuntimeException('Inherited Arr::wrap was accepted.');
+        }
+    }
+    $events = new Illuminate\Events\Dispatcher;
+    $GLOBALS['calls'] = 0;
+    $events->dispatch(new stdClass);
+    $events->dispatch(new stdClass);
+    if ($argv[1] === 'compiled' && ((new ReflectionMethod($events, 'dispatch'))->getStaticVariables()['__elideObjectPayload'] ?? null) !== false) {
+        throw new RuntimeException('Preloaded custom Arr did not take the native path.');
+    }
+    echo $GLOBALS['calls'];
+}
+SOURCE);
+        foreach (['native', 'compiled'] as $mode) {
+            [$code, $actual, $error] = eventChild($root.'/custom-arr.php', $mode);
+            if ($code !== 0 || $actual !== '2' || $error !== '') {
+                throw new RuntimeException('Custom Arr::wrap was skipped for '.$mode.': '.$actual.$error);
+            }
         }
     }
     Filesystem::write($root.'/cold.php', <<<'SOURCE'

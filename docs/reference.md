@@ -174,7 +174,7 @@ Edits after `verify` go undetected. Deploy a new verified release instead of cha
 | `routes` | Experimental: literal action calls in the dispatcher | Route parameters, custom `callAction`, magic targets |
 | `validators` | Experimental: literal rule calls, a proved success path, plain-rule setup | Input, rules, extensions, rule objects, callbacks, failures |
 | `jobs` | Experimental: job trait metadata in the bus dispatcher | Job and queue state, handlers, pipelines |
-| `events` | Experimental: listener queue checks as a type predicate | Registration order, bindings, queue options, after-commit behavior |
+| `events` | Experimental listener queue checks and object event payloads | Registration order, bindings, queue options, after-commit behavior |
 | `pipelines` | Experimental: literal middleware `handle` calls | Container, parameters, priorities, callbacks, custom pipelines |
 | `config` | Experimental: literal configuration paths | Every value, mutations, defaults, custom storage |
 | `raw` | Direct `Expression` construction (with `db.raw` or `rawdog.inline`) | Nothing. No sanitization or binding. |
@@ -280,7 +280,9 @@ Request cleanup retains nested key limits, skip hooks and custom exclusions. On 
 
 `events` emits an owned `Illuminate\Events\Dispatcher`. Its queue-interface reflection becomes a direct type check when the listener class and `ShouldQueue` are already loaded. Cold symbols use the original reflection inside its original exception handler, so autoload order and caught failures don't change. Listener resolution, `shouldQueue`, payload cloning, queue options and commit callbacks stay with Laravel.
 
-Unreleased: interface lists for already-loaded classes are cached. Listener registrations stay live.
+The dispatcher caches interface lists for already-loaded classes. Listener registrations stay live.
+
+With `framework.stock-helpers`, format 93 also specializes ordinary object events on a verified Laravel dispatcher. The first object event runs the native parser, including autoload of `Arr`. After a successful identity check, later object events use the concrete class name and a one-element payload containing the original object. String events, subclasses and unverified helpers retain the parser. Deferral, transaction callbacks and listener registration order remain under Laravel's control.
 
 ### SDK helper namespaces
 
@@ -343,7 +345,22 @@ Choose `'passes' => ['raw']` with `'intrinsics' => ['rawdog.inline']` to inline 
 
 The compiler accepts one positional string or numeric literal in a value context, including query builder arguments. For example, `$query->select(rawdog('count(*)'))` compiles to `$query->select(new \Illuminate\Database\Query\Expression('count(*)'))`. Variables, named arguments, unpacking, additional arguments, expressions with side effects and callables keep their original syntax. Even a variable read can issue a warning before Laravel autoloads the expression class.
 
-**Keep the package for any native execution.** An activated overlay can run the compiled sites without rawdog. Dynamic calls, files outside the overlay, fallback sites, original source and uncompiled workers can still require the function. Review diagnostics and test a clean deployment before removing it. To remove the dependency from source as well, use Laravel's `Expression` directly.
+#### Removing the separate package
+
+On unreleased format 93, a Laravel application that keeps Elide as a production dependency can retain its existing imports during a migration. For calls outside the overlay, opt in to the compatibility function in an application bootstrap file.
+
+```php
+<?php
+// bootstrap/rawdog.php
+\Elide\Rawdog::register();
+```
+
+Include this file in the application's Composer `autoload.files` before any application files that use rawdog. Preserve your other autoload entries. Alternatively, call the registrar after the Composer loader and before first use in every entry point, including CLI commands, tests and Octane workers. Elide registers nothing automatically. Calling the registrar twice is safe. It leaves any existing function untouched.
+
+The function uses the [0.1.0 implementation](../THIRD_PARTY_NOTICES.md#0x15frawdog). Dynamic calls, callables and original PHP files run that helper. The `rawdog.inline` intrinsic remains separate and allows eligible literal calls to skip the helper entirely. The registrar does not sanitize SQL or accept bindings. Bind untrusted values with the query builder.
+
+Build a clean release without `0x15f/rawdog` only if no dependency still requires it. Regenerate Composer autoload files, recompile, verify and test both original and generated code before replacing workers. Loading another copy of the original package after registration can redeclare the function. Use one implementation per process. If Elide is only installed during development or a process lacks this bootstrap, keep rawdog for any remaining references.
+
 
 ## Profile actual resolutions
 
