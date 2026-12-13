@@ -7,7 +7,7 @@ The [published plan](https://github.com/0x15f/elide/commit/f19901411f4f7740dc403
 | OPcache, JIT off | 121.53 | 84.48 | 1.417× | 1.328–1.512× |
 | OPcache, tracing JIT | 58.59 | 47.47 | 1.221× | 1.127–1.322× |
 
-The speedup uses paired observations. Medians describe each arm independently. This test covers single positional literal arguments only. Keep rawdog installed for dynamic calls, first-class callables, uncompiled code and any other remaining references. For a separate whole-application comparison see [Octane HTTP results](../../docs/experiments/octane-c0cee90.md).
+The speedup uses paired observations. Medians describe each arm independently. This test covers single positional literal arguments only. Dynamic calls, first-class callables and uncompiled code need a helper. Keep rawdog installed or [register Elide’s optional implementation](../../docs/reference.md#removing-the-separate-package). The [variable-call experiment](fallback.md) found equivalent cost within the predefined 5% margin in both JIT settings. For a separate whole-application comparison see [Octane HTTP results](../../docs/experiments/octane-c0cee90.md).
 
 ## Fixed plan before timing
 
