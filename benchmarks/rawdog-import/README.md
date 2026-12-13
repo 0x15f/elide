@@ -1,0 +1,18 @@
+# Imported rawdog calls with and without Elide
+
+## Fixed plan before timing
+
+Compare the public 0x15f/rawdog 0.1.0 helper against the same imported calls compiled with Elide's explicit `rawdog.inline` contract at d55e1c0. Both arms alternate two literal SQL expressions via an aliased function import. Preparation compares the transformed method AST against direct constructors. The original worker loads the pinned helper. The compiled worker runs with the function absent. This measures a checked expression loop, including value verification and checksum work. It makes no HTTP prediction.
+
+Use PHP 8.5.13 on macOS arm64, first OPcache without JIT and separately OPcache with tracing JIT and a 64 MiB buffer. Reuse the [existing worker and settings](../rawdog-expression/). Run 30 pairs per configuration with fresh PHP processes, rawdog first on even zero-based pair indices and Elide first on odd ones. Each worker warms 4,096 iterations then measures 2,000,000. Retain all attempts, including failures. No exclusions or retries. An untimed setup check caught a stale fixture when a file was added after compilation. Both source files now precede compilation and the untimed check passes.
+
+For each configuration compute the geometric mean of paired rawdog time divided by compiled time. Use a two-sided 95% paired log Student interval with 29 degrees of freedom. Claim faster only when the lower endpoint exceeds 1.00 in both configurations. An inconclusive result does not establish equality.
+
+## Reproduction
+
+Use isolated Composer dependencies without rawdog and supply the [pinned upstream helper](https://github.com/0x15f/php-rawdog/blob/610797b932b207f5347c78c2f6b03ebb03682345/src/functions.php) separately. The runner verifies its digest. The output directory must be new and outside this checkout. Keep raw outputs private since they contain local paths and dependency source.
+
+```sh
+python3 -B benchmarks/rawdog-import/experiment.py --helper /path/to/functions.php --measure /tmp/elide-import-new
+python3 -B benchmarks/rawdog-import/experiment.py --verify /tmp/elide-import-new/results.json
+```
