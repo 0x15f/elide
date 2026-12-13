@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "kind": "UNTIMED-READINESS-ONLY",
+  "platform": "One fresh ubuntu-24.04 GitHub-hosted Linux x64 VM, not dedicated physical hardware",
+  "runtime": "PHP 8.5.13 NTS from official linux/amd64 OCI child sha256:feab1da432e89e2de60c795400be1f4b00d6bc76f50c79c0692c186fa3cce0b1; actual derived image/package/runtime hashes retained",
+  "workload": "Original independently written public canonical synthetic workload; original native/stock correctness and readiness checks, zero measured requests and mechanically removed metric clocks only",
+  "timing_authorized": false,
+  "approval_polling_authorized": false,
+  "formal_confirmation": "Requires a separately published genuine-candidate fixed20-pair preregistration and exact root approval; this readiness plan cannot authorize confirmation",
+  "historical_results": "Do not pool with ARM or earlier candidates; no throughput conclusion from readiness"
+}

@@ -1,0 +1,11 @@
+$formalSnapshot = static function (string $directory): array {
+    if (!is_dir($directory)) { throw new RuntimeException('Actual artifact directory is missing.'); }
+    $files = [];
+    foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($directory, FilesystemIterator::SKIP_DOTS)) as $entry) {
+        if ($entry->isLink()) { throw new RuntimeException('Actual artifact symlink is unsupported.'); }
+        if ($entry->isFile()) { $files[substr($entry->getPathname(), strlen($directory) + 1)] = hash_file('sha256', $entry->getPathname()); }
+    }
+    ksort($files);
+    if ($files === []) { throw new RuntimeException('Actual artifact is empty.'); }
+    return $files;
+};

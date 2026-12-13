@@ -1,4 +1,14 @@
 {
     "preset": "laravel",
-    "exclude": ["vendor", ".elide", "build", ".cache", "docs/experiments/results"]
+    "exclude": [
+        "vendor",
+        ".elide",
+        "build",
+        ".cache",
+        "docs/experiments/results"
+    ],
+    "notPath": [
+        "tools/confirmation/originals",
+        "tools/confirmation/prepare-adapter/helper-proof-original.php"
+    ]
 }
