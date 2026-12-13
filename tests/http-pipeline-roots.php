@@ -8,6 +8,7 @@ use Elide\Compiler\Compiler;
 use Elide\Compiler\HttpRoots;
 use Elide\Configuration;
 use Elide\Support\Filesystem;
+use Illuminate\Foundation\Application;
 
 function httpPipelineChild(string $script, string ...$arguments): array
 {
@@ -43,6 +44,23 @@ try {
     (new Compiler)->run(new Configuration($root, passes: ['container', 'pipelines'], intrinsics: ['http.middleware', 'framework.stock-helpers']));
     if (! is_file($root.'/.elide/PipelinePlans.php')) {
         throw new RuntimeException('Opt-in HTTP middleware pipeline plans were not emitted.');
+    }
+    foreach (['Arr', 'Str'] as $helper) {
+        if (in_array(Application::VERSION, ['12.77.0', '13.46.0'], true)
+            && ! is_file($root.'/.elide/framework/'.$helper.'.php')) {
+            throw new RuntimeException('Missing reviewed support overlay for '.$helper);
+        }
+        if (is_file($root.'/.without-roots/framework/'.$helper.'.php')) {
+            throw new RuntimeException('Support helpers require the HTTP opt-in.');
+        }
+    }
+    foreach (['cold', 'preload', 'shadow'] as $scenario) {
+        $support = __DIR__.'/support/http-support-builtins.php';
+        [$nativeCode, $native, $nativeError] = httpPipelineChild($support, $root, 'native', $scenario);
+        [$compiledCode, $compiled, $compiledError] = httpPipelineChild($support, $root, 'compiled', $scenario);
+        if ($nativeCode || $compiledCode || $nativeError !== '' || $compiledError !== '' || $native === '' || $native !== $compiled) {
+            throw new RuntimeException('Support predicate parity failed for '.$scenario.' '.$nativeError.$compiledError);
+        }
     }
     $plans = file_get_contents($root.'/.elide/PipelinePlans.php');
     foreach ($roots as $class) {

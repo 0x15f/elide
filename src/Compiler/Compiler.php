@@ -22,7 +22,7 @@ final class Compiler
 {
     public const VERSION = '0.1.0-alpha.4';
 
-    public const FORMAT = 89;
+    public const FORMAT = 90;
 
     public function run(Configuration $config, bool $write = true, ?object $application = null): array
     {
@@ -269,6 +269,13 @@ final class Compiler
             $frameworkOverlays['map'] += $pipelineFiles['map'];
             $generated += $pipelineFiles['files'];
             $diagnostics = [...$diagnostics, ...$pipeline->diagnostics];
+            if ($stockHelpers && in_array('http.middleware', $config->intrinsics, true)) {
+                $support = new SupportBuiltinCompiler;
+                $supportFiles = $support->compile($config->root);
+                $frameworkOverlays['map'] += $supportFiles['map'];
+                $generated += $supportFiles['files'];
+                $diagnostics = [...$diagnostics, ...$support->diagnostics];
+            }
             $routerMiddleware = new RouterMiddlewareCompiler;
             $routerFiles = $routerMiddleware->compile($config->root, $stockHelpers);
             $frameworkOverlays['map'] += $routerFiles['map'];

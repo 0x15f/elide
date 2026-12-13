@@ -28,7 +28,7 @@ if (($argv[1] ?? null) === 'worker') {
     }
     $addHelper = static function (string $name): void {
         $scope = match ($name) {
-            'is_array','is_string' => 'Illuminate\\Foundation\\Http\\Middleware',
+            'is_array','is_string','strlen' => 'Illuminate\\Foundation\\Http\\Middleware',
             'preg_match','preg_quote','str_replace','is_iterable' => 'Illuminate\\Support',
         };
         eval('namespace '.$scope.';function '.$name.'(...$args) { $GLOBALS["effects"][]="'.$name.'";return \\'.$name.'(...$args); }');
@@ -113,7 +113,8 @@ if (($argv[1] ?? null) === 'worker') {
     $method = new ReflectionMethod(TransformsRequest::class, 'cleanArray');
     $skip = new ReflectionMethod(TrimStrings::class, 'shouldSkip');
     foreach ([$method, $skip] as $owner) {
-        if (str_starts_with($owner->getFileName(), $root.'/') !== ($arm !== 'native' && $mode !== 'preloaded')) {
+        $fallback = $mode === 'preloaded' || ($owner === $method && $mode === 'early-strlen');
+        if (str_starts_with($owner->getFileName(), $root.'/') !== ($arm !== 'native' && ! $fallback)) {
             throw new RuntimeException('Unexpected request cleanup owner.');
         }
     }
@@ -171,7 +172,7 @@ try {
         $command[] = '-d';
         $command[] = $key.'='.ini_get($key);
     }
-    foreach (['normal', 'alternative', 'preloaded', 'between', 'unprimed', 'early-is_array', 'early-is_string', 'late-is_array', 'late-is_string', 'early-is_iterable', 'early-preg_match', 'early-preg_quote', 'early-str_replace', 'late-preg_match'] as $mode) {
+    foreach (['normal', 'alternative', 'preloaded', 'between', 'unprimed', 'early-is_array', 'early-is_string', 'late-is_array', 'late-is_string', 'early-is_iterable', 'early-preg_match', 'early-preg_quote', 'early-str_replace', 'late-preg_match', 'early-strlen', 'late-strlen'] as $mode) {
         $outputs = [];
         foreach (['native', 'direct', 'debug'] as $arm) {
             $p = proc_open([...$command, __FILE__, 'worker', $arm, $mode, $root], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);

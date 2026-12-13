@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Elide\Compiler;
 
 use Elide\Diagnostic;
+use Elide\Runtime\FrameworkOverlay;
 use Elide\Source\Definition;
 use Elide\Source\Metadata;
 use Elide\Source\Syntax;
@@ -62,6 +63,16 @@ final class RequestCleanupCompiler
                 $files[$path] = $class === self::BASE
                     ? self::scalars($file, $scalarHelpers, $definitions[self::TRIM] + $definitions[self::SCOPE.'ConvertEmptyStringsToNull'])
                     : self::patterns($file, $patternHelpers, $definitions[self::STR]);
+            }
+            // Only the cast key has a guaranteed string type. A custom prefix may
+            // trigger conversion or throw and must keep the native strlen frame.
+            if (FrameworkOverlay::stockBuiltins(self::BASE, ['strlen'])) {
+                $map[self::BASE]['builtins'] = ['strlen'];
+                $path = $map[self::BASE]['file'];
+                $files[$path] = str_replace('strlen((string) $key)', '\\strlen((string) $key)', $files[$path], $replacements);
+                if ($replacements !== 1) {
+                    throw new LogicException('Ambiguous builtin specialization site.');
+                }
             }
             $this->diagnostics[] = new Diagnostic('pipelines', 'compiled', 'request-cleanup', 'Warm scalar cleanup and default trim patterns preserve recursive key limits, skip callbacks and PCRE order.');
 

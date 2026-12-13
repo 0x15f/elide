@@ -7,6 +7,7 @@ require_once dirname(__DIR__).'/vendor/autoload.php';
 use Elide\Compiler\Compiler;
 use Elide\Configuration;
 use Elide\Support\Filesystem;
+use Illuminate\Container\Container;
 use Illuminate\Foundation\Application;
 
 $root = sys_get_temp_dir().'/elide-transient-'.bin2hex(random_bytes(6));
@@ -24,6 +25,10 @@ try {
     }
     $source = <<<'SOURCE'
 use Illuminate\Container\Container;
+if ($argv[1] === 'shadow') {
+    eval('namespace Illuminate\\Container; function is_null($value) { ++$GLOBALS["nullCalls"]; return \\is_null($value); }');
+    $GLOBALS['nullCalls'] = 0;
+}
 if ($argv[1] === 'preloaded') { class_exists(Container::class); }
 if ($argv[1] !== 'native') { require __DIR__.'/.elide/autoload.php'; }
 
@@ -146,6 +151,7 @@ foreach (['plain','alias','parameter','instance','scoped','singleton','nested','
     }
     $cases[$scenario]=[$result,$c->observed,$c->state()];
 }
+if ($argv[1] === 'shadow' && !$GLOBALS['nullCalls']) { throw new RuntimeException('No native helper calls.'); }
 $policy=(new ReflectionMethod(Container::class,'resolve'))->getStaticVariables()['__elideTransientPolicies']??[];
 echo json_encode([$cases,$policy,(new ReflectionClass(Container::class))->getFileName(),opcache_get_status(false)['jit']['on']??false], JSON_THROW_ON_ERROR);
 SOURCE;
@@ -153,6 +159,10 @@ SOURCE;
     $cases = $policies = $owners = [];
     $jit = opcache_get_status(false)['jit']['on'] ?? false;
     $variants = ['candidate', 'preloaded'];
+    $imports = $manifest['framework_overlays'][Container::class]['builtins'] ?? [];
+    if (in_array('is_null', $imports, true)) {
+        $variants[] = 'shadow';
+    }
     if ($jit) {
         $variants[] = 'fresh';
     }
@@ -181,6 +191,9 @@ SOURCE;
         if ($workerJit !== $jit) {
             throw new RuntimeException("Transient $mode worker JIT state changed.");
         }
+    }
+    if (isset($owners['shadow']) && ($owners['shadow'] !== $owners['native'] || $policies['shadow'] !== [])) {
+        throw new RuntimeException('Overridden helper did not select native container.');
     }
     if ($jit && ($owners['fresh'] !== $owners['native'] || $policies['fresh'] !== [])) {
         throw new RuntimeException('Fresh JIT worker did not use the native container.');
