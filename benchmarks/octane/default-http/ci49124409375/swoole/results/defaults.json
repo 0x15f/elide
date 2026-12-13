@@ -1,0 +1,42 @@
+{
+  "compiler": "0.1.0-alpha.5",
+  "format": 97,
+  "passes": [
+    "container",
+    "facades"
+  ],
+  "intrinsics": [],
+  "sources": [
+    "app"
+  ],
+  "output": ".elide",
+  "production": "2de95ff119cea2ec2fc3c2cc0cff4cdd1d4ec040b5db3bb35e0b01bbfa30f184",
+  "config": "2f7fe0e4c8d0511bfc2900d0425f89317d1d2c2c3576b8c8ab7a902b639cce97",
+  "artifacts": {
+    "framework/Container.php": "f2d1e7c46e768d263995b331483d08a7fa86ead85f5568d2a245df785803d261",
+    "framework/Facade.php": "b99d862ab6cd2a1ccd468f367af6818e6d2db4c60900df822604b53ee9d5a168",
+    "source/app/Workload.php": "a9d54842e4273641df10059f556f66529b7fc064a7d83c9567d524faa4c9ddf3"
+  },
+  "decisions": [
+    [
+      "container",
+      "fallback",
+      "namespace-helper-binding"
+    ],
+    [
+      "container-callbacks",
+      "compiled",
+      "Illuminate\\Container\\Container::fireResolvingCallbacks"
+    ],
+    [
+      "facade-roots",
+      "compiled",
+      "Illuminate\\Support\\Facades\\Facade::getFacadeRoot"
+    ],
+    [
+      "facades",
+      "compiled",
+      "Illuminate\\Support\\Facades\\DB::table"
+    ]
+  ]
+}

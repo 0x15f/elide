@@ -51,7 +51,7 @@ vendor/bin/elide help
 Install Elide as a production dependency, not with `--dev`: generated bootstraps use its runtime loader. Commit your Composer lock file and rebuild artifacts after upgrading.
 
 > [!WARNING]
-> The [published alpha.4](https://packagist.org/packages/0x15f/elide#v0.1.0-alpha.4) can resolve the wrong warm service when a trait alias shares source lines with an unrelated facade accessor. The [format 97 correction](compatibility/facade-alias/) is unreleased. On alpha.4, remove `facades` and `managers` from `passes`, rebuild in a clean release directory and restart workers. Use the same precaution when rolling back.
+> The [published alpha.4](https://packagist.org/packages/0x15f/elide#v0.1.0-alpha.4) can resolve the wrong warm service when a trait alias shares source lines with an unrelated facade accessor. The [proposed alpha.5 build](tools/upgrade-rehearsal/alpha5/) passed both alias checks on Laravel 12 and 13. It is unreleased. On alpha.4, remove `facades` and `managers` from `passes`, rebuild in a clean release directory and restart workers. Use the same precaution when rolling back.
 
 ## Quick start
 
@@ -142,7 +142,9 @@ See the [pass reference](docs/reference.md#compiler-passes), [coverage and roadm
 
 With the unreleased [`rawdog.inline` pass](benchmarks/rawdog-import/), imported calls with literal arguments compile to direct Laravel expressions. The checked loop measured **84.48 ns/op** with OPcache and **47.47 ns/op** with tracing JIT on PHP 8.5.13. For remaining calls, [register the optional implementation](docs/reference.md#removing-the-separate-package) or keep the package. Variable calls [matched Rawdog within 5%](benchmarks/rawdog-import/fallback.md) in both configurations. The [live replacement check](benchmarks/octane/bridge/) passed on both Octane extensions.
 
-On [Octane with identical rawdog calls](docs/experiments/octane-0a7cbc8.md), unreleased commit `0a7cbc8` delivered **12.22% higher throughput on Swoole** and **13.40% on OpenSwoole** than native Laravel with rawdog. The conservative 95% lower bounds were 11.52% and 12.45%. All 420,480 responses passed. The comparison covers all enabled passes on a synthetic SQLite workload. Each compiled worker ran without rawdog.
+**CLI defaults** showed [no measurable Octane throughput improvement](benchmarks/octane/default-http/) on the SQLite fixture. With Rawdog installed in both arms, the proposed alpha.5 build measured **−0.71% on Swoole** and **−0.45% on OpenSwoole**. Both conservative 95% lower bounds (−1.38% and −0.95%) cleared the preset 5% noninferiority margin. The default passes leave constructor resolution native.
+
+With the [**opt-in Octane profile**](docs/experiments/octane-0a7cbc8.md), unreleased commit `0a7cbc8` delivered **12.22% higher throughput on Swoole** and **13.40% on OpenSwoole** than native Laravel with rawdog. The conservative 95% lower bounds were 11.52% and 12.45%. All 420,480 responses passed. The comparison covers all enabled passes on a synthetic SQLite workload. Each compiled worker ran without rawdog.
 
 The [format 93 Linux confirmation](docs/experiments/linux-confirmation-3eb78bb.md) at `3eb78bb` measured **63.58% higher TCP HTTP throughput** over native Laravel on the original synthetic persistent-worker workload. Both conservative 95% lower bounds cleared 60% with **62.94% for HTTP** and **73.28% for the kernel**. All 1.52 million measured responses and cycles passed verification. This workload excludes database queries and Octane.
 

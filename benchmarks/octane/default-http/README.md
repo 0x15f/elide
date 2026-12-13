@@ -23,3 +23,31 @@ OCTANE_EXTENSION=openswoole python3 -B benchmarks/octane/default-http/experiment
 ```
 
 The verifier checks stored identities, status, aggregate response digests, worker ownership records and timing statistics. Rechecking the raw HTTP bodies and installed files requires a fresh execution.
+
+## First Linux result
+
+The [first dispatch](https://github.com/0x15f/elide/actions/runs/49124409375) used the [published plan](https://github.com/0x15f/elide/blob/df8ceb7fd6c3d3deb91fca84b9d0bd2d25d31054/benchmarks/octane/default-http/README.md). Native Laravel and the alpha.5 proposal both loaded Rawdog 0.1.0. Each runner used its own CPU, so the arm medians describe that runner only. Paired changes use all 20 paired throughput ratios per extension.
+
+| Extension | Native median req/s | Defaults median req/s | Paired change | Conservative 95% lower bound | Pairs won |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Swoole 6.3.1](ci49124409375/swoole/results/summary.json) | 458.30 | 456.54 | -0.71% | -1.38% | 7/20 |
+| [OpenSwoole 26.11.1](ci49124409375/openswoole/results/summary.json) | 606.84 | 600.54 | -0.45% | -0.95% | 8/20 |
+
+
+Both point estimates were slightly negative. Both lower bounds cleared the 5% noninferiority threshold. Neither extension demonstrated a throughput improvement.
+
+All 400,000 measured responses and 20,480 warmups passed. The post-timer checks verified all four framework methods on each of 80 fresh workers. The CLI left constructor resolution native. These results cover this fixture and these two passes. The [experimental profile](../../../docs/experiments/octane-0a7cbc8.md) included additional passes and removed Rawdog from the candidate. Separate experiments cannot quantify the contribution of an individual pass.
+
+Each bundle retains 212 original files, including package locks, protocol and source identities, health checks, response digests, method identities, elapsed times and the analyzer summary. Setup and server logs are omitted.
+
+- [Swoole 6.3.1 artifact](https://github.com/0x15f/elide/actions/runs/49124409375/artifacts/16680448709) with ZIP SHA-256 `5befbae26389b2cfa0e5df91a25f4261e9a6aad3d17f9d42e2a25bb613486cc0`.
+- [OpenSwoole 26.11.1 artifact](https://github.com/0x15f/elide/actions/runs/49124409375/artifacts/16680806932) with ZIP SHA-256 `a97ae8391f0718570a49fba62754bdf7e3ccddadea5177fb74d215522eacb52b`.
+
+Replay the retained evidence from the repository root.
+
+```sh
+for ext in swoole openswoole; do
+  OCTANE_EXTENSION="$ext" python3 -B benchmarks/octane/default-http/experiment.py verify \
+    "benchmarks/octane/default-http/ci49124409375/$ext"
+done
+```

@@ -54,6 +54,8 @@ The [previous rehearsal](../tools/stable/results/rehearsal-23b0c4a.json) passed 
 
 ## Performance and source identity
 
+The [alpha.5 defaults comparison](../benchmarks/octane/default-http/) showed no throughput improvement over native Laravel with Rawdog. Both arms kept Rawdog installed. Treat the separate gains below as opt-in profile results.
+
 The [client and worker CPU diagnostic](../benchmarks/transport-cost/cpu/) also sets a practical limit on throughput claims. On a separate Linux runner the client alone used 23.74 µs per transport-only completion against a 19.42 µs budget for 25×. All six blocks exceeded their paired budgets. This observation depends on the machine and client.
 
 Format 97 includes the format 94 default guards and a [guarded date conversion](../benchmarks/octane/utc-screen/) under experimental models. The earlier synthetic result covers format 93. The format 97 Octane comparison uses experimental passes and measures the unversioned development build.

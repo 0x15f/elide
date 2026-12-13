@@ -1,0 +1,35 @@
+{
+  "worker": {
+    "pid": 12,
+    "generation": "12-e3e17f28f14e",
+    "count": 5256,
+    "methods": {
+      "dispatch": {
+        "owner": "facade",
+        "location": "a5f39c5d2e5859ba2769d35101787ee1ac4cb6d658f292fcdc32b0d72b62e7b8",
+        "sha256": "b99d862ab6cd2a1ccd468f367af6818e6d2db4c60900df822604b53ee9d5a168"
+      },
+      "root": {
+        "owner": "facade",
+        "location": "a5f39c5d2e5859ba2769d35101787ee1ac4cb6d658f292fcdc32b0d72b62e7b8",
+        "sha256": "b99d862ab6cd2a1ccd468f367af6818e6d2db4c60900df822604b53ee9d5a168"
+      },
+      "resolve": {
+        "owner": "container",
+        "location": "7c92125a12fe5033ede4bece8bbd87b7262f65d77b73a67dac0ba3b0c3943fa1",
+        "sha256": "f2d1e7c46e768d263995b331483d08a7fa86ead85f5568d2a245df785803d261"
+      },
+      "callbacks": {
+        "owner": "container",
+        "location": "7c92125a12fe5033ede4bece8bbd87b7262f65d77b73a67dac0ba3b0c3943fa1",
+        "sha256": "f2d1e7c46e768d263995b331483d08a7fa86ead85f5568d2a245df785803d261"
+      }
+    }
+  },
+  "verified_sources": {
+    "dispatch": "compiled",
+    "root": "compiled",
+    "resolve": "compiled",
+    "callbacks": "compiled"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "worker": {
+    "pid": 12,
+    "generation": "12-d2c4f2f1216a",
+    "count": 5256,
+    "methods": {
+      "dispatch": {
+        "owner": "facade",
+        "location": "5db56b14b77cc141ef95c6c7e008dad98473454715b4e664c3f908153567f99a",
+        "sha256": "78d802832873c4b6b23e6c720914a03db720e95277b65afcaa571bdef543ba43"
+      },
+      "root": {
+        "owner": "facade",
+        "location": "5db56b14b77cc141ef95c6c7e008dad98473454715b4e664c3f908153567f99a",
+        "sha256": "78d802832873c4b6b23e6c720914a03db720e95277b65afcaa571bdef543ba43"
+      },
+      "resolve": {
+        "owner": "container",
+        "location": "7bc0c4895cece161a388662e043080ff2e9efd864a59e2935eb63348212c289e",
+        "sha256": "f9d84127dfb36836a5b54c6c1620f12cfb8a794e516e3c2b2f9c06999c9c359f"
+      },
+      "callbacks": {
+        "owner": "container",
+        "location": "7bc0c4895cece161a388662e043080ff2e9efd864a59e2935eb63348212c289e",
+        "sha256": "f9d84127dfb36836a5b54c6c1620f12cfb8a794e516e3c2b2f9c06999c9c359f"
+      }
+    }
+  },
+  "verified_sources": {
+    "dispatch": "native",
+    "root": "native",
+    "resolve": "native",
+    "callbacks": "native"
+  }
+}
