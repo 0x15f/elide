@@ -33,10 +33,13 @@ sha256sum context/* composer.phar profile.py sampler.php app/composer.lock > res
 docker build --platform linux/amd64 --iidfile results/image context
 image=$(cat results/image)
 stage=dependencies
-docker run --rm --entrypoint php -v "$work/app:/work/app" -v "$work/composer.phar:/work/composer.phar:ro" \
+# The host owns the mode-0700 work tree. Match that uid without granting
+# the offline sampler capabilities to bypass filesystem permissions.
+owner="$(id -u):$(id -g)"
+docker run --rm --user "$owner" -e HOME=/tmp --entrypoint php -v "$work/app:/work/app" -v "$work/composer.phar:/work/composer.phar:ro" \
   -w /work/app "$image" /work/composer.phar install --no-plugins --no-scripts --no-interaction --prefer-dist
 stage=sampler
-docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --cpus 1 --memory 1g \
+docker run --rm --user "$owner" --network none --read-only --cap-drop ALL --security-opt no-new-privileges --cpus 1 --memory 1g \
   --tmpfs /tmp:rw,nosuid,nodev,size=256m -v "$work:/work:ro" -v "$work/results:/work/results" \
   -w /work "$image" -B profile.py
 stage=completed

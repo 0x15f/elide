@@ -9,3 +9,9 @@ An offline export creates the original cached-graphs fixture. Each arm starts in
 The 5 ms CPU timer brackets the original application loop, including request creation, termination, scope reset, response verification and hash updates. OPcache and tracing JIT are checked before, during and after sampling. No DI microbenchmarks, socket clients, transport, confirmations or acceptance rules run here.
 
 The two mode files contain event-weighted root-to-leaf collapsed stacks and leaf and inclusive counts. Recursion counts once per event for inclusive attribution. An event can overrun its timer, so event counts may exceed sampled stack entries. PHP safepoints, JIT and internal callees affect attribution. Names are filtered and closure locations merged. Never infer HTTP throughput, relative speed, latency or production impact from these counts.
+
+## Run history
+
+[Run 49067119181](https://github.com/0x15f/elide/actions/runs/49067119181) failed before Python could open the profiling script. With Linux capabilities dropped, the container user lacked access to the runner-owned private directory. The [three retained files](../../docs/experiments/results/kernel-profile-49067119181) record the image, inputs and failed stage. The [ZIP](https://github.com/0x15f/elide/actions/runs/49067119181/artifacts/16656207417) SHA-256 is `84bcbe567cef5c3fe21016e5ded31ad37f3934d3f3f1de14c811eb61df4c64a1`. No CPU samples were collected.
+
+The corrected launcher runs the dependency installation and sampler under the directory owner's UID and GID. The sampling container retains its read-only filesystem, isolated network and dropped capabilities.
