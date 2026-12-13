@@ -1,0 +1,108 @@
+{
+    "schema_version": 1,
+    "diagnostic_only": true,
+    "global": "__elide_integration_hits",
+    "original_manifest_sha256": "bcbc596e4f05437bf299fe06912900638e100aa81d5b6f936ad3f7729c1ad8a6",
+    "selectors": {
+        "di": {
+            "eligible": [
+                "constructor:App\\ElideProbe\\Root"
+            ],
+            "fallback": [
+                "di:fallback"
+            ]
+        },
+        "method": {
+            "eligible": [
+                "method:methodProbe"
+            ],
+            "fallback": [
+                "method:fallback"
+            ]
+        },
+        "facade": {
+            "eligible": [
+                "facade:value"
+            ],
+            "fallback": [
+                "facade:fallback"
+            ]
+        },
+        "pipeline": {
+            "eligible": [
+                "pipeline:handle"
+            ],
+            "fallback": [
+                "pipeline:fallback"
+            ]
+        },
+        "route": {
+            "eligible": [
+                "route:show"
+            ],
+            "fallback": [
+                "route:fallback"
+            ]
+        },
+        "graphs": {
+            "eligible": [
+                "graph:succeeded"
+            ],
+            "fallback": [
+                "graph:fallback"
+            ]
+        }
+    },
+    "injections": {
+        "di:fallback": 40,
+        "constructor:App\\ElideProbe\\Alpha": 2,
+        "constructor:App\\ElideProbe\\AlternateRoot": 2,
+        "constructor:App\\ElideProbe\\Beta": 2,
+        "constructor:App\\ElideProbe\\GraphLeaf": 2,
+        "constructor:App\\ElideProbe\\GraphRoot": 3,
+        "constructor:App\\ElideProbe\\Leaf": 2,
+        "constructor:App\\ElideProbe\\MethodTarget": 2,
+        "constructor:App\\ElideProbe\\ProbeController": 2,
+        "constructor:App\\ElideProbe\\ProbeFacade": 2,
+        "constructor:App\\ElideProbe\\Root": 2,
+        "constructor:App\\ElideProbe\\ScopedValue": 2,
+        "constructor:App\\ElideProbe\\Stage": 3,
+        "method:fallback": 23,
+        "method:methodProbe": 1,
+        "graph:fallback": 1,
+        "graph:succeeded": 1,
+        "route:fallback": 15,
+        "route:show": 1,
+        "facade:value": 1,
+        "facade:fallback": 1,
+        "pipeline:handle": 4,
+        "pipeline:fallback": 7
+    },
+    "files": {
+        "BuildsServices.php": {
+            "original_sha256": "521d4315d307c8027842bdb479389752867ac1ca91469983cd79e971717b0dc9",
+            "instrumented_sha256": "b1afcb8f92f9dcd0c10e8937c1d0e96730f5fc856feee0c7ed7ccaa2eaf87f6b"
+        },
+        "CallsServices.php": {
+            "original_sha256": "c1bc809d56f49b4f37b891104b7ddc513f187319112559bc551439aa708133d9",
+            "instrumented_sha256": "b842bc705cff4c8dee360066cad7de6e459e7efdd353fc562eec3758bc9274b7"
+        },
+        "GraphFactories.php": {
+            "original_sha256": "c113696b15f5f86b0ebc28137ecb3220e5fb3c960d7950a367f0e511d68e9c13",
+            "instrumented_sha256": "37c0abc0b97b25127d9f715010cad63b9bfa10529cc9d53b4bd2078fd5938f7a"
+        },
+        "ControllerDispatcher.php": {
+            "original_sha256": "65c3ea07d18b58eed3617d8168e1dface8455fa0fd3965e917cb8dda792fdcc2",
+            "instrumented_sha256": "828753ccb5d8ef75619c5294342defb2fd9136fbacd09d63c0213e182f3d22e7"
+        },
+        "framework/Facade.php": {
+            "original_sha256": "8f728f58502dacf64488e1c43749456914ebc9fa64d4d490180812f7062651ce",
+            "instrumented_sha256": "2621c915701ae07330852c41a8b54476c48260a9f5bee9eb548a4b1d4b45c02a"
+        },
+        "framework/Pipeline.php": {
+            "original_sha256": "9c144c317caf2f8498f14d4c567b137ecd2879927b04fe414f9079830211f038",
+            "instrumented_sha256": "a44e7a0928bc56689854be896d1942440316ec9753a79c54bea4929a62350875"
+        }
+    },
+    "manifest_sha256": "dbd424ad259762aba78a3df261cf2b1eda62dc27843e010ded87cd402a38206e"
+}

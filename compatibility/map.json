@@ -170,7 +170,7 @@
         "tests/static-methods.php",
         "tests/reference-returns.php"
       ],
-      "boundary": "Unknown receivers, changed declarations, visibility and unsupported call layouts retain original calls. Plain positional arguments can skip reindexing when there are no extras. Variadic, attributed and reference parameters retain the existing path.",
+      "boundary": "Unknown receivers, changed declarations, visibility and unsupported call layouts retain original calls.",
       "provenance": [
         "candidate-ci",
         "prepared-alpha3-ci-77ff46c"
@@ -205,7 +205,7 @@
         "tests/controller-attributes.php",
         "tests/route-signatures.php"
       ],
-      "boundary": "Live parameter overrides, unsupported signatures and unproved helpers retain Laravel injection. With framework.stock-helpers and reviewed SDK definitions, the dispatcher may scan already bound objects directly. Cold Arr, overridden methods and alternate value helpers keep native scans.",
+      "boundary": "Live parameter overrides, unsupported signatures and unproved helpers retain Laravel injection.",
       "provenance": [
         "candidate-ci",
         "prepared-alpha3-ci-77ff46c"
@@ -4885,9 +4885,9 @@
     "note": "Separate exact-commit three-pair candidate archive evidence for real guard/policy/FormRequest, DB-free model binding/contextual attributes and synchronous event/job follow-ups. Counters prove only named controller metadata and event/job SDK branches; daemon, real DB transaction, cached boot and broad security completeness remain separate."
   },
   "current_proof": {
-    "status": "stale",
+    "status": "current",
     "matrix": "compatibility/current-proof.json",
-    "sha256": "21860adf8bf968cabeae1b3cb9a8960e29291cea2cb940de2236608dd6e8f6f4",
-    "note": "Format 92 changes generated dispatch. Retained format 91 evidence covers 0caaa9c. Refresh the source proof before release."
+    "sha256": "ffeef0e4fc65fb9cff15527bd4789a10537c7c1c83a26f9ef38c0ba4be766d3b",
+    "note": "All three producers tested a7e952c. Test outcomes include native skips and shared errors. Individual branch coverage and HTTP performance require separate evidence."
   }
 }
