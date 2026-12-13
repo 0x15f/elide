@@ -13,7 +13,7 @@ jobs:
     env:
       WORK: ${{ github.workspace }}/stock-screen
       PRIOR: 4fb6ba95e49addd28e7bf213641c9a05ab390b3b
-      CANDIDATE: 0c82539c66e10cd297149276c5857c7d36e5dc3a
+      CANDIDATE: a7e952c017fa1eacbd1c47b7aa8d67f56e8212d0
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
