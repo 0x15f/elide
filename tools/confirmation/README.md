@@ -1,6 +1,6 @@
 # Linux compatibility and performance confirmation tooling
 
-This experimental tooling prepares the public synthetic Laravel application in a fresh Linux x64 environment. The workflow currently exposes **readiness only**: it compiles and verifies artifacts, checks native/compiled behavior without measured requests, freezes source/runtime evidence, uploads the scoped evidence, and exits. No native Linux application readiness or throughput success has been established by the source tests.
+This experimental tooling prepares the public synthetic Laravel application in a fresh Linux x64 environment. The workflow defaults to **readiness**: it compiles and verifies artifacts, checks native/compiled behavior without measured requests, freezes source/runtime evidence, uploads the scoped evidence, and exits. Explicit confirmation additionally requires a published fixed-sample plan and exact approval bound to the prepared proof before any timer runs. Source tests alone establish neither runtime readiness nor throughput.
 
 The runtime derives from an exact official PHP 8.5.13 NTS linux/amd64 image. Its actual image ID, package inventory, PHP binary, extensions and shared libraries are retained. The derived apt installation is not a bit-reproducible rebuild unless its package repository and package bytes are separately pinned. A fresh GitHub-hosted VM is not dedicated physical hardware.
 

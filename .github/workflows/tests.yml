@@ -30,6 +30,11 @@ jobs:
       - run: php tools/compatibility.php validate
       - name: Benchmark evidence durability fault tests
         run: python3 -m unittest discover -s benchmarks/upstream-laravel -p 'test_*.py' -v
+      - name: Linux confirmation protocol fault tests
+        run: |
+          python3 -m unittest discover -s tools/confirmation -p 'test_*.py'
+          python3 -m unittest discover -s tools/confirmation/prepare-adapter -p 'test_*.py'
+          python3 -m unittest discover -s tools/confirmation/oci -p 'test_*.py'
       - run: composer validate --strict
       - run: composer update --with='laravel/framework:^${{ matrix.laravel }}.0' --no-interaction --prefer-dist
       - name: Record actual runtime and resolved SDK

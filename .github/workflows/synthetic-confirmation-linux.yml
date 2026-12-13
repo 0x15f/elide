@@ -1,11 +1,11 @@
-name: Synthetic Linux readiness
+name: Synthetic Linux readiness and confirmation
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: This published workflow only performs clockless readiness
+        description: Readiness is default; confirm requires exact published preregistration and root approval
         type: choice
-        options: [readiness]
+        options: [readiness, confirm]
         default: readiness
       preregistration_commit:
         description: Full published tooling and readiness plan commit
@@ -21,33 +21,61 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: elide-linux-readiness-${{ inputs.experiment_id }}
+  group: elide-linux-synthetic-${{ inputs.experiment_id }}
   cancel-in-progress: false
 jobs:
   readiness:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ inputs.preregistration_commit }}
           fetch-depth: 0
           persist-credentials: false
-      - name: Build exact-base local runtime before preparation
+      - name: Validate exact published source and first attempt before preparation
         env:
           REQUEST_MODE: ${{ inputs.mode }}
-        run: |
-          test "$REQUEST_MODE" = readiness
-          mkdir "$RUNNER_TEMP/elide-runtime-build"
-          cp tools/confirmation/oci/Dockerfile.prototype "$RUNNER_TEMP/elide-runtime-build/Dockerfile"
-          docker build --platform linux/amd64 --progress plain --iidfile "$RUNNER_TEMP/elide-runtime-build/image-id" "$RUNNER_TEMP/elide-runtime-build" > "$RUNNER_TEMP/elide-runtime-build/build.log" 2>&1
-      - name: Create owned same-path work and immutable image inventory
-        env:
           REQUEST_PREREG: ${{ inputs.preregistration_commit }}
           REQUEST_CANDIDATE: ${{ inputs.candidate_commit }}
           REQUEST_EXPERIMENT: ${{ inputs.experiment_id }}
         run: |
-          python3 tools/confirmation/oci/configure.py --checkout "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/elide-confirmation-$GITHUB_RUN_ID-1" --prereg "$REQUEST_PREREG" --candidate "$REQUEST_CANDIDATE" --experiment "$REQUEST_EXPERIMENT" --image "$(cat "$RUNNER_TEMP/elide-runtime-build/image-id")" --export "$RUNNER_TEMP/elide-evidence-$GITHUB_RUN_ID-1"
+          mkdir "$RUNNER_TEMP/elide-runtime-build"
+          python3 - <<'PY'
+          import os,pathlib,json,re,subprocess,sys,hashlib
+          sys.path.insert(0,str(pathlib.Path('tools/confirmation').resolve()))
+          from approval_gate import context,WORKFLOW_PATH
+          ctx=context(os.environ)
+          for key in ['REQUEST_PREREG','REQUEST_CANDIDATE']:
+              if re.fullmatch('[a-f0-9]{40}',os.environ[key]) is None:raise ValueError('Full source identity required')
+          if subprocess.check_output(['git','rev-parse','HEAD']).decode().strip()!=os.environ['REQUEST_PREREG']:raise ValueError('Checkout differs from requested preregistration')
+          executed=subprocess.check_output(['git','show',ctx['workflow_sha']+':'+WORKFLOW_PATH])
+          if executed!=pathlib.Path(WORKFLOW_PATH).read_bytes():raise ValueError('Actual executed workflow differs from preregistered bytes')
+          if subprocess.check_output(['git','diff','--name-only',os.environ['REQUEST_CANDIDATE'],os.environ['REQUEST_PREREG'],'--','src','bin','benchmarks','composer.json']).strip():raise ValueError('Measured sources changed after candidate freeze')
+          if os.environ['REQUEST_MODE']=='confirm':
+              plan=json.loads(pathlib.Path('tools/confirmation/plans/linux-formal-v1.json').read_text())
+              if plan['status']!='PREREGISTERED' or plan['candidate_commit']!=os.environ['REQUEST_CANDIDATE'] or plan['experiment_id']!=os.environ['REQUEST_EXPERIMENT']:raise ValueError('Formal plan identity differs')
+          elif os.environ['REQUEST_MODE']!='readiness':raise ValueError('Unknown mode')
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'elide-runtime-build/preflight.json'
+          p.write_text(json.dumps({'status':'SOURCE-PREFLIGHT-PASS','github':ctx,'mode':os.environ['REQUEST_MODE'],'candidate':os.environ['REQUEST_CANDIDATE'],'preregistration':os.environ['REQUEST_PREREG']})+'\n')
+          PY
+      - name: Build exact-base local runtime before preparation
+        env:
+          REQUEST_MODE: ${{ inputs.mode }}
+        run: |
+          case "$REQUEST_MODE" in readiness|confirm) ;; *) exit 1 ;; esac
+          test -d "$RUNNER_TEMP/elide-runtime-build"
+          cp tools/confirmation/oci/Dockerfile.prototype "$RUNNER_TEMP/elide-runtime-build/Dockerfile"
+          docker build --platform linux/amd64 --progress plain --iidfile "$RUNNER_TEMP/elide-runtime-build/image-id" "$RUNNER_TEMP/elide-runtime-build" > "$RUNNER_TEMP/elide-runtime-build/build.log" 2>&1
+      - name: Create owned same-path work and immutable image inventory
+        env:
+          REQUEST_MODE: ${{ inputs.mode }}
+          REQUEST_PREREG: ${{ inputs.preregistration_commit }}
+          REQUEST_CANDIDATE: ${{ inputs.candidate_commit }}
+          REQUEST_EXPERIMENT: ${{ inputs.experiment_id }}
+        run: |
+          case "$REQUEST_MODE" in readiness) PREP_MODE=readiness ;; confirm) PREP_MODE=prepare-confirm ;; *) exit 1 ;; esac
+          python3 tools/confirmation/oci/configure.py --mode "$PREP_MODE" --checkout "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/elide-confirmation-$GITHUB_RUN_ID-1" --prereg "$REQUEST_PREREG" --candidate "$REQUEST_CANDIDATE" --experiment "$REQUEST_EXPERIMENT" --image "$(cat "$RUNNER_TEMP/elide-runtime-build/image-id")" --export "$RUNNER_TEMP/elide-evidence-$GITHUB_RUN_ID-1"
           cp "$RUNNER_TEMP/elide-runtime-build/build.log" "$RUNNER_TEMP/elide-confirmation-$GITHUB_RUN_ID-1/image-build.log"
           python3 tools/confirmation/oci/image_inventory.py --image-id "$(cat "$RUNNER_TEMP/elide-runtime-build/image-id")" --dockerfile tools/confirmation/oci/Dockerfile.prototype --build-log "$RUNNER_TEMP/elide-confirmation-$GITHUB_RUN_ID-1/image-build.log" --output "$RUNNER_TEMP/elide-confirmation-$GITHUB_RUN_ID-1/image-inventory.json"
       - name: Fetch exact public Composer PHAR and verify bytes
@@ -60,6 +88,98 @@ jobs:
           PY
       - name: Run clockless preparation and freeze inside isolated owned runtime
         run: python3 tools/confirmation/oci/readiness.py --config "$RUNNER_TEMP/elide-confirmation-$GITHUB_RUN_ID-1/config.json"
+      - name: Upload exact prepared proof before any root approval
+        if: ${{ inputs.mode == 'confirm' }}
+        id: prepared
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: elide-linux-prepared-${{ github.run_id }}-v1
+          path: ${{ runner.temp }}/elide-evidence-${{ github.run_id }}-1/
+          archive: true
+          overwrite: false
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+      - name: Bind uploaded proof and explicit confirmation configuration
+        if: ${{ inputs.mode == 'confirm' }}
+        env:
+          PREPARED_ARTIFACT_ID: ${{ steps.prepared.outputs.artifact-id }}
+          PREPARED_ARTIFACT_DIGEST: ${{ steps.prepared.outputs.artifact-digest }}
+        run: |
+          python3 - <<'PY'
+          import os,pathlib,json,re
+          w=pathlib.Path(os.environ['RUNNER_TEMP'])/('elide-confirmation-'+os.environ['GITHUB_RUN_ID']+'-1')
+          artifact_id=int(os.environ['PREPARED_ARTIFACT_ID']);digest=os.environ['PREPARED_ARTIFACT_DIGEST']
+          if digest.startswith('sha256:'):digest=digest[7:]
+          if artifact_id<=0 or re.fullmatch('[a-f0-9]{64}',digest) is None:raise ValueError('Invalid uploaded proof identity')
+          (w/'upload.json').write_text(json.dumps({'artifact_id':artifact_id,'artifact_digest':digest})+'\n')
+          c=json.loads((w/'config.json').read_text())
+          if c['mode']!='prepare-confirm':raise ValueError('Preparation session mode mismatch')
+          c['mode']='confirm';c['export']=str(pathlib.Path(os.environ['RUNNER_TEMP'])/('elide-attempt-evidence-'+os.environ['GITHUB_RUN_ID']+'-1'))
+          (w/'confirm-config.json').write_text(json.dumps(c)+'\n')
+          PY
+      - name: Wait for exact root approval then execute both original fixed stages
+        if: ${{ inputs.mode == 'confirm' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/confirmation/oci/confirm.py --config "$RUNNER_TEMP/elide-confirmation-$GITHUB_RUN_ID-1/confirm-config.json"
+      - name: Require both preregistered lower bounds after complete HTTP audit
+        if: ${{ inputs.mode == 'confirm' }}
+        run: |
+          python3 - <<'PY'
+          import os,pathlib,json,hashlib,shutil
+          w=pathlib.Path(os.environ['RUNNER_TEMP'])/('elide-confirmation-'+os.environ['GITHUB_RUN_ID']+'-1')
+          a=json.loads((w/'result/audit.json').read_text());t=json.loads((w/'result/terminal.json').read_text())
+          if t['status']!='COMPLETE':raise ValueError('Incomplete original stages')
+          decision={'schema':1,'requires_both_kernel_and_socket':True,'minimum_lower_bound_each':1.60,'kernel':a['kernel'],'socket':a['socket'],'target_met':a['kernel']['one_sided_95_lower']>=1.60 and a['socket']['one_sided_95_lower']>=1.60,'original_audit_target_met_is_socket_only':a['target_met']}
+          out=pathlib.Path(os.environ['RUNNER_TEMP'])/('elide-attempt-evidence-'+os.environ['GITHUB_RUN_ID']+'-1')/'result/formal-decision.json'
+          source=w/'result/formal-decision.json';source.write_text(json.dumps(decision,indent=2)+'\n');shutil.copyfile(source,out)
+          manifest=out.parent.parent/'export-manifest.json';entries=json.loads(manifest.read_text());entries['result/formal-decision.json']={'source':str(source),'sha256':hashlib.sha256(source.read_bytes()).hexdigest()};manifest.write_text(json.dumps(entries,indent=2)+'\n')
+          if not decision['target_met']:raise SystemExit('Fixed confirmation did not meet both preregistered lower bounds; retain complete failed result, no rerun')
+          PY
+      - name: Always stop and remove only this exact owned preparation runtime
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import os,pathlib,json,sys,subprocess,re,hashlib,shutil
+          sys.path.insert(0,str(pathlib.Path('tools/confirmation/oci').resolve()))
+          from launcher import Runtime
+          run_id=os.environ['GITHUB_RUN_ID'];w=pathlib.Path(os.environ['RUNNER_TEMP'])/('elide-confirmation-'+run_id+'-1');p=w/'runtime-session.json'
+          evidence=pathlib.Path(os.environ['RUNNER_TEMP'])/('elide-cleanup-evidence-'+run_id+'-1')
+          evidence.mkdir(parents=True,exist_ok=False)
+          status={'schema':1,'kind':'FINAL-OWNED-RUNTIME-CLEANUP','run_id':run_id,'status':'STARTED','target_cid':None,'prepared_proof_overwritten':False};failure=None
+          try:
+              s=json.loads(p.read_text()) if p.exists() else None
+              if s is None and (w/'oci-journal.json').exists() and (w/'config.json').exists():
+                  rows=json.loads((w/'oci-journal.json').read_text());created=[r for r in rows if r.get('exit')==0 and r.get('argv',[None,None])[1]=='create']
+                  if created:
+                      if len(created)!=1:raise RuntimeError('Ambiguous owned create journal')
+                      cid=created[0]['stdout'].strip()
+                      if re.fullmatch('[a-f0-9]{64}',cid) is None:raise RuntimeError('Invalid journaled CID')
+                      s={'cid':cid,'image_id':json.loads((w/'config.json').read_text())['image_id']}
+              if s is not None:
+                  status['target_cid']=s['cid'];probe=subprocess.run(['docker','inspect',s['cid']],capture_output=True,text=True)
+                  if probe.returncode==0:
+                      r=Runtime(w,s['image_id'],run_id,1);r.cid=s['cid']
+                      if (w/'oci-journal.json').exists():r.journal=json.loads((w/'oci-journal.json').read_text())
+                      r.cleanup();status['status']='OWNED-RUNTIME-REMOVED'
+                  elif 'No such' in probe.stderr:status['status']='OWNED-RUNTIME-ALREADY-REMOVED'
+                  else:raise RuntimeError('Owned runtime cleanup observation failed')
+              else:status['status']='NO-OWNED-RUNTIME-RECORDED'
+          except BaseException as error:
+              failure=error;status.update(status='FAILED-RETAINED',failure_type=type(error).__name__,reason=str(error))
+          finally:
+              manifest={}
+              journal=w/'oci-journal.json'
+              if journal.exists():
+                  if journal.is_symlink() or not journal.is_file():raise RuntimeError('Unsafe final journal path')
+                  shutil.copyfile(journal,evidence/'oci-journal-final.json')
+              (evidence/'cleanup-status.json').write_text(json.dumps(status,indent=2)+'\n')
+              for f in sorted(evidence.iterdir()):
+                  if f.is_file():manifest[f.name]={'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),'bytes':f.stat().st_size}
+              (evidence/'cleanup-manifest.json').write_text(json.dumps({'schema':1,'kind':'FINAL-CLEANUP-EVIDENCE','files':manifest},indent=2)+'\n')
+          if failure is not None:raise failure
+          PY
       - name: Retain recoverable proof and failures
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -67,7 +187,10 @@ jobs:
           name: elide-linux-readiness-${{ github.run_id }}-v1
           path: |
             ${{ runner.temp }}/elide-evidence-${{ github.run_id }}-1/
+            ${{ runner.temp }}/elide-attempt-evidence-${{ github.run_id }}-1/
+            ${{ runner.temp }}/elide-cleanup-evidence-${{ github.run_id }}-1/
             ${{ runner.temp }}/elide-runtime-build/build.log
+            ${{ runner.temp }}/elide-runtime-build/preflight.json
           archive: true
           overwrite: false
           include-hidden-files: true

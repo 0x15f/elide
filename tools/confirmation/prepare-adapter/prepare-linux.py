@@ -8,7 +8,7 @@ from approval_gate import require, sha
 from canonical_regions import CANONICAL, WORKLOAD_SHA, verify as verify_regions
 from patch_harness import apply
 from run import FLAGS, runtime_probe, snapshot
-CANDIDATE='3c6aff8e778191729673c1df6cb2bed8a51e0c8f'
+CANDIDATE='1c86a9aa85365d96454e21c4ef94d44f02039fac'
 HELPER_INVENTORY='docs/experiments/results/elide-60-attempt3-b4b856e-helper-proof.json'
 LOCK='docs/experiments/results/kernel-b22-vs-alpha4/fixture/sdk-composer.lock'
 
