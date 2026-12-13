@@ -1,0 +1,6 @@
+# The unmodified stock-screen base remains the only runtime stage.
+COPY excimer-1.2.6.tgz /tmp/excimer.tgz
+RUN echo '7b5fe1f68f2b1a62bd0394d4bf165eafe6b7ceb3fc20ab885e733d356db0d034  /tmp/excimer.tgz' | sha256sum -c - \
+ && tar xzf /tmp/excimer.tgz -C /tmp && cd /tmp/excimer-1.2.6 \
+ && phpize && ./configure --enable-excimer && make -j2 && make install \
+ && php -d extension=excimer.so -r 'exit(PHP_VERSION === "8.5.13" && !PHP_ZTS && phpversion("excimer") === "1.2.6" && defined("EXCIMER_CPU") ? 0 : 1);'
