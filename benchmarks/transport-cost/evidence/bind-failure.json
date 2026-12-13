@@ -1,0 +1,13 @@
+{
+  "kind": "TRANSPORT-COST-DIAGNOSTIC-ONLY",
+  "attempt": 1,
+  "smoke": true,
+  "arm": "native",
+  "stage": "stream_socket_server",
+  "error": "Loopback bind failed: Operation not permitted",
+  "http_responses_received": 0,
+  "completed_rows": 0,
+  "stderr_bytes": 665,
+  "stderr_sha256": "eb76afddd731a049734cd1b675d5882984ac785e66e55c3401caeb0a1e03a428",
+  "retention": "Original stderr contains private temporary file paths. Its failure text and original digest are retained here."
+}
