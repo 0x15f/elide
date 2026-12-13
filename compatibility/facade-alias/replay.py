@@ -1,4 +1,4 @@
-"""Replay the format 95 and 96 failures and the format 97 correction."""
+"""Replay the format 83, 95 and 96 failures and the format 97 correction."""
 from pathlib import Path
 import json
 import subprocess
@@ -6,6 +6,7 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 VERSIONS = {
+    83: ('e799701a4302d696768024b88521693a0abcafbc', ['right', 'decoy', 'decoy']),
     95: ('26517c5a1bf069ff3cb114245507d68f5e1b5f1f', ['right', 'decoy', 'decoy']),
     96: ('21502867bb453bc8823a8861bf75d532e0aa9f94', ['right', 'right', 'decoy']),
     97: ('0a7cbc8cb3a50ee45583b406433e9c68d504712f', ['right', 'right', 'right']),

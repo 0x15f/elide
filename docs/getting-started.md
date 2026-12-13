@@ -11,7 +11,7 @@ composer require '0x15f/elide:^0.1@alpha'
 vendor/bin/elide help
 ```
 
-Don't use `--dev`: the generated build loads Elide's runtime in production. To pin the published preview exactly, require `0x15f/elide:0.1.0-alpha.1`. Rebuild after every Elide upgrade.
+Install Elide as a production dependency because generated code loads its runtime. To pin the tested preview, require `0x15f/elide:0.1.0-alpha.4`. Rebuild after every Elide upgrade.
 
 ## 2. Configure
 
@@ -19,7 +19,7 @@ Don't use `--dev`: the generated build loads Elide's runtime in production. To p
 vendor/bin/elide init
 ```
 
-This writes `elide.php`:
+On alpha.4, edit the generated `elide.php` before compiling. Remove `facades` and `managers` from the enabled passes. A [trait alias regression](../compatibility/facade-alias/) can select the wrong warm service even when artifact verification passes. Use the following configuration, rebuild in a fresh release directory and restart long-lived workers.
 
 ```php
 <?php
@@ -27,13 +27,13 @@ This writes `elide.php`:
 return [
     'sources' => ['app'],
     'output' => '.elide',
-    'passes' => ['container', 'facades'],
+    'passes' => ['container'],
     'classes' => [],
     'intrinsics' => [],
 ];
 ```
 
-Paths are relative to the project root, and the output must live outside your source directories. Start with these two passes and add more once you've read the diagnostics. The [pass reference](reference.md#compiler-passes) covers each one.
+Paths are relative to the project root, and the output must live outside your source directories. The [pass reference](reference.md#compiler-passes) covers each one.
 
 Constructor and method injection only compile with `'intrinsics' => ['framework.stock-helpers']`. That's a promise that nothing defines namespaced substitutes for Laravel's helper functions while the process runs. Without it, injection runs natively. Bindings and callbacks stay live either way.
 

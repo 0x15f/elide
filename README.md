@@ -50,7 +50,8 @@ vendor/bin/elide help
 
 Install Elide as a production dependency, not with `--dev`: generated bootstraps use its runtime loader. Commit your Composer lock file and rebuild artifacts after upgrading.
 
-The published preview is `0.1.0-alpha.1`. The PHP 8.5 minimum applies to upcoming releases; check a tag's own Composer requirements before installing an older preview.
+> [!WARNING]
+> The [published alpha.4](https://packagist.org/packages/0x15f/elide#v0.1.0-alpha.4) can resolve the wrong warm service when a trait alias shares source lines with an unrelated facade accessor. The [format 97 correction](compatibility/facade-alias/) is unreleased. On alpha.4, remove `facades` and `managers` from `passes`, rebuild in a clean release directory and restart workers. Use the same precaution when rolling back.
 
 ## Quick start
 
@@ -58,13 +59,14 @@ Run from your application's root:
 
 ```sh
 vendor/bin/elide init             # create elide.php
+# On alpha.4, edit elide.php to use the container-only example below before compiling.
 vendor/bin/elide analyze --boot   # report what can be compiled
 vendor/bin/elide compile --boot   # write the build to .elide/
 vendor/bin/elide verify           # check the build against its inputs
 vendor/bin/elide explain --json   # per-pass diagnostics
 ```
 
-`init` writes a small starting configuration:
+For alpha.4, change the configuration written by `init` to use only the container pass.
 
 ```php
 <?php
@@ -72,7 +74,7 @@ vendor/bin/elide explain --json   # per-pass diagnostics
 return [
     'sources' => ['app'],
     'output' => '.elide',
-    'passes' => ['container', 'facades'],
+    'passes' => ['container'],
     'classes' => [],
     'intrinsics' => [],
 ];
@@ -140,7 +142,7 @@ See the [pass reference](docs/reference.md#compiler-passes), [coverage and roadm
 
 With the unreleased [`rawdog.inline` pass](benchmarks/rawdog-import/), imported calls with literal arguments compile to direct Laravel expressions. The checked loop measured **84.48 ns/op** with OPcache and **47.47 ns/op** with tracing JIT on PHP 8.5.13. For remaining calls, [register the optional implementation](docs/reference.md#removing-the-separate-package) or keep the package. Variable calls [matched Rawdog within 5%](benchmarks/rawdog-import/fallback.md) in both configurations. The [live replacement check](benchmarks/octane/bridge/) passed on both Octane extensions.
 
-On [Octane with identical rawdog calls](docs/experiments/octane-26517c5.md), unreleased commit `26517c5` delivered **16.24% higher throughput on Swoole** and **16.78% on OpenSwoole** than native Laravel with rawdog. The conservative 95% lower bounds were 15.15% and 15.75%. All 420,480 responses passed. The comparison covers all enabled passes on a synthetic SQLite workload. Each compiled worker ran without rawdog.
+On [Octane with identical rawdog calls](docs/experiments/octane-0a7cbc8.md), unreleased commit `0a7cbc8` delivered **12.22% higher throughput on Swoole** and **13.40% on OpenSwoole** than native Laravel with rawdog. The conservative 95% lower bounds were 11.52% and 12.45%. All 420,480 responses passed. The comparison covers all enabled passes on a synthetic SQLite workload. Each compiled worker ran without rawdog.
 
 The [format 93 Linux confirmation](docs/experiments/linux-confirmation-3eb78bb.md) at `3eb78bb` measured **63.58% higher TCP HTTP throughput** over native Laravel on the original synthetic persistent-worker workload. Both conservative 95% lower bounds cleared 60% with **62.94% for HTTP** and **73.28% for the kernel**. All 1.52 million measured responses and cycles passed verification. This workload excludes database queries and Octane.
 
