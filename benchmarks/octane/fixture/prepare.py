@@ -84,7 +84,15 @@ def create(arm, package):
         }
 """ + marker))
         (root / "bootstrap/ownership.php").write_bytes((FIXTURE / "ownership.php").read_bytes())
-    (root / "bootstrap/app.php").write_bytes((FIXTURE / "bootstrap.php").read_bytes())
+    bootstrap = (FIXTURE / "bootstrap.php").read_bytes()
+    if os.getenv("OCTANE_LIFECYCLE") == "true":
+        (root / "app/Lifecycle.php").write_bytes((FIXTURE / "Lifecycle.php").read_bytes())
+        marker = b"    Route::get('/bench/health', HealthController::class);"
+        if bootstrap.count(marker) != 1:
+            raise ValueError("Unexpected fixture routing")
+        route = br"    Route::get('/bench/lifecycle/{phase}', \Bench\LifecycleController::class);"
+        bootstrap = bootstrap.replace(marker, marker + b"\n" + route)
+    (root / "bootstrap/app.php").write_bytes(bootstrap)
     (root / "bootstrap/providers.php").write_text("<?php return [];\n")
     (root / "elide.php").write_bytes((FIXTURE / "elide.php").read_bytes())
     (root / "artisan").write_text(r"""<?php
