@@ -1,0 +1,5 @@
+{
+    "package": "0x15f/elide",
+    "type": "patch",
+    "summary": "Keep event interface discovery native when class_implements is disabled or replaced by a user-defined helper."
+}

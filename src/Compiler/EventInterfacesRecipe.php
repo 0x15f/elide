@@ -35,7 +35,7 @@ protected function addInterfaceListeners($eventName, array $listeners = [])
 {
     static $__elideInterfaces = [];
     static $__elideBuiltin;
-    $__elideBuiltin ??= __GUARD__;
+    $__elideBuiltin ??= __GUARD__ && \function_exists('class_implements') && (new \ReflectionFunction('class_implements'))->isInternal();
     foreach ($__elideBuiltin
         ? (\is_string($eventName) && \class_exists($eventName, false)
             ? ($__elideInterfaces[$eventName] ??= \class_implements($eventName))

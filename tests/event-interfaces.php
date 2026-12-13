@@ -45,6 +45,12 @@ class InspectEvents extends Illuminate\Events\Dispatcher {
 $GLOBALS['helperCalls'] = [];
 $helper = 'namespace Illuminate\\Events; function class_implements($class) { $GLOBALS["helperCalls"][] = is_object($class) ? get_class($class) : $class; return array_reverse(\\class_implements($class)); }';
 if ($argv[2] === 'early') { eval($helper); }
+if ($argv[2] === 'redefined') {
+    function class_implements($class, $autoload = true) {
+        $GLOBALS['helperCalls'][] = is_object($class) ? get_class($class) : $class;
+        return (new ReflectionClass($class))->getInterfaceNames();
+    }
+}
 $events = new InspectEvents;
 $log = [];
 foreach ([MetadataEvent::class, FirstEvent::class, ParentEvent::class, SecondEvent::class, 'Metadata*'] as $name) {
@@ -72,16 +78,17 @@ $out[] = $events->dispatch(new MetadataEvent);
 $out[] = $GLOBALS['helperCalls'];
 $out[] = $GLOBALS['prepared'];
 $out[] = $log;
-if ($argv[1] === 'compiled' && $argv[2] !== 'early') {
+if ($argv[1] === 'compiled' && ! in_array($argv[2], ['early', 'redefined'], true)) {
     $cache = (new ReflectionMethod(Illuminate\Events\Dispatcher::class, 'addInterfaceListeners'))->getStaticVariables()['__elideInterfaces'] ?? [];
     if (($cache[MetadataEvent::class] ?? null) !== class_implements(MetadataEvent::class)) { throw new RuntimeException('Interface cache never activated.'); }
 }
 echo json_encode($out, JSON_THROW_ON_ERROR);
 SOURCE);
-    foreach ($stock ? ['ordinary'] : ['early', 'late'] as $variant) {
+    foreach ($stock ? ['ordinary', 'redefined'] : ['early', 'late', 'redefined'] as $variant) {
+        $options = $variant === 'redefined' ? ['-d', 'disable_functions=class_implements'] : [];
         $outputs = [];
         foreach (['native', 'compiled'] as $mode) {
-            $process = proc_open([PHP_BINARY, $root.'/run.php', $mode, $variant], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+            $process = proc_open([PHP_BINARY, ...$options, $root.'/run.php', $mode, $variant], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
             $outputs[$mode] = stream_get_contents($pipes[1]);
             $error = stream_get_contents($pipes[2]);
             fclose($pipes[1]);
