@@ -10,11 +10,17 @@ on:
         description: Test the untagged format 95 release rehearsal (leave format95 unchecked)
         type: boolean
         default: false
+      candidate:
+        description: Full SHA of an allowlisted release rehearsal (leave both switches unchecked)
+        type: string
+        default: ''
 permissions:
   contents: read
 jobs:
   upgrade:
     if: github.ref == 'refs/heads/main'
+    env:
+      PREVIEW_SHA: ${{ inputs.candidate }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
@@ -34,6 +40,15 @@ jobs:
           php-version: ${{ matrix.php }}
           extensions: bcmath, curl, dom, fileinfo, filter, intl, mbstring, openssl, pdo_sqlite, simplexml, sqlite3, tokenizer, xml, xmlwriter, zip
           coverage: none
+      - name: Rebuild the selected allowlisted rehearsal
+        if: inputs.candidate != ''
+        run: |
+          test "${{ inputs.format95 }}" = false
+          test "${{ inputs.preview }}" = false
+          [[ "$PREVIEW_SHA" =~ ^[a-f0-9]{40}$ ]]
+          suite=tools/upgrade-rehearsal/candidates
+          python3 -B "$suite/candidate.py" "$PREVIEW_SHA" "$RUNNER_TEMP/preview" prepare
+          ELIDE_REHEARSAL_SOURCE="$RUNNER_TEMP/preview" python3 -B -m unittest discover -s "$suite"
       - name: Rebuild the exact untagged version rehearsal
         if: inputs.preview
         run: |
@@ -55,7 +70,9 @@ jobs:
         run: |
           curl -fsSL --proto '=https' https://getcomposer.org/download/2.11.4/composer.phar -o "$RUNNER_TEMP/composer.phar"
           runner=(tools/upgrade-rehearsal/rehearse.py)
-          if [ "${{ inputs.format95 }}" = true ]; then
+          if [ -n "$PREVIEW_SHA" ]; then
+            runner=(tools/upgrade-rehearsal/candidates/candidate.py "$PREVIEW_SHA" "$RUNNER_TEMP/preview")
+          elif [ "${{ inputs.format95 }}" = true ]; then
             runner=(tools/upgrade-rehearsal/format95/adapter.py)
           elif [ "${{ inputs.preview }}" = true ]; then
             runner=(tools/upgrade-rehearsal/preview/adapter.py --source "$ELIDE_REHEARSAL_SOURCE")
