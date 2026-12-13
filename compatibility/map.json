@@ -4887,7 +4887,7 @@
   "current_proof": {
     "status": "stale",
     "matrix": "compatibility/current-proof.json",
-    "sha256": "0113ff115eec6cd7ecb7a981076b5d3c6ac99016ac09c0f2d45afbd88244ef09",
-    "note": "Format 88 changes the compiler. The retained proofs cover c0cee90 at format 85. Fresh repository, installed consumer and upstream proof is required before release."
+    "sha256": "5568c303b1c976eb818b9f42f273282fed3ce7f9504b14895de439e5fb521e2f",
+    "note": "Format 91 changes the compiler. The retained proofs cover c0cee90 at format 85. Fresh repository, installed consumer and upstream proof is required before release."
   }
 }
