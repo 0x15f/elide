@@ -1,0 +1,406 @@
+{
+  "status": "pass",
+  "schema": 1,
+  "kind": "sqlite-queue-worker",
+  "arms": {
+    "native": {
+      "compiler": null,
+      "files": {
+        "app/Fixture.php": "03c221ec9d4596d5244400dcbc1fc5265a2b52cadb0047c7b3413aecd67af7fa"
+      },
+      "producer": {
+        "laravel": "12.77.0",
+        "php": "8.5.13",
+        "queued": 3
+      },
+      "worker": {
+        "trace": [
+          [
+            "JobProcessing",
+            "poison",
+            1,
+            1
+          ],
+          [
+            "handle",
+            "poison",
+            1,
+            1,
+            true,
+            true,
+            true
+          ],
+          [
+            "JobExceptionOccurred",
+            "poison",
+            1,
+            1
+          ],
+          [
+            "JobReleasedAfterException",
+            "poison",
+            1,
+            1
+          ],
+          [
+            "JobAttempted",
+            "poison",
+            1,
+            1,
+            false
+          ],
+          [
+            "JobProcessing",
+            "recover",
+            1,
+            2
+          ],
+          [
+            "handle",
+            "recover",
+            1,
+            2,
+            true,
+            true,
+            true
+          ],
+          [
+            "JobExceptionOccurred",
+            "recover",
+            1,
+            2
+          ],
+          [
+            "JobReleasedAfterException",
+            "recover",
+            1,
+            2
+          ],
+          [
+            "JobAttempted",
+            "recover",
+            1,
+            2,
+            false
+          ],
+          [
+            "JobProcessing",
+            "bound",
+            1,
+            3
+          ],
+          [
+            "bound",
+            3,
+            true,
+            true
+          ],
+          [
+            "JobProcessed",
+            "bound",
+            1,
+            3
+          ],
+          [
+            "JobAttempted",
+            "bound",
+            1,
+            3,
+            true
+          ],
+          [
+            "JobProcessing",
+            "poison",
+            2,
+            4
+          ],
+          [
+            "handle",
+            "poison",
+            2,
+            4,
+            true,
+            true,
+            true
+          ],
+          [
+            "failure-hook",
+            "poison",
+            "controlled-poison"
+          ],
+          [
+            "JobFailed",
+            "poison",
+            2,
+            4
+          ],
+          [
+            "JobExceptionOccurred",
+            "poison",
+            2,
+            4
+          ],
+          [
+            "JobAttempted",
+            "poison",
+            2,
+            4,
+            false
+          ],
+          [
+            "JobProcessing",
+            "recover",
+            2,
+            5
+          ],
+          [
+            "handle",
+            "recover",
+            2,
+            5,
+            true,
+            true,
+            true
+          ],
+          [
+            "JobProcessed",
+            "recover",
+            2,
+            5
+          ],
+          [
+            "JobAttempted",
+            "recover",
+            2,
+            5,
+            true
+          ],
+          [
+            "stop",
+            0,
+            "empty",
+            5
+          ]
+        ],
+        "remaining": 0,
+        "failed": "poison",
+        "handle_calls": 4,
+        "caller": "BoundMethod.php"
+      }
+    },
+    "production": {
+      "compiler": {
+        "format": 94,
+        "methods": [
+          "StableQueue\\Work::handle",
+          "StableQueue\\BoundWork::handle"
+        ]
+      },
+      "files": {
+        "app/Fixture.php": "03c221ec9d4596d5244400dcbc1fc5265a2b52cadb0047c7b3413aecd67af7fa",
+        ".elide/.elide-build": "1189a2541f7561362298fd709c085e88bd5134c48a93e125e1a346c6b1ffa2bd",
+        ".elide/.gitignore": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b",
+        ".elide/Application.php": "2de152da61874766cf0596745644974a7c1bda36743c7bf6d6550a8c4378ea64",
+        ".elide/BuildsServices.php": "fc2964f80468c23585119d9d0e9bbe605f43c634c302fa54cbc14ad94a0a0536",
+        ".elide/BusPlans.php": "a43f53c30fc94709bf44bd07a13598a45e937b3c2b407583d708afb15e17e47b",
+        ".elide/CallsServices.php": "cadaeceb79dab241aaea81cd196cdd8488ef8c1c2587b5a0c3fd0aa3d82ac946",
+        ".elide/Container.php": "7b09a7d232f1bd947a256825e2e350f2a6c0f37562a383fd5968ab81d0437402",
+        ".elide/EloquentDispatch.php": "080bcbfb034f7b388703034635e7a068b0c60e6890b2ad9169773f6d9d9b0138",
+        ".elide/FacadePlans.php": "227fe2f614a3c236fd46b176a516171c17bfc7a601910f28cb966878c8932b43",
+        ".elide/Facades.php": "3929d5b78924b7d649738cc16f5bcceb2ba245bfb4e91c513af96b71e2dc0b93",
+        ".elide/MacroDispatch.php": "ae2db6a705395e57d2d05857597ef596abb8f356ea1d690b0f09e91d4594be78",
+        ".elide/autoload.php": "7808c7ca51e33020e7f4811ae9813f46ea20a3109de33457b9844792a1deea49",
+        ".elide/framework/BusDispatcher.php": "d52bd341c20908808430f958e60e64570833b4489155d90f70b4dbb6f60384f0",
+        ".elide/framework/Container.php": "17b1562ae9c169588786af55fc2a077052dcced48e964c6336fd37869e594ba5",
+        ".elide/framework/Dispatcher.php": "1be173ce2815223f185e3caa84791bfb0751964c1d10989e818d396f7d1143c5",
+        ".elide/framework/Facade.php": "1049fd2629801f4b748ebb5ab394e344e8d82cf517979fb4341afc1bbc9f058d",
+        ".elide/manifest.json": "918c62341c45a7a184c9db73705a8c1214a6e9d7ab6bf02cee12d71cf23d18fd",
+        ".elide/source/app/Fixture.php": "2d09abd88a8b44e10b1c3dde44fc6b9529c5f89f9feb84a3d6a16e882b88eb07"
+      },
+      "producer": {
+        "laravel": "12.77.0",
+        "php": "8.5.13",
+        "queued": 3
+      },
+      "worker": {
+        "trace": [
+          [
+            "JobProcessing",
+            "poison",
+            1,
+            1
+          ],
+          [
+            "handle",
+            "poison",
+            1,
+            1,
+            true,
+            true,
+            true
+          ],
+          [
+            "JobExceptionOccurred",
+            "poison",
+            1,
+            1
+          ],
+          [
+            "JobReleasedAfterException",
+            "poison",
+            1,
+            1
+          ],
+          [
+            "JobAttempted",
+            "poison",
+            1,
+            1,
+            false
+          ],
+          [
+            "JobProcessing",
+            "recover",
+            1,
+            2
+          ],
+          [
+            "handle",
+            "recover",
+            1,
+            2,
+            true,
+            true,
+            true
+          ],
+          [
+            "JobExceptionOccurred",
+            "recover",
+            1,
+            2
+          ],
+          [
+            "JobReleasedAfterException",
+            "recover",
+            1,
+            2
+          ],
+          [
+            "JobAttempted",
+            "recover",
+            1,
+            2,
+            false
+          ],
+          [
+            "JobProcessing",
+            "bound",
+            1,
+            3
+          ],
+          [
+            "bound",
+            3,
+            true,
+            true
+          ],
+          [
+            "JobProcessed",
+            "bound",
+            1,
+            3
+          ],
+          [
+            "JobAttempted",
+            "bound",
+            1,
+            3,
+            true
+          ],
+          [
+            "JobProcessing",
+            "poison",
+            2,
+            4
+          ],
+          [
+            "handle",
+            "poison",
+            2,
+            4,
+            true,
+            true,
+            true
+          ],
+          [
+            "failure-hook",
+            "poison",
+            "controlled-poison"
+          ],
+          [
+            "JobFailed",
+            "poison",
+            2,
+            4
+          ],
+          [
+            "JobExceptionOccurred",
+            "poison",
+            2,
+            4
+          ],
+          [
+            "JobAttempted",
+            "poison",
+            2,
+            4,
+            false
+          ],
+          [
+            "JobProcessing",
+            "recover",
+            2,
+            5
+          ],
+          [
+            "handle",
+            "recover",
+            2,
+            5,
+            true,
+            true,
+            true
+          ],
+          [
+            "JobProcessed",
+            "recover",
+            2,
+            5
+          ],
+          [
+            "JobAttempted",
+            "recover",
+            2,
+            5,
+            true
+          ],
+          [
+            "stop",
+            0,
+            "empty",
+            5
+          ]
+        ],
+        "remaining": 0,
+        "failed": "poison",
+        "handle_calls": 4,
+        "caller": "CallsServices.php"
+      }
+    }
+  },
+  "protocol": {
+    "run.py": "7ce8e30f847330d1b2eda043b21a1d8e8cbb81a541d2a1a0be3aa02f340e3df6",
+    "probe.php": "2a70fca9e1cbab637e9910fef08c76901cb954dce7bf79865b9adec420e0a676",
+    "Fixture.php": "03c221ec9d4596d5244400dcbc1fc5265a2b52cadb0047c7b3413aecd67af7fa"
+  }
+}

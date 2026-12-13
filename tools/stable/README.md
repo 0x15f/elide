@@ -59,3 +59,26 @@ git diff "$base" "$preview" -- src bin composer.json
 ```
 
 [The initial preview](https://github.com/0x15f/elide/actions/runs/49076728991) failed the archive check on all three pairs before installation. Composer included the linked worktree's `.git` pointer. No scenario ran and no archive was published. The preview now uses a full local clone with its remote removed. The archive gate still rejects Git metadata.
+
+### Recorded version rehearsal
+
+[Run 49076890853](https://github.com/0x15f/elide/actions/runs/49076890853) started at [94da5c4](https://github.com/0x15f/elide/commit/94da5c4e3638a88221b951288e86bf46f4606f3d). All three runners independently produced the same detached commit `692a66ab20315d02cf86d828cd5f498190bab018`. It consumed 33 changesets and changed only the version string within the production inventory. All 12 installed scenarios passed. This preview used the label `1.0.0-rc.1` solely for testing. No tag or package was published.
+
+| Reports | Artifact | ZIP SHA-256 |
+| --- | --- | --- |
+| [PHP 8.5.13 / Laravel 12.77](results/ci49076890853/8.5-12.77.0/) | [16660084240](https://github.com/0x15f/elide/actions/runs/49076890853/artifacts/16660084240) | `c68bef433dd87abe5c291e94ea96bb6bd24060baa04a27c24bb09c763ab66b1b` |
+| [PHP 8.5.13 / Laravel 13.46](results/ci49076890853/8.5-13.46.0/) | [16659989777](https://github.com/0x15f/elide/actions/runs/49076890853/artifacts/16659989777) | `c1015336adbb737cdd41260b02fac2fb4f18c735e643b8be20c95e479919ccdb` |
+| [PHP 8.6.0 / Laravel 13.46](results/ci49076890853/8.6-13.46.0/) | [16660099218](https://github.com/0x15f/elide/actions/runs/49076890853/artifacts/16660099218) | `a2baaf5fc5a6b56f08fbc57d75570e812c672981f095c8e64c3f39c1c7d33386` |
+
+Replay in a checkout with complete Git history. The verifier must run from the preview tree because it compares all installed production hashes.
+
+```sh
+work=$(mktemp -d)
+base=94da5c4e3638a88221b951288e86bf46f4606f3d
+preview=$(python3 -B tools/stable/prepare_preview.py "$base" "$work/preview" 1.0.0-rc.1)
+test "$preview" = 692a66ab20315d02cf86d828cd5f498190bab018 &&
+  python3 -B "$work/preview/tools/stable/verify.py" --matrix --commit "$preview" \
+    tools/stable/results/ci49076890853/*
+```
+
+The three jobs cover the installed baseline and four scenarios. Broader upstream compatibility and HTTP throughput for a signed-off release still require their own measurements against that exact build.
