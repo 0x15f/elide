@@ -286,9 +286,11 @@ PHP);
 // The ordinary model runner also runs under tracing JIT in CI. Exercise both
 // hydration modes in isolated processes only once per invocation pair.
 if (! in_array('--stock-helpers', $argv, true)) {
-    [$status, $out, $err] = child([PHP_BINARY, __DIR__.'/model-hydration.php']);
-    if ($status !== 0 || $err !== '') {
-        throw new RuntimeException('Model hydration differential failed. '.$err.$out);
+    foreach (['model-hydration.php', 'model-serialization.php'] as $script) {
+        [$status, $out, $err] = child([PHP_BINARY, __DIR__.'/'.$script]);
+        if ($status !== 0 || $err !== '') {
+            throw new RuntimeException($script.' differential failed. '.$err.$out);
+        }
+        echo $out;
     }
-    echo $out;
 }

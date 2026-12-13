@@ -17,6 +17,9 @@ final class ModelPass extends NodeVisitorAbstract
 {
     public array $diagnostics = [];
 
+    /** Final plain classes satisfying the complete model hydration protocol. */
+    public array $warmModels = [];
+
     public function __construct(private readonly string $file, private readonly bool $stockHelpers = false) {}
 
     public function leaveNode(Node $node): ?Node
@@ -112,6 +115,7 @@ final class ModelPass extends NodeVisitorAbstract
         if ($hydration !== null) {
             Metadata::useClass($reflection);
             $node->stmts[] = $hydration;
+            $this->warmModels[] = $class;
             $node->setAttribute('elideStructural', true);
             $this->diagnostics[] = new Diagnostic('models', 'compiled', $class.'::newInstance',
                 'Warmed plain model hydration allocates fresh instances while preserving native query and retrieved-event dispatch.', $this->file, $node->getStartLine());

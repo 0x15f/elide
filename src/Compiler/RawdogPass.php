@@ -50,6 +50,10 @@ final class RawdogPass extends NodeVisitorAbstract
 
     private static function compatible(): bool
     {
+        if (function_exists('Rawdog\\func_num_args') || ! function_exists('func_num_args')
+            || ! (new \ReflectionFunction('func_num_args'))->isInternal()) {
+            return false;
+        }
         if (! function_exists(self::FUNCTION_NAME)) {
             return true;
         }

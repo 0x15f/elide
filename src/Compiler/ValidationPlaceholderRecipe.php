@@ -62,7 +62,15 @@ SOURCE,
         return GeneratedSyntax::method(<<<'SOURCE'
 protected function replacePlaceholders($data)
 {
-    if (\get_class($this) === self::class && \is_array($data) && isset(static::$placeholderHash) && \is_string(static::$placeholderHash)
+    static $__elide_placeholderHelpers;
+    if ($__elide_placeholderHelpers === null) {
+        $__elide_placeholderHelpers = true;
+        foreach (['get_class', 'is_string', 'is_array', 'function_exists', 'strpos', 'str_replace'] as $__elide_native) {
+            try { if (!(new \ReflectionFunction($__elide_native))->isInternal()) { $__elide_placeholderHelpers = false; break; } }
+            catch (\ReflectionException) { $__elide_placeholderHelpers = false; break; }
+        }
+    }
+    if ($__elide_placeholderHelpers && \get_class($this) === self::class && \is_array($data) && isset(static::$placeholderHash) && \is_string(static::$placeholderHash)
         && !\function_exists('Illuminate\\Validation\\str_replace') && !\function_exists('Illuminate\\Validation\\is_array')) {
         return $this->__elide_replacePlaceholders($data, ['__dot__'.static::$placeholderHash, '__asterisk__'.static::$placeholderHash]);
     }
@@ -80,7 +88,7 @@ private function __elide_replacePlaceholders(array $data, array $needles)
     foreach ($data as $key => $value) {
         // Even an empty hash leaves seven bytes in "__dot__". Integer keys
         // and shorter strings cannot contain either placeholder.
-        $result[isset($key[6]) ? \str_replace($needles, ['.', '*'], (string) $key) : $key] = \is_array($value)
+        $result[isset($key[6]) && \strpos($key, '_') !== false ? \str_replace($needles, ['.', '*'], (string) $key) : $key] = \is_array($value)
             ? $this->__elide_replacePlaceholders($value, $needles)
             : $value;
     }

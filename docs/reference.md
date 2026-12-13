@@ -335,7 +335,7 @@ Supported one-argument `DB::raw()` calls become `new Illuminate\Database\Query\E
 
 ### Existing rawdog imports
 
-Choose `'passes' => ['raw']` with `'intrinsics' => ['rawdog.inline']` to inline `use function Rawdog\rawdog;` calls, including aliases and fully qualified calls. This contract assumes the behavior of `0x15f/rawdog` 0.1.0 throughout the deployment. It works independently of `db.raw`. A different helper definition loaded during compilation keeps its native calls.
+Choose `'passes' => ['raw']` with `'intrinsics' => ['rawdog.inline']` to inline `use function Rawdog\rawdog;` calls, including aliases and fully qualified calls. This contract assumes stock `0x15f/rawdog` 0.1.0 behavior, no changes to its helper namespace and Laravel’s ordinary `Expression` constructor throughout the deployment. It works independently of `db.raw`. A different helper definition loaded during compilation keeps its native calls.
 
 The compiler accepts one positional string or numeric literal in a value context, including query builder arguments. For example, `$query->select(rawdog('count(*)'))` compiles to `$query->select(new \Illuminate\Database\Query\Expression('count(*)'))`. Variables, named arguments, unpacking, additional arguments, expressions with side effects and callables keep their original syntax. Even a variable read can issue a warning before Laravel autoloads the expression class.
 

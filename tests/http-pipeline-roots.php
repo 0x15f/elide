@@ -172,3 +172,4 @@ MAINTENANCE);
 echo "PASS: discovered HTTP pipeline plans, real middleware bodies, native/source fallbacks, live bindings/state and maintenance storage paths.\n";
 
 require __DIR__.'/cors-paths.php';
+require __DIR__.'/kernel-termination.php';

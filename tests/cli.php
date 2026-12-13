@@ -146,6 +146,9 @@ PHP);
     [$code, $output] = run([PHP_BINARY, '-d', 'auto_prepend_file='.$root.'/custom.php', $package.'/bin/elide', 'analyze', '--project='.$root, '--json']);
     expect($code === 0, 'Custom function analysis runs');
     expect(count(array_filter(json_decode($output, true, flags: JSON_THROW_ON_ERROR)['diagnostics'], fn ($d) => $d['pass'] === 'raw' && $d['status'] === 'fallback')) === 12, 'Custom helper remains native');
+    Filesystem::write($root.'/custom.php', '<?php namespace Rawdog; function func_num_args() { return 2; }');
+    [$code, $output] = run([PHP_BINARY, '-d', 'auto_prepend_file='.$root.'/custom.php', $package.'/bin/elide', 'analyze', '--project='.$root, '--json']);
+    expect($code === 0 && count(array_filter(json_decode($output, true, flags: JSON_THROW_ON_ERROR)['diagnostics'], fn ($d) => $d['pass'] === 'raw' && $d['status'] === 'fallback')) === 12, 'Shadowed argument-count helper remains native');
     echo "PASS: $count CLI checks.\n";
 } finally {
     Filesystem::remove($root);

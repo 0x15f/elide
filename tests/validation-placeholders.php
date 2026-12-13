@@ -95,3 +95,5 @@ SOURCE);
 } finally {
     Filesystem::remove($root);
 }
+
+require __DIR__.'/support/validation-input.php';

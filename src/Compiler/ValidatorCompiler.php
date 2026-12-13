@@ -49,6 +49,14 @@ final class ValidatorCompiler
         }
         $this->diagnostics[] = new Diagnostic('validation-wildcards', $wildcards ? 'compiled' : 'fallback', 'addRules',
             $wildcards ? 'Verified bounded complete plain-array wildcard paths preserve live rule ordering, implicit attributes and native effectful fallback.' : 'Installed wildcard setup protocol is unsupported; native expansion remains live.');
+        $inputs = ValidationInputRecipe::supported();
+        if ($inputs) {
+            $input = $framework->declaration->getMethod('parseData');
+            $input->stmts = [...ValidationStockHelpers::specialize(ValidationInputRecipe::prefix(), $stockHelpers)->stmts, ...$input->stmts];
+            $framework->declaration->stmts[] = ValidationInputRecipe::helper();
+        }
+        $this->diagnostics[] = new Diagnostic('validation-input', $inputs ? 'compiled' : 'fallback', 'parseData',
+            $inputs ? 'Verified recursive input copies hoist live placeholder strings and replace only dotted or wildcard keys; effectful state stays native.' : 'Installed input parsing protocol is unsupported; native parsing remains live.');
         $placeholders = ValidationPlaceholderRecipe::supported();
         if ($placeholders) {
             $replacement = $framework->declaration->getMethod('replacePlaceholders');

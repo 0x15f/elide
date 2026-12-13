@@ -22,7 +22,7 @@ final class Compiler
 {
     public const VERSION = '0.1.0-alpha.4';
 
-    public const FORMAT = 85;
+    public const FORMAT = 86;
 
     public function run(Configuration $config, bool $write = true, ?object $application = null): array
     {
@@ -46,6 +46,7 @@ final class Compiler
         }
 
         $diagnostics = [];
+        $warmModels = [];
         if (in_array('release.immutable', $config->intrinsics, true)) {
             $diagnostics[] = new Diagnostic('release', 'compiled', 'release.immutable',
                 'Explicit immutable filesystem contract: verify at deployment; generated activation skips file fingerprint scans.');
@@ -217,6 +218,7 @@ final class Compiler
                 $models = new ModelPass($path, $stockHelpers);
                 $nodes = (new NodeTraverser($models))->traverse($nodes);
                 $diagnostics = [...$diagnostics, ...$models->diagnostics];
+                $warmModels = [...$warmModels, ...$models->warmModels];
             }
             if (in_array('serializers', $config->passes, true)) {
                 $serializers = array_intersect(['data.native', 'data.scope'], $config->intrinsics) !== [] ? new NativeSerializerPass($path, in_array('data.scope', $config->intrinsics, true))
@@ -272,6 +274,11 @@ final class Compiler
             $frameworkOverlays['map'] += $routerFiles['map'];
             $generated += $routerFiles['files'];
             $diagnostics = [...$diagnostics, ...$routerMiddleware->diagnostics];
+            $termination = new TerminationCompiler;
+            $terminationFiles = $termination->compile($config->root, $stockHelpers);
+            $frameworkOverlays['map'] += $terminationFiles['map'];
+            $generated += $terminationFiles['files'];
+            $diagnostics = [...$diagnostics, ...$termination->diagnostics];
             $cors = new CorsPathCompiler;
             $corsFiles = $cors->compile($config->root, $stockHelpers);
             $frameworkOverlays['map'] += $corsFiles['map'];
@@ -335,6 +342,13 @@ final class Compiler
         $generated += $facadeFiles['files'];
         $diagnostics = [...$diagnostics, ...$facades->diagnostics];
         if (in_array('models', $config->passes, true)) {
+            if ($warmModels !== []) {
+                $serialization = new ModelSerializationCompiler;
+                $serializationFiles = $serialization->compile($warmModels, $config->root);
+                $frameworkOverlays['map'] += $serializationFiles['map'];
+                $generated += $serializationFiles['files'];
+                $diagnostics = [...$diagnostics, ...$serialization->diagnostics];
+            }
             $carbon = new CarbonIsoCompiler;
             $carbonFiles = $carbon->compile($config->root);
             $frameworkOverlays['map'] += $carbonFiles['map'];

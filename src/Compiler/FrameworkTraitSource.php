@@ -14,7 +14,7 @@ use ReflectionClass;
 /** Single pure trait only; insert source-preserving method prefixes and final-return guards. */
 final class FrameworkTraitSource
 {
-    public static function render(ReflectionClass $trait, string $root, string $methodName, string $prefix, string $returnPrefix): array
+    public static function render(ReflectionClass $trait, string $root, string $methodName, string $prefix, string $returnPrefix, ?string $returnVariable = 'result'): array
     {
         if (! $trait->isTrait()) {
             throw new LogicException('Framework trait source requires a trait.');
@@ -54,7 +54,9 @@ final class FrameworkTraitSource
         $method = $target->getMethod($methodName);
         $first = $method?->stmts[0] ?? null;
         $last = $method?->stmts[array_key_last($method->stmts ?? [])] ?? null;
-        if ($first === null || ! $last instanceof Node\Stmt\Return_ || ! $last->expr instanceof Node\Expr\Variable || $last->expr->name !== 'result') {
+        if ($first === null || $last === null || ($returnVariable === null
+            ? $returnPrefix !== ''
+            : ! $last instanceof Node\Stmt\Return_ || ! $last->expr instanceof Node\Expr\Variable || $last->expr->name !== $returnVariable)) {
             throw new LogicException('Framework trait final result return is unsupported.');
         }
         $traits = [];
