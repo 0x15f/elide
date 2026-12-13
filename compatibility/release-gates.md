@@ -28,7 +28,7 @@ passing synchronous fixtures cannot establish those modes.
 
 The [Linux confirmation](../docs/experiments/linux-confirmation-4fb6ba9.md)
 missed the 60% target on both lower bounds. The [later HTTP comparison](../benchmarks/stock-screen/)
-measured a 3.32% improvement over that Elide build. It used no native Laravel
+measured a 5.17% improvement for format 92 over that Elide build. It used no native Laravel
 arm and cannot establish the target. The earlier [synthetic result](../docs/experiments/elide-60-attempt3.md)
 met its scoped target on different hardware. The
 [official Laravel steady workload](../docs/experiments/official-laravel-steady-alpha2.md)

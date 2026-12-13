@@ -2,11 +2,19 @@
 
 This screen estimates the incremental effect of a new compiler revision over a previous Elide build. Both arms run stock mode. This cannot establish a gain over native Laravel or satisfy a formal confirmation gate.
 
-The dedicated branch pins the previous and candidate commits before execution. Use the original workload, application export, persistent server and complete response checks from the confirmation source. Each pair alternates the starting arm. Each fresh PHP worker runs 1,024 internal warmups and 256 network warmups, then serves measured requests over eight persistent connections. The first screen used 12 pairs of 6,000 requests per worker. The second fixed 20 pairs of 20,000 requests per worker before execution to reduce sampling noise. Each arm has the same 86 locked dependencies. The client and worker run in the same network-isolated container with the same PHP 8.5.13 tracing JIT and 64 MiB buffer.
+The dedicated branch pins the previous and candidate commits before execution. Use the original workload, application export, persistent server and complete response checks from the confirmation source. Each pair alternates the starting arm. Each fresh PHP worker runs 1,024 internal warmups and 256 network warmups, then serves measured requests over eight persistent connections. The first screen used 12 pairs of 6,000 requests per worker. The second and third fixed 20 pairs of 20,000 requests per worker before execution to reduce sampling noise. Each arm has the same 86 locked dependencies. The client and worker run in the same network-isolated container with the same PHP 8.5.13 tracing JIT and 64 MiB buffer.
 
 Record every worker before aggregating. Stop on any failed check and retain partial output. Do not drop outliers. Compute candidate over prior throughput as prior time divided by candidate time within each pair, then report the geometric mean and a descriptive two-sided 95% paired log t interval with one fewer degree of freedom than the number of pairs. Use this estimate to prioritize changes. Formal testing still requires a separate source freeze and preregistration.
 
 [Run 49060367877](https://github.com/0x15f/elide/actions/runs/49060367877) failed workflow validation before any job started. The corrected workflow uses the checkout workspace for the scratch directory. Neither compiler revision nor the comparison changed.
+
+## Result for a7e952c
+
+The [third screen](https://github.com/0x15f/elide/actions/runs/49066268262) compared [format 92](https://github.com/0x15f/elide/commit/a7e952c017fa1eacbd1c47b7aa8d67f56e8212d0) with the same [format 84 baseline](https://github.com/0x15f/elide/commit/4fb6ba95e49addd28e7bf213641c9a05ab390b3b). Format 92 won all 20 pairs. The paired gain was **5.17%** with a descriptive two-sided 95% interval of **4.32% to 6.03%**. Median throughput rose from 3,336 to 3,525 requests/s. The geometric mean gains were 5.21% when the baseline ran first and 5.12% when the candidate ran first.
+
+All 800,000 measured and 10,240 network warmup responses passed. The [workflow](https://github.com/0x15f/elide/blob/8c9d787b3a4a50ad4bc3b51c38aa126fe5593977/.github/workflows/stock-screen.yml) changed only the candidate pin from the second screen. The [248 files](../../docs/experiments/results/stock-screen-a7e952c) retain every observation from the [original ZIP](https://github.com/0x15f/elide/actions/runs/49066268262/artifacts/16656217665), SHA-256 `d3808de48f4aa46164bdb5e4c726b7eac095a3097ea117015b91ffc3806ab9bf`. Replay with `python3 -B benchmarks/stock-screen/verify.py`.
+
+Both arms run Elide. The stock request exercises the combined compiler changes, including dependency resolution. It uses neither Eloquent nor raw expressions. This comparison does not estimate the effect of any one pass, the gain over native Laravel or throughput under Octane.
 
 ## Result for 0c82539
 
@@ -14,7 +22,7 @@ The [second screen](https://github.com/0x15f/elide/actions/runs/49062668759) com
 
 This compares complete Elide builds with stock helpers enabled. It cannot isolate the contribution of the DI, routing, support, validation or request cleanup changes. The workload does not exercise Eloquent or raw expressions. Do not multiply this result by a historical native comparison.
 
-The [workflow](https://github.com/0x15f/elide/blob/a8bd285f23fe0b703f732c1fb3f0258ed1322da4/.github/workflows/stock-screen.yml) and [runner](https://github.com/0x15f/elide/blob/a8bd285f23fe0b703f732c1fb3f0258ed1322da4/benchmarks/stock-screen/screen.py) pin the inputs and sample. The [248 retained files](../../docs/experiments/results/stock-screen-0c82539) come from the [original ZIP](https://github.com/0x15f/elide/actions/runs/49062668759/artifacts/16654497008) with SHA-256 `74948f31105ba01c84de025eff6fe35b6b88d694d3cd965c3431e27398ed43c3`. Run `python3 -B benchmarks/stock-screen/verify.py` to reconstruct both server hashes, verify the normalized response digests and recompute both screens. Scope progression is checked within each client phase at runtime. The normalized digests cannot recover the original scope values.
+The [workflow](https://github.com/0x15f/elide/blob/a8bd285f23fe0b703f732c1fb3f0258ed1322da4/.github/workflows/stock-screen.yml) and [runner](https://github.com/0x15f/elide/blob/a8bd285f23fe0b703f732c1fb3f0258ed1322da4/benchmarks/stock-screen/screen.py) pin the inputs and sample. The [248 retained files](../../docs/experiments/results/stock-screen-0c82539) come from the [original ZIP](https://github.com/0x15f/elide/actions/runs/49062668759/artifacts/16654497008) with SHA-256 `74948f31105ba01c84de025eff6fe35b6b88d694d3cd965c3431e27398ed43c3`. Run `python3 -B benchmarks/stock-screen/verify.py` to reconstruct both server hashes, verify the normalized response digests and recompute all three screens. Scope progression is checked within each client phase at runtime. The normalized digests cannot recover the original scope values.
 
 ## Result for 13a40af
 
