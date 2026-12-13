@@ -1,0 +1,5 @@
+{
+    "package": "0x15f/elide",
+    "type": "patch",
+    "summary": "Format guarded numeric Carbon ISO layouts through one native date formatter, preserving expanded years, extreme-year fallback and live offset precision."
+}

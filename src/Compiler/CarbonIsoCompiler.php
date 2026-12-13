@@ -120,9 +120,9 @@ final class CarbonIsoCompiler
             foreach (['YYYY', 'YYYYYY'] as $year) {
                 foreach (['[Z]', 'Z'] as $zone) {
                     $plans[$year.'-MM-DD[T]HH:mm:ss.SSSSSS'.$zone] = [
-                        ['t', $year], ['l', '-'], ['t', 'MM'], ['l', '-'], ['t', 'DD'], ['l', 'T'],
-                        ['t', 'HH'], ['l', ':'], ['t', 'mm'], ['l', ':'], ['t', 'ss'], ['l', '.'],
-                        ['t', 'SSSSSS'], [$zone === 'Z' ? 't' : 'l', 'Z'],
+                        'php' => 'Y-m-d\\TH:i:s.u'.($zone === 'Z' ? 'P' : '\\Z'),
+                        'expanded' => $year === 'YYYYYY',
+                        'offset' => $zone === 'Z',
                     ];
                 }
             }
@@ -140,24 +140,24 @@ $__elideCarbonEligible = isset($__elideCarbonPlans[$format])
     && ! \function_exists('Carbon\\Traits\\str_pad') && ! \function_exists('Carbon\\Traits\\abs')
     && ! \function_exists('Carbon\\Traits\\is_numeric') && ! \function_exists('Carbon\\Traits\\floor')
     && ! \defined('Carbon\\Traits\\STR_PAD_LEFT');
-if ($__elideCarbonWarmed && $__elideCarbonEligible && \Elide\Runtime\CarbonIsoPolicy::timestamp($this) !== null) {
-    $originalFormat ??= $format; $units = static::getIsoUnits(); $result = '';
-    foreach ($__elideCarbonPlans[$format] as [$kind, $code]) {
-        if ($kind === 'l') { $result .= $code; continue; }
-        $sequence = $units[$code] ?? '';
-        if ($sequence instanceof Closure) { $sequence = $sequence($this, $originalFormat); }
-        elseif (\is_array($sequence)) { try { $sequence = $this->{$sequence[0]}(...$sequence[1]); }
-            catch (ReflectionException | InvalidArgumentException | BadMethodCallException) { $sequence = ''; } }
-        elseif (\is_string($sequence)) { $sequence = $this->$sequence ?? $code; }
-        $result .= $sequence;
+if ($__elideCarbonWarmed && $__elideCarbonEligible && \PHP_INT_SIZE === 8 && (! $__elideCarbonPlans[$format]['offset'] || \ini_get('precision') === '14') && \Elide\Runtime\CarbonIsoPolicy::timestamp($this) !== null) {
+    $result = $this->rawFormat($__elideCarbonPlans[$format]['php']);
+    if ($result[0] !== '-' || \strpos($result, (string) \PHP_INT_MIN.'-') !== 0) {
+    if (! $__elideCarbonPlans[$format]['expanded']) { return $result; }
+    $__elideYearEnd = \strpos($result, '-', 1);
+    if ($__elideYearEnd !== false) {
+        $__elideYear = \substr($result, 0, $__elideYearEnd);
+        $__elideNegative = $__elideYear[0] === '-';
+        $__elideDigits = $__elideNegative ? \substr($__elideYear, 1) : $__elideYear;
+        return ($__elideNegative ? '-' : '+').\str_pad($__elideDigits, 6, '0', \STR_PAD_LEFT).\substr($result, $__elideYearEnd);
     }
-    return $result;
+    }
 }
 CODE;
             $prefix = str_replace(['PLANS', 'DEFINITIONS', 'FILES', 'CLASSES'], [var_export($plans, true), var_export($definitions, true), var_export($files, true), var_export($classes, true)], $prefix);
             $overlay = FrameworkTraitSource::render($trait, $root, 'isoFormat', $prefix, 'if ($__elideCarbonEligible) { $__elideCarbonWarmed = true; } ');
             $path = 'framework/CarbonDate.php';
-            $this->diagnostics[] = new Diagnostic('carbon-numeric-iso', 'compiled', 'Carbon\\Traits\\Date::isoFormat', 'Four immutable numeric plans; cold parser/helper binding and all live token operations retained.');
+            $this->diagnostics[] = new Diagnostic('carbon-numeric-iso', 'compiled', 'Carbon\\Traits\\Date::isoFormat', 'Four guarded numeric C-format plans; native cold binding, current date state and expanded-year semantics retained.');
 
             return ['files' => [$path => $overlay['source']], 'map' => [$trait->getName() => ['file' => $path, 'original' => $overlay['original'], 'allow_loaded' => true]]];
         } catch (LogicException|\ReflectionException $error) {

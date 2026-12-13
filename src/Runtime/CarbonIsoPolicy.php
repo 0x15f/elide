@@ -20,7 +20,7 @@ final class CarbonIsoPolicy
         if (! isset(self::CLASS_BASES[$class], $files['date'], $files['converter']) || ! \is_string($files['date']) || ! \is_string($files['converter'])) {
             return false;
         }
-        foreach (['mb_internal_encoding', 'mb_strlen', 'mb_substr', 'preg_match', 'array_key_last', 'array_pop', 'str_pad', 'abs', 'is_numeric', 'floor', 'get_object_vars', 'defined'] as $helper) {
+        foreach (['mb_internal_encoding', 'mb_strlen', 'mb_substr', 'preg_match', 'array_key_last', 'array_pop', 'str_pad', 'abs', 'is_numeric', 'floor', 'get_object_vars', 'defined', 'strpos', 'substr'] as $helper) {
             if (! \function_exists($helper) || ! (new \ReflectionFunction($helper))->isInternal()) {
                 return false;
             }

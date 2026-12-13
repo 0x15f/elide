@@ -75,6 +75,33 @@ if (($argv[1] ?? null) === '--worker') {
         $statics = $method->getStaticVariables();
         $proof[$class] = ['file' => $method->getFileName(), 'owner' => $method->getDeclaringClass()->getName(), 'allowed' => isset($statics['__elideCarbonClasses'][$class]), 'policy' => $statics['__elideCarbonPolicies'][$class] ?? null];
     }
+    // Warm each format, then compare native and compiled numeric formatting with live state.
+    // precision affects Carbon's float-to-string offset minutes; it must never be cached.
+    $savedPrecision = ini_get('precision');
+    try {
+        foreach (['Carbon\\Carbon', 'Carbon\\CarbonImmutable', 'Illuminate\\Support\\Carbon'] as $class) {
+            foreach ([-10000, -1, 0, 2024, 9999, 10000, PHP_INT_MIN, PHP_INT_MIN + 1, PHP_INT_MAX] as $year) {
+                foreach (['UTC', 'Europe/Paris', '+05:45:59', '-00:44:30'] as $zone) {
+                    $date = (new $class('2000-01-02 01:59:59.123456', new DateTimeZone($zone)))->setDate($year, 1, 2);
+                    foreach (['YYYY', 'YYYYYY'] as $yearToken) {
+                        foreach (['[Z]', 'Z'] as $zoneToken) {
+                            $format = $yearToken.'-MM-DD[T]HH:mm:ss.SSSSSS'.$zoneToken;
+                            ini_set('precision', '14');
+                            for ($warm = 0; $warm < 3; $warm++) {
+                                $date->isoFormat($format);
+                            }
+                            foreach (['14', '0', '1', '2', '3', '-1', '17', '14'] as $precision) {
+                                ini_set('precision', $precision);
+                                $out['numeric_formats'][] = [$class, $year, $zone, $format, $precision, $date->isoFormat($format, 'ignored locale context')];
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } finally {
+        ini_set('precision', $savedPrecision);
+    }
     $out['custom_dates'] = $GLOBALS['custom_dates'];
     echo json_encode(['results' => $out, 'proof' => $proof, 'serializer_owner' => (new ReflectionMethod(LaravelDateProbe::class, 'serializeDate'))->getDeclaringClass()->getName(), 'jit' => opcache_get_status(false)['jit']['on'] ?? false], JSON_THROW_ON_ERROR);
     exit;
