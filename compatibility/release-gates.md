@@ -30,7 +30,7 @@ A trait method aliased as `getFacadeAccessor` can share its source lines with an
 
 ## Untagged version rehearsal
 
-The [versioned build](../tools/stable/) at `23b0c4a` passed all 12 installed scenarios. The [upgrade from alpha.4](../tools/upgrade-rehearsal/preview/) passed on all three pairs including rollback. Both Octane extensions passed [96 sequential lifecycle requests](../docs/experiments/octane-lifecycle-23b0c4a.md) across eight workers with the experimental profile. No release has been tagged from this build.
+The [versioned build](../tools/stable/) at `23b0c4a` passed all 12 installed scenarios. The [upgrade from alpha.4](../tools/upgrade-rehearsal/preview/) passed on all three pairs including rollback. Both Octane extensions passed [96 sequential lifecycle requests](../docs/experiments/octane-lifecycle-23b0c4a.md) across eight workers with the experimental profile. The [repository, installed and upstream audit](../tools/stable/results/rehearsal-23b0c4a.json) recorded 48,303 full tests per arm across the matrix. The selected Laravel 12 runs retained the same 20 errors in both arms. No release has been tagged from this build.
 
 ## What still blocks a release
 
