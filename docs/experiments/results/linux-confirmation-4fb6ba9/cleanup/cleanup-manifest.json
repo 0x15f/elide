@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "kind": "FINAL-CLEANUP-EVIDENCE",
+  "files": {
+    "cleanup-status.json": {
+      "sha256": "988bb522de54ffcf139f9fc1d9ac392d6864bab01d63d1adac0b6f1ddd51031a",
+      "bytes": 254
+    },
+    "oci-journal-final.json": {
+      "sha256": "889056d6bc0d06eac33bfccc1081ae1e0b06b958bc58e9237d444c87f6e3a213",
+      "bytes": 77265
+    }
+  }
+}

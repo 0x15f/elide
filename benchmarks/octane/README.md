@@ -22,3 +22,12 @@ The [workflow](../../.github/workflows/octane-swoole.yml) contains the build and
 python3 -B -m unittest discover -s benchmarks/octane
 python3 -B benchmarks/octane/analyze.py /path/to/artifact/results
 ```
+
+## Published runs
+
+| Candidate | Paired throughput gain over rawdog | Conservative 95% lower gain |
+| --- | ---: | ---: |
+| [b901b51](../../docs/experiments/octane-swoole-b901b51.md) | 6.47% | 5.83% |
+| [5f28fb5](../../docs/experiments/octane-swoole-5f28fb5.md) | 9.64% | 8.99% |
+
+Each experiment used its own runner and 20 pairs. The results compare each candidate to its own baseline. They do not estimate a direct difference between revisions.

@@ -1,0 +1,15 @@
+{
+  "status": "COMPLETE",
+  "github": {
+    "repository": "0x15f/elide",
+    "run_id": "49055824526",
+    "run_attempt": 1,
+    "workflow_sha": "21a470aa7b8e693854836e0f316f9a73829176e1",
+    "workflow_ref": "0x15f/elide/.github/workflows/synthetic-confirmation-linux.yml@refs/heads/main"
+  },
+  "ready_sha256": "7b31358daba5bc6dbbbe066e8648f3026724a7799015cc4c802dd2d164a11665",
+  "timing_started": true,
+  "target_met": false,
+  "audit_sha256": "8dfab76a8e70540bc24b1263ffb3f53cd58ea579b7dffb3e83f4a5ad6da1ade7",
+  "ended_at_utc": "2026-12-13T02:37:35.462058+00:00"
+}

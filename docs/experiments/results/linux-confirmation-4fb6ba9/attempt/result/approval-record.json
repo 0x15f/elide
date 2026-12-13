@@ -1,0 +1,32 @@
+{
+  "status": "ROOT-APPROVAL-VALIDATED",
+  "path": "benchmarks/confirmations/approvals/linux-x64-4fb6ba9-confirm-v2/49055824526-v1.json",
+  "approval": {
+    "schema": 1,
+    "decision": "approve-one-execution",
+    "approval_version": 1,
+    "repository": "0x15f/elide",
+    "workflow_run_id": "49055824526",
+    "workflow_run_attempt": 1,
+    "experiment_id": "linux-x64-4fb6ba9-confirm-v2",
+    "candidate_commit": "4fb6ba95e49addd28e7bf213641c9a05ab390b3b",
+    "preregistration_commit": "21a470aa7b8e693854836e0f316f9a73829176e1",
+    "plan_sha256": "fe0564cc34da5ecb2360c787fd6a1abaca53866c944d0782652116830812d2bb",
+    "ready_sha256": "7b31358daba5bc6dbbbe066e8648f3026724a7799015cc4c802dd2d164a11665",
+    "runner_sha256": "cabab37854e3aaff5ad129808cad55a342c22014319e451d5d804fd887ac333d",
+    "workflow_sha256": "7838aaad058d1a69f7c976494b7ec76102810cd4b0acb2335fbf4f9bf24f54c4",
+    "prepared_artifact_id": 16651273085,
+    "prepared_artifact_digest": "d6be594f0415ba601806cf8ca378fe16bface8551ea65e4d4e9d465ae4f156c3",
+    "executed_workflow_commit": "21a470aa7b8e693854836e0f316f9a73829176e1",
+    "executed_workflow_ref": "0x15f/elide/.github/workflows/synthetic-confirmation-linux.yml@refs/heads/main",
+    "genuine_executed_change_reviewed": true,
+    "approved_at_utc": "2026-12-13T02:22:25+00:00",
+    "expires_at_utc": "2026-12-13T02:42:25+00:00",
+    "review_note": "Both reviews verified the prepared artifact, 124 production files, original workload and stage rules, and 1025 matching responses per arm. The new transient policy loaded in the stock worker. Independent functional probes confirm real transient, CORS and routing shortcuts. Keep all failures and both complete results. One execution only."
+  },
+  "approval_bytes_sha256": "409775f7921e33e74905dddcf763d747fc7bdb1cbeb5d40fcf8ad139c72f682c",
+  "public_main_commit": "ea15e8cb996578e71b2b4412eea8a3f21578d2f9",
+  "public_blob_sha": "4d313a7abbc0c1a2e0d90e03183a014fbc9039bf",
+  "polls": 6,
+  "polling_ended_at_utc": "2026-12-13T02:22:45.253837+00:00"
+}

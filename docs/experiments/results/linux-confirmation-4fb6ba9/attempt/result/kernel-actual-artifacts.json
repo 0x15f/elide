@@ -1,0 +1,37 @@
+{
+  "stage": "kernel",
+  "retained_fixture_roots": {
+    "/home/runner/work/_temp/elide-confirmation-49055824526-1/result/execution-fixtures/elide-application-benchmark-ba87aafc0eae": {
+      ".elide-build": "1189a2541f7561362298fd709c085e88bd5134c48a93e125e1a346c6b1ffa2bd",
+      ".gitignore": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b",
+      "Application.php": "2dbd6fbfd473fb1bc291df1ed2fbe2ddc7bf6d4a2bccdebb338da2fe9f77145e",
+      "BuildsServices.php": "8c147fe31f621d03061cdedda77947070cb770fad5e90fffa9439fb0192498ca",
+      "BusPlans.php": "c0114bdfd48b30d2ccc9bfc9f339615d480d9c6eeb4bf712c7520508da4bd0bf",
+      "CallsServices.php": "c10b32ff1253321db6e1bae745744e2eb4a74286bc6d574147f39fd42f3b6b1b",
+      "Container.php": "957508d1d801b0828ff50518cdf06266ed2488275d8d175340ab5624bf99adab",
+      "ControllerDispatcher.php": "dbe447fbf141f5233268ac0caf777f0c6a2aebb019dfb904e32308bf4c4b5094",
+      "EloquentDispatch.php": "080bcbfb034f7b388703034635e7a068b0c60e6890b2ad9169773f6d9d9b0138",
+      "Facades.php": "3929d5b78924b7d649738cc16f5bcceb2ba245bfb4e91c513af96b71e2dc0b93",
+      "GraphFactories.php": "9809ff1494c2304bdb4a77f21ba25085f484226c63b5f72cca5c85ce944c7dfd",
+      "MacroDispatch.php": "ae2db6a705395e57d2d05857597ef596abb8f356ea1d690b0f09e91d4594be78",
+      "PipelinePlans.php": "7fe2ca2fcbf0843a75f09e4c74ac71abbd92a14c6e6e7211f7fe55d5ad2f21fa",
+      "autoload.php": "34b1738118be478c9aa1f55d03824e4fa8146425d1bd727b3d2889dc18249367",
+      "framework/BusDispatcher.php": "ca2f891d9cc10f66aa8208405375613dbbae26a355abcffc5145af4598dd99e9",
+      "framework/Container.php": "2736c8b63bba76b77493d1a0a7352c95b68ce04b76b330c3639848a651d61973",
+      "framework/Controller.php": "62fd0c61cf7dc53ff5a30761841ee6ce647065d3e5ba32f963918cb840e98952",
+      "framework/ControllerDispatcher.php": "d9ce8edf4c5f6f340f18cf443b74d08425e524e97d70716d82c5243d9b302f76",
+      "framework/Dispatcher.php": "107c41cd16e11fd26e1c7a0a71e1379b3d8c79ec6aa2c8c2ad9d89868765c7de",
+      "framework/FormRequest.php": "53a893f56ba658e77b17285abf5aa03832a64bac400dcf6d1a5bbf6740ad2f80",
+      "framework/HandleCors.php": "b85b0bc6da1c343f9aa77b63475a84de5e74da5cd8ef2c45127dafeb3d2ca58f",
+      "framework/Pipeline.php": "3ef62d95eee71618a8e5b1d31a0746c37ae48f7d39bd2f5061864198fe3ed1ed",
+      "framework/Route.php": "52c16e63d86e04966d1a0adce9ea639be45a1d1fa1f53c3d4ba4fcb157b55619",
+      "framework/RouteSignatureParameters.php": "e57b654d47550560ee36f6bd360bf13cd5d8bf553a3d22169cba809014c5e96c",
+      "framework/Router.php": "86a4d39b37bdbb3ebd585b1d7f91c90570502fe4603237256b40a71fe0a07bf7",
+      "framework/ValidationRuleParser.php": "e624f2645597b23fd9008d216a91e478f585e7f2a22bcf3a5ed31ba668ecfe07",
+      "framework/Validator.php": "3ac2812ea406cd2da7b63a884adc4b74af5d431380ac087555d409a931e62f8f",
+      "manifest.json": "dca50d0ce1dc8478fc39756ffbbb51b997491e7e75be4b998abd13169f80f524",
+      "source/app/Workload.php": "fceed94d18e27bc128b5639d4fba904348574baf36e20289a55c09ebb4f66285"
+    }
+  },
+  "actual_artifacts_before_after_and_retained_bytes_verified": true
+}

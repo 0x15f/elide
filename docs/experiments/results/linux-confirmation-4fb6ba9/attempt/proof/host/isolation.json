@@ -1,0 +1,9 @@
+{
+  "cid": "f1595049a44c4c003dad6f1644df6ee0d04684bf7f6c757036fb5f23830b0c44",
+  "image_id": "sha256:e4ef6d534bb0137a1eaba9efa8d37ff6f125a27655a545e0e7caca1ac97606fd",
+  "networks": {},
+  "running_containers": [
+    "f1595049a44c4c003dad6f1644df6ee0d04684bf7f6c757036fb5f23830b0c44"
+  ],
+  "host_owned_path_processes": []
+}

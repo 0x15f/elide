@@ -1,0 +1,7 @@
+{
+  "mode": "prepare-confirm",
+  "timing_started": false,
+  "approval_polled": false,
+  "status": "PREPARED-NOT-MEASURED",
+  "failure_type": null
+}

@@ -1,0 +1,11 @@
+{
+  "pass": true,
+  "scope": "Owned isolated container only; host exact-CID quiet attestation separate",
+  "network": {
+    "interfaces": [
+      "lo"
+    ],
+    "external_routes": false
+  },
+  "unexpected_pids": []
+}
