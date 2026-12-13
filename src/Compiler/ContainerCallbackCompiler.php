@@ -56,8 +56,15 @@ final class ContainerCallbackCompiler
             }
             $interfaces = array_map(static fn ($interface) => $interface->toString(), $framework->declaration->implements);
             $guard = '\\Elide\\Runtime\\FrameworkOverlay::prepare('.var_export($class, true).', '.var_export($original, true).', '.var_export($traits, true).', '.$definition.', '.var_export($interfaces, true).')';
+            $insertions = $makePrefix !== null && $resolveBody === null ? TransientCompiler::insertions($definition) : [];
             $source = MethodBodySource::render($file, $class, bodies: $resolveBody === null ? [] : ['resolve' => $resolveBody],
-                prefixes: ($callbacks ? ['fireResolvingCallbacks' => $prefix] : []) + ($makePrefix === null ? [] : ['make' => $makePrefix]), guard: $guard);
+                prefixes: ($callbacks ? ['fireResolvingCallbacks' => $prefix] : []) + ($makePrefix === null ? [] : ['make' => $makePrefix]), guard: $guard, insertions: $insertions === [] ? [] : ['resolve' => $insertions]);
+            if ($insertions !== []) {
+                $this->diagnostics[] = new Diagnostic('container-transients', 'compiled', $class.'::resolve', 'Warm transient preamble preserves the native stack and live construction.');
+            }
+            if ($makePrefix !== null && $resolveBody === null && $insertions === []) {
+                $this->diagnostics[] = new Diagnostic('container-transients', 'fallback', $class.'::resolve', 'Unsupported transient resolver protocol.');
+            }
             if ($callbacks) {
                 $this->diagnostics[] = new Diagnostic('container-callbacks', 'compiled', $class.'::fireResolvingCallbacks',
                     'Live irrelevant callback maps skip empty dispatch frames; matches, overrides, hooks and preloaded SDK declarations retain native behavior.');

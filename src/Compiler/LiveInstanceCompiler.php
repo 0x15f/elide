@@ -42,8 +42,9 @@ final class LiveInstanceCompiler
             $prefix = 'static $__elideLivePolicies = []; if ($parameters === [] && \\is_string($abstract)'
                 .' && $this instanceof \\Illuminate\\Foundation\\Application'
                 .' && ($__elideLivePolicies[$this::class] ??= \\Elide\\Runtime\\LiveInstanceStorage::accepts($this, '.$policy.'))'
-                .' && isset($this->instances, $this->aliases, $this->contextual, $this->globalBeforeResolvingCallbacks, $this->beforeResolvingCallbacks, $this->deferredServices)'
+                .' && isset($this->instances)'
                 .' && \\is_array($this->instances) && isset($this->instances[$abstract])'
+                .' && isset($this->aliases, $this->contextual, $this->globalBeforeResolvingCallbacks, $this->beforeResolvingCallbacks, $this->deferredServices)'
                 .' && \\is_array($this->aliases) && ! isset($this->aliases[$abstract])'
                 .' && $this->contextual === [] && $this->globalBeforeResolvingCallbacks === [] && $this->beforeResolvingCallbacks === []'
                 .' && \\is_array($this->deferredServices)'.$legacyGuard.') { return $this->instances[$abstract]; } ';

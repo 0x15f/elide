@@ -16,8 +16,12 @@ use PhpParser\PrettyPrinter\Standard;
 /** Replace method bodies without moving unaffected SDK declarations or closure ranges. */
 final class MethodBodySource
 {
-    /** @param array<string, list<Node\Stmt>> $bodies @param array<string, string> $prefixes */
-    public static function render(string $file, string $class, array $bodies = [], array $prefixes = [], ?string $guard = null): string
+    /**
+     * @param  array<string, list<Node\Stmt>>  $bodies
+     * @param  array<string, string>  $prefixes
+     * @param  array<string, array<int, string>>  $insertions  Code before selected native statements, indexed by method name and statement number.
+     */
+    public static function render(string $file, string $class, array $bodies = [], array $prefixes = [], ?string $guard = null, array $insertions = []): string
     {
         $file = realpath($file) ?: $file;
         $source = file_get_contents($file);
@@ -45,6 +49,19 @@ final class MethodBodySource
         }
         $declaration = $classes[0];
         $edits = $replaced = [];
+        foreach ($insertions as $name => $fragments) {
+            if (isset($bodies[$name]) || isset($prefixes[$name])) {
+                throw new LogicException('SDK statement insertions require an unmodified body.');
+            }
+            $method = $declaration->getMethod($name);
+            foreach ($fragments as $index => $fragment) {
+                $statement = $method?->stmts[$index] ?? null;
+                if ($statement === null || $statement->getStartFilePos() < 0) {
+                    throw new LogicException('SDK statement insertion point is unavailable.');
+                }
+                $edits[] = [$statement->getStartFilePos(), 0, self::singleLine($fragment)];
+            }
+        }
         foreach (array_unique([...array_keys($bodies), ...array_keys($prefixes)]) as $name) {
             $method = $declaration->getMethod($name);
             $first = $method?->stmts[0] ?? null;

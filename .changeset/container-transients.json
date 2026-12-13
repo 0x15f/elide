@@ -1,0 +1,5 @@
+{
+    "package": "0x15f/elide",
+    "type": "patch",
+    "summary": "Skip empty pre-resolution work for supported Laravel containers under the stock helper contract while preserving live bindings, construction, callbacks and scope changes."
+}

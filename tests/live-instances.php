@@ -173,3 +173,5 @@ UNSUPPORTED);
 } finally {
     Filesystem::remove($root);
 }
+
+require __DIR__.'/container-transients.php';
