@@ -24,6 +24,14 @@ Coroutine overlap, preload and external drivers need
 their own evidence before support is claimed. Their absence must remain visible;
 passing synchronous fixtures cannot establish those modes.
 
+## Format 95 blocker
+
+A trait method aliased as `getFacadeAccessor` can share its source lines with an unrelated accessor. The compiler can then select the wrong service key for a warm facade. This affects the default profile. Keep format 95 out of production. The successful rehearsals below cover their listed cases and predate this regression test.
+
+## Untagged version rehearsal
+
+The [versioned build](../tools/stable/) at `23b0c4a` passed all 12 installed scenarios. The [upgrade from alpha.4](../tools/upgrade-rehearsal/preview/) passed on all three pairs including rollback. Both Octane extensions passed [96 sequential lifecycle requests](../docs/experiments/octane-lifecycle-23b0c4a.md) across eight workers with the experimental profile. No release has been tagged from this build.
+
 ## What still blocks a release
 
 1. Freeze the supported defaults and document upgrade requirements for any new artifact format. Keep all additional transformations explicitly experimental until their individual gates pass.
@@ -32,15 +40,15 @@ passing synchronous fixtures cannot establish those modes.
 
 ## Performance and source identity
 
-Format 95 includes the format 94 default guards and a [guarded date conversion](../benchmarks/octane/utc-screen/) under experimental models. The format 93 throughput estimates below remain historical until the exact release candidate has its own measurements.
+Format 95 includes the format 94 default guards and a [guarded date conversion](../benchmarks/octane/utc-screen/) under experimental models. The earlier synthetic result covers format 93. The format 95 Octane comparison uses experimental passes and measures the unversioned development build.
 
 The [25× feasibility diagnostic](../benchmarks/transport-cost/) measured 34.42 µs per completion for the reduced transport control against a 25.38 µs budget. Both reduced controls exceeded the budget in every Linux block. The diagnostic omits application work and cannot establish a compiler gain or a hard ceiling. Keep performance targets separate from release correctness.
 
 
 The [format 93 Linux confirmation](../docs/experiments/linux-confirmation-3eb78bb.md)
 passed both 60% lower bounds on the original synthetic workload. The
-[Octane comparison](../docs/experiments/octane-30a8a4f.md) against installed Rawdog
-measured gains of 15.22% on Swoole and 14.69% on OpenSwoole. The
+[format 95 Octane comparison](../docs/experiments/octane-26517c5.md) against installed Rawdog
+measured gains of 16.24% on Swoole and 16.78% on OpenSwoole. The
 [optional helper migration](../benchmarks/octane/bridge/) passed separate live checks.
 
 The [previous Linux confirmation](../docs/experiments/linux-confirmation-4fb6ba9.md)

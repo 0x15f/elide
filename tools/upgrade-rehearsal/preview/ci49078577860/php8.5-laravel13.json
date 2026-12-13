@@ -1,0 +1,291 @@
+{
+  "schema": 1,
+  "php": "8.5.13",
+  "framework": "13.46.0",
+  "platform": "Linux",
+  "arch": "x86_64",
+  "composer_sha256": "564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de",
+  "protocol": {
+    "probe.php": "af930889e67c479b7275cd4b251b411cc46b94bb44098a0ca49630a9ccc89266",
+    "rehearse.py": "f2efd8526687e5e4341f315054861cf1d75aaaca6bf9f42cb0eb952067d7286f",
+    "Read.php.stub": "da1d37e10276a27cb494b5e84d639e5578a2a82bee9e0be18b1ef2ffb14eadca",
+    "format95/adapter.py": "57a82c0ffd504bfd6a2daa36f2be3eb9a719c3cd1d53e00e76dc9d2574f103c1",
+    "preview/adapter.py": "909da159f2721d0e7730a873be57bbe081d788cef2f5fa1a16c8650665dae2b5"
+  },
+  "releases": {
+    "published": {
+      "commit": "e799701a4302d696768024b88521693a0abcafbc",
+      "format": 83,
+      "version": "v0.1.0-alpha.4",
+      "archive_sha256": "3ea8e76686c54405ae3aae6ab7d429d9e60fef9de18e174147accc5311c53616",
+      "production_sha256": "5ef1e12244dbcf00e952b5c61587b7162f35232d2dcac69d304ec9d5f6804819",
+      "production_files": 110,
+      "shared_packages": 75,
+      "dependencies_sha256": "937395aa9decdb6c9cfc2589e1c21d071942e28c738899df62da06f07450f7c8",
+      "manifest_sha256": "306a54d7d61f0817ebddda10f16a6c2ad463353933cdbf5aa93cca12081d53fe",
+      "artifacts": {
+        ".gitignore": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b",
+        "Application.php": "4b17b2b658260ae4b60fce1f2807dc6976aab899b01d127b229f34fcbdb248bc",
+        "BuildsServices.php": "c14cbf64857efcda5746742ae0eeb03f5c45ce87ad4b5d93a39330e8e96c9f16",
+        "Container.php": "5daca5b6a1cba7742157026b7e2a40340e54f99ad37cc649a0d9575ba928e221",
+        "EloquentDispatch.php": "080bcbfb034f7b388703034635e7a068b0c60e6890b2ad9169773f6d9d9b0138",
+        "FacadePlans.php": "227fe2f614a3c236fd46b176a516171c17bfc7a601910f28cb966878c8932b43",
+        "Facades.php": "3929d5b78924b7d649738cc16f5bcceb2ba245bfb4e91c513af96b71e2dc0b93",
+        "MacroDispatch.php": "ae2db6a705395e57d2d05857597ef596abb8f356ea1d690b0f09e91d4594be78",
+        "autoload.php": "60cdc696a936cd908dc48fcbced36b55054eb70a8b95149540d97bc0eb5224ca",
+        "framework/Container.php": "afa61d8fceb1feb330df6918cc24a5af24ea765075c70f0c26fe4e1044348938",
+        "framework/Facade.php": "56d9d706926088346ff40c17677bb4a699e89db8f5e8c5163e83906b329fb363",
+        "source/app/ElideProbe/Alpha.php": "be18f9c166d09bd815f7074e6da562fa5c55ba38d090f127cf5d29a4af306da9",
+        "source/app/ElideProbe/Beta.php": "5765bdc5238ea1df5f5259cbabaec79a2d842e64869323790c9f29f6ac44efad",
+        "source/app/ElideProbe/Late.php": "7b1e1e4520d896f9fc8bc8c484db8ffe7df76de873155ddc10e0b8c221ed3494",
+        "source/app/ElideProbe/Leaf.php": "b9d09f3e94c0ac0d5fd02b5d4504c59d202948ab0dfb5650251babb286a85f8d",
+        "source/app/ElideProbe/Port.php": "934961d95180b6165828e08dd4b33d709c4c61c012426d9d0bd2040139170368",
+        "source/app/ElideProbe/ProbeFacade.php": "36f9011b26a79e7068319fd0ed6c2e622b5985092ef3a7c52badd7b16923b5bf",
+        "source/app/ElideProbe/Read.php": "619778a2a5048838cd3a5010b4e6660f31f77614e844d2dbbc418e3afcbc3795",
+        "source/app/ElideProbe/Root.php": "e53537ef80ec27f49e1c6c27ce89ed6c405c647e00305be79aaf6baf76597097"
+      },
+      "before": "dd422546db71b19f2a6572be588f88d05b3d7de6fe77e492d874134b524bd63d",
+      "fixture": "c7fddabc65b6cc074472a0e63781f474565b05313d7fa7992a51fe2d786444d3",
+      "after": "dd422546db71b19f2a6572be588f88d05b3d7de6fe77e492d874134b524bd63d"
+    },
+    "candidate": {
+      "commit": "23b0c4a2d70e265f641011058d3b15d2e973dcab",
+      "format": 95,
+      "version": "1.0.0-rc.1",
+      "archive_sha256": "bdf70dac86985407d90dd87ca4859ebcc808cc5e2d1d4783c54c29425d5a66af",
+      "production_sha256": "b5cff0a97a41a9fdced2c66caa6821ce55e5ba85de703e829c501e1aa6d5103f",
+      "production_files": 134,
+      "shared_packages": 75,
+      "dependencies_sha256": "937395aa9decdb6c9cfc2589e1c21d071942e28c738899df62da06f07450f7c8",
+      "manifest_sha256": "83c3c44add2ad353d0be5297890bf33c911605e1de7f57ea73056b74651fdd40",
+      "artifacts": {
+        ".gitignore": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b",
+        "Application.php": "4b17b2b658260ae4b60fce1f2807dc6976aab899b01d127b229f34fcbdb248bc",
+        "BuildsServices.php": "c14cbf64857efcda5746742ae0eeb03f5c45ce87ad4b5d93a39330e8e96c9f16",
+        "Container.php": "5daca5b6a1cba7742157026b7e2a40340e54f99ad37cc649a0d9575ba928e221",
+        "EloquentDispatch.php": "080bcbfb034f7b388703034635e7a068b0c60e6890b2ad9169773f6d9d9b0138",
+        "FacadePlans.php": "227fe2f614a3c236fd46b176a516171c17bfc7a601910f28cb966878c8932b43",
+        "Facades.php": "3929d5b78924b7d649738cc16f5bcceb2ba245bfb4e91c513af96b71e2dc0b93",
+        "MacroDispatch.php": "ae2db6a705395e57d2d05857597ef596abb8f356ea1d690b0f09e91d4594be78",
+        "autoload.php": "60cdc696a936cd908dc48fcbced36b55054eb70a8b95149540d97bc0eb5224ca",
+        "framework/Container.php": "f2d1e7c46e768d263995b331483d08a7fa86ead85f5568d2a245df785803d261",
+        "framework/Facade.php": "56d9d706926088346ff40c17677bb4a699e89db8f5e8c5163e83906b329fb363",
+        "source/app/ElideProbe/Alpha.php": "be18f9c166d09bd815f7074e6da562fa5c55ba38d090f127cf5d29a4af306da9",
+        "source/app/ElideProbe/Beta.php": "5765bdc5238ea1df5f5259cbabaec79a2d842e64869323790c9f29f6ac44efad",
+        "source/app/ElideProbe/Late.php": "22102a8186deb3223323f12d0f87697e2dc370e5134acecc0cbe6e5e4bd03c70",
+        "source/app/ElideProbe/Leaf.php": "b9d09f3e94c0ac0d5fd02b5d4504c59d202948ab0dfb5650251babb286a85f8d",
+        "source/app/ElideProbe/Port.php": "934961d95180b6165828e08dd4b33d709c4c61c012426d9d0bd2040139170368",
+        "source/app/ElideProbe/ProbeFacade.php": "36f9011b26a79e7068319fd0ed6c2e622b5985092ef3a7c52badd7b16923b5bf",
+        "source/app/ElideProbe/Read.php": "619778a2a5048838cd3a5010b4e6660f31f77614e844d2dbbc418e3afcbc3795",
+        "source/app/ElideProbe/Root.php": "e53537ef80ec27f49e1c6c27ce89ed6c405c647e00305be79aaf6baf76597097"
+      },
+      "before": "4f8e0ebfa96f222fce3614c75c6f51816d23f957cf9937344c762f4b24eeb59a",
+      "fixture": "9320fd09ed040d2844b3e76f40863e62918cd40c2a1a7c44ebb767e7baf6dacf",
+      "after": "4f8e0ebfa96f222fce3614c75c6f51816d23f957cf9937344c762f4b24eeb59a"
+    }
+  },
+  "native": [
+    {
+      "release": "published",
+      "format": 83,
+      "compiler": "be49c4fdb45dfe19bcab5b12dea87f83407ad5b87fa7ec22d56d19315f4f6f76",
+      "php": "8.5.13",
+      "framework": "13.46.0",
+      "mode": "native",
+      "owners": {
+        "Container": "f9d84127dfb36836a5b54c6c1620f12cfb8a794e516e3c2b2f9c06999c9c359f",
+        "Facade": "78d802832873c4b6b23e6c720914a03db720e95277b65afcaa571bdef543ba43",
+        "Root": "183be3f8a25f141e4ef897304a621a3d4b8de118e500bacb5067a3b246c52f8e"
+      },
+      "values": [
+        [
+          "leaf",
+          "alpha"
+        ],
+        "alpha",
+        "alpha",
+        "beta",
+        "alpha"
+      ],
+      "late": {
+        "marker": "published",
+        "Late": "78866d9c66ccb80fbf6e7a1a68a94f946848eb8abf6bea535cdf149ba92b9dc9",
+        "after": [
+          [
+            "leaf",
+            "alpha"
+          ],
+          "alpha"
+        ]
+      }
+    },
+    {
+      "release": "candidate",
+      "format": 95,
+      "compiler": "d0d1426a311186a7ae0ecff5d08e7d1f66eb227d3fd90060e1d98b4f31508922",
+      "php": "8.5.13",
+      "framework": "13.46.0",
+      "mode": "native",
+      "owners": {
+        "Container": "f9d84127dfb36836a5b54c6c1620f12cfb8a794e516e3c2b2f9c06999c9c359f",
+        "Facade": "78d802832873c4b6b23e6c720914a03db720e95277b65afcaa571bdef543ba43",
+        "Root": "183be3f8a25f141e4ef897304a621a3d4b8de118e500bacb5067a3b246c52f8e"
+      },
+      "values": [
+        [
+          "leaf",
+          "alpha"
+        ],
+        "alpha",
+        "alpha",
+        "beta",
+        "alpha"
+      ],
+      "late": {
+        "marker": "candidate",
+        "Late": "758bd537a996321ef385d78b87aa6b78ec4ccff049ceb4c2783e1ba128208b8e",
+        "after": [
+          [
+            "leaf",
+            "alpha"
+          ],
+          "alpha"
+        ]
+      }
+    }
+  ],
+  "reject": [
+    {
+      "release": "published",
+      "format": 83,
+      "compiler": "be49c4fdb45dfe19bcab5b12dea87f83407ad5b87fa7ec22d56d19315f4f6f76",
+      "php": "8.5.13",
+      "framework": "13.46.0",
+      "rejected": "candidate",
+      "reason": "Build format/compiler changed; recompile the application.",
+      "source": "native"
+    },
+    {
+      "release": "candidate",
+      "format": 95,
+      "compiler": "d0d1426a311186a7ae0ecff5d08e7d1f66eb227d3fd90060e1d98b4f31508922",
+      "php": "8.5.13",
+      "framework": "13.46.0",
+      "rejected": "published",
+      "reason": "Build format/compiler changed; recompile the application.",
+      "source": "native"
+    }
+  ],
+  "switches": [
+    {
+      "release": "published",
+      "format": 83,
+      "compiler": "be49c4fdb45dfe19bcab5b12dea87f83407ad5b87fa7ec22d56d19315f4f6f76",
+      "php": "8.5.13",
+      "framework": "13.46.0",
+      "mode": "compiled",
+      "owners": {
+        "Container": "afa61d8fceb1feb330df6918cc24a5af24ea765075c70f0c26fe4e1044348938",
+        "Facade": "56d9d706926088346ff40c17677bb4a699e89db8f5e8c5163e83906b329fb363",
+        "Root": "e53537ef80ec27f49e1c6c27ce89ed6c405c647e00305be79aaf6baf76597097"
+      },
+      "values": [
+        [
+          "leaf",
+          "alpha"
+        ],
+        "alpha",
+        "alpha",
+        "beta",
+        "alpha"
+      ],
+      "handoff": [
+        "published",
+        "candidate"
+      ],
+      "late": {
+        "marker": "published",
+        "Late": "7b1e1e4520d896f9fc8bc8c484db8ffe7df76de873155ddc10e0b8c221ed3494",
+        "after": [
+          [
+            "leaf",
+            "alpha"
+          ],
+          "alpha"
+        ]
+      }
+    },
+    {
+      "release": "candidate",
+      "format": 95,
+      "compiler": "d0d1426a311186a7ae0ecff5d08e7d1f66eb227d3fd90060e1d98b4f31508922",
+      "php": "8.5.13",
+      "framework": "13.46.0",
+      "mode": "compiled",
+      "owners": {
+        "Container": "f2d1e7c46e768d263995b331483d08a7fa86ead85f5568d2a245df785803d261",
+        "Facade": "56d9d706926088346ff40c17677bb4a699e89db8f5e8c5163e83906b329fb363",
+        "Root": "e53537ef80ec27f49e1c6c27ce89ed6c405c647e00305be79aaf6baf76597097"
+      },
+      "values": [
+        [
+          "leaf",
+          "alpha"
+        ],
+        "alpha",
+        "alpha",
+        "beta",
+        "alpha"
+      ],
+      "handoff": [
+        "candidate",
+        "published"
+      ],
+      "late": {
+        "marker": "candidate",
+        "Late": "22102a8186deb3223323f12d0f87697e2dc370e5134acecc0cbe6e5e4bd03c70",
+        "after": [
+          [
+            "leaf",
+            "alpha"
+          ],
+          "alpha"
+        ]
+      }
+    },
+    {
+      "release": "published",
+      "format": 83,
+      "compiler": "be49c4fdb45dfe19bcab5b12dea87f83407ad5b87fa7ec22d56d19315f4f6f76",
+      "php": "8.5.13",
+      "framework": "13.46.0",
+      "mode": "compiled",
+      "owners": {
+        "Container": "afa61d8fceb1feb330df6918cc24a5af24ea765075c70f0c26fe4e1044348938",
+        "Facade": "56d9d706926088346ff40c17677bb4a699e89db8f5e8c5163e83906b329fb363",
+        "Root": "e53537ef80ec27f49e1c6c27ce89ed6c405c647e00305be79aaf6baf76597097"
+      },
+      "values": [
+        [
+          "leaf",
+          "alpha"
+        ],
+        "alpha",
+        "alpha",
+        "beta",
+        "alpha"
+      ],
+      "late": {
+        "marker": "published",
+        "Late": "7b1e1e4520d896f9fc8bc8c484db8ffe7df76de873155ddc10e0b8c221ed3494",
+        "after": [
+          [
+            "leaf",
+            "alpha"
+          ],
+          "alpha"
+        ]
+      }
+    }
+  ]
+}

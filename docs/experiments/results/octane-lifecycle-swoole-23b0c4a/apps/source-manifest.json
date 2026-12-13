@@ -1,0 +1,36 @@
+{
+  "rawdog": {
+    "app/HealthController.php": "aaa8600ac4d91e507e41deb004625d84e17bc58b12ffb8068ac7d94f097e1989",
+    "app/Lifecycle.php": "fcebff130d585df5368ee9620a3d1fc989166984cb7a5a0ea5bb06b7ddf015a2",
+    "app/Models.php": "ed9bb521e43c24ba948b461e0cde1e5973df89643b1051ad8a73c939113e1a1a",
+    "app/Workload.php": "41b7592e22583370950eb99d839a38322dff13e5f10408311c41884ca9664185",
+    "artisan": "f6c2dcb90ac77d9f673f3f4d978777c15301bed3e6035ce76bb9a52dcbf2c677",
+    "bootstrap/app.php": "6923ed8e3ef7f62047e35e0eaad201d8eed98789caedf380d3266db9a11b1d79",
+    "bootstrap/providers.php": "440b2e7377bca2561eff2e13e56920c7482150cefc2881bb3a25d421583e378a",
+    "composer.json": "a7272d709f6a45766ab32fe729624562f3b1a922523dadb48d78d2a749dd2f8c",
+    "config/app.php": "edfd4b6ecee897753ff93c65052b62f391332ac5289d71f4999d9072b34e3569",
+    "config/cache.php": "2ee1a366afd593432651905f9311e00de1b0a742df65574415ca9a4b31200a08",
+    "config/database.php": "4c03d046f79bf4264fbc2d97533410774eebf7c0382931dcf4ffb94949a9afa8",
+    "config/logging.php": "6c9015f9931a04b9ac093334317cc9d7214425f08cfc96f216bcac9c98fbad3f",
+    "config/octane.php": "40809c0557bf8218d2d31eb842a2f33f29b23d0d056567f2f63fa2e1400cdd92",
+    "config/session.php": "410fb60113a83cf311eb4dbedc8f7d57fe626e66f22113cf0697dcf5775ffc3e",
+    "elide.php": "48ce34c400b5601002fdffd81b86cf336d4d6518a77b109dd3903d13e3c1d245"
+  },
+  "elide": {
+    "app/HealthController.php": "aaa8600ac4d91e507e41deb004625d84e17bc58b12ffb8068ac7d94f097e1989",
+    "app/Lifecycle.php": "fcebff130d585df5368ee9620a3d1fc989166984cb7a5a0ea5bb06b7ddf015a2",
+    "app/Models.php": "ed9bb521e43c24ba948b461e0cde1e5973df89643b1051ad8a73c939113e1a1a",
+    "app/Workload.php": "41b7592e22583370950eb99d839a38322dff13e5f10408311c41884ca9664185",
+    "artisan": "f6c2dcb90ac77d9f673f3f4d978777c15301bed3e6035ce76bb9a52dcbf2c677",
+    "bootstrap/app.php": "6923ed8e3ef7f62047e35e0eaad201d8eed98789caedf380d3266db9a11b1d79",
+    "bootstrap/providers.php": "440b2e7377bca2561eff2e13e56920c7482150cefc2881bb3a25d421583e378a",
+    "composer.json": "5402ec6d014974301c929015606dbc3965ea69e85d26edb2df480b9f34d56a22",
+    "config/app.php": "edfd4b6ecee897753ff93c65052b62f391332ac5289d71f4999d9072b34e3569",
+    "config/cache.php": "2ee1a366afd593432651905f9311e00de1b0a742df65574415ca9a4b31200a08",
+    "config/database.php": "4c03d046f79bf4264fbc2d97533410774eebf7c0382931dcf4ffb94949a9afa8",
+    "config/logging.php": "6c9015f9931a04b9ac093334317cc9d7214425f08cfc96f216bcac9c98fbad3f",
+    "config/octane.php": "40809c0557bf8218d2d31eb842a2f33f29b23d0d056567f2f63fa2e1400cdd92",
+    "config/session.php": "410fb60113a83cf311eb4dbedc8f7d57fe626e66f22113cf0697dcf5775ffc3e",
+    "elide.php": "48ce34c400b5601002fdffd81b86cf336d4d6518a77b109dd3903d13e3c1d245"
+  }
+}

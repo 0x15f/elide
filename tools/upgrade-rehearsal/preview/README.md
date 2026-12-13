@@ -30,3 +30,15 @@ python3 -B "$suite/adapter.py" --source "$ELIDE_REHEARSAL_SOURCE" verify "$work/
 ```
 
 Select only `preview` in the [manual workflow](../../../.github/workflows/upgrade-rehearsal.yml) to run all three supported runtime pairs.
+
+## Hosted version rehearsal
+
+The [Linux matrix](https://github.com/0x15f/elide/actions/runs/49078577860) passed three runtime pairs on the first attempt. Each job used the [pinned workflow](https://github.com/0x15f/elide/blob/d55ea780d7f1fefc5e20d3aaa31ada3f0bdb385f/.github/workflows/upgrade-rehearsal.yml) to rebuild the same untagged commit. Both distribution ZIPs matched the local archives by SHA-256. Each installation pair shared 75 identical dependency references. Across all jobs the six mixed-format loads failed before overlay activation, six held workers loaded cold classes from their original directories, and three fresh workers restored the alpha after rollback. All six release directories retained their fingerprints.
+
+| PHP | Laravel | Workflow archive | ZIP SHA-256 |
+| --- | --- | --- | --- |
+| 8.5.13 | [12.77.0](ci49078577860/php8.5-laravel12.json) | [16660986809](https://github.com/0x15f/elide/actions/runs/49078577860/artifacts/16660986809) | `72543fc5aadeea7ca01494e4dddcb25157f72c4bb9dfe031f1823d9158d77443` |
+| 8.5.13 | [13.46.0](ci49078577860/php8.5-laravel13.json) | [16660628821](https://github.com/0x15f/elide/actions/runs/49078577860/artifacts/16660628821) | `e6a031668143951cbd3e016b0860fd0f89848e38a1445060d537527946608d7b` |
+| 8.6.0 | [13.46.0](ci49078577860/php8.6-laravel13.json) | [16661455955](https://github.com/0x15f/elide/actions/runs/49078577860/artifacts/16661455955) | `4e527cd557ad21af45b82cba5bbcdcd20a4a27f2104d0a3694ff08f0d44cd6e8` |
+
+The replay command above checks all three retained reports by digest and verifies their runtime, distribution and worker observations. Each JSON file is the original `proof.json` from its linked workflow archive.
