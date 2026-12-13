@@ -104,4 +104,20 @@ final class CarbonIsoPolicy
             return null;
         }
     }
+
+    public static function immutableUtc(array $definitions): bool
+    {
+        foreach (['is_string', 'is_numeric', 'preg_replace', 'spl_object_id', 'strlen', 'substr'] as $name) {
+            if (! \function_exists($name) || ! (new \ReflectionFunction($name))->isInternal()) {
+                return false;
+            }
+        }
+        foreach (['Carbon\CarbonImmutable', 'Carbon\CarbonTimeZone', 'Carbon\FactoryImmutable'] as $name) {
+            if (! \class_exists($name, false) || ! DefinitionPlan::accepts($name, $definitions)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
 }

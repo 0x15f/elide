@@ -2,9 +2,8 @@
 
 declare(strict_types=1);
 
-require dirname(__DIR__).'/vendor/autoload.php';
-
 use Carbon\CarbonImmutable;
+use Carbon\CarbonTimeZone;
 use Carbon\Factory;
 use Elide\Compiler\Compiler;
 use Elide\Configuration;
@@ -13,10 +12,46 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Date;
 
+if (($argv[1] ?? null) === '--worker' && str_ends_with($argv[3], '-builtin') && ! function_exists('is_string')) {
+    function is_string($value): bool
+    {
+        if (isset($GLOBALS['timezoneCalls']) && (debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 2)[1]['class'] ?? null) === CarbonTimeZone::class) {
+            $GLOBALS['timezoneCalls']++;
+        }
+
+        return gettype($value) === 'string';
+    }
+}
+
+require dirname(__DIR__).'/vendor/autoload.php';
+
 if (($argv[1] ?? null) === '--worker') {
     [$root, $mode] = array_slice($argv, 2);
-    if ($mode === 'candidate') {
+    if (str_starts_with($mode, 'candidate')) {
         require $root.'/.elide/autoload.php';
+    }
+    if (str_ends_with($mode, '-builtin')) {
+        $source = Carbon::createFromFormat('Y-m-d H:i:s.u', '2025-03-14 21:13:12.000003', 'UTC');
+        $GLOBALS['timezoneCalls'] = 0;
+        for ($i = 0; $i < 3; $i++) {
+            CarbonImmutable::instance($source);
+        }
+        echo json_encode(['calls' => $GLOBALS['timezoneCalls'], 'jit' => opcache_get_status(false)['jit']['on'] ?? false], JSON_THROW_ON_ERROR);
+        exit;
+    }
+    if (str_ends_with($mode, '-hooks')) {
+        // Timezone parsing and clone hooks remain observable even for discarded clones.
+        $GLOBALS['effects'] = [];
+        eval('namespace Carbon; function preg_replace(...$args) { $GLOBALS["effects"][] = "parse"; return \preg_replace(...$args); }');
+        eval('namespace Carbon\Traits; function spl_object_id($obj) { $GLOBALS["effects"][] = "clone"; return \spl_object_id($obj); }');
+        $source = Carbon::createFromFormat('Y-m-d H:i:s.u', '2025-03-14 21:13:12.000003', 'UTC');
+        $values = [];
+        for ($i = 0; $i < 3; $i++) {
+            $values[] = CarbonImmutable::instance($source)->rawFormat('Y-m-d H:i:s.u e');
+        }
+        $state = (new ReflectionMethod(CarbonImmutable::class, 'instance'))->getStaticVariables();
+        echo json_encode(['effects' => $GLOBALS['effects'], 'values' => $values, 'primed' => $state['__elideUtcPrimed'] ?? false, 'jit' => opcache_get_status(false)['jit']['on'] ?? false], JSON_THROW_ON_ERROR);
+        exit;
     }
     class LaravelDateProbe extends Model
     {
@@ -103,6 +138,35 @@ if (($argv[1] ?? null) === '--worker') {
         ini_set('precision', $savedPrecision);
     }
     $out['custom_dates'] = $GLOBALS['custom_dates'];
+    $date = Carbon::createFromFormat('Y-m-d H:i:s.u', '2025-03-14 21:13:12.000003', 'UTC');
+    $observe = static function (Carbon $source): array {
+        $immutable = CarbonImmutable::instance($source);
+
+        return [$immutable->rawFormat('Y-m-d H:i:s.u e'), $immutable->getSettings(), DateTimeImmutable::getLastErrors(), preg_last_error(), $immutable->toJSON()];
+    };
+    foreach (['UTC', 'UTC', 'UTC', 'Europe/Paris', 'America/New_York', '+05:30'] as $zone) {
+        $out['conversion'][] = $observe($date->copy()->setTimezone($zone));
+    }
+    $out['conversion'][] = $observe($date->copy()->settings(['strictMode' => true]));
+    $state = (new ReflectionMethod(CarbonImmutable::class, 'instance'))->getStaticVariables();
+    $proof['utc'] = $state['__elideUtcPrimed'] ?? null;
+
+    // Change the live destination formatter after the guard has warmed.
+    $property = new ReflectionProperty(CarbonImmutable::class, 'formatFunction');
+    $previous = $property->getValue();
+    $formats = [];
+    try {
+        $property->setValue(null, static function (string $format) use (&$formats): string {
+            $formats[] = $format;
+
+            return '2025-02-31 00:00:00.000000';
+        });
+        $out['conversion'][] = $observe($date);
+    } finally {
+        $property->setValue(null, $previous);
+    }
+    $out['formats'] = $formats;
+    $out['conversion'][] = $observe($date);
     echo json_encode(['results' => $out, 'proof' => $proof, 'serializer_owner' => (new ReflectionMethod(LaravelDateProbe::class, 'serializeDate'))->getDeclaringClass()->getName(), 'jit' => opcache_get_status(false)['jit']['on'] ?? false], JSON_THROW_ON_ERROR);
     exit;
 }
@@ -120,6 +184,10 @@ try {
     }
     $expectedJit = opcache_get_status(false)['jit']['on'] ?? false;
     $execute = static function (string $mode) use ($root, $flags, $expectedJit): array {
+        if (str_ends_with($mode, '-builtin')) {
+            $flags[] = '-d';
+            $flags[] = 'disable_functions=is_string';
+        }
         $process = proc_open([PHP_BINARY, ...$flags, __FILE__, '--worker', $root, $mode], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
         $stdout = stream_get_contents($pipes[1]);
         $stderr = stream_get_contents($pipes[2]);
@@ -136,6 +204,19 @@ try {
     };
     $native = $execute('native');
     $candidate = $execute('candidate');
+    if (isset($manifest['framework_overlays']['Carbon\Traits\Creator'])) {
+        $hooks = $execute('native-hooks');
+        if ($hooks !== $execute('candidate-hooks') || ! in_array('parse', $hooks['effects'], true) || ! in_array('clone', $hooks['effects'], true)) {
+            throw new RuntimeException('Immutable conversion suppressed a live helper or clone hook.');
+        }
+        $builtin = $execute('native-builtin');
+        if ($builtin !== $execute('candidate-builtin') || $builtin['calls'] <= 0) {
+            throw new RuntimeException('Immutable conversion suppressed a replacement builtin.');
+        }
+        if ($candidate['proof']['utc'] !== true || $candidate['results']['formats'] !== ['Y-m-d H:i:s.u']) {
+            throw new RuntimeException('Immutable UTC conversion guard or formatter fallback missing.');
+        }
+    }
     if ($native['results'] !== $candidate['results'] || $candidate['serializer_owner'] !== Model::class) {
         throw new RuntimeException('Native Eloquent timestamp/cast/factory behavior differs.');
     }

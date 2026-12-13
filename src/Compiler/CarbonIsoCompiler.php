@@ -159,11 +159,81 @@ CODE;
             $path = 'framework/CarbonDate.php';
             $this->diagnostics[] = new Diagnostic('carbon-numeric-iso', 'compiled', 'Carbon\\Traits\\Date::isoFormat', 'Four guarded numeric C-format plans; native cold binding, current date state and expanded-year semantics retained.');
 
-            return ['files' => [$path => $overlay['source']], 'map' => [$trait->getName() => ['file' => $path, 'original' => $overlay['original'], 'allow_loaded' => true]]];
+            $result = ['files' => [$path => $overlay['source']], 'map' => [$trait->getName() => ['file' => $path, 'original' => $overlay['original'], 'allow_loaded' => true]]];
+            try {
+                $this->immutableUtc($root, $definitions, $result);
+            } catch (LogicException|\ReflectionException $unsupported) {
+                $this->diagnostics[] = new Diagnostic('carbon-numeric-iso', 'fallback', 'Carbon\Traits\Creator::instance', $unsupported->getMessage());
+            }
+
+            return $result;
         } catch (LogicException|\ReflectionException $error) {
             $this->diagnostics[] = new Diagnostic('carbon-numeric-iso', 'fallback', 'Carbon\\Traits\\Date::isoFormat', $error->getMessage());
 
             return $empty;
         }
+    }
+
+    /**
+     * Carbon's instance() constructs the immutable value first, then applies settings.
+     * With only a UTC timezone, the assigned options are already null. shiftTimezone()
+     * would format, rezone and reparse an immutable clone whose result is discarded.
+     * Retain the original creation, timezone lookup, settings read and cold call.
+     */
+    private function immutableUtc(string $root, array $definitions, array &$result): void
+    {
+        foreach ([
+            'Carbon\Factory' => '02605792b78eeb572ba9644b57ec21e5bd498770a0c7aaa6554d338765548108',
+            'Carbon\FactoryImmutable' => 'ef2a1419d2c3fa66ab71ad79ce5c069e54a060acda0d0a79895851c322efb474',
+            'Carbon\CarbonTimeZone' => 'a866484710506e758fbd31f9a2096b55325391fc7537ea189bd509dd4750f2fc',
+            'Carbon\Traits\Creator' => '82eed456f63d2eee5dcf0990111daa50068f62713fa12e630b0dafa9ec13c4e5',
+            'Carbon\Traits\ObjectInitialisation' => '95700b7eee8011c0ae0a461b5c34c2fee5271df938fdfa670baaac79cab8f2ea',
+            'Carbon\Traits\Options' => '05619d097672b095c39c163e2fa514326056301675005445534c8d2d89fd5603',
+            'Carbon\Traits\Modifiers' => '3fa3b46a794e51ec6c6a84090c21a84103986d34c130a36cf56d96181bff839f',
+            'Carbon\Traits\StaticOptions' => '0ef3d75f6f5a57a48e333a12b1e9ab47d204e78e97c7b80f156a2e6c93564501',
+            'Carbon\Traits\LocalFactory' => 'dd91dfab65d71167276cb3430fb3887c496b14d145e537b7561565a038be1bdd',
+        ] as $name => $hash) {
+            $dependency = new ReflectionClass($name);
+            $file = $dependency->getFileName();
+            if ($dependency->getName() !== $name || ! $file || ! is_file($file) || hash_file('sha256', $file) !== $hash) {
+                throw new LogicException('Unrecognized Carbon immutable conversion dependency.');
+            }
+            $definitions += Definition::of($dependency, $root);
+            Metadata::useClass($dependency);
+        }
+        $creator = new ReflectionClass('Carbon\Traits\Creator');
+        $overlay = FrameworkTraitSource::render($creator, $root, 'instance', '', '', null);
+        $guard = <<<'GUARD'
+static $__elideUtcReady = null, $__elideUtcPrimed = false;
+if (static::class === \Carbon\CarbonImmutable::class
+    && ($date::class === \Illuminate\Support\Carbon::class || $date::class === \Carbon\Carbon::class)
+    && $settings === ['timezone' => 'UTC']
+    && ($__elideUtcReady ??= \Elide\Runtime\CarbonIsoPolicy::immutableUtc(DEFINITIONS))
+    && \Elide\Runtime\CarbonIsoPolicy::parserReady()
+    && !\function_exists('Carbon\\preg_replace') && !\function_exists('Carbon\\is_numeric')
+    && !\function_exists('Carbon\\Traits\\spl_object_id')
+    && \DateTimeImmutable::getLastErrors() === false
+    && $instance->getClock() === null && \Carbon\FactoryImmutable::getCurrentClock() === null
+    && \Carbon\FactoryImmutable::getDefaultInstance()::class === \Carbon\FactoryImmutable::class
+    && !isset(\Carbon\FactoryImmutable::getDefaultInstance()->getSettings()['formatFunction'])
+    && static::$formatFunction === null
+    && \strlen($__elideYearZone = $instance->rawFormat('Y e')) === 8
+    && $__elideYearZone[0] !== '0' && \substr($__elideYearZone, 4) === ' UTC') {
+    if ($__elideUtcPrimed) { return $instance; }
+    $instance->settings($settings);
+    $__elideUtcPrimed = true;
+} else {
+    $instance->settings($settings);
+}
+GUARD;
+        $guard = MethodBodySource::singleLine(str_replace('DEFINITIONS', var_export($definitions, true), $guard));
+        $overlay['source'] = str_replace('$instance->settings($settings);', $guard, $overlay['source'], $count);
+        if ($count !== 1) {
+            throw new LogicException('Ambiguous Carbon settings application.');
+        }
+        $this->diagnostics[] = new Diagnostic('carbon-numeric-iso', 'compiled', 'Carbon\Traits\Creator::instance', 'Guard the discarded immutable timezone shift after stock UTC conversion.');
+        $path = 'framework/CarbonCreator.php';
+        $result['files'][$path] = $overlay['source'];
+        $result['map'][$creator->getName()] = ['file' => $path, 'original' => $overlay['original'], 'allow_loaded' => true];
     }
 }
