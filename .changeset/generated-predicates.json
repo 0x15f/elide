@@ -1,5 +1,0 @@
-{
-    "package": "0x15f/elide",
-    "type": "patch",
-    "summary": "Bind generated constructor and method dispatch predicates directly to PHP builtins so functions in Elide's generated namespace cannot intercept dependency resolution."
-}

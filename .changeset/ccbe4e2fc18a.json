@@ -1,5 +1,0 @@
-{
-    "package": "0x15f/elide",
-    "type": "patch",
-    "summary": "Avoid empty middleware argument packing for verified native pipeline dispatch with reference-safe fallbacks."
-}

@@ -1,5 +1,0 @@
-{
-    "package": "0x15f/elide",
-    "type": "patch",
-    "summary": "Check the reflected source file and unique declaration for each class and nested trait before using a method or its defaults. Format 97 supersedes formats 95 and 96 and requires a clean artifact rebuild."
-}
