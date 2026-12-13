@@ -1,0 +1,41 @@
+{
+  "worker": {
+    "pid": 12,
+    "generation": "12-73ee12291076",
+    "count": 5256,
+    "methods": {
+      "attribute": {
+        "owner": "model",
+        "location": "06e2bbb686d459da05082ceb0d8e04bafea1b7f7913d7624b0a2ae228f9518a6",
+        "sha256": "7b9163b91a121dfc1f4b81d7a4b60c2b179e540e9315da86a2f4b3f6175dab59"
+      },
+      "array": {
+        "owner": "arr",
+        "location": "ae84434fb8470be13ea6ff9dd8191670f74f983086364285f8ba036f84bc1340",
+        "sha256": "9da6dc4a87f77d70a3cb5f341ff712954ef7490fb8b28a45504ac37e80e819ed"
+      },
+      "string": {
+        "owner": "str",
+        "location": "e40c456df80f9a5fdc8b3feb6bcf5e9bf6adcd0473a467d1bc09cd644bff7058",
+        "sha256": "007c2964dcc5209ef24f85e58125237665dfc8cd92fb047d63b298288117ff62"
+      },
+      "casts": {
+        "owner": "model",
+        "location": "06e2bbb686d459da05082ceb0d8e04bafea1b7f7913d7624b0a2ae228f9518a6",
+        "sha256": "7b9163b91a121dfc1f4b81d7a4b60c2b179e540e9315da86a2f4b3f6175dab59"
+      },
+      "recursion": {
+        "owner": "model",
+        "location": "09caa25957cfcf3594323c84c75d188ac55caa339547d915d8973be0f03b54cf",
+        "sha256": "51a5ca0e6a727d442e34aa183e40631ec9dc8327a7e3463929bc8a36b454b983"
+      }
+    }
+  },
+  "verified_sources": {
+    "attribute": "native",
+    "array": "native",
+    "string": "native",
+    "casts": "native",
+    "recursion": "native"
+  }
+}
