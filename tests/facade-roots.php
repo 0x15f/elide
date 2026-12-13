@@ -24,6 +24,21 @@ class Warm extends \Illuminate\Support\Facades\Facade {
     protected static function getFacadeAccessor() { return 'sample'; }
 }
 class Child extends Warm {}
+class Typed extends Warm {
+    protected static function getFacadeAccessor(): string { return 'sample'; }
+}
+class Legacy extends Warm {
+    #[\Deprecated('Use Typed')] protected static function getFacadeAccessor(): string { return 'sample'; }
+}
+class Coerced extends Warm {
+    protected static function getFacadeAccessor(): bool { return 'sample'; }
+}
+class ByReference extends Warm {
+    protected static function &getFacadeAccessor() { return 'sample'; }
+}
+class DefaultArgument extends Warm {
+    protected static function getFacadeAccessor($unused = Missing::VALUE) { return 'sample'; }
+}
 class Uncached extends Warm { protected static $cached = false; }
 class Dynamic extends Warm {
     protected static function getFacadeAccessor() { $GLOBALS['effects'][] = 'accessor'; return 'sample'; }
@@ -43,14 +58,14 @@ class Target {
 }
 SOURCE);
     require $root.'/Fixture.php';
-    $classes = ['Warm', 'Uncached', 'Dynamic', 'RootOverride', 'ResolveOverride'];
+    $classes = ['Warm', 'Uncached', 'Typed', 'Legacy', 'Coerced', 'ByReference', 'DefaultArgument', 'Dynamic', 'RootOverride', 'ResolveOverride'];
     $classes = array_map(static fn ($name) => 'FacadeRootsFixture\\'.$name, $classes);
     $statements = FacadeRootRecipe::statements($classes, $root);
     if (count($statements) !== 2) {
         throw new RuntimeException('No warm facade recipe emitted.');
     }
     $emitted = (new Standard)->prettyPrint($statements);
-    foreach (['Dynamic', 'RootOverride', 'ResolveOverride'] as $excluded) {
+    foreach (['Legacy', 'Coerced', 'ByReference', 'DefaultArgument', 'Dynamic', 'RootOverride', 'ResolveOverride'] as $excluded) {
         if (str_contains($emitted, var_export('FacadeRootsFixture\\'.$excluded, true).' =>')) {
             throw new RuntimeException('Custom facade resolution was optimized: '.$excluded);
         }
@@ -91,6 +106,24 @@ foreach ([\FacadeRootsFixture\Warm::class, \FacadeRootsFixture\Uncached::class, 
     \FacadeRootsFixture\Warm::clearResolvedInstance();
     $out[] = callFacade($class);
 }
+// Start each request with a fresh app. A different facade warms the shared key first.
+set_error_handler(static function (int $code) { $GLOBALS['effects'][] = $code; return true; });
+for ($request = 1; $request <= 2; $request++) {
+    $sandbox = new \Illuminate\Container\Container;
+    $sandbox->instance('sample', new \FacadeRootsFixture\Target);
+    $sandbox->instance('1', new class($request) {
+        public function __construct(private int $id) {}
+        public function greet($value) { return [$value, $this->id]; }
+    });
+    \Illuminate\Support\Facades\Facade::clearResolvedInstances();
+    \Illuminate\Support\Facades\Facade::setFacadeApplication($sandbox);
+    $out[] = callFacade(\FacadeRootsFixture\Typed::class);
+    $out[] = callFacade(\FacadeRootsFixture\Legacy::class);
+    $out[] = callFacade(\FacadeRootsFixture\Coerced::class);
+    $out[] = callFacade(\FacadeRootsFixture\ByReference::class);
+    $out[] = callFacade(\FacadeRootsFixture\DefaultArgument::class);
+}
+restore_error_handler();
 $cache = new ReflectionProperty(\Illuminate\Support\Facades\Facade::class, 'resolvedInstance');
 foreach ([false, null, 'truthy', 0] as $value) {
     $cache->setValue(null, ['sample' => $value]);
@@ -110,10 +143,16 @@ $out[] = callFacade(\FacadeRootsFixture\Warm::class);
 if ($argv[1] === 'compiled') {
     $proofs = (new ReflectionMethod(\Illuminate\Support\Facades\Facade::class, '__callStatic'))->getStaticVariables()['__elideFacadeRoots'];
     $expected = $argv[2] !== 'substituted';
-    if (($proofs[\FacadeRootsFixture\Warm::class] ?? null) !== $expected || ($proofs[\FacadeRootsFixture\Uncached::class] ?? null) !== $expected) {
-        throw new RuntimeException('Warm facade definition proof was not exercised.');
+    foreach ([\FacadeRootsFixture\Warm::class, \FacadeRootsFixture\Uncached::class, \FacadeRootsFixture\Typed::class] as $eligible) {
+        if (($proofs[$eligible] ?? null) !== $expected) {
+            throw new RuntimeException('Warm facade definition proof was not exercised: '.$eligible);
+        }
     }
-    foreach ([\FacadeRootsFixture\Dynamic::class, \FacadeRootsFixture\RootOverride::class, \FacadeRootsFixture\ResolveOverride::class, \FacadeRootsFixture\Child::class] as $excluded) {
+    foreach ([
+        \FacadeRootsFixture\Legacy::class, \FacadeRootsFixture\Coerced::class, \FacadeRootsFixture\ByReference::class,
+        \FacadeRootsFixture\DefaultArgument::class, \FacadeRootsFixture\Dynamic::class, \FacadeRootsFixture\RootOverride::class,
+        \FacadeRootsFixture\ResolveOverride::class, \FacadeRootsFixture\Child::class,
+    ] as $excluded) {
         if (array_key_exists($excluded, $proofs)) { throw new RuntimeException('Unknown/custom facade entered the fast path.'); }
     }
 }

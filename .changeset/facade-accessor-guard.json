@@ -1,0 +1,5 @@
+{
+    "package": "0x15f/elide",
+    "type": "patch",
+    "summary": "Preserve deprecation notices and PHP return coercion when a facade accessor shares a warm service key. Recompile applications for artifact format 94."
+}

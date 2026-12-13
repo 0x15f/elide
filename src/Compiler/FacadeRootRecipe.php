@@ -10,6 +10,7 @@ use Elide\Source\StableClass;
 use PhpParser\Node;
 use ReflectionClass;
 use ReflectionException;
+use ReflectionNamedType;
 
 /** Elide pure root lookup calls only for a live warm array entry. */
 final class FacadeRootRecipe
@@ -60,7 +61,10 @@ SOURCE);
                 continue;
             }
             $accessor = $class->getMethod('getFacadeAccessor');
-            if (! $accessor->isStatic() || $accessor->returnsReference() || $accessor->getNumberOfParameters() !== 0) {
+            // Skipping the call must preserve both the effective array key and observable diagnostics.
+            $type = $accessor->getReturnType();
+            if (! $accessor->isStatic() || $accessor->returnsReference() || $accessor->getNumberOfParameters() !== 0
+                || $accessor->isDeprecated() || ($type !== null && (! $type instanceof ReflectionNamedType || $type->getName() !== 'string'))) {
                 continue;
             }
             $method = NativeMethod::read($class->getName(), 'getFacadeAccessor');

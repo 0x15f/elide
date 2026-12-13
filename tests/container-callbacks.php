@@ -72,7 +72,17 @@ if ($mode !== 'native') {
     Elide\Runtime\FrameworkOverlay::install(require __DIR__.'/sdk-map.php', __DIR__.'/.elide');
     require __DIR__.'/.elide/autoload.php';
 }
-if (str_starts_with($argv[2], 'count-')) {
+if (str_starts_with($argv[2], 'is_object-')) {
+    if ($argv[2] === 'is_object-redefined') {
+        eval('function is_object($value) { throw new LogicException("Callback dispatch called user is_object"); }');
+    }
+    $probe = new Illuminate\Container\Container;
+    $probe->resolving(stdClass::class, static function () { echo 'hit'; });
+    $probe->make(DateTimeImmutable::class);
+    $probe->make(stdClass::class);
+    exit;
+}
+if (str_starts_with($argv[2], 'count-') || $argv[2] === 'is_string-disabled') {
     if ($argv[2] === 'count-redefined') {
         eval('function count($value, $mode = 0) { throw new LogicException("Callback dispatch called user count"); }');
     }
@@ -261,8 +271,9 @@ foreach (['before', 'after'] as $phase) {
 if ($unknown !== []) { throw new RuntimeException('Callback matching autoloaded a class: '.json_encode($unknown)); }
 echo json_encode($rows, JSON_THROW_ON_ERROR);
 SOURCE);
-    foreach (['stock', 'early', 'late', 'count-disabled', 'count-redefined', 'count-namespaced'] as $helper) {
-        $options = in_array($helper, ['count-disabled', 'count-redefined'], true) ? ['-d', 'disable_functions=count'] : [];
+    foreach (['stock', 'early', 'late', 'count-disabled', 'count-redefined', 'count-namespaced', 'is_object-disabled', 'is_object-redefined', 'is_string-disabled'] as $helper) {
+        $probeBuiltin = str_contains($helper, '-');
+        $options = $probeBuiltin && $helper !== 'count-namespaced' ? ['-d', 'disable_functions='.explode('-', $helper)[0]] : [];
         $rows = [];
         foreach (['native', 'cold', 'preloaded'] as $mode) {
             $pipes = [];
@@ -274,10 +285,10 @@ SOURCE);
             if (proc_close($process) !== 0 || $error !== '') {
                 throw new RuntimeException('SDK callback child failed: '.$output.$error);
             }
-            if (str_starts_with($helper, 'count-') && $output !== 'hit') {
+            if ($probeBuiltin && $output !== 'hit') {
                 throw new RuntimeException('Unexpected callback result for '.$helper.' in '.$mode);
             }
-            $rows[$mode] = str_starts_with($helper, 'count-') ? $output : json_decode($output, true, flags: JSON_THROW_ON_ERROR);
+            $rows[$mode] = $probeBuiltin ? $output : json_decode($output, true, flags: JSON_THROW_ON_ERROR);
         }
         if ($rows['native'] !== $rows['cold'] || $rows['native'] !== $rows['preloaded']) {
             throw new RuntimeException('SDK callback overlay changed native behavior: '.json_encode($rows));

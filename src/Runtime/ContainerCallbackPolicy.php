@@ -12,7 +12,14 @@ final class ContainerCallbackPolicy
     public static function accepts(object $container, array $definition): bool
     {
         $owner = 'Illuminate\\Container\\Container';
-        if (! \function_exists('count') || ! (new \ReflectionFunction('count'))->isInternal() || ! DefinitionPlan::accepts($owner, $definition)) {
+        // All four probes are new calls in the callback fast path. The native
+        // dispatcher can run even when one is disabled or replaced by user code.
+        foreach (['count', 'is_array', 'is_string', 'is_object'] as $builtin) {
+            if (! \function_exists($builtin) || ! (new \ReflectionFunction($builtin))->isInternal()) {
+                return false;
+            }
+        }
+        if (! DefinitionPlan::accepts($owner, $definition)) {
             return false;
         }
         $class = new ReflectionClass($container);
