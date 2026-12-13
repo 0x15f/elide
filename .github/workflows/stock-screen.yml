@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      WORK: ${{ runner.temp }}/stock-screen
+      WORK: ${{ github.workspace }}/stock-screen
       PRIOR: 4fb6ba95e49addd28e7bf213641c9a05ab390b3b
       CANDIDATE: 13a40af9782deb140b9cef3004263f2ca8b2efc8
     steps:
