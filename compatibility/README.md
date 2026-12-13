@@ -157,13 +157,13 @@ Current test registration is checked against the current `composer.json`.
 
 ### Current compiler evidence
 
-[`current-proof.json`](current-proof.json) binds the 131 production files from
-[a7e952c](https://github.com/0x15f/elide/commit/a7e952c017fa1eacbd1c47b7aa8d67f56e8212d0)
-to [repository tests](https://github.com/0x15f/elide/actions/runs/49064868309),
-[installed applications](installed-current-a7e952c.json) and
-[upstream tests](https://github.com/0x15f/elide/actions/runs/49065887424).
-The merge at `a386526` has the same production files. These results cover
-unreleased artifact format 92. The version string alone cannot identify this build.
+[`current-proof.json`](current-proof.json) binds the 134 production files from
+[37445a6](https://github.com/0x15f/elide/commit/37445a622b2a3877ade316655f5ef39b07464166)
+to [repository tests](https://github.com/0x15f/elide/actions/runs/49068478525),
+[installed applications](installed-current-37445a6.json) and
+[upstream tests](https://github.com/0x15f/elide/actions/runs/49068504766).
+The merge at `02a98fb` has the same production files. These results cover
+unreleased artifact format 93. The version string alone cannot identify this build.
 
 | PHP | Laravel | Full tests per arm | Skips per arm | Full failures and errors | Selected routing errors per arm |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -173,11 +173,11 @@ unreleased artifact format 92. The version string alone cannot identify this bui
 
 The full runs use instrumentation. The separate selected runs exercise production
 artifacts without counters. On Laravel 12, native and compiled selected routing
-runs both exited with errors. The [selected comparison](../tools/upstream-tests/results/ci49065887424-php8.5-laravel12-production-selected.json)
+runs both exited with errors. The [selected comparison](../tools/upstream-tests/results/ci49068504766-php8.5-laravel12-production-selected.json)
 retains every shared failure. A [separate order diagnostic](../docs/experiments/laravel12-routing-order.md) reproduces all 20 errors in both arms when the routing tests run first. Skips, warnings and assertion counts remain in the
 reports. Passing the comparison means no additional failing cases were observed.
 
-The [installed application run](https://github.com/0x15f/elide/actions/runs/49065885757)
+The [installed application run](https://github.com/0x15f/elide/actions/runs/49068503006)
 compares native and compiled responses, including validation errors, exceptions
 and recovery. A separate diagnostic build verifies eligible and fallback execution
 for constructors, method calls, graphs, facades, pipelines and controllers.
@@ -186,7 +186,7 @@ not establish that every generated optimization executed.
 
 ### Retained evidence
 
-The [format 91 record](proof-history/0caaa9c.json) identifies the compiler used for the [Octane HTTP results](../docs/experiments/octane-ed51ad4.md) and [deployment test](../docs/experiments/octane-switch.md). The format 92 compatibility checks do not extend those performance or deployment results to the newer compiler.
+The [format 91 record](proof-history/0caaa9c.json) identifies the compiler used for the [Octane HTTP results](../docs/experiments/octane-ed51ad4.md) and [deployment test](../docs/experiments/octane-switch.md). The [format 92 record](proof-history/a7e952c.json) identifies the compiler used for [automatic recycling](../benchmarks/octane/recycle.md). The format 93 compatibility checks do not extend earlier performance or deployment results to the newer compiler.
 
 [The f7426a9 bundle](proof-history/f7426a9.json) and
 [the prepared alpha.3 bundle](proof-history/77ff46c.json) retain immutable source,
