@@ -1,0 +1,11 @@
+# PRIVATE SOURCE PROPOSAL ONLY. Never build implicitly from the launcher.
+FROM docker.io/library/php@sha256:feab1da432e89e2de60c795400be1f4b00d6bc76f50c79c0692c186fa3cce0b1
+# Installation happens BEFORE readiness. Apt versions and .deb SHA256 inventory
+# must be retained with build stdout; resulting immutable image ID is the gate.
+# No apt/download/network is permitted in the frozen measurement runtime.
+RUN apt-get update && apt-get install -y --no-install-recommends python3 git unzip ca-certificates \
+ && dpkg-query -W -f='${Package}\t${Version}\t${Architecture}\n' > /usr/local/share/elide-dpkg.tsv \
+ && rm -rf /var/lib/apt/lists/*
+# Base already has mbstring/curl/DOM/XML/SQLite/OPcache. Other modules are NOT
+# silently installed: adapter must fail if actual locked dependencies need them.
+ENTRYPOINT ["python3"]

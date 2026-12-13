@@ -1,0 +1,15 @@
+{
+  "php": "8.5.13",
+  "os_family": "Linux",
+  "architecture": "x86_64",
+  "zts": false,
+  "flags": {
+    "opcache.enable_cli": "1",
+    "opcache.file_update_protection": "0",
+    "opcache.jit": "tracing",
+    "opcache.jit_buffer_size": "64M"
+  },
+  "opcache": true,
+  "jit": true,
+  "curl": true
+}

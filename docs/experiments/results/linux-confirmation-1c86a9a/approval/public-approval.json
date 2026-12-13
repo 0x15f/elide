@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "decision": "approve-one-execution",
+  "approval_version": 1,
+  "repository": "0x15f/elide",
+  "workflow_run_id": "49050621321",
+  "workflow_run_attempt": 1,
+  "experiment_id": "linux-x64-1c86a9a-confirm-v1",
+  "candidate_commit": "1c86a9aa85365d96454e21c4ef94d44f02039fac",
+  "preregistration_commit": "524db5976cce77be54a33589bde892707d22e395",
+  "plan_sha256": "a2749e80db3ac0fdc56723c92d725e2485b47a27704111d294285c6d031b0c06",
+  "ready_sha256": "1e98e78c1fe878c3dd4b72d4199dbe76faadf6a4b1f380c5bb6ee6b01b6ef219",
+  "runner_sha256": "cabab37854e3aaff5ad129808cad55a342c22014319e451d5d804fd887ac333d",
+  "workflow_sha256": "7d968d1db044a289cda294a2b5540b48b051ee9d73e33b7a96a643a15340fc85",
+  "prepared_artifact_id": 16649402194,
+  "prepared_artifact_digest": "1f2e6b72b4bffebb32be3b8498ccae10da5ac6b0b7d98b3e0ebb0bb66b187077",
+  "executed_workflow_commit": "524db5976cce77be54a33589bde892707d22e395",
+  "executed_workflow_ref": "0x15f/elide/.github/workflows/synthetic-confirmation-linux.yml@refs/heads/main",
+  "genuine_executed_change_reviewed": true,
+  "approved_at_utc": "2026-12-13T01:26:33+00:00",
+  "expires_at_utc": "2026-12-13T01:46:33+00:00",
+  "review_note": "Root and independent review verified the actual uploaded prepared proof, all 120 installed production files, unchanged canonical workload and fixed stages, native/stock correctness, source/runtime identities and no measured results. The new owned Route specialization is frozen; artifact presence is not an invocation-count or speed claim. One execution only; all failures and both complete stage results must be retained."
+}
