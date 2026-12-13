@@ -1,0 +1,32 @@
+{
+  "candidate_commit": "7eb38f2296afda10679474283963923dabb0ed14",
+  "archive_sha256": "018afeb9dec98ae75c98573a71ba99f7d9dbad79072cbcb432d00d8293e22724",
+  "releases": {
+    "A": {
+      "bootstrap/app.php": "54e2058fd281ecc1a72be0295ea2eb87b5dc93b0f670f4667c66b5e9c4c8ad8f",
+      "config/release.php": "07600a6192a4ef19110ddf9f9b08ffe54985984987fd7bc3afaf38842a41e234",
+      "app/Workload.php": "41b7592e22583370950eb99d839a38322dff13e5f10408311c41884ca9664185",
+      "app/SwitchController.php": "f689fa18400a8e0a0cf038f1375bffb39d957c6bbdef206dc829c92c45e2756d",
+      "app/LateMarker.php": "b4a8b534f26aef27fe0c5a49791e85ddd0a7ad3b792b7d2a201b7a672b2ea6cf",
+      "composer.lock": "adcdf1cc63c5a0b4e8a8f04c0de5a5c4111496b1c0cf05df7b059c73f00bfecb",
+      "bootstrap/cache/config.php": "092a3ed12fe3192b658df226119090024794c712edd5a7057b851c760769b563",
+      ".elide/manifest.json": "2df4a3020783d83a035373636a1bbe851a81406b25b422b9e3e627a73a56bbb0",
+      ".elide/source/app/Workload.php": "f5ea3dab1b2f5cb1cad84708a3b2a0d6faf02cef53dbb45bbeefb55e803c800a",
+      ".elide/source/app/SwitchController.php": "16f07789c962f4ce07b5703d1d265d59458e7f28f6f20783902955815197f37c",
+      ".elide/source/app/LateMarker.php": "b4a8b534f26aef27fe0c5a49791e85ddd0a7ad3b792b7d2a201b7a672b2ea6cf"
+    },
+    "B": {
+      "bootstrap/app.php": "54e2058fd281ecc1a72be0295ea2eb87b5dc93b0f670f4667c66b5e9c4c8ad8f",
+      "config/release.php": "fe52bba6247757cd88cb553e6b488e3edeff01e6d7b4be40b82cbb06f62aef96",
+      "app/Workload.php": "41b7592e22583370950eb99d839a38322dff13e5f10408311c41884ca9664185",
+      "app/SwitchController.php": "dd2111c964d7332be80d5bfe134ba647e45e15b200767fe023ce8eda361b3270",
+      "app/LateMarker.php": "738c8048673924983b33699369ef8268e03bdce55182db407cd7270b0a5c2575",
+      "composer.lock": "adcdf1cc63c5a0b4e8a8f04c0de5a5c4111496b1c0cf05df7b059c73f00bfecb",
+      "bootstrap/cache/config.php": "eb2e2a15183b510859b2756a4e3148731243730616403511f569b93f8fad4864",
+      ".elide/manifest.json": "ae24d50a2bab7974c8e530393afe063c4953f4a93a6e868775a4349185051edb",
+      ".elide/source/app/Workload.php": "f5ea3dab1b2f5cb1cad84708a3b2a0d6faf02cef53dbb45bbeefb55e803c800a",
+      ".elide/source/app/SwitchController.php": "8a5db907eda64de221b5f997a419b9c5fb3a55db2b08af9054d43d954ff69316",
+      ".elide/source/app/LateMarker.php": "738c8048673924983b33699369ef8268e03bdce55182db407cd7270b0a5c2575"
+    }
+  }
+}

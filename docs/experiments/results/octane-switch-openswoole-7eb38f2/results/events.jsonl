@@ -1,0 +1,14 @@
+{"step": "current-A", "data": "A"}
+{"step": "start-A", "data": {"php": "8.5.13", "openswoole": "26.11.1", "octane": "v2.27.0", "rawdog_installed": false, "rawdog_function": false, "elide_installed": true, "app_class": "Elide\\Generated\\Application", "pid": 13, "opcache": true, "jit": true, "jit_kind": 5, "jit_buffer_size": 67108848, "raw_compiled": true, "workload_sha256": "f5ea3dab1b2f5cb1cad84708a3b2a0d6faf02cef53dbb45bbeefb55e803c800a", "rawdog_calls": 0}}
+{"step": "warm-A", "data": {"status": 200, "generation": "13-800ff3f72e39", "count": "1", "body_sha256": "19649709eee91feac327beedb3e2e6d06008dab7645f07c0370fcfffafde9f0f"}}
+{"step": "held-A", "data": "13-800ff3f72e39"}
+{"step": "current-B", "data": "B"}
+{"step": "start-B", "data": {"php": "8.5.13", "openswoole": "26.11.1", "octane": "v2.27.0", "rawdog_installed": false, "rawdog_function": false, "elide_installed": true, "app_class": "Elide\\Generated\\Application", "pid": 20, "opcache": true, "jit": true, "jit_kind": 5, "jit_buffer_size": 67108848, "raw_compiled": true, "workload_sha256": "f5ea3dab1b2f5cb1cad84708a3b2a0d6faf02cef53dbb45bbeefb55e803c800a", "rawdog_calls": 0}}
+{"step": "warm-B", "data": {"status": 200, "generation": "20-9bd69925d7c0", "count": "1", "body_sha256": "c1e821090bf34a25bd9da610387727dfcb5a0142c81141b9c5c11ad700c352dd"}}
+{"step": "cold-B", "data": {"status": 200, "generation": "20-9bd69925d7c0", "count": "2", "body_sha256": "4f53de9f44913ecfe8ea04c0217f4caecc4d792a71c95e2233c0cf735d4741c7"}}
+{"step": "resume-A", "data": "13-800ff3f72e39"}
+{"step": "cold-A", "data": {"status": 200, "generation": "13-800ff3f72e39", "count": "2", "body_sha256": "adb97634574e2023a79ecf32fbaf3c9d53bf0123a89a9ab3ed9e7558bf979f49"}}
+{"step": "drain-A", "data": {"exit": 0, "listener_closed": true, "worker_gone": true}}
+{"step": "warm-read-B", "data": {"status": 200, "generation": "20-9bd69925d7c0", "count": "3", "body_sha256": "f704abf79ad90d76fe7629d7e387147d8d79192e9f018beb42745a0328cc76df"}}
+{"step": "stable-B", "data": {"php": "8.5.13", "openswoole": "26.11.1", "octane": "v2.27.0", "rawdog_installed": false, "rawdog_function": false, "elide_installed": true, "app_class": "Elide\\Generated\\Application", "pid": 20, "opcache": true, "jit": true, "jit_kind": 5, "jit_buffer_size": 67108848, "raw_compiled": true, "workload_sha256": "f5ea3dab1b2f5cb1cad84708a3b2a0d6faf02cef53dbb45bbeefb55e803c800a", "rawdog_calls": 0}}
+{"step": "drain-B", "data": {"exit": 0, "listener_closed": true, "worker_gone": true}}

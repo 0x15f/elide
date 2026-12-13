@@ -1,0 +1,10 @@
+{
+  "extension": "openswoole",
+  "workers": 2,
+  "switch_requests": 5,
+  "health_checks": 3,
+  "drained": [
+    "A",
+    "B"
+  ]
+}
