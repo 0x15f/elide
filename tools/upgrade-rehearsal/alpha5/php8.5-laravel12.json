@@ -1,0 +1,160 @@
+{
+  "php": "8.5.13",
+  "framework": "12.77.0",
+  "protocol": {
+    "compare.py": "a93982d705ae189fb02357821ab6be7312f05f8e8dbe3569fd882bfd357357a2",
+    "probe.php": "abbfdeb7e3b7bc3d5ff7fc13174a55170c21145f06e78fb68de2a1ed3ccad373",
+    "rehearse.py": "f2efd8526687e5e4341f315054861cf1d75aaaca6bf9f42cb0eb952067d7286f",
+    "AliasMiddleware.php.stub": "ade9bc5a9a1ca2f4d09923ff427146188c2e6f5e9a1f67d11dec2fd06a29b24e",
+    "SplitMiddleware.php.stub": "4499d78f73eeb8a429b5b5f0060272a9007a489df205f1efa39f90b4131ee260",
+    "SplitAccessor.php.stub": "1d7f03b4d7c8042b0ef6bdec2af22e59615cabc67a920c070fec5e843df61c5c"
+  },
+  "composer_sha256": "564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de",
+  "arms": {
+    "published": {
+      "commit": "e799701a4302d696768024b88521693a0abcafbc",
+      "version": "v0.1.0-alpha.4",
+      "format": 83,
+      "archive_sha256": "3ea8e76686c54405ae3aae6ab7d429d9e60fef9de18e174147accc5311c53616",
+      "production_sha256": "5ef1e12244dbcf00e952b5c61587b7162f35232d2dcac69d304ec9d5f6804819",
+      "shared_packages": 75,
+      "dependencies_sha256": "f7d484b723d43e3dd01bb83ed850f86f73690d73c665b4279deacbc61810dc18",
+      "passes": [
+        "container",
+        "facades"
+      ],
+      "artifacts": {
+        "framework/Container.php": "fc1c081b277a8e6e1926545ed8e36c5f195fc18f5846d507dcd1b554c79e0b4a",
+        "framework/Facade.php": "466cb5d6f090e45fb611d2c27550c5ff01e7267b540aa09a53bd3167b89069d1"
+      },
+      "native": {
+        "owners": {
+          "Container": "native",
+          "Facade": "native"
+        },
+        "observations": [
+          {
+            "alias": "alias-first,alias-first",
+            "split": "split-first,split-first"
+          },
+          {
+            "alias": "alias-second,alias-second",
+            "split": "split-second,split-second"
+          }
+        ]
+      },
+      "compiled": {
+        "owners": {
+          "Container": "generated",
+          "Facade": "generated"
+        },
+        "observations": [
+          {
+            "alias": "other-first,other-first",
+            "split": "other-first,other-first"
+          },
+          {
+            "alias": "other-second,other-second",
+            "split": "other-second,other-second"
+          }
+        ]
+      }
+    },
+    "workaround": {
+      "commit": "e799701a4302d696768024b88521693a0abcafbc",
+      "version": "v0.1.0-alpha.4",
+      "format": 83,
+      "archive_sha256": "3ea8e76686c54405ae3aae6ab7d429d9e60fef9de18e174147accc5311c53616",
+      "production_sha256": "5ef1e12244dbcf00e952b5c61587b7162f35232d2dcac69d304ec9d5f6804819",
+      "shared_packages": 75,
+      "dependencies_sha256": "f7d484b723d43e3dd01bb83ed850f86f73690d73c665b4279deacbc61810dc18",
+      "passes": [
+        "container"
+      ],
+      "artifacts": {
+        "framework/Container.php": "fc1c081b277a8e6e1926545ed8e36c5f195fc18f5846d507dcd1b554c79e0b4a"
+      },
+      "native": {
+        "owners": {
+          "Container": "native",
+          "Facade": "native"
+        },
+        "observations": [
+          {
+            "alias": "alias-first,alias-first",
+            "split": "split-first,split-first"
+          },
+          {
+            "alias": "alias-second,alias-second",
+            "split": "split-second,split-second"
+          }
+        ]
+      },
+      "compiled": {
+        "owners": {
+          "Container": "generated",
+          "Facade": "native"
+        },
+        "observations": [
+          {
+            "alias": "alias-first,alias-first",
+            "split": "split-first,split-first"
+          },
+          {
+            "alias": "alias-second,alias-second",
+            "split": "split-second,split-second"
+          }
+        ]
+      }
+    },
+    "candidate": {
+      "commit": "73d29254a70fe9063c3bcdd772ab6a70eb878c49",
+      "version": "0.1.0-alpha.5",
+      "format": 97,
+      "archive_sha256": "ca000faaf021e8113f89ddf391ad03e54907dc8e5037605d8c0b306c02ff2fc3",
+      "production_sha256": "2de95ff119cea2ec2fc3c2cc0cff4cdd1d4ec040b5db3bb35e0b01bbfa30f184",
+      "shared_packages": 75,
+      "dependencies_sha256": "f7d484b723d43e3dd01bb83ed850f86f73690d73c665b4279deacbc61810dc18",
+      "passes": [
+        "container",
+        "facades"
+      ],
+      "artifacts": {
+        "framework/Container.php": "efeb8663c9b5b98dc23dc4c4689659447dd8fb8b4d5f0dceaf010c5b14ec368e",
+        "framework/Facade.php": "babf078e3560f3921ccb271a7e759b5567b46226c8a85edcd73569fbe9889c32"
+      },
+      "native": {
+        "owners": {
+          "Container": "native",
+          "Facade": "native"
+        },
+        "observations": [
+          {
+            "alias": "alias-first,alias-first",
+            "split": "split-first,split-first"
+          },
+          {
+            "alias": "alias-second,alias-second",
+            "split": "split-second,split-second"
+          }
+        ]
+      },
+      "compiled": {
+        "owners": {
+          "Container": "generated",
+          "Facade": "generated"
+        },
+        "observations": [
+          {
+            "alias": "alias-first,alias-first",
+            "split": "split-first,split-first"
+          },
+          {
+            "alias": "alias-second,alias-second",
+            "split": "split-second,split-second"
+          }
+        ]
+      }
+    }
+  }
+}
