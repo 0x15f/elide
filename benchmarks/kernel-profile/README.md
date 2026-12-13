@@ -15,3 +15,13 @@ The two mode files contain event-weighted root-to-leaf collapsed stacks and leaf
 [Run 49067119181](https://github.com/0x15f/elide/actions/runs/49067119181) failed before Python could open the profiling script. With Linux capabilities dropped, the container user lacked access to the runner-owned private directory. The [three retained files](../../docs/experiments/results/kernel-profile-49067119181) record the image, inputs and failed stage. The [ZIP](https://github.com/0x15f/elide/actions/runs/49067119181/artifacts/16656207417) SHA-256 is `84bcbe567cef5c3fe21016e5ded31ad37f3934d3f3f1de14c811eb61df4c64a1`. No CPU samples were collected.
 
 The corrected launcher runs the dependency installation and sampler under the directory owner's UID and GID. The sampling container retains its read-only filesystem, isolated network and dropped capabilities.
+
+[Run 49067268008](https://github.com/0x15f/elide/actions/runs/49067268008) completed with matching response hashes across 51,025 cycles in each arm, including 1,025 setup cycles. The [six retained files](../../docs/experiments/results/kernel-profile-49067268008) came from the [original archive](https://github.com/0x15f/elide/actions/runs/49067268008/artifacts/16656059748) with SHA-256 `d4f42aa7438940292bc483af888c275a685ae650c556af5209f155fe31371103`.
+
+The native worker captured 4,252 samples. ValidationRuleParser::parseParameters and Validator::getRule accounted for 5.93% and 5.39% of its leaf samples. The compiled worker captured 2,439 samples. The most common leaf frames were pipeline closures (4.39%), Container::resolve (4.26%), the generated application's build method (3.61%) and the event dispatcher's dispatch method (3.44%). These are leads for experiments. In particular, a sample in a framework method may also include time in a PHP builtin.
+
+Replay both response digests and reconstruct leaf and inclusive counts from the retained stack aggregates.
+
+```sh
+python3 -B benchmarks/kernel-profile/replay.py docs/experiments/results/kernel-profile-49067268008
+```

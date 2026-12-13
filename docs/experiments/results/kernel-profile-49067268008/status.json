@@ -1,0 +1,15 @@
+{
+  "diagnostic_only": true,
+  "completed": true,
+  "revision": "a7e952c017fa1eacbd1c47b7aa8d67f56e8212d0",
+  "compiler_format": 92,
+  "lock": "65c15211a471d3eea56882d3f72739194a2848d845f32d9e74a9008f363e31e7",
+  "source": "64191b402fea03884339b7adc457bbe321b1f942410c5d9601fa31fd21b377ef",
+  "workload": "337ee63a3c10456de4e65dfc8856155f2bd8c617296c2073a62227131d99d366",
+  "original_worker": "3a6713be5c9e4484689e7e225a0f647c71c9937463a411260ca56ea4243b7f30",
+  "sampled_worker": "dc21d2c7011dd299bc51fde929a964d69e0697513ff4eab95a18801c6f1330c4",
+  "manifest": "bc3702383c80920c6306e0e3aaa998e83e990a4dfc8d4b366c45005e77a34cc2",
+  "sampler": "131cef86babfdfd76035e4752b1281ade11f81d829ab38bcd96e75f789bd5c80",
+  "response_hash": "10a28e35b680003198f41177634b0005254ee37ea5e222ae872ba5b1e28fc554",
+  "cycles_per_arm": 51025
+}
