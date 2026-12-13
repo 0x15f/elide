@@ -35,3 +35,15 @@ class ProofControls(unittest.TestCase):
             for invalid in ([], pairs[:-1], pairs + pairs[:1], pairs[:-1] + pairs[:1]):
                 with self.assertRaises(ValueError):
                     matrix(invalid, self.commit)
+
+
+class PreviewControls(unittest.TestCase):
+    def test_only_new_external_prereleases(self):
+        from prepare_preview import prepare
+        from run import ROOT
+        for pin, path, version in [('main', ROOT, '1.0.0-rc.1'),
+                                   ('f' * 40, ROOT, '1.0.0'),
+                                   ('f' * 40, ROOT, '1.0.0-rc.1'),
+                                   ('f' * 40, ROOT / 'preview', '1.0.0-rc.1')]:
+            with self.assertRaises(ValueError):
+                prepare(pin, path, version)

@@ -44,3 +44,16 @@ The 15 retained JSON files include one manifest and four reports per runtime. Th
 python3 -B tools/stable/verify.py --published --matrix --commit fd37cc58190e9729d04c0572aeeae1a89d7718d9 \
   tools/stable/results/ci49075312149/*
 ```
+
+## Rehearse the version change
+
+The manual workflow's optional `preview` setting runs the same four checks on a detached, untagged `1.0.0-rc.1` build. It uses the ordinary release tooling to consume pending changesets **in a separate worktree**. The only production difference allowed is the compiler version string. The rehearsal fails if release metadata disagrees, if there are no changesets or if the requested version would go backwards. It does not authorize a release.
+
+Reconstruct a specific test tree in a fresh checkout with Git history. Replace `base` with the full source commit used in the workflow to replay historical reports. Git creates a local detached commit using the parent timestamp and a fixed rehearsal identity. No branch or tag moves.
+
+```sh
+base=$(git rev-parse HEAD)
+work=$(mktemp -d)
+preview=$(python3 -B tools/stable/prepare_preview.py "$base" "$work/preview" 1.0.0-rc.1)
+git diff "$base" "$preview" -- src bin composer.json
+```
