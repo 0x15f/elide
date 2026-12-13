@@ -1,0 +1,74 @@
+name: Octane in-flight worker reload
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reload:
+    name: In-flight worker reload / ${{ matrix.extension }}
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        extension: [swoole, openswoole]
+    env:
+      OCTANE_EXTENSION: ${{ matrix.extension }}
+      WORK: ${{ github.workspace }}/octane-reload
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Freeze candidate and check the compatibility oracle
+        run: |
+          test "$(uname -m)" = x86_64
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir "$WORK" "$WORK/results"
+          git archive --format=zip HEAD > "$WORK/elide-candidate.zip"
+          echo "$GITHUB_SHA" > "$WORK/results/commit"
+          (cd "$WORK" && sha256sum elide-candidate.zip > results/archive.sha256)
+          python3 -B -m unittest discover -s benchmarks/octane/reload
+          curl -fsSL https://getcomposer.org/download/2.11.4/composer.phar -o "$WORK/composer.phar"
+      - name: Prepare cached native and compiled applications
+        run: |
+          docker build --build-arg OCTANE_EXTENSION="$OCTANE_EXTENSION" --iidfile "$WORK/results/image" -f benchmarks/octane/Dockerfile.runtime benchmarks/octane
+          # Reuse the ordinary setup and dependency checks with a reload-specific fixture creator.
+          docker run --rm -v "$WORK:/work" -v "$PWD/benchmarks/octane:/scripts:ro" \
+            -e PYTHONPATH=/scripts -e OCTANE_LIFECYCLE=true -v "$PWD/benchmarks/octane/reload/prepare.py:/opt/octane/fixture/prepare.py:ro" \
+            "$(cat "$WORK/results/image")" sh /opt/octane/setup.sh "$GITHUB_SHA"
+      - name: Reload the server while a request is in flight
+        timeout-minutes: 4
+        run: |
+          failed=0
+          for arm in rawdog elide; do
+            mkdir "$WORK/results/$arm"
+            status=0
+            docker run --rm --network=none --read-only --tmpfs /tmp:rw,nosuid,nodev \
+              -v "$WORK:/work:ro" -v "$WORK/results:/work/results" \
+              -v "$WORK/apps/$arm/storage:/work/apps/$arm/storage" \
+              -v "$PWD/benchmarks/octane:/scripts:ro" "$(cat "$WORK/results/image")" \
+              python3 -B /scripts/reload/probe.py "$arm" /work > "$WORK/$arm.log" 2>&1 || status=$?
+            echo -n "$status" > "$WORK/results/$arm/exit"
+            if [ "$status" != 0 ]; then
+              tail -n 12 "$WORK/$arm.log" >&2
+              failed=1
+            fi
+          done
+          test "$failed" = 0
+          python3 -B benchmarks/octane/reload/probe.py summarize "$WORK"
+          python3 -B benchmarks/octane/reload/probe.py verify "$WORK"
+          cat "$WORK/results/summary.json"
+      - name: Retain each attempt and partial failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: octane-reload-${{ matrix.extension }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: error
+          path: |
+            ${{ env.WORK }}/results
+            ${{ env.WORK }}/runtime.json
+            ${{ env.WORK }}/setup-logs
+            ${{ env.WORK }}/dependency-parity.json
+            ${{ env.WORK }}/apps/source-manifest.json
+            ${{ env.WORK }}/apps/*/composer.lock
