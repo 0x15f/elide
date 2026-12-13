@@ -1,0 +1,239 @@
+diff --git a/src/Compiler/CarbonIsoCompiler.php b/src/Compiler/CarbonIsoCompiler.php
+--- a/src/Compiler/CarbonIsoCompiler.php
++++ b/src/Compiler/CarbonIsoCompiler.php
+@@ -159,11 +159,81 @@
+             $path = 'framework/CarbonDate.php';
+             $this->diagnostics[] = new Diagnostic('carbon-numeric-iso', 'compiled', 'Carbon\\Traits\\Date::isoFormat', 'Four guarded numeric C-format plans; native cold binding, current date state and expanded-year semantics retained.');
+ 
+-            return ['files' => [$path => $overlay['source']], 'map' => [$trait->getName() => ['file' => $path, 'original' => $overlay['original'], 'allow_loaded' => true]]];
++            $result = ['files' => [$path => $overlay['source']], 'map' => [$trait->getName() => ['file' => $path, 'original' => $overlay['original'], 'allow_loaded' => true]]];
++            try {
++                $this->immutableUtc($root, $definitions, $result);
++            } catch (LogicException|\ReflectionException $unsupported) {
++                $this->diagnostics[] = new Diagnostic('carbon-numeric-iso', 'fallback', 'Carbon\Traits\Creator::instance', $unsupported->getMessage());
++            }
++
++            return $result;
+         } catch (LogicException|\ReflectionException $error) {
+             $this->diagnostics[] = new Diagnostic('carbon-numeric-iso', 'fallback', 'Carbon\\Traits\\Date::isoFormat', $error->getMessage());
+ 
+             return $empty;
+         }
+     }
++
++    /**
++     * Carbon's instance() constructs the immutable value first, then applies settings.
++     * With only a UTC timezone, the assigned options are already null. shiftTimezone()
++     * would format, rezone and reparse an immutable clone whose result is discarded.
++     * Retain the original creation, timezone lookup, settings read and cold call.
++     */
++    private function immutableUtc(string $root, array $definitions, array &$result): void
++    {
++        foreach ([
++            'Carbon\Factory' => '02605792b78eeb572ba9644b57ec21e5bd498770a0c7aaa6554d338765548108',
++            'Carbon\FactoryImmutable' => 'ef2a1419d2c3fa66ab71ad79ce5c069e54a060acda0d0a79895851c322efb474',
++            'Carbon\CarbonTimeZone' => 'a866484710506e758fbd31f9a2096b55325391fc7537ea189bd509dd4750f2fc',
++            'Carbon\Traits\Creator' => '82eed456f63d2eee5dcf0990111daa50068f62713fa12e630b0dafa9ec13c4e5',
++            'Carbon\Traits\ObjectInitialisation' => '95700b7eee8011c0ae0a461b5c34c2fee5271df938fdfa670baaac79cab8f2ea',
++            'Carbon\Traits\Options' => '05619d097672b095c39c163e2fa514326056301675005445534c8d2d89fd5603',
++            'Carbon\Traits\Modifiers' => '3fa3b46a794e51ec6c6a84090c21a84103986d34c130a36cf56d96181bff839f',
++            'Carbon\Traits\StaticOptions' => '0ef3d75f6f5a57a48e333a12b1e9ab47d204e78e97c7b80f156a2e6c93564501',
++            'Carbon\Traits\LocalFactory' => 'dd91dfab65d71167276cb3430fb3887c496b14d145e537b7561565a038be1bdd',
++        ] as $name => $hash) {
++            $dependency = new ReflectionClass($name);
++            $file = $dependency->getFileName();
++            if ($dependency->getName() !== $name || ! $file || ! is_file($file) || hash_file('sha256', $file) !== $hash) {
++                throw new LogicException('Unrecognized Carbon immutable conversion dependency.');
++            }
++            $definitions += Definition::of($dependency, $root);
++            Metadata::useClass($dependency);
++        }
++        $creator = new ReflectionClass('Carbon\Traits\Creator');
++        $overlay = FrameworkTraitSource::render($creator, $root, 'instance', '', '', null);
++        $guard = <<<'GUARD'
++static $__elideUtcReady = null, $__elideUtcPrimed = false;
++if (static::class === \Carbon\CarbonImmutable::class
++    && ($date::class === \Illuminate\Support\Carbon::class || $date::class === \Carbon\Carbon::class)
++    && $settings === ['timezone' => 'UTC']
++    && ($__elideUtcReady ??= \Elide\Runtime\CarbonIsoPolicy::immutableUtc(DEFINITIONS))
++    && \Elide\Runtime\CarbonIsoPolicy::parserReady()
++    && !\function_exists('Carbon\\preg_replace') && !\function_exists('Carbon\\is_numeric')
++    && !\function_exists('Carbon\\Traits\\spl_object_id')
++    && \DateTimeImmutable::getLastErrors() === false
++    && $instance->getClock() === null && \Carbon\FactoryImmutable::getCurrentClock() === null
++    && \Carbon\FactoryImmutable::getDefaultInstance()::class === \Carbon\FactoryImmutable::class
++    && !isset(\Carbon\FactoryImmutable::getDefaultInstance()->getSettings()['formatFunction'])
++    && static::$formatFunction === null
++    && \strlen($__elideYearZone = $instance->rawFormat('Y e')) === 8
++    && $__elideYearZone[0] !== '0' && \substr($__elideYearZone, 4) === ' UTC') {
++    if ($__elideUtcPrimed) { return $instance; }
++    $instance->settings($settings);
++    $__elideUtcPrimed = true;
++} else {
++    $instance->settings($settings);
+ }
++GUARD;
++        $guard = MethodBodySource::singleLine(str_replace('DEFINITIONS', var_export($definitions, true), $guard));
++        $overlay['source'] = str_replace('$instance->settings($settings);', $guard, $overlay['source'], $count);
++        if ($count !== 1) {
++            throw new LogicException('Ambiguous Carbon settings application.');
++        }
++        $this->diagnostics[] = new Diagnostic('carbon-numeric-iso', 'compiled', 'Carbon\Traits\Creator::instance', 'Guard the discarded immutable timezone shift after stock UTC conversion.');
++        $path = 'framework/CarbonCreator.php';
++        $result['files'][$path] = $overlay['source'];
++        $result['map'][$creator->getName()] = ['file' => $path, 'original' => $overlay['original'], 'allow_loaded' => true];
++    }
++}
+diff --git a/src/Runtime/CarbonIsoPolicy.php b/src/Runtime/CarbonIsoPolicy.php
+--- a/src/Runtime/CarbonIsoPolicy.php
++++ b/src/Runtime/CarbonIsoPolicy.php
+@@ -104,4 +104,20 @@
+             return null;
+         }
+     }
++
++    public static function immutableUtc(array $definitions): bool
++    {
++        foreach (['is_string', 'is_numeric', 'preg_replace', 'spl_object_id', 'strlen', 'substr'] as $name) {
++            if (! \function_exists($name) || ! (new \ReflectionFunction($name))->isInternal()) {
++                return false;
++            }
++        }
++        foreach (['Carbon\CarbonImmutable', 'Carbon\CarbonTimeZone', 'Carbon\FactoryImmutable'] as $name) {
++            if (! \class_exists($name, false) || ! DefinitionPlan::accepts($name, $definitions)) {
++                return false;
++            }
++        }
++
++        return true;
++    }
+ }
+diff --git a/tests/carbon-laravel-dates.php b/tests/carbon-laravel-dates.php
+--- a/tests/carbon-laravel-dates.php
++++ b/tests/carbon-laravel-dates.php
+@@ -2,9 +2,8 @@
+ 
+ declare(strict_types=1);
+ 
+-require dirname(__DIR__).'/vendor/autoload.php';
+-
+ use Carbon\CarbonImmutable;
++use Carbon\CarbonTimeZone;
+ use Carbon\Factory;
+ use Elide\Compiler\Compiler;
+ use Elide\Configuration;
+@@ -13,10 +12,46 @@
+ use Illuminate\Support\Carbon;
+ use Illuminate\Support\Facades\Date;
+ 
++if (($argv[1] ?? null) === '--worker' && str_ends_with($argv[3], '-builtin') && ! function_exists('is_string')) {
++    function is_string($value): bool
++    {
++        if (isset($GLOBALS['timezoneCalls']) && (debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 2)[1]['class'] ?? null) === CarbonTimeZone::class) {
++            $GLOBALS['timezoneCalls']++;
++        }
++
++        return gettype($value) === 'string';
++    }
++}
++
++require dirname(__DIR__).'/vendor/autoload.php';
++
+ if (($argv[1] ?? null) === '--worker') {
+     [$root, $mode] = array_slice($argv, 2);
+-    if ($mode === 'candidate') {
++    if (str_starts_with($mode, 'candidate')) {
+         require $root.'/.elide/autoload.php';
++    }
++    if (str_ends_with($mode, '-builtin')) {
++        $source = Carbon::createFromFormat('Y-m-d H:i:s.u', '2025-03-14 21:13:12.000003', 'UTC');
++        $GLOBALS['timezoneCalls'] = 0;
++        for ($i = 0; $i < 3; $i++) {
++            CarbonImmutable::instance($source);
++        }
++        echo json_encode(['calls' => $GLOBALS['timezoneCalls'], 'jit' => opcache_get_status(false)['jit']['on'] ?? false], JSON_THROW_ON_ERROR);
++        exit;
++    }
++    if (str_ends_with($mode, '-hooks')) {
++        // Timezone parsing and clone hooks remain observable even for discarded clones.
++        $GLOBALS['effects'] = [];
++        eval('namespace Carbon; function preg_replace(...$args) { $GLOBALS["effects"][] = "parse"; return \preg_replace(...$args); }');
++        eval('namespace Carbon\Traits; function spl_object_id($obj) { $GLOBALS["effects"][] = "clone"; return \spl_object_id($obj); }');
++        $source = Carbon::createFromFormat('Y-m-d H:i:s.u', '2025-03-14 21:13:12.000003', 'UTC');
++        $values = [];
++        for ($i = 0; $i < 3; $i++) {
++            $values[] = CarbonImmutable::instance($source)->rawFormat('Y-m-d H:i:s.u e');
++        }
++        $state = (new ReflectionMethod(CarbonImmutable::class, 'instance'))->getStaticVariables();
++        echo json_encode(['effects' => $GLOBALS['effects'], 'values' => $values, 'primed' => $state['__elideUtcPrimed'] ?? false, 'jit' => opcache_get_status(false)['jit']['on'] ?? false], JSON_THROW_ON_ERROR);
++        exit;
+     }
+     class LaravelDateProbe extends Model
+     {
+@@ -103,6 +138,35 @@
+         ini_set('precision', $savedPrecision);
+     }
+     $out['custom_dates'] = $GLOBALS['custom_dates'];
++    $date = Carbon::createFromFormat('Y-m-d H:i:s.u', '2025-03-14 21:13:12.000003', 'UTC');
++    $observe = static function (Carbon $source): array {
++        $immutable = CarbonImmutable::instance($source);
++
++        return [$immutable->rawFormat('Y-m-d H:i:s.u e'), $immutable->getSettings(), DateTimeImmutable::getLastErrors(), preg_last_error(), $immutable->toJSON()];
++    };
++    foreach (['UTC', 'UTC', 'UTC', 'Europe/Paris', 'America/New_York', '+05:30'] as $zone) {
++        $out['conversion'][] = $observe($date->copy()->setTimezone($zone));
++    }
++    $out['conversion'][] = $observe($date->copy()->settings(['strictMode' => true]));
++    $state = (new ReflectionMethod(CarbonImmutable::class, 'instance'))->getStaticVariables();
++    $proof['utc'] = $state['__elideUtcPrimed'] ?? null;
++
++    // Change the live destination formatter after the guard has warmed.
++    $property = new ReflectionProperty(CarbonImmutable::class, 'formatFunction');
++    $previous = $property->getValue();
++    $formats = [];
++    try {
++        $property->setValue(null, static function (string $format) use (&$formats): string {
++            $formats[] = $format;
++
++            return '2025-02-31 00:00:00.000000';
++        });
++        $out['conversion'][] = $observe($date);
++    } finally {
++        $property->setValue(null, $previous);
++    }
++    $out['formats'] = $formats;
++    $out['conversion'][] = $observe($date);
+     echo json_encode(['results' => $out, 'proof' => $proof, 'serializer_owner' => (new ReflectionMethod(LaravelDateProbe::class, 'serializeDate'))->getDeclaringClass()->getName(), 'jit' => opcache_get_status(false)['jit']['on'] ?? false], JSON_THROW_ON_ERROR);
+     exit;
+ }
+@@ -120,6 +184,10 @@
+     }
+     $expectedJit = opcache_get_status(false)['jit']['on'] ?? false;
+     $execute = static function (string $mode) use ($root, $flags, $expectedJit): array {
++        if (str_ends_with($mode, '-builtin')) {
++            $flags[] = '-d';
++            $flags[] = 'disable_functions=is_string';
++        }
+         $process = proc_open([PHP_BINARY, ...$flags, __FILE__, '--worker', $root, $mode], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+         $stdout = stream_get_contents($pipes[1]);
+         $stderr = stream_get_contents($pipes[2]);
+@@ -136,6 +204,19 @@
+     };
+     $native = $execute('native');
+     $candidate = $execute('candidate');
++    if (isset($manifest['framework_overlays']['Carbon\Traits\Creator'])) {
++        $hooks = $execute('native-hooks');
++        if ($hooks !== $execute('candidate-hooks') || ! in_array('parse', $hooks['effects'], true) || ! in_array('clone', $hooks['effects'], true)) {
++            throw new RuntimeException('Immutable conversion suppressed a live helper or clone hook.');
++        }
++        $builtin = $execute('native-builtin');
++        if ($builtin !== $execute('candidate-builtin') || $builtin['calls'] <= 0) {
++            throw new RuntimeException('Immutable conversion suppressed a replacement builtin.');
++        }
++        if ($candidate['proof']['utc'] !== true || $candidate['results']['formats'] !== ['Y-m-d H:i:s.u']) {
++            throw new RuntimeException('Immutable UTC conversion guard or formatter fallback missing.');
++        }
++    }
+     if ($native['results'] !== $candidate['results'] || $candidate['serializer_owner'] !== Model::class) {
+         throw new RuntimeException('Native Eloquent timestamp/cast/factory behavior differs.');
+     }

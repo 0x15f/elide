@@ -1,0 +1,41 @@
+{
+  "worker": {
+    "pid": 11,
+    "generation": "11-04765c82d52e",
+    "count": 5256,
+    "methods": {
+      "attribute": {
+        "owner": "article",
+        "location": "9a096cc6dd70f1a8b148879a00774315cbdea1da8d7d0779ca2d9090a8781d73",
+        "sha256": "26d91c55901da718d239be58ed52eca315f4fd6b36a09f9d1de0c919a426c23a"
+      },
+      "array": {
+        "owner": "arr",
+        "location": "1667ada0b84371d6a0e295a9fd450d47652f6b064dc19d589e54632c559b0a83",
+        "sha256": "ebbda0519c6b7b58af44a56c2c0895542e8e1f0f6d93bfd881ee2952a942d98b"
+      },
+      "string": {
+        "owner": "str",
+        "location": "b0bf8ac14307803844481dc8e7ef5a464b249fc159d57eb7d72290a8b8568438",
+        "sha256": "99e1768a577a37469853c8002c7ecea0c48f8ea6056cd249fa966ee8e718d15a"
+      },
+      "casts": {
+        "owner": "model",
+        "location": "0ab30b00f6e528c12f56c9874e1b3e50b39037763447eaa106cec12cd818d8fa",
+        "sha256": "c2636592c899163d85c4e023a118f8438c3510d9085d77fa14883721ff00a043"
+      },
+      "recursion": {
+        "owner": "model",
+        "location": "40ea9741c0cdf9c943d77e6366ccc3b58f8fd4b0b5523492764734e0a39b8af6",
+        "sha256": "2fdcc296c641250b81e9fcf003381474e6928229e5985728fa1f3bc0f4129c83"
+      }
+    }
+  },
+  "verified_sources": {
+    "attribute": "compiled",
+    "array": "compiled",
+    "string": "compiled",
+    "casts": "compiled",
+    "recursion": "compiled"
+  }
+}

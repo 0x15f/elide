@@ -1,0 +1,28 @@
+<?php
+declare(strict_types=1);
+$report = require __DIR__.'/ownership-original.php';
+if (!class_exists(\Carbon\CarbonImmutable::class, false) || !trait_exists(\Carbon\Traits\Creator::class, false)) {
+    throw new RuntimeException("Carbon target not loaded.");
+}
+$class = new ReflectionClass(\Carbon\Traits\Creator::class);
+$method = new ReflectionMethod(\Carbon\CarbonImmutable::class, 'instance');
+$file = $method->getFileName();
+$root = dirname(__DIR__).'/';
+if ($class->getFileName() !== $file || !str_starts_with($file, $root)) {
+    throw new RuntimeException('Creator origin does not match.');
+}
+$state = $method->getStaticVariables();
+$fields = [
+    'pid' => $report['pid'], 'generation' => $report['generation'], 'handled' => $report['count'],
+    'owner' => $method->getDeclaringClass()->getName(),
+    'trait' => $class->getName(),
+    'file' => substr($file, strlen($root)),
+    'sha256' => hash_file('sha256', $file),
+    'utc_ready' => $state['__elideUtcReady'] ?? null,
+    'utc_primed' => $state['__elideUtcPrimed'] ?? null,
+    'excimer' => extension_loaded('excimer'), 'xdebug' => extension_loaded('xdebug')
+];
+if (!file_put_contents('/output/creator.json',json_encode($fields, JSON_THROW_ON_ERROR))) {
+  throw new RuntimeException('Missing witness');
+}
+return $report;

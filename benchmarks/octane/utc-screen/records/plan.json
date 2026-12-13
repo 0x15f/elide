@@ -1,0 +1,185 @@
+{
+  "arms": [
+    "base",
+    "utc"
+  ],
+  "schedule": [
+    [
+      0,
+      "base"
+    ],
+    [
+      0,
+      "utc"
+    ],
+    [
+      1,
+      "utc"
+    ],
+    [
+      1,
+      "base"
+    ],
+    [
+      2,
+      "base"
+    ],
+    [
+      2,
+      "utc"
+    ],
+    [
+      3,
+      "utc"
+    ],
+    [
+      3,
+      "base"
+    ],
+    [
+      4,
+      "base"
+    ],
+    [
+      4,
+      "utc"
+    ],
+    [
+      5,
+      "utc"
+    ],
+    [
+      5,
+      "base"
+    ],
+    [
+      6,
+      "base"
+    ],
+    [
+      6,
+      "utc"
+    ],
+    [
+      7,
+      "utc"
+    ],
+    [
+      7,
+      "base"
+    ],
+    [
+      8,
+      "base"
+    ],
+    [
+      8,
+      "utc"
+    ],
+    [
+      9,
+      "utc"
+    ],
+    [
+      9,
+      "base"
+    ],
+    [
+      10,
+      "base"
+    ],
+    [
+      10,
+      "utc"
+    ],
+    [
+      11,
+      "utc"
+    ],
+    [
+      11,
+      "base"
+    ],
+    [
+      12,
+      "base"
+    ],
+    [
+      12,
+      "utc"
+    ],
+    [
+      13,
+      "utc"
+    ],
+    [
+      13,
+      "base"
+    ],
+    [
+      14,
+      "base"
+    ],
+    [
+      14,
+      "utc"
+    ],
+    [
+      15,
+      "utc"
+    ],
+    [
+      15,
+      "base"
+    ],
+    [
+      16,
+      "base"
+    ],
+    [
+      16,
+      "utc"
+    ],
+    [
+      17,
+      "utc"
+    ],
+    [
+      17,
+      "base"
+    ],
+    [
+      18,
+      "base"
+    ],
+    [
+      18,
+      "utc"
+    ],
+    [
+      19,
+      "utc"
+    ],
+    [
+      19,
+      "base"
+    ]
+  ],
+  "count": 5000,
+  "warm": 256,
+  "concurrency": 8,
+  "image": "sha256:562e4d1f0db39259f131093f665523f62a09647feeff71f4cc8d842174306043",
+  "swoole": "6.3.1",
+  "test": "unmodified run_arm.py elide, --ownership plus identical post-client sidecar. All rows required. CPU profiling off. No retiming.",
+  "stat": "geometric mean base/UTC elapsed, paired logs, two-sided 95% t(19), 1.96 lower as original. Require both lower bounds >1. Report order strata and medians.",
+  "files": {
+    "witness.php": "4ec64c473ebf8aeb760af6da354c451889551e54024722a9d397002ea5a2a42e",
+    "screen.py": "38c41c06bcfd1afb4f12f145d25c4f69107e914a923a702390658dd6315a61b7",
+    "immutable-utc.patch": "c9a046747a0cc29a10529931bbf998742be72d83f238ce2e2f037a6a011bf31f",
+    "run_arm.py": "68ae488ba5ca528eedf3c90b55137c41df26cec7568a2f07bee56deb9514565b",
+    "client.py": "aa39a7876a6f4b237f2f50b661a16646caf58da881d48c344b85928a4e308ddb",
+    "ownership.py": "70b9841e9ad4a1f8b3bc00bd2191dee6bf44228a4fdcebb679748cfa78b8c86a",
+    "analyze.py": "0fe6b73651d186c904a34749aadd2f62c8cb31ca4518bb6f4fde8fba5fb7a49f",
+    "setup.sh": "bd1259a7c47ffad4b0db4baefc03ee4fecdcdff885a996bdf1c0b443b22ca37e"
+  }
+}

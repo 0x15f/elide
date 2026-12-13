@@ -1,0 +1,22 @@
+[
+  {
+    "phase": "preparation",
+    "cause": "An initial setup assertion expected all existing artifact hashes to match. The new Creator mapping changed autoload.php. The corrected check separately verifies its nine-line delta and the other 42 identical files.",
+    "started_workers": 0,
+    "checked_responses": 0
+  },
+  {
+    "phase": "container creation",
+    "arm": "base",
+    "pair": 0,
+    "exit": 125,
+    "cause": "Docker could not create the ownership-original.php mount point under a read-only bind. Both release trees now have a placeholder copy at the mount point. The script, witness and plan are unchanged.",
+    "started_workers": 0,
+    "checked_responses": 0,
+    "omitted": "Container error logs contain host paths.",
+    "server_log_sha256": "a5a20322003325820e4f453406cc33f0824a15bb118c739388e29f7592924c92",
+    "runner_stderr_sha256": "b0265c8fb0ff4ab6f5e45174c48df94f3feee1275c24ff9f19058807ec738039",
+    "plan_sha256": "1986b2f0fbedf45c8595a4fe83b47b6d8fd6ef2f51607ae7901d9117f776199b",
+    "before_sha256": "2e9067946e4787da5b167a79ccc96fbb91f9ce69040a586b2329b1920cfeacd4"
+  }
+]
