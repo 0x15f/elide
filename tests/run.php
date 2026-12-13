@@ -23,6 +23,7 @@ use Elide\Tests\Fixtures\Right;
 use Elide\Tests\Fixtures\Root;
 use Elide\Tests\Fixtures\Target;
 use Illuminate\Container\Container;
+use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Facade;
 use Synthetic\Location;
 
@@ -56,7 +57,13 @@ try {
         OptionalService::class, PrimitiveService::class, AttributedService::class, ReferenceService::class], intrinsics: ['framework.stock-helpers']);
     $manifest = (new Compiler)->run($config);
     check(count(array_filter($manifest['diagnostics'], fn ($d) => $d->pass === 'container' && $d->status === 'compiled')) === 9, 'Expected constructor eligibility');
-    check(count(array_filter($manifest['diagnostics'], fn ($d) => $d->status === 'fallback')) === 0, 'Supported constructor forms compile');
+    // Laravel 12 has a different contextual lookup protocol. All nine constructor
+    // forms still compile, while the independent resolve preamble stays native.
+    $fallbacks = array_values(array_filter($manifest['diagnostics'], fn ($d) => $d->status === 'fallback'));
+    $expectedFallbacks = str_starts_with(Application::VERSION, '12.')
+        ? [['container-transients', Container::class.'::resolve', 'Unsupported transient resolver protocol.']]
+        : [];
+    check(array_map(fn ($d) => [$d->pass, $d->symbol, $d->reason], $fallbacks) === $expectedFallbacks, 'Unexpected compiler fallback inventory');
     require $root.'/.elide/autoload.php';
     $normal = new Container;
     $generated = new Elide\Generated\Container;
