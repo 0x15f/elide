@@ -4885,9 +4885,9 @@
     "note": "Separate exact-commit three-pair candidate archive evidence for real guard/policy/FormRequest, DB-free model binding/contextual attributes and synchronous event/job follow-ups. Counters prove only named controller metadata and event/job SDK branches; daemon, real DB transaction, cached boot and broad security completeness remain separate."
   },
   "current_proof": {
-    "status": "stale",
+    "status": "current",
     "matrix": "compatibility/current-proof.json",
-    "sha256": "5568c303b1c976eb818b9f42f273282fed3ce7f9504b14895de439e5fb521e2f",
-    "note": "Format 91 changes the compiler. The retained proofs cover c0cee90 at format 85. Fresh repository, installed consumer and upstream proof is required before release."
+    "sha256": "cac2d37415b611eb50a32f26b557f29242018173843fea8e8f4157ebc64d3d12",
+    "note": "All three producers tested 0caaa9c. Test outcomes include native skips and shared errors. Individual branch coverage and HTTP performance require separate evidence."
   }
 }
