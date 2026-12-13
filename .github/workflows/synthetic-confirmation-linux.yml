@@ -53,7 +53,7 @@ jobs:
           if executed!=pathlib.Path(WORKFLOW_PATH).read_bytes():raise ValueError('Actual executed workflow differs from preregistered bytes')
           if subprocess.check_output(['git','diff','--name-only',os.environ['REQUEST_CANDIDATE'],os.environ['REQUEST_PREREG'],'--','src','bin','benchmarks','composer.json']).strip():raise ValueError('Measured sources changed after candidate freeze')
           if os.environ['REQUEST_MODE']=='confirm':
-              plan=json.loads(pathlib.Path('tools/confirmation/plans/linux-formal-v2.json').read_text())
+              plan=json.loads(pathlib.Path('tools/confirmation/plans/linux-formal-v3.json').read_text())
               if plan['status']!='PREREGISTERED' or plan['candidate_commit']!=os.environ['REQUEST_CANDIDATE'] or plan['experiment_id']!=os.environ['REQUEST_EXPERIMENT']:raise ValueError('Formal plan identity differs')
           elif os.environ['REQUEST_MODE']!='readiness':raise ValueError('Unknown mode')
           p=pathlib.Path(os.environ['RUNNER_TEMP'])/'elide-runtime-build/preflight.json'
