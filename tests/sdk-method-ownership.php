@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Elide\Compiler\CallbackPolicy;
 use Elide\Compiler\ClassResolutionPolicy;
+use Elide\Compiler\DefaultExpression;
 use Elide\Compiler\EloquentRecipe;
 use Elide\Compiler\NativeMethod;
 use Elide\Compiler\NativeSerializerRecipe;
@@ -12,6 +13,9 @@ use Illuminate\Container\Child;
 use Illuminate\Container\Container;
 use PhpParser\Node\Scalar\String_;
 use SdkFixture\Resolver;
+use SdkFixture\Same;
+use SdkFixture\Split;
+use SdkFixture\ViaNested;
 
 require dirname(__DIR__).'/vendor/autoload.php';
 
@@ -56,12 +60,37 @@ PHP;
     Filesystem::write($root.'/fixture.php', "<?php\n".str_replace('}namespace ', "}\nnamespace ", str_replace("\n", '', $fixture)));
     require $root.'/fixture.php';
 
+    $traits = <<<'PHP'
+    <?php namespace SdkFixture;
+    trait Origin { public function source($value = 'owned') { return $value; } }
+    if (false) {
+        class Split { public function lookup($value = 'wrong') { return $value; } }
+        class Same { public function lookup($value = 'wrong') { return $value; } }
+        trait Nested { public function lookup($value = 'wrong') { return $value; } }
+    }
+    class Same { use Origin { source as lookup; } }
+    trait Nested { use Origin { source as lookup; } }
+    class ViaNested { use Nested; }
+    PHP;
+    Filesystem::write($root.'/traits.php', str_replace("\n", ' ', $traits));
+    Filesystem::write($root.'/consumer.php', '<?php namespace SdkFixture; class Split { use Origin { source as lookup; } }');
+    require $root.'/traits.php';
+    require $root.'/consumer.php';
+    $lookup = new ReflectionMethod(Split::class, 'lookup');
+    if (DefaultExpression::for($lookup->getParameters()[0]) !== "('owned')"
+        || DefaultExpression::method($lookup)->name->toString() !== 'source') {
+        throw new RuntimeException('An inactive consumer in a trait file supplied the wrong default.');
+    }
+
     if (CallbackPolicy::forContainer([]) !== [] || ClassResolutionPolicy::boundOnlyForDefaults()) {
         throw new RuntimeException('A neighboring method incorrectly authorized a container shortcut.');
     }
     foreach ([
         fn () => NativeMethod::read(Container::class, 'resolveClass'),
         fn () => EloquentRecipe::make('example'),
+        fn () => NativeMethod::read(Split::class, 'lookup'),
+        fn () => DefaultExpression::method(new ReflectionMethod(Same::class, 'lookup')),
+        fn () => DefaultExpression::method(new ReflectionMethod(ViaNested::class, 'lookup')),
     ] as $recipe) {
         try {
             $recipe();

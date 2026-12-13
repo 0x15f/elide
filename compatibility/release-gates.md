@@ -24,9 +24,9 @@ Coroutine overlap, preload and external drivers need
 their own evidence before support is claimed. Their absence must remain visible;
 passing synchronous fixtures cannot establish those modes.
 
-## Format 95 blocker
+## Facade ownership regression in formats 95 and 96
 
-A trait method aliased as `getFacadeAccessor` can share its source lines with an unrelated accessor. The compiler can then select the wrong service key for a warm facade. This affects the default profile. Keep format 95 out of production. The successful rehearsals below cover their listed cases and predate this regression test.
+A trait method aliased as `getFacadeAccessor` can share its source lines with an unrelated accessor. The compiler can then select the wrong service key for a warm facade. This affects the default profile. Format 96 fixed the single-file case but missed a duplicate class declaration in a separate trait file. Keep both formats out of production. Format 97 checks the owning file and unique declaration, including nested traits. Rebuild every artifact and restart workers before switching. The successful rehearsals below cover their listed cases and predate this regression test.
 
 ## Untagged version rehearsal
 
@@ -39,6 +39,8 @@ The [versioned build](../tools/stable/) at `23b0c4a` passed all 12 installed sce
 3. Run the final build on both Octane extensions. Keep overlapping request coroutines, external session and queue drivers and abrupt termination outside the tested scope unless they have independent evidence. Record any remaining native failures and document the rollback path.
 
 ## Performance and source identity
+
+The [client and worker CPU diagnostic](../benchmarks/transport-cost/cpu/) also sets a practical limit on throughput claims. On a separate Linux runner the client alone used 23.74 µs per transport-only completion against a 19.42 µs budget for 25×. All six blocks exceeded their paired budgets. This observation depends on the machine and client.
 
 Format 95 includes the format 94 default guards and a [guarded date conversion](../benchmarks/octane/utc-screen/) under experimental models. The earlier synthetic result covers format 93. The format 95 Octane comparison uses experimental passes and measures the unversioned development build.
 

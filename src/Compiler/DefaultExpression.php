@@ -25,7 +25,7 @@ final class DefaultExpression
             throw new LogicException('Default source is not a stable file.');
         }
         $class = $parameter->getDeclaringClass();
-        $methods = $class === null ? [] : self::sourceMethods($class, $function->getName(), $line, Syntax::file($file));
+        $methods = $class === null ? [] : self::sourceMethods($class, $function->getName(), $line, $file);
         $matches = [];
         foreach ($methods as $method) {
             foreach ($method->params as $position => $candidate) {
@@ -49,7 +49,7 @@ final class DefaultExpression
         if ($file === false || $line === false || ! is_file($file)) {
             throw new LogicException('Constructor source is not a stable file.');
         }
-        $matches = self::sourceMethods($method->getDeclaringClass(), $method->getName(), $line, Syntax::file($file));
+        $matches = self::sourceMethods($method->getDeclaringClass(), $method->getName(), $line, $file);
         if (count($matches) !== 1) {
             throw new LogicException('Constructor source is ambiguous.');
         }
@@ -58,7 +58,7 @@ final class DefaultExpression
     }
 
     /** Follow actual class/trait ownership and aliases; equal source lines alone do not prove identity. */
-    private static function sourceMethods(ReflectionClass $class, string $name, int $line, array $nodes, array $seen = []): array
+    private static function sourceMethods(ReflectionClass $class, string $name, int $line, string $file, array $seen = []): array
     {
         $key = strtolower($class->getName().'::'.$name);
         if (isset($seen[$key])) {
@@ -66,11 +66,14 @@ final class DefaultExpression
         }
         $seen[$key] = true;
         $owned = [];
-        foreach ((new NodeFinder)->findInstanceOf($nodes, Node\Stmt\ClassLike::class) as $declaration) {
-            if (! isset($declaration->namespacedName) || $declaration->namespacedName->toString() !== $class->getName()) {
-                continue;
+        // A trait file can contain an inactive copy of its consuming class.
+        if ($class->getFileName() === $file) {
+            $owners = (new NodeFinder)->find(Syntax::file($file), static fn (Node $node) => $node instanceof Node\Stmt\ClassLike
+                && isset($node->namespacedName) && strcasecmp($node->namespacedName->toString(), $class->getName()) === 0);
+            if (count($owners) !== 1 || ! $owners[0] instanceof Node\Stmt\ClassLike) {
+                throw new LogicException('Method owner declaration is ambiguous.');
             }
-            foreach ($declaration->getMethods() as $method) {
+            foreach ($owners[0]->getMethods() as $method) {
                 if (strcasecmp($method->name->toString(), $name) === 0 && $method->getStartLine() <= $line && $method->name->getStartLine() >= $line) {
                     $owned[spl_object_id($method)] = $method;
                 }
@@ -83,12 +86,12 @@ final class DefaultExpression
             if (strcasecmp($alias, $name) === 0) {
                 [$trait, $original] = explode('::', $origin, 2);
 
-                return self::sourceMethods(new ReflectionClass($trait), $original, $line, $nodes, $seen);
+                return self::sourceMethods(new ReflectionClass($trait), $original, $line, $file, $seen);
             }
         }
         $methods = [];
         foreach ($class->getTraits() as $trait) {
-            $methods += self::sourceMethods($trait, $name, $line, $nodes, $seen);
+            $methods += self::sourceMethods($trait, $name, $line, $file, $seen);
         }
 
         return $methods;
