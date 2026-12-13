@@ -1,0 +1,13 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\ElideProbe;
+
+final class Read
+{
+    public function value(): string
+    {
+        return ProbeFacade::value();
+    }
+}
