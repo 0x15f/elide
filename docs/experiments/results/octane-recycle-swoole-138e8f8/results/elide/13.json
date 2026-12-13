@@ -1,0 +1,21 @@
+{
+  "response": {
+    "status": 200,
+    "generation": "13-8fd6ef851260",
+    "count": "6",
+    "location": "overlay",
+    "body_sha256": "c3baca7e745c4ddce49f26c034f08c87f5fdff0982c3d155fb9b61c340c12b9b"
+  },
+  "process": {
+    "artisan": 7,
+    "master": 8,
+    "manager": 9,
+    "settings": {
+      "worker_num": 1,
+      "task_worker_num": 1,
+      "max_request": 8,
+      "task_max_request": 8,
+      "enable_coroutine": false
+    }
+  }
+}

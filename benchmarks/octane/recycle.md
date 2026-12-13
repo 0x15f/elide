@@ -24,3 +24,21 @@ OCTANE_EXTENSION=swoole python3 -B benchmarks/octane/recycle.py verify /path/to/
 ```
 
 Each attempt retains setup logs and available observations on failure. Replay checks recorded process identities, retirement and shutdown records, health, fixture and package hashes, response digests and the summary. Live session membership and process disappearance are checked inside the container. The artifact omits the Octane state file and its task secret.
+
+## Format 92 results
+
+Both jobs in [run 49067201878](https://github.com/0x15f/elide/actions/runs/49067201878) passed at [138e8f8](https://github.com/0x15f/elide/commit/138e8f87dcc69624b9b6f3f97dcb5da53bb9e60d). Each extension exercised native Laravel with rawdog and Elide without rawdog. Across the four servers, all 80 application responses and eight health checks matched. The test observed 12 HTTP worker generations, eight automatic replacements and 20 handled HTTP 409 responses. Each of the eight replacement workers served a recovery request with a fresh counter and scope. All four servers drained after the final checks.
+
+| Runtime | Retained replay files | Original archive SHA-256 |
+| --- | --- | --- |
+| [Swoole](https://github.com/0x15f/elide/actions/runs/49067201878/artifacts/16656681470) | [65 files](../../docs/experiments/results/octane-recycle-swoole-138e8f8) | `dd8de0efc32f07ff7a3eb65302596d0a8257b80b1a4482822ce91ca7c75f1bb7` |
+| [OpenSwoole](https://github.com/0x15f/elide/actions/runs/49067201878/artifacts/16656630779) | [65 files](../../docs/experiments/results/octane-recycle-openswoole-138e8f8) | `a3f56e51ff2e956f02fa7eda17b9c615f3657fc5123f8bb654f8171176991afc` |
+
+```sh
+for ext in swoole openswoole; do
+  OCTANE_EXTENSION="$ext" python3 -B benchmarks/octane/recycle.py verify \
+    "docs/experiments/results/octane-recycle-$ext-138e8f8"
+done
+```
+
+The client waited for each retiring worker to exit before sending the recovery request. This test cannot establish uninterrupted service during turnover. Both jobs verified that HTTP coroutines were disabled.
