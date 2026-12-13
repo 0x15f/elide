@@ -238,7 +238,7 @@
         "tests/facades.php",
         "tests/facade-roots.php"
       ],
-      "boundary": "Root swaps, native preloaded facades and unsupported magic layouts retain native dispatch.",
+      "boundary": "The format 94 defaults gate checks warm and cold access, swaps and preloaded fallback. Deprecated and coercing accessors retain native resolution. Unsupported magic layouts keep native dispatch.",
       "provenance": [
         "candidate-ci",
         "prepared-alpha3-ci-77ff46c"
@@ -686,7 +686,7 @@
         "tests/jobs.php",
         "tests/queue.php"
       ],
-      "boundary": "Custom handlers, live bindings, queue options and unsupported traits/helpers retain native dispatch. The separate installed_extensions matrix additionally proves a named job-trait branch plus real synchronous queue behavior; async worker lifecycle is unverified.",
+      "boundary": "Unsupported handlers, live bindings and queue options use native dispatch. The installed extension fixture checks synchronous job traits. The format 94 SQLite worker scenario separately covers retry, final failure and recovery.",
       "provenance": [
         "candidate-ci",
         "prepared-alpha3-ci-77ff46c"
@@ -1213,7 +1213,7 @@
       ],
       "contracts": [],
       "tests": [],
-      "boundary": "Repository synthetic auth-specific optimization coverage remains unverified. The separate installed_extensions matrix records bounded real request-guard and policy behavior under a generated application; password resets, login/session/CSRF and general authorization completeness remain unverified.",
+      "boundary": "Dedicated authentication optimization remains unverified. The format 94 installed web scenario checks session login, logout and policy decisions. Password resets, external identity providers and full authorization coverage remain open.",
       "provenance": [],
       "upstream": {
         "status": "unverified",
@@ -1237,7 +1237,7 @@
       ],
       "contracts": [],
       "tests": [],
-      "boundary": "Middleware fixture parity does not establish CSRF, every session driver, encryption or cookie policy.",
+      "boundary": "The format 94 installed web scenario uses two encrypted cookie jars, session rotation, stale and cross-session CSRF tokens and an array backend. Persistent backends and concurrent browsers remain unverified.",
       "provenance": [],
       "upstream": {
         "status": "unverified",
@@ -1261,7 +1261,7 @@
       ],
       "contracts": [],
       "tests": [],
-      "boundary": "Model dispatch/cast tests do not establish real database driver, transaction, query grammar or migration conformance.",
+      "boundary": "The format 94 installed transactions scenario verifies SQLite savepoints, after-commit work and durable rows on a second connection. External drivers, migrations and broad query grammar compatibility remain unverified.",
       "provenance": [],
       "upstream": {
         "status": "unverified",
@@ -1405,7 +1405,7 @@
       ],
       "contracts": [],
       "tests": [],
-      "boundary": "Sync-queue parity does not establish external queue drivers, worker restart, multi-process concurrency or overlapping coroutine request behavior.",
+      "boundary": "The format 94 installed queue scenario exercises a real SQLite daemon with zero backoff, fresh scopes and a live method override. Signals, hard timeouts, competing workers, external drivers and overlapping requests remain unverified.",
       "provenance": [],
       "upstream": {
         "status": "unverified",
@@ -4887,7 +4887,7 @@
   "current_proof": {
     "status": "current",
     "matrix": "compatibility/current-proof.json",
-    "sha256": "0e9b5a0333ab46101ad67faa670b6773d6cfd350edea050b2510003bbd318c98",
-    "note": "All three producers tested 37445a6. Test outcomes include native skips and shared errors. Individual branch coverage and HTTP performance require separate evidence."
+    "sha256": "a86c207e2f9e3d7f6509eea4aa8127db460c282ac65bb971a71da171b362320f",
+    "note": "All three producers tested fd37cc5. Test outcomes include native skips and shared errors. Individual branch coverage and HTTP performance require separate evidence."
   }
 }

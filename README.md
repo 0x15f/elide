@@ -30,6 +30,8 @@ Elide inspects a Laravel application and generates PHP for supported dependency 
 > [!WARNING]
 > Elide is an **experimental preview**. Every transformation has eligibility checks and a native fallback, but arbitrary dynamic PHP and every Laravel extension are not covered. Read the diagnostics and test your application before deploying.
 
+The [release checklist](compatibility/release-gates.md) tracks installed behavior, worker reloads, upgrades and rollback. The [option matrix](compatibility/options/) covers all 19 passes and 14 intrinsics. Only the two default passes are candidates for the initial stable profile.
+
 ## Requirements
 
 | Laravel | PHP |

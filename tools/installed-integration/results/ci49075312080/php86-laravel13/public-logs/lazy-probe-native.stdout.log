@@ -1,0 +1,318 @@
+{
+    "behavior": {
+        "direct": [
+            "leaf",
+            "alpha"
+        ],
+        "method": [
+            "leaf",
+            "alpha"
+        ],
+        "facade-cold": "alpha",
+        "facade-warm": "alpha",
+        "graph": "graph-leaf",
+        "override": [
+            "override",
+            "alpha"
+        ],
+        "method-rebound": [
+            "method-rebound"
+        ],
+        "graph-mutated": "graph-leaf",
+        "facade-fallback": "fallback-alpha",
+        "runtime-root": "leaf",
+        "runtime-route": "runtime-action",
+        "runtime-pipeline": "runtime|runtime-stage",
+        "binding-mutated": [
+            "leaf",
+            "beta"
+        ],
+        "contextual": [
+            "leaf",
+            "alpha"
+        ],
+        "facade-swapped": "beta",
+        "responses": [
+            [
+                200,
+                {
+                    "root": [
+                        "leaf",
+                        "alpha"
+                    ],
+                    "scope": 1,
+                    "facade": "alpha"
+                },
+                "stage"
+            ],
+            [
+                422,
+                {
+                    "message": "probe-invalid",
+                    "errors": {
+                        "probe": [
+                            "probe-invalid"
+                        ]
+                    }
+                },
+                "stage"
+            ],
+            [
+                403,
+                {
+                    "message": "probe-denied"
+                },
+                "stage"
+            ],
+            [
+                500,
+                {
+                    "message": "Server Error"
+                },
+                "stage"
+            ],
+            [
+                200,
+                {
+                    "root": [
+                        "leaf",
+                        "beta"
+                    ],
+                    "scope": 5,
+                    "facade": "beta"
+                },
+                "stage"
+            ]
+        ],
+        "trace": [
+            [
+                "graph-callback"
+            ],
+            [
+                "middleware-before",
+                "leaf",
+                "alpha"
+            ],
+            [
+                "controller",
+                [
+                    "leaf",
+                    "alpha"
+                ],
+                1
+            ],
+            [
+                "middleware-after",
+                200
+            ],
+            [
+                "terminate",
+                200
+            ],
+            [
+                "middleware-before",
+                "leaf",
+                "alpha"
+            ],
+            [
+                "controller",
+                [
+                    "leaf",
+                    "alpha"
+                ],
+                2
+            ],
+            [
+                "middleware-after",
+                422
+            ],
+            [
+                "terminate",
+                422
+            ],
+            [
+                "middleware-before",
+                "leaf",
+                "alpha"
+            ],
+            [
+                "controller",
+                [
+                    "leaf",
+                    "alpha"
+                ],
+                3
+            ],
+            [
+                "middleware-after",
+                403
+            ],
+            [
+                "terminate",
+                403
+            ],
+            [
+                "middleware-before",
+                "leaf",
+                "alpha"
+            ],
+            [
+                "controller",
+                [
+                    "leaf",
+                    "alpha"
+                ],
+                4
+            ],
+            [
+                "middleware-after",
+                500
+            ],
+            [
+                "terminate",
+                500
+            ],
+            [
+                "resolving",
+                [
+                    "leaf",
+                    "beta"
+                ]
+            ],
+            [
+                "resolving",
+                [
+                    "leaf",
+                    "alpha"
+                ]
+            ],
+            [
+                "middleware-before",
+                "leaf",
+                "beta"
+            ],
+            [
+                "resolving",
+                [
+                    "leaf",
+                    "beta"
+                ]
+            ],
+            [
+                "controller",
+                [
+                    "leaf",
+                    "beta"
+                ],
+                5
+            ],
+            [
+                "middleware-after",
+                200
+            ],
+            [
+                "terminate",
+                200
+            ]
+        ],
+        "scope_ids": [
+            1,
+            2,
+            3,
+            4,
+            5
+        ]
+    },
+    "evidence": {
+        "mode": "native",
+        "php_version": "8.6.0",
+        "framework_version": "13.46.0",
+        "installed_elide_file": "<APP>/vendor/0x15f/elide/src/Compiler/Compiler.php",
+        "artifact_dir": null,
+        "classes": {
+            "Elide\\Compiler\\Compiler": {
+                "file": "<APP>/vendor/0x15f/elide/src/Compiler/Compiler.php",
+                "generated": false
+            },
+            "Illuminate\\Foundation\\Application": {
+                "file": "<APP>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
+                "generated": false
+            },
+            "App\\ElideProbe\\Root": {
+                "file": "<APP>/app/ElideProbe/Root.php",
+                "generated": false
+            },
+            "App\\ElideProbe\\MethodTarget": {
+                "file": "<APP>/app/ElideProbe/MethodTarget.php",
+                "generated": false
+            },
+            "App\\ElideProbe\\GraphRoot": {
+                "file": "<APP>/app/ElideProbe/GraphRoot.php",
+                "generated": false
+            },
+            "App\\ElideProbe\\ProbeController": {
+                "file": "<APP>/app/ElideProbe/ProbeController.php",
+                "generated": false
+            },
+            "App\\ElideProbe\\Stage": {
+                "file": "<APP>/app/ElideProbe/Stage.php",
+                "generated": false
+            },
+            "App\\ElideProbe\\ProbeFacade": {
+                "file": "<APP>/app/ElideProbe/ProbeFacade.php",
+                "generated": false
+            },
+            "Illuminate\\Pipeline\\Pipeline": {
+                "file": "<APP>/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+                "generated": false
+            },
+            "Illuminate\\Support\\Facades\\Facade": {
+                "file": "<APP>/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php",
+                "generated": false
+            },
+            "Illuminate\\Routing\\Controller": {
+                "file": "<APP>/vendor/laravel/framework/src/Illuminate/Routing/Controller.php",
+                "generated": false
+            },
+            "Illuminate\\Routing\\ControllerDispatcher": {
+                "file": "<APP>/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php",
+                "generated": false
+            }
+        },
+        "counters": {
+            "eligible": [],
+            "fallback": []
+        },
+        "snapshots": {
+            "eligible": {
+                "integration": [],
+                "probe": []
+            },
+            "constructor-override-fallback": {
+                "integration": [],
+                "probe": []
+            },
+            "method-rebound-fallback": {
+                "integration": [],
+                "probe": []
+            },
+            "graph-fallback": {
+                "integration": [],
+                "probe": []
+            },
+            "dynamic-fallbacks": {
+                "integration": [],
+                "probe": []
+            },
+            "http": {
+                "integration": [],
+                "probe": []
+            },
+            "mutated": {
+                "integration": [],
+                "probe": []
+            }
+        },
+        "controllers_lazy": []
+    }
+}

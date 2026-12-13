@@ -6,13 +6,13 @@ throughput result does not close an application-integration gate.
 
 | Gate | Current evidence | Remaining work |
 | --- | --- | --- |
-| Supported runtime pairs | [Format 93 CI and paired upstream runs](README.md#current-compiler-evidence) cover PHP 8.5 / Laravel 12, PHP 8.5 / Laravel 13, and PHP 8.6 / Laravel 13. | Keep exact runtime, dependency and source provenance current; retain skips, warnings and shared failures. |
-| Installed application with optimized execution | The [format 93 candidate matrix](installed-current-37445a6.json) passed all three pairs at `37445a6` (the [initial baseline](installed-integration.json) remains historical): installed candidate archive, native/untouched-production parity, independent diagnostic parity, six actual specialized paths and separate fallbacks; manual failure/recovery statuses and fresh scopes matched. | This baseline gate has evidence for its small controlled fixture. Retain it on changes; extend application coverage before broadening the support scope. Published distribution availability remains a separate check. |
-| Combined cached production boot | The [format 93 matrix](installed-current-37445a6.json) passed all three pairs with real cached bootstrap, authoritative autoload, config/route caches, discovered eager/deferred fixture providers and live binding mutations across native/eager/lazy/diagnostic modes; route accepted/fallback counts were `2/1`. | This closes the bounded public fixture gate. Arbitrary providers, preload and sessions need separate evidence. Provider lifecycle parity does not claim compiled provider bodies. |
-| Worker lifecycle and deployment | Format 91 [Octane lifecycle checks](../docs/experiments/octane-lifecycle.md) passed on Swoole 6.3.1 and OpenSwoole 26.11.1. Eight HTTP workers handled 96 sequential requests including scope resets, facade swaps, rebinding, callback order, 24 handled exceptions and recovery. [Coordinated release switches](../docs/experiments/octane-switch.md) on both extensions kept in-flight cold autoloads on the original release and drained four workers after completion. [Format 92 recycling](../benchmarks/octane/recycle.md) verified eight automatic replacements after handled exceptions across native and compiled workers. | Verify same-worker concurrency, in-place reloads and signals during active requests. |
-| Database and security integrations | The [format 93 candidate matrix](installed-current-37445a6.json) and [historical extension matrix](installed-extensions.json) passed real request guards, policies, FormRequest callbacks, DB-free implicit binding and contextual attributes on all three pairs; 15 native/production/diagnostic requests per pair matched. | General security, login/session/CSRF, real database transactions/after-commit and external drivers remain unverified. Explicit guard/scope resets are part of this fixture's contract, not automatic daemon reset evidence. |
-| Synchronous events and jobs | The extension matrix passed actual SyncQueue serialization, listener order, live rebinding, enqueue intent, failure and recovery, with actual event-interface/queue-policy/job-trait counts `2/8/4`. Baseline snapshots, production artifacts and locks stayed unchanged. | Real asynchronous transports, daemon workers, retries/timeouts/signals and transactional after-commit behavior need separate evidence. |
-| Optional transformations | The map records bounded tests and fallback boundaries. Installed `controllers.lazy` passed cold visibility, owned first use, full-source identity, production parity and diagnostic accepted/fallback paths on all three pairs. | State stable versus experimental status per opt-in; require combined integration evidence before broadening support claims. |
+| Supported runtime pairs | [Format 94 CI and paired upstream runs](README.md#current-compiler-evidence) cover PHP 8.5 / Laravel 12, PHP 8.5 / Laravel 13, and PHP 8.6 / Laravel 13. | Keep exact runtime, dependency and source provenance current; retain skips, warnings and shared failures. |
+| Installed application with optimized execution | The [format 94 candidate matrix](installed-current-fd37cc5.json) passed all three pairs at `fd37cc5` (the [initial baseline](installed-integration.json) remains historical): installed candidate archive, native/untouched-production parity, independent diagnostic parity, six actual specialized paths and separate fallbacks; manual failure/recovery statuses and fresh scopes matched. | This baseline gate has evidence for its small controlled fixture. Retain it on changes; extend application coverage before broadening the support scope. Published distribution availability remains a separate check. |
+| Combined cached production boot | The [format 94 matrix](installed-current-fd37cc5.json) passed all three pairs with real cached bootstrap, authoritative autoload, config/route caches, discovered eager/deferred fixture providers and live binding mutations across native/eager/lazy/diagnostic modes; route accepted/fallback counts were `2/1`. | This closes the bounded public fixture gate. Arbitrary providers, preload and sessions need separate evidence. Provider lifecycle parity does not claim compiled provider bodies. |
+| Worker lifecycle and deployment | Format 91 [Octane lifecycle checks](../docs/experiments/octane-lifecycle.md) passed on Swoole 6.3.1 and OpenSwoole 26.11.1. Eight HTTP workers handled 96 sequential requests including scope resets, facade swaps, rebinding, callback order, 24 handled exceptions and recovery. [Coordinated release switches](../docs/experiments/octane-switch.md) on both extensions kept in-flight cold autoloads on the original release and drained four workers after completion. [Format 92 recycling](../benchmarks/octane/recycle.md) verified eight automatic replacements after handled exceptions across native and compiled workers. | Format 94 passed [four in-flight reloads](../benchmarks/octane/reload/) and [upgrade and rollback](../tools/upgrade-rehearsal/) on all supported pairs. Concurrent coroutines, forced termination and uninterrupted service under load remain unverified. |
+| Database and security integrations | The [format 94 candidate matrix](installed-current-fd37cc5.json) and [historical extension matrix](installed-extensions.json) passed real request guards, policies, FormRequest callbacks, DB-free implicit binding and contextual attributes on all three pairs; 15 native/production/diagnostic requests per pair matched. | The [web and transaction scenarios](../tools/stable/) cover login, logout, CSRF, two encrypted cookie jars, session rotation, SQLite savepoints and after-commit behavior. External drivers and persistent session stores remain unverified. Explicit guard/scope resets are part of this fixture's contract, not automatic daemon reset evidence. |
+| Synchronous events and jobs | The extension matrix passed actual SyncQueue serialization, listener order, live rebinding, enqueue intent, failure and recovery, with actual event-interface/queue-policy/job-trait counts `2/8/4`. Baseline snapshots, production artifacts and locks stayed unchanged. | The [asynchronous SQLite check](../tools/stable/queue/) verified worker retries, failure, recovery, live method binding and fresh scopes. Other transports, delayed retries, signals, hard timeouts and multiple consumers need separate evidence. |
+| Optional transformations | The map records bounded tests and fallback boundaries. Installed `controllers.lazy` passed cold visibility, owned first use, full-source identity, production parity and diagnostic accepted/fallback paths on all three pairs. | The [option matrix](options/) lists two stable candidates and 31 experimental options. Expand coverage before promoting additional options. |
 
 The installed-application gate must distinguish generated classes being loaded,
 optimized branches actually executing, and native fallbacks. Counter insertion
@@ -20,11 +20,22 @@ belongs only in a separate diagnostic artifact with original/derived hashes and
 normal artifact verification. It must not alter the production artifact used for
 the independent behavior comparison.
 
-Real asynchronous workers, coroutine overlap, preload and external drivers need
+Coroutine overlap, preload and external drivers need
 their own evidence before support is claimed. Their absence must remain visible;
 passing synchronous fixtures cannot establish those modes.
 
+## What still blocks a release
+
+1. Freeze the supported defaults and document upgrade requirements for any new artifact format. Keep all additional transformations explicitly experimental until their individual gates pass.
+2. Rebuild from the exact versioned candidate and repeat the [distribution and rollback rehearsal](../tools/upgrade-rehearsal/), the [installed scenarios](../tools/stable/), the repository tests and the paired upstream comparison. The unreleased compiler still reports the same version string as alpha.4.
+3. Run the final build on both Octane extensions. Keep overlapping request coroutines, external session and queue drivers and abrupt termination outside the tested scope unless they have independent evidence. Record any remaining native failures and document the rollback path.
+
 ## Performance and source identity
+
+Format 94 changes facade and container guard conditions. The format 93 throughput estimates below remain historical until the exact release candidate has its own measurements.
+
+The [25× feasibility diagnostic](../benchmarks/transport-cost/) measured 34.42 µs per completion for the reduced transport control against a 25.38 µs budget. Both reduced controls exceeded the budget in every Linux block. The diagnostic omits application work and cannot establish a compiler gain or a hard ceiling. Keep performance targets separate from release correctness.
+
 
 The [format 93 Linux confirmation](../docs/experiments/linux-confirmation-3eb78bb.md)
 passed both 60% lower bounds on the original synthetic workload. The
@@ -42,6 +53,6 @@ established no throughput improvement. These experiments have separate workloads
 and do not close the functional gates above.
 
 [`current-proof.json`](current-proof.json) tracks the production inventory.
-The evidence for `37445a6` covers all three runtime pairs at format 93, including
+The evidence for `fd37cc5` covers all three runtime pairs at format 94, including
 installed lazy first use. Historical successes describe their recorded commits.
 Any production or VERSION change requires fresh evidence before publication.

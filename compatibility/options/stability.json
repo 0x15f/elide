@@ -1,0 +1,698 @@
+{
+  "schema": 2,
+  "package": "0x15f/elide",
+  "supported_pairs": [
+    {
+      "php": "8.5",
+      "laravel": "12"
+    },
+    {
+      "php": "8.5",
+      "laravel": "13"
+    },
+    {
+      "php": "8.6",
+      "laravel": "13"
+    }
+  ],
+  "exclusive_groups": [
+    [
+      "data.plain",
+      "data.native",
+      "data.scope"
+    ]
+  ],
+  "profiles_certified_stable": [],
+  "features": [
+    {
+      "name": "container",
+      "kind": "pass",
+      "default": true,
+      "recommendation": "stable-candidate",
+      "proof": "installed-defaults",
+      "configuration_requires": [],
+      "compiler_requires": [],
+      "activation_requires": [],
+      "activation_any": [],
+      "behavior": "The default inherits native construction. Constructor plans and live instance shortcuts need stock helpers. Matching callbacks and unsupported builtins retain native dispatch.",
+      "next_gate": "Test the exact defaults under repeated requests, scope resets and callback mutation in installed persistent workers. Keep stock-only constructor plans separate.",
+      "source": "src/Compiler/ContainerCompiler.php",
+      "tests": [
+        "tests/application-di.php",
+        "tests/container-callbacks.php",
+        "tests/constructor-helper-binding.php",
+        "tests/live-instances.php"
+      ]
+    },
+    {
+      "name": "methods",
+      "kind": "pass",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "installed-selectors",
+      "configuration_requires": [],
+      "compiler_requires": [
+        "container"
+      ],
+      "activation_requires": [
+        "framework.stock-helpers"
+      ],
+      "activation_any": [],
+      "behavior": "Without the helper contract the inherited method dispatcher runs. Unsupported signatures and method bindings retain native handling.",
+      "next_gate": "Add installed method bindings, overrides, named and reference cases outside the simple probe.",
+      "source": "src/Compiler/MethodCompiler.php",
+      "tests": [
+        "tests/methods.php",
+        "tests/static-methods.php",
+        "tests/method-helper-binding.php"
+      ]
+    },
+    {
+      "name": "controllers",
+      "kind": "pass",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "installed-selectors",
+      "configuration_requires": [],
+      "compiler_requires": [],
+      "activation_requires": [],
+      "activation_any": [],
+      "behavior": "Bind the generated controller dispatcher. Parameters, route models and attribute handlers stay live. An incompatible signature or dispatcher retains native resolution.",
+      "next_gate": "Verify dynamic action replacement and live model binding against an installed database-backed application.",
+      "source": "src/Compiler/ControllerCompiler.php",
+      "tests": [
+        "tests/controller-attributes.php",
+        "tests/route-signatures.php"
+      ]
+    },
+    {
+      "name": "facades",
+      "kind": "pass",
+      "default": true,
+      "recommendation": "stable-candidate",
+      "proof": "installed-defaults",
+      "configuration_requires": [],
+      "compiler_requires": [],
+      "activation_requires": [],
+      "activation_any": [],
+      "behavior": "Facade calls resolve the live root. Deprecated, by-reference, parameterized and unsupported return-type accessors retain their lookup calls.",
+      "next_gate": "Extend the installed fixture beyond its conventional string accessor to dynamic accessors, coerced keys, deprecations and custom root resolution.",
+      "source": "src/Compiler/FacadeCompiler.php",
+      "tests": [
+        "tests/facades.php",
+        "tests/facade-roots.php"
+      ]
+    },
+    {
+      "name": "managers",
+      "kind": "pass",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "repository",
+      "configuration_requires": [],
+      "compiler_requires": [],
+      "activation_requires": [
+        "facades"
+      ],
+      "activation_any": [],
+      "behavior": "Only discovered facade targets can use manager forwarding. Custom managers and unknown forwarding methods stay native. Driver and database macro selection remain live.",
+      "next_gate": "Instrument both database and cache forwarding with driver, manager and macro replacement.",
+      "source": "src/Compiler/FacadeCompiler.php",
+      "tests": [
+        "tests/facades.php",
+        "tests/dispatch.php"
+      ]
+    },
+    {
+      "name": "eloquent",
+      "kind": "pass",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "repository",
+      "configuration_requires": [],
+      "compiler_requires": [],
+      "activation_requires": [],
+      "activation_any": [],
+      "behavior": "Eligible known query calls use guarded receivers. Subclasses, scopes and macros keep dynamic dispatch.",
+      "next_gate": "Pair installed real SQL, global scopes, soft deletes, eager loads and custom builders with dedicated selectors.",
+      "source": "src/Compiler/EloquentPass.php",
+      "tests": [
+        "tests/models.php",
+        "tests/relations.php"
+      ]
+    },
+    {
+      "name": "models",
+      "kind": "pass",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "repository",
+      "configuration_requires": [],
+      "compiler_requires": [],
+      "activation_requires": [],
+      "activation_any": [],
+      "behavior": "Casts and relations use live model state. Primitive storage shortcuts need stock helpers. Custom storage or unverified helpers retain native behavior.",
+      "next_gate": "Prove hydration, date serialization, accessor writeback and lazy-load isolation on each pair. Loaded methods alone are insufficient.",
+      "source": "src/Compiler/ModelPass.php",
+      "tests": [
+        "tests/model-primitive-cast.php",
+        "tests/model-storage-magic.php",
+        "tests/carbon-laravel-dates.php"
+      ]
+    },
+    {
+      "name": "serializers",
+      "kind": "pass",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "repository",
+      "configuration_requires": [],
+      "compiler_requires": [],
+      "activation_requires": [],
+      "activation_any": [
+        "data.plain",
+        "data.native",
+        "data.scope"
+      ],
+      "behavior": "Choose one supported Spatie Data backend to specialize. With none, the pass keeps the native serializer.",
+      "next_gate": "Validate each backend independently against a pinned installed Spatie Data compatibility matrix.",
+      "source": "src/Compiler/SerializerPass.php",
+      "tests": [
+        "tests/serializers.php",
+        "tests/nested-serializers.php"
+      ]
+    },
+    {
+      "name": "macros",
+      "kind": "pass",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "repository",
+      "configuration_requires": [],
+      "compiler_requires": [],
+      "activation_requires": [
+        "macros.static"
+      ],
+      "activation_any": [],
+      "behavior": "Specialization needs macros.static. Captures, unverified registrations, replacement and flush retain the dynamic path.",
+      "next_gate": "Test installed runtime registration, replacement and flushing across persistent requests.",
+      "source": "src/Compiler/MacroCompiler.php",
+      "tests": [
+        "tests/macros.php",
+        "tests/macro-modes.php"
+      ]
+    },
+    {
+      "name": "raw",
+      "kind": "pass",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "repository",
+      "configuration_requires": [],
+      "compiler_requires": [],
+      "activation_requires": [],
+      "activation_any": [
+        "db.raw",
+        "rawdog.inline"
+      ],
+      "behavior": "Choose db.raw or rawdog.inline or both. Without either contract the native calls remain. No transformation sanitizes SQL.",
+      "next_gate": "Prove both contracts independently, including rejected syntax, overloads and by-reference contexts.",
+      "source": "src/Compiler/RawExpressionPass.php",
+      "tests": [
+        "tests/cli.php",
+        "tests/partial-applications.php"
+      ]
+    },
+    {
+      "name": "helpers",
+      "kind": "pass",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "repository",
+      "configuration_requires": [],
+      "compiler_requires": [],
+      "activation_requires": [],
+      "activation_any": [],
+      "behavior": "Eligible app() and resolve() calls use the current container. Custom helpers and unsupported argument forms stay native.",
+      "next_gate": "Verify namespaced helper substitution and current container replacement in installed workers.",
+      "source": "src/Compiler/HelperPass.php",
+      "tests": [
+        "tests/helpers.php",
+        "tests/method-helper-binding.php"
+      ]
+    },
+    {
+      "name": "pipelines",
+      "kind": "pass",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "installed-selectors",
+      "configuration_requires": [],
+      "compiler_requires": [],
+      "activation_requires": [],
+      "activation_any": [],
+      "behavior": "Specialize eligible middleware calls. Custom pipelines, dynamic parameters and middleware ordering retain live behavior.",
+      "next_gate": "Exercise termination, deferred callbacks, CORS and exception cleanup with persistent worker reuse beyond the session fixture.",
+      "source": "src/Compiler/PipelineCompiler.php",
+      "tests": [
+        "tests/pipelines.php",
+        "tests/router-middleware.php",
+        "tests/router-middleware-hooks.php"
+      ]
+    },
+    {
+      "name": "events",
+      "kind": "pass",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "installed-positive",
+      "configuration_requires": [],
+      "compiler_requires": [],
+      "activation_requires": [],
+      "activation_any": [],
+      "behavior": "Listener resolution, order, queue options and after-commit decisions remain live. Object payload parsing needs warm verified definitions and stock helpers.",
+      "next_gate": "Add dedicated fallback and after-commit selectors to the installed transaction scenario and test event delivery when an external transport fails.",
+      "source": "src/Compiler/EventCompiler.php",
+      "tests": [
+        "tests/events.php",
+        "tests/event-interfaces.php"
+      ]
+    },
+    {
+      "name": "jobs",
+      "kind": "pass",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "installed-positive",
+      "configuration_requires": [],
+      "compiler_requires": [],
+      "activation_requires": [],
+      "activation_any": [],
+      "behavior": "Only proven trait metadata is specialized. Job state, handlers, pipelines and queue decisions remain live.",
+      "next_gate": "Count the job trait fallback separately. Test external transports, worker termination and restart during delivery beyond the SQLite retry fixture.",
+      "source": "src/Compiler/BusCompiler.php",
+      "tests": [
+        "tests/jobs.php",
+        "tests/queue.php"
+      ]
+    },
+    {
+      "name": "validators",
+      "kind": "pass",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "installed-profile",
+      "configuration_requires": [],
+      "compiler_requires": [],
+      "activation_requires": [],
+      "activation_any": [],
+      "behavior": "Specialize supported literal and successful rule paths. Extensions, callbacks, rule objects and failure handling remain live.",
+      "next_gate": "Add installed validator-specific success and fallback selectors. Existing controller counts do not prove rule execution.",
+      "source": "src/Compiler/ValidatorCompiler.php",
+      "tests": [
+        "tests/validators.php",
+        "tests/validation-adversarial.php",
+        "tests/validation-http.php"
+      ]
+    },
+    {
+      "name": "routes",
+      "kind": "pass",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "installed-profile",
+      "configuration_requires": [],
+      "compiler_requires": [],
+      "activation_requires": [],
+      "activation_any": [],
+      "behavior": "Known literal action calls use a verified SDK dispatcher. Custom callAction implementations, magic targets and parameter resolution stay live.",
+      "next_gate": "Count the route action branch and fallback independently of controller parameter injection under cached and uncached routing.",
+      "source": "src/Compiler/RouteCompiler.php",
+      "tests": [
+        "tests/routes.php",
+        "tests/route-signature-metadata.php"
+      ]
+    },
+    {
+      "name": "resolution",
+      "kind": "pass",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "repository",
+      "configuration_requires": [],
+      "compiler_requires": [
+        "container"
+      ],
+      "activation_requires": [],
+      "activation_any": [],
+      "behavior": "Only verified native stages specialize. Aliases, bindings, contexts, extenders, callbacks and stored values remain live.",
+      "next_gate": "Check installed alias cycles, live rebinding, scoped lifetime and overridden resolution with branch counters.",
+      "source": "src/Compiler/ResolutionCompiler.php",
+      "tests": [
+        "tests/resolution.php",
+        "tests/definition-guard-cache.php"
+      ]
+    },
+    {
+      "name": "graphs",
+      "kind": "pass",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "installed-selectors",
+      "configuration_requires": [],
+      "compiler_requires": [
+        "container"
+      ],
+      "activation_requires": [
+        "framework.stock-helpers"
+      ],
+      "activation_any": [],
+      "behavior": "Executable graph factories need eligible constructor plans. Without stock helpers construction remains native. Stateful branches retain ordinary resolution.",
+      "next_gate": "Prove each graph variant separately under mutation, contextual binding, reentry and failure.",
+      "source": "src/Compiler/GraphCompiler.php",
+      "tests": [
+        "tests/graphs.php",
+        "tests/graph-helper-frames.php",
+        "tests/structural-graphs.php"
+      ]
+    },
+    {
+      "name": "config",
+      "kind": "pass",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "repository",
+      "configuration_requires": [],
+      "compiler_requires": [],
+      "activation_requires": [],
+      "activation_any": [],
+      "behavior": "Static paths remain lookups against current repository storage. Unsupported storage and unproven SDK behavior stay native.",
+      "next_gate": "Verify installed cached and uncached config mutations, defaults and repository replacement.",
+      "source": "src/Compiler/ConfigCompiler.php",
+      "tests": [
+        "tests/config.php"
+      ]
+    },
+    {
+      "name": "db.raw",
+      "kind": "intrinsic",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "repository",
+      "configuration_requires": [],
+      "compiler_requires": [],
+      "activation_requires": [
+        "raw"
+      ],
+      "activation_any": [],
+      "behavior": "Eligible one-positional calls bypass facade mocks, connection selection and custom raw methods. Those effects cannot be recovered by a runtime guard. SQL is verbatim.",
+      "next_gate": "Keep explicit and experimental while observable connection and mock behavior can differ.",
+      "source": "src/Compiler/RawExpressionPass.php",
+      "tests": [
+        "tests/cli.php",
+        "tests/partial-applications.php"
+      ]
+    },
+    {
+      "name": "rawdog.inline",
+      "kind": "intrinsic",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "repository",
+      "configuration_requires": [
+        "raw"
+      ],
+      "compiler_requires": [],
+      "activation_requires": [],
+      "activation_any": [],
+      "behavior": "Only verified or explicitly assumed Rawdog 0.1.0 value calls with a single positional literal inline. Remaining calls need the original helper or explicit Elide registration.",
+      "next_gate": "Verify the mixed-call migration on the exact release candidate across supported runtime pairs, including helper shadowing and invalid binding recovery.",
+      "source": "src/Compiler/RawdogPass.php",
+      "tests": [
+        "tests/cli.php",
+        "tests/partial-applications.php"
+      ]
+    },
+    {
+      "name": "data.plain",
+      "kind": "intrinsic",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "repository",
+      "configuration_requires": [],
+      "compiler_requires": [],
+      "activation_requires": [
+        "serializers"
+      ],
+      "activation_any": [],
+      "behavior": "Use stock Spatie Data resolution for plain fields. Cold metadata, custom visibility, wrapping, mapping and live transformers take the native path.",
+      "next_gate": "Prove installed resolver replacements, cold metadata and output parity for supported DTOs.",
+      "source": "src/Compiler/SerializerPass.php",
+      "tests": [
+        "tests/serializers.php"
+      ]
+    },
+    {
+      "name": "data.native",
+      "kind": "intrinsic",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "repository",
+      "configuration_requires": [],
+      "compiler_requires": [],
+      "activation_requires": [
+        "serializers"
+      ],
+      "activation_any": [],
+      "behavior": "Use stock vendor helper namespaces. Custom root transforms stay native. Conflicting helpers can block compilation or raise a contract error.",
+      "next_gate": "Verify the nested serializer protocol, actual field paths, helper conflicts and fallback across pinned package versions.",
+      "source": "src/Compiler/NativeSerializerPass.php",
+      "tests": [
+        "tests/nested-serializers.php"
+      ]
+    },
+    {
+      "name": "data.scope",
+      "kind": "intrinsic",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "repository",
+      "configuration_requires": [],
+      "compiler_requires": [],
+      "activation_requires": [
+        "serializers"
+      ],
+      "activation_any": [],
+      "behavior": "Reserve resolver ownership before declaration. An already loaded resolver can reject activation. Stock vendor helper namespaces are required.",
+      "next_gate": "Prove resolver ownership, cold start, activation rejection and rollback on installed consumers.",
+      "source": "src/Compiler/ScopedSerializer.php",
+      "tests": [
+        "tests/nested-serializers.php"
+      ]
+    },
+    {
+      "name": "macros.static",
+      "kind": "intrinsic",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "repository",
+      "configuration_requires": [],
+      "compiler_requires": [],
+      "activation_requires": [
+        "macros"
+      ],
+      "activation_any": [],
+      "behavior": "Reserve generated __elide_ method names. Supported capture-free recipes check live closure identity and fall back after replacement.",
+      "next_gate": "Exercise generated-name collisions, reflection effects and live registration changes in real packages.",
+      "source": "src/Compiler/MacroCompiler.php",
+      "tests": [
+        "tests/macros.php",
+        "tests/macro-modes.php"
+      ]
+    },
+    {
+      "name": "release.immutable",
+      "kind": "intrinsic",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "repository",
+      "configuration_requires": [],
+      "compiler_requires": [],
+      "activation_requires": [],
+      "activation_any": [],
+      "behavior": "The deployment must verify first and keep all files immutable. Fast activation can skip fingerprint scans. There is no promise to detect later mutation.",
+      "next_gate": "Verify rollback and unchanged file ownership across a mixed worker rollout. Never enable automatically.",
+      "source": "src/Runtime/Artifact.php",
+      "tests": [
+        "tests/release.php",
+        "tests/artifact-review.php"
+      ]
+    },
+    {
+      "name": "framework.stock-helpers",
+      "kind": "intrinsic",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "installed-profile",
+      "configuration_requires": [],
+      "compiler_requires": [],
+      "activation_requires": [],
+      "activation_any": [],
+      "behavior": "Require stock SDK helper namespaces for the process lifetime. Some per-call checks are removed. Late substitutions are outside the contract.",
+      "next_gate": "Keep strictly opt-in. Test guard-on and guard-off behavior separately and enumerate affected namespaces.",
+      "source": "src/Compiler/Compiler.php",
+      "tests": [
+        "tests/constructor-helper-binding.php",
+        "tests/method-helper-binding.php",
+        "tests/validation-stock-helpers.php"
+      ]
+    },
+    {
+      "name": "graphs.stages",
+      "kind": "intrinsic",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "installed-profile",
+      "configuration_requires": [
+        "framework.stock-helpers"
+      ],
+      "compiler_requires": [
+        "graphs"
+      ],
+      "activation_requires": [],
+      "activation_any": [],
+      "behavior": "Only proven inert concrete, extender and sharing stages inline. Other cases retain native methods.",
+      "next_gate": "Add specific selectors for stage entry and fallback. A generic graph counter cannot identify either.",
+      "source": "src/Compiler/GraphCompiler.php",
+      "tests": [
+        "tests/graphs.php",
+        "tests/graph-getter-overrides.php"
+      ]
+    },
+    {
+      "name": "graphs.pure",
+      "kind": "intrinsic",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "installed-profile",
+      "configuration_requires": [
+        "graphs.stages"
+      ],
+      "compiler_requires": [
+        "graphs"
+      ],
+      "activation_requires": [],
+      "activation_any": [],
+      "behavior": "Flatten only proved warm structural graphs. Unverified warm-cache protocols retain ordinary graph factories.",
+      "next_gate": "Separate structural graph success and fallback counters under live mutation and nested resolution.",
+      "source": "src/Compiler/GraphCompiler.php",
+      "tests": [
+        "tests/pure-graphs.php",
+        "tests/structural-graphs.php"
+      ]
+    },
+    {
+      "name": "graphs.instances",
+      "kind": "intrinsic",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "repository",
+      "configuration_requires": [
+        "graphs.pure"
+      ],
+      "compiler_requires": [],
+      "activation_requires": [],
+      "activation_any": [],
+      "behavior": "Reuse eligible live cached dependencies with the pure graph contract. Invalidated state must return to ordinary resolution.",
+      "next_gate": "Verify actual cached-branch use, scope resets and instance replacement on installed applications.",
+      "source": "src/Compiler/GraphCompiler.php",
+      "tests": [
+        "tests/cached-graphs.php"
+      ]
+    },
+    {
+      "name": "attributes.noop",
+      "kind": "intrinsic",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "repository",
+      "configuration_requires": [],
+      "compiler_requires": [
+        "container"
+      ],
+      "activation_requires": [
+        "framework.stock-helpers"
+      ],
+      "activation_any": [],
+      "behavior": "The constructor plan skips a proven no-op walk only on loaded non-contextual attributes with no live handlers. Otherwise it reflects normally.",
+      "next_gate": "Add installed counters for cold, contextual and live callback branches. Without stock helpers the constructor path stays native.",
+      "source": "src/Compiler/ContainerCompiler.php",
+      "tests": [
+        "tests/class-attributes.php",
+        "tests/graph-attributes.php"
+      ]
+    },
+    {
+      "name": "http.middleware",
+      "kind": "intrinsic",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "repository",
+      "configuration_requires": [
+        "container"
+      ],
+      "compiler_requires": [],
+      "activation_requires": [],
+      "activation_any": [],
+      "behavior": "Discovers installed middleware roots. Constructor specialization also needs stock helpers. Pipeline targeting requires pipelines. Support helper overlays require both.",
+      "next_gate": "Verify middleware discovery, helper shortcuts and dynamic route exclusions separately in an installed kernel.",
+      "source": "src/Compiler/HttpRoots.php",
+      "tests": [
+        "tests/http-roots.php",
+        "tests/http-pipeline-roots.php"
+      ]
+    },
+    {
+      "name": "controllers.lazy",
+      "kind": "intrinsic",
+      "default": false,
+      "recommendation": "experimental",
+      "proof": "installed-lazy",
+      "configuration_requires": [
+        "controllers"
+      ],
+      "compiler_requires": [],
+      "activation_requires": [],
+      "activation_any": [],
+      "behavior": "Reserve both generated controller symbols and allow delayed declarations. First autoload checks definition ownership. Conflicting declarations can reject activation.",
+      "next_gate": "Expand beyond a controlled application to preload conflicts, autoload order changes and rollback.",
+      "source": "src/Compiler/Compiler.php",
+      "tests": [
+        "tests/lazy-controllers.php"
+      ]
+    }
+  ],
+  "release_scenarios": {
+    "commit": "fd37cc58190e9729d04c0572aeeae1a89d7718d9",
+    "manifests": [
+      {
+        "php": "8.5",
+        "laravel": "12",
+        "path": "tools/stable/results/ci49075312149/8.5-12.77.0/manifest.json",
+        "sha256": "30e23342901767d1b532028a3ba7e16d1b5c01142c743e7bd2ff8f04f7926d77"
+      },
+      {
+        "php": "8.5",
+        "laravel": "13",
+        "path": "tools/stable/results/ci49075312149/8.5-13.46.0/manifest.json",
+        "sha256": "5dae6a9c9011b235f2e6dc62d887bce04c0fc727053423deeb383d64e8bd230d"
+      },
+      {
+        "php": "8.6",
+        "laravel": "13",
+        "path": "tools/stable/results/ci49075312149/8.6-13.46.0/manifest.json",
+        "sha256": "a703ec577acdfacfc107f87387766a254b132e073383d0b7de6c11c2f92562c7"
+      }
+    ]
+  }
+}
