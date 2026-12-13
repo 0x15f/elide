@@ -6,7 +6,6 @@ namespace Elide\Compiler;
 
 use Elide\Source\Syntax;
 use PhpParser\Node\Stmt\ClassMethod;
-use PhpParser\PrettyPrinter\Standard;
 use ReflectionClass;
 
 /** Build live placeholder needles once while retaining native recursive array copies. */
@@ -30,13 +29,26 @@ final class ValidationPlaceholderRecipe
             return false;
         }
         foreach ([
-            'replacePlaceholders' => 'befd5b9420c362c008cf74842458f546277516e35e09e0b0e36742e4a2b9795e',
-            'replacePlaceholderInString' => '2f258bc915286347ad710414ad9513cb38441dec8c5e5b86f49c09dd44512274',
-        ] as $name => $digest) {
+            'replacePlaceholders' => <<<'SOURCE'
+protected function replacePlaceholders($data) {
+    $originalData = [];
+    foreach ($data as $key => $value) {
+        $originalData[$this->replacePlaceholderInString($key)] = is_array($value)
+            ? $this->replacePlaceholders($value) : $value;
+    }
+    return $originalData;
+}
+SOURCE,
+            'replacePlaceholderInString' => <<<'SOURCE'
+protected function replacePlaceholderInString(string $value) {
+    return str_replace(['__dot__'.static::$placeholderHash, '__asterisk__'.static::$placeholderHash], ['.', '*'], $value);
+}
+SOURCE,
+        ] as $name => $recipe) {
             if (! $class->hasMethod($name) || ! NativeExecutionPolicy::method($class->getMethod($name)) || ($file = $class->getMethod($name)->getFileName()) === false || ! is_file($file)) {
                 return false;
             }
-            if (hash('sha256', (new Standard)->prettyPrint([NativeMethod::read($class->getName(), $name)])) !== $digest) {
+            if (! NativeMethod::matches(NativeMethod::read($class->getName(), $name), $recipe)) {
                 return false;
             }
         }
@@ -66,7 +78,9 @@ private function __elide_replacePlaceholders(array $data, array $needles)
 {
     $result = [];
     foreach ($data as $key => $value) {
-        $result[\str_replace($needles, ['.', '*'], (string) $key)] = \is_array($value)
+        // Even an empty hash leaves seven bytes in "__dot__". Integer keys
+        // and shorter strings cannot contain either placeholder.
+        $result[isset($key[6]) ? \str_replace($needles, ['.', '*'], (string) $key) : $key] = \is_array($value)
             ? $this->__elide_replacePlaceholders($value, $needles)
             : $value;
     }

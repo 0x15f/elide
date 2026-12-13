@@ -44,6 +44,12 @@ foreach ([
     ['0' => 'zero', '01' => 'leading', '-2' => ['1' => 4], '' => 5],
     ['__dot__OTHER' => ['__asterisk__HASH' => null]],
 ] as $data) { $out[] = $run($data); }
+$hash->setValue(null, '');
+$out[] = $run([
+    '__dot_' => 1, '__dot__' => ['__asterisk__' => 2], 'x__dot__' => 3,
+    PHP_INT_MIN => 4, PHP_INT_MAX => 5, '000001' => 6, "x\0__dot__" => 7,
+]);
+$hash->setValue(null, 'HASH');
 $shared = ['a__dot__HASHb' => 3];
 $data = ['first' => &$shared, 'second' => &$shared];
 $result = $run($data); $result['first']['a.b'] = 9;
