@@ -1,0 +1,482 @@
+{
+  "repository": "0x15f/elide",
+  "commit": "17e105212a4ebbfcbc61d7b527e051ab79809270",
+  "parent": "0a7cbc8cb3a50ee45583b406433e9c68d504712f",
+  "label": "Untagged rehearsal",
+  "compiler_version": "1.0.0-rc.1",
+  "format": 97,
+  "production_files": 134,
+  "production_sha256": "6ae6872dd06ff3d9a31242a01be1f104b2b8ff4b64db45828186f97b15015706",
+  "production_diff": "Compiler::VERSION only",
+  "digest_method": "SHA-256 of compact ASCII JSON with sorted keys, including path to SHA-256 mappings and ordered [classname::name, outcome] arrays",
+  "runs": {
+    "installed": {
+      "run": 49079438835,
+      "attempt": 1,
+      "event": "workflow_dispatch",
+      "conclusion": "success",
+      "workflow": ".github/workflows/installed-integration.yml",
+      "workflow_sha256": "083955e33ff03351000a62ca77b5160c0d4e1854138193d57426124c81dc378f",
+      "jobs": [
+        {
+          "id": 150970886618,
+          "name": "Installed archive / PHP 8.5 / Laravel 12.77.0",
+          "successful_steps": 11
+        },
+        {
+          "id": 150970886661,
+          "name": "Installed archive / PHP 8.5 / Laravel 13.46.0",
+          "successful_steps": 11
+        },
+        {
+          "id": 150970886403,
+          "name": "Installed archive / PHP 8.6 / Laravel 13.46.0",
+          "successful_steps": 11
+        },
+        {
+          "id": 150970886628,
+          "name": "Retained installed application evidence",
+          "successful_steps": 6
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16661407223,
+          "name": "installed-integration-php8.5-laravel12.77.0",
+          "sha256": "5b8a842810447494d06fabccd42d5c375f829c44ba41bca88c48b4815fdcc06f",
+          "bytes": 186764,
+          "members": 130,
+          "report_sha256": "fc76a1798cd1208d85f37bf477464d0929d2c3d70bd4a69bdf132fd7593b123b",
+          "archive_sha256": "ea4ab7a66966f48306d63630b22bcb4eb93a3198995ecd5954e6f361712cfeef",
+          "composer_version_label": "dev-main",
+          "php": "8.5.13",
+          "framework_ref": "13b943329224ce9908dc72fadf34c1d4f90c07b9",
+          "production_inventory_verified": true,
+          "protocol_files_verified": 27,
+          "production_and_diagnostic_parity": true,
+          "other_passed": [
+            "controllers.lazy",
+            "cached-boot",
+            "events-jobs",
+            "security"
+          ],
+          "eligible_and_fallback_hits": {
+            "di": [
+              6,
+              2
+            ],
+            "method": [
+              1,
+              1
+            ],
+            "graphs": [
+              1,
+              1
+            ],
+            "facade": [
+              7,
+              1
+            ],
+            "pipeline": [
+              4,
+              1
+            ],
+            "route": [
+              4,
+              1
+            ]
+          }
+        },
+        {
+          "id": 16661273772,
+          "name": "installed-integration-php8.5-laravel13.46.0",
+          "sha256": "775b343685b9fe399ffe82e04db7c14a7d7b8888c039021a852f27858815cf85",
+          "bytes": 189942,
+          "members": 130,
+          "report_sha256": "239204a10a7b49ec87e33d2439d1ef761972707e1ba69541091a6bbc8472295b",
+          "archive_sha256": "5e2c0fa1aa656e8e4213fd1235d5a72fc376772e6dfadcb50ea962fb7f9dcd59",
+          "composer_version_label": "dev-main",
+          "php": "8.5.13",
+          "framework_ref": "7129f8a374a0fa604800440050edb827a3d9113e",
+          "production_inventory_verified": true,
+          "protocol_files_verified": 27,
+          "production_and_diagnostic_parity": true,
+          "other_passed": [
+            "controllers.lazy",
+            "cached-boot",
+            "events-jobs",
+            "security"
+          ],
+          "eligible_and_fallback_hits": {
+            "di": [
+              6,
+              2
+            ],
+            "method": [
+              1,
+              1
+            ],
+            "graphs": [
+              1,
+              1
+            ],
+            "facade": [
+              7,
+              1
+            ],
+            "pipeline": [
+              4,
+              1
+            ],
+            "route": [
+              4,
+              1
+            ]
+          }
+        },
+        {
+          "id": 16660933154,
+          "name": "installed-integration-php8.6-laravel13.46.0",
+          "sha256": "0457298dd641aa3437898de25653b5c6b652879bca98d9db1d66b82c2e6333a1",
+          "bytes": 189929,
+          "members": 130,
+          "report_sha256": "2a137173789d50112ed52ae9aa8a083da88bf7bd0f09989c0ee311a1512fb6ed",
+          "archive_sha256": "52b95e3098a397b5f91a394cd9c0678b5ea1d013a878d8fef80831702ddfefda",
+          "composer_version_label": "dev-main",
+          "php": "8.6.0",
+          "framework_ref": "7129f8a374a0fa604800440050edb827a3d9113e",
+          "production_inventory_verified": true,
+          "protocol_files_verified": 27,
+          "production_and_diagnostic_parity": true,
+          "other_passed": [
+            "controllers.lazy",
+            "cached-boot",
+            "events-jobs",
+            "security"
+          ],
+          "eligible_and_fallback_hits": {
+            "di": [
+              6,
+              2
+            ],
+            "method": [
+              1,
+              1
+            ],
+            "graphs": [
+              1,
+              1
+            ],
+            "facade": [
+              7,
+              1
+            ],
+            "pipeline": [
+              4,
+              1
+            ],
+            "route": [
+              4,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    "upstream": {
+      "run": 49079437030,
+      "attempt": 1,
+      "event": "workflow_dispatch",
+      "conclusion": "success",
+      "workflow": ".github/workflows/upstream-laravel.yml",
+      "workflow_sha256": "9860b4cc6cce2ad0b5835488a3b811a8b6d8f936844a4d5f2b63bad9d2fef076",
+      "jobs": [
+        {
+          "id": 150970890504,
+          "name": "Historical compatibility evidence map",
+          "successful_steps": 7
+        },
+        {
+          "id": 150970890433,
+          "name": "Upstream differential compatibility / PHP 8.5 / Laravel 12.77.0",
+          "successful_steps": 10
+        },
+        {
+          "id": 150970890568,
+          "name": "Upstream differential compatibility / PHP 8.5 / Laravel 13.46.0",
+          "successful_steps": 10
+        },
+        {
+          "id": 150970890297,
+          "name": "Upstream differential compatibility / PHP 8.6 / Laravel 13.46.0",
+          "successful_steps": 10
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 16661812563,
+          "name": "upstream-php8.5-laravel12.77.0",
+          "sha256": "722ee38015bb9ea1e29cb2d5a735cac8e961775bfbcaa7bd113bb228d0f02298",
+          "bytes": 1325555,
+          "members": 122,
+          "php": "8.5.13",
+          "framework_ref": "13b943329224ce9908dc72fadf34c1d4f90c07b9",
+          "casting_test_sha256": "aa6f7ffa20b0097fe2655f8def5532063edf42291fd097bd3c75ae09fea4fc7b",
+          "full": {
+            "report_sha256": "2d8412a99287e59ea7ab0f891c22aa4e5135afdb3e338f66457fc59868d1e9e4",
+            "suites": [
+              "full"
+            ],
+            "instrumented": true,
+            "per_arm": {
+              "tests": 13919,
+              "skipped": 684,
+              "errors": 0,
+              "failures": 0
+            },
+            "matched_junit_cases": 13914,
+            "ordered_outcomes_sha256": "fdad89e691e8a7230bfd4ca9ce533cbafbbae84533f96fe221149cf5a67ca2a7",
+            "whole_class_skips": 5,
+            "warnings_native_elide": [
+              3,
+              3
+            ],
+            "nonzero_exits": [],
+            "assertion_count_deltas_native_elide": [],
+            "validation_builtin_hits_fallbacks": [
+              59,
+              3841
+            ]
+          },
+          "selected": {
+            "report_sha256": "5546728a37462f1517632769dd79fbeb93a4e1d6140065f3f4b7dc899f625e52",
+            "suites": [
+              "container",
+              "pipeline",
+              "routing",
+              "validation",
+              "support"
+            ],
+            "instrumented": false,
+            "per_arm": {
+              "tests": 3885,
+              "skipped": 1,
+              "errors": 20,
+              "failures": 0
+            },
+            "matched_junit_cases": 3885,
+            "ordered_outcomes_sha256": "2de1c3728b8cd227cef0cd0b9f8750a0a023d07694b161183ef045f42e56e8a9",
+            "whole_class_skips": 0,
+            "warnings_native_elide": [
+              1,
+              1
+            ],
+            "nonzero_exits": [
+              {
+                "suite": "routing",
+                "mode": "native",
+                "exit": 2,
+                "errors": 20,
+                "failures": 0
+              },
+              {
+                "suite": "routing",
+                "mode": "elide",
+                "exit": 2,
+                "errors": 20,
+                "failures": 0
+              }
+            ],
+            "assertion_count_deltas_native_elide": [],
+            "shared_error_id_type_and_first_two_lines_sha256": "b54a5ab96d32993b4ff1bade32fd2c018505016889f811e1fa30c66c2f28c21d"
+          }
+        },
+        {
+          "id": 16660824472,
+          "name": "upstream-php8.5-laravel13.46.0",
+          "sha256": "33a240aac77a6b9c28eb0988f9a9d11b800e151fd10dff65cb8195bb01f2f71a",
+          "bytes": 1821674,
+          "members": 165,
+          "php": "8.5.13",
+          "framework_ref": "7129f8a374a0fa604800440050edb827a3d9113e",
+          "casting_test_sha256": "54ab4518bfede1312ac8d85fb27cda8cb1a32fcc78044919c37663491345f1a8",
+          "full": {
+            "report_sha256": "2551c607f7f35320466b5db90e03f1012cc8d0ceaecd0a71ab26b37aca8b9cf7",
+            "suites": [
+              "full"
+            ],
+            "instrumented": true,
+            "per_arm": {
+              "tests": 17192,
+              "skipped": 901,
+              "errors": 0,
+              "failures": 0
+            },
+            "matched_junit_cases": 17192,
+            "ordered_outcomes_sha256": "5c8df9e60d15ef59530c6c0a8481a303f22309c69049eff5adad97697dafd8d8",
+            "whole_class_skips": 0,
+            "warnings_native_elide": [
+              3,
+              3
+            ],
+            "nonzero_exits": [],
+            "assertion_count_deltas_native_elide": [
+              [
+                "Illuminate.Tests.Integration.Database.DatabaseEloquentModelAttributeCastingTest::testAttributesByDefaultDontCacheBooleans",
+                2,
+                4
+              ]
+            ],
+            "validation_builtin_hits_fallbacks": [
+              72,
+              4345
+            ]
+          },
+          "selected": {
+            "report_sha256": "28727966eb681c91d44fea1db0fe63ded67c6d34ae12efc71bb20e7b140a7f28",
+            "suites": [
+              "container",
+              "pipeline",
+              "routing",
+              "validation",
+              "support"
+            ],
+            "instrumented": false,
+            "per_arm": {
+              "tests": 4428,
+              "skipped": 1,
+              "errors": 0,
+              "failures": 0
+            },
+            "matched_junit_cases": 4428,
+            "ordered_outcomes_sha256": "acde83929c50b206a220ec8cdf1ded4e49858db74aede537bd31f2f9bb53b9c2",
+            "whole_class_skips": 0,
+            "warnings_native_elide": [
+              1,
+              1
+            ],
+            "nonzero_exits": [],
+            "assertion_count_deltas_native_elide": []
+          }
+        },
+        {
+          "id": 16661533585,
+          "name": "upstream-php8.6-laravel13.46.0",
+          "sha256": "5dbce1170e20cfe49a7bb65d243b2eaccc1a989e89b253fb6548563111be6106",
+          "bytes": 1816911,
+          "members": 165,
+          "php": "8.6.0",
+          "framework_ref": "7129f8a374a0fa604800440050edb827a3d9113e",
+          "casting_test_sha256": "54ab4518bfede1312ac8d85fb27cda8cb1a32fcc78044919c37663491345f1a8",
+          "full": {
+            "report_sha256": "5a506bc5eabdfc081db01319cfd1cef924477d3b9f0d5c66c61f1594bbc1a5b6",
+            "suites": [
+              "full"
+            ],
+            "instrumented": true,
+            "per_arm": {
+              "tests": 17192,
+              "skipped": 901,
+              "errors": 0,
+              "failures": 0
+            },
+            "matched_junit_cases": 17192,
+            "ordered_outcomes_sha256": "5c8df9e60d15ef59530c6c0a8481a303f22309c69049eff5adad97697dafd8d8",
+            "whole_class_skips": 0,
+            "warnings_native_elide": [
+              5,
+              5
+            ],
+            "nonzero_exits": [],
+            "assertion_count_deltas_native_elide": [],
+            "validation_builtin_hits_fallbacks": [
+              72,
+              4345
+            ]
+          },
+          "selected": {
+            "report_sha256": "56221d39f1390a007cf075fd9cbc9f6fdd4da2aed454bbb005181a21c2a7c162",
+            "suites": [
+              "container",
+              "pipeline",
+              "routing",
+              "validation",
+              "support"
+            ],
+            "instrumented": false,
+            "per_arm": {
+              "tests": 4428,
+              "skipped": 1,
+              "errors": 0,
+              "failures": 0
+            },
+            "matched_junit_cases": 4428,
+            "ordered_outcomes_sha256": "acde83929c50b206a220ec8cdf1ded4e49858db74aede537bd31f2f9bb53b9c2",
+            "whole_class_skips": 0,
+            "warnings_native_elide": [
+              1,
+              1
+            ],
+            "nonzero_exits": [],
+            "assertion_count_deltas_native_elide": []
+          }
+        }
+      ]
+    },
+    "tests": {
+      "run": 49079437737,
+      "attempt": 1,
+      "event": "push",
+      "conclusion": "success",
+      "workflow": ".github/workflows/tests.yml",
+      "workflow_sha256": "d6893e4c021327863071589b81fa061be4e85b9d99ca03ecf900a7a48b85b461",
+      "jobs": [
+        {
+          "id": 150970880626,
+          "name": "PHP 8.5 / Laravel 12",
+          "successful_steps": 98,
+          "skipped_steps": [
+            "config.php --smoke",
+            "application.php --smoke --graphs"
+          ]
+        },
+        {
+          "id": 150970880367,
+          "name": "PHP 8.5 / Laravel 13",
+          "successful_steps": 100,
+          "skipped_steps": []
+        },
+        {
+          "id": 150970880611,
+          "name": "PHP 8.6 / Laravel 13",
+          "successful_steps": 100,
+          "skipped_steps": []
+        }
+      ],
+      "artifacts": [],
+      "regressions_in_composer_verify_sha256": {
+        "tests/facade-roots.php": "9b08028d394bdd6dec79440e109d75dc02e3fa0a109efd74c54ff9275761f4ce",
+        "tests/sdk-method-ownership.php": "19f3af910f090df1b7082e3d7291def78bc316949d43df45812512b9c9c26a05"
+      }
+    }
+  },
+  "release_rehearsal": {
+    "release_record_sha256": "f6ded1c748e7f742c08236dd7014a2e1f834bfcdafd64e9859cfe7ae4f221c2a",
+    "previous": "0.1.0-alpha.4",
+    "parent_changesets_matched": 37
+  },
+  "assertion_count_review": {
+    "source": "laravel/framework/tests/Integration/Database/DatabaseEloquentModelAttributeCastingTest.php",
+    "lines": [
+      252,
+      447
+    ],
+    "finding": "The boolean accessor draws a random value on each read. The test returns after the first changed value. This accounts for varying assertion counts in a passing test."
+  },
+  "scope": [
+    "Tests job metadata only. Installed and upstream artifacts checked against GitHub SHA-256 digests and the rehearsal tree.",
+    "Installed probes used a local pinned archive. The compiler version differs from the Composer fixture label. Diagnostic counters cover only the listed selectors.",
+    "JUnit names and outcomes agree in each pair. Per-arm counts include skipped tests. Warnings and assertion deltas are separate. Selected suites overlap full coverage.",
+    "Tests jobs include facade root and SDK ownership regressions via composer verify. Installed selector counts do not independently isolate either fix. These checks do not certify Octane, throughput or a published release."
+  ]
+}

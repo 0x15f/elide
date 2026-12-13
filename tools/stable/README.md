@@ -11,6 +11,16 @@ The [workflow](../../.github/workflows/stable-consumers.yml) creates an official
 
 A passing report covers its specific observations. It cannot establish equivalence across arbitrary accessors, session stores, external drivers, coroutine overlap or crash recovery. The CLI defaults test uses a conventional string accessor. Opt-in passes in other scenarios remain separate from defaults.
 
+## Replay the format 97 candidate
+
+From a full checkout of the matching production source, install development dependencies and run the following with Python 3.10+ and PHP 8.5.
+
+```sh
+python3 -B tools/stable/replay_candidate.py
+```
+
+The replay checks the current compatibility records and option matrix, regenerates an untagged version in a temporary clone and verifies the [reviewed CI summary](results/rehearsal-17e1052.json), installed scenarios, [rollback](../upgrade-rehearsal/candidates/) and both Octane profiles. It checks the digest of the versioned CI summary and the source and workflow identities it records. Repeating the full hosted test suites or timing HTTP requests requires separate runs. The [release gates](../../compatibility/release-gates.md) describe the tested scope.
+
 ## Run locally
 
 Use a clean checkout, PHP 8.5 with SQLite and Composer 2. The following example uses the Laravel 13 pair. The workflow also runs PHP 8.5 with Laravel 12.77 and PHP 8.6 with Laravel 13.46.
