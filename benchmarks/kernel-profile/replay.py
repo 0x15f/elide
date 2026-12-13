@@ -34,8 +34,14 @@ def replay(directory):
     require(info['completed'] is True and info['diagnostic_only'] is True
             and info['cycles_per_arm'] == COUNT + 1025 and info['response_hash'] == expected
             and info['revision'] == REV and info['compiler_format'] == 92, 'Diagnostic identity')
+    sampler = directory / 'sampler.php.txt'
+    if sampler.exists():
+        require(digest(sampler) == '131cef86babfdfd76035e4752b1281ade11f81d829ab38bcd96e75f789bd5c80',
+                'Historical sampler changed')
+    else:
+        sampler = source / 'sampler.php'
     for name, path in {
-        'sampler': source / 'sampler.php',
+        'sampler': sampler,
         'workload': root / 'tools/confirmation/originals/Workload.php',
         'source': root / 'tools/confirmation/originals/application.php',
         'lock': root / 'docs/experiments/results/kernel-b22-vs-alpha4/fixture/sdk-composer.lock',

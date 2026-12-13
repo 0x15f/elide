@@ -25,3 +25,5 @@ Replay both response digests and reconstruct leaf and inclusive counts from the 
 ```sh
 python3 -B benchmarks/kernel-profile/replay.py docs/experiments/results/kernel-profile-49067268008
 ```
+
+The retained directory also contains a [copy of the original sampler](../../docs/experiments/results/kernel-profile-49067268008/sampler.php.txt) from the tested commit. Replay checks its exact SHA-256. The live source has since been formatted with Pint.
