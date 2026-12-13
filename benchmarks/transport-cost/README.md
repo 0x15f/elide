@@ -49,3 +49,17 @@ python3 -B benchmarks/transport-cost/linux.py verify /tmp/elide-transport-linux-
 ~~~
 
 Keep stage markers and any failed or partial runs. A completed Linux diagnostic must have stage completed, both witnesses, all 18 verified rows and a matching summary. Replaying requires the diagnostic source revision used for that run. The Linux witnesses check actual full generated workers, native bootstrap, client source, PHP runtime and binary digest before and after all samples. No changes to the confirmation harness are needed.
+
+## Linux x64 feasibility diagnostic
+
+[Run 49075323736](https://github.com/0x15f/elide/actions/runs/49075323736) completed all six orders and checked all 364,608 responses. The [retained evidence](evidence/linux-49075323736/) includes all eight nonempty records in [artifact 16659509888](https://github.com/0x15f/elide/actions/runs/49075323736/artifacts/16659509888). Its original archive SHA-256 was `fac04dfaa328276f802188c78da615ee33c33885456094a373768b02f6549c14`.
+
+| Control | Median wall time per completion | Minimum to maximum |
+| --- | ---: | ---: |
+| Native Laravel | 634.59 µs | 629.94–645.73 µs |
+| Transport only | 34.42 µs | 32.49–43.98 µs |
+| Request and response envelope | 33.03 µs | 32.84–33.23 µs |
+
+A 25× improvement would require **25.38 µs** per completion at this measured native median. Even with the Laravel kernel removed, both controls exceeded 4% of their paired native cost in all six blocks. The experiment gives a reason to profile client and server CPU independently before pursuing a framework-only 25× goal. It cannot prove a hard speed limit. Client and server work can overlap, and the envelope median was lower than transport alone. Subtracting these medians would misstate framework cost.
+
+Replay with `python3 -B benchmarks/transport-cost/linux.py verify benchmarks/transport-cost/evidence/linux-49075323736`.

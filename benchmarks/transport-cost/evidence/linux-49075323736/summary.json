@@ -1,0 +1,11 @@
+{
+  "kind": "TRANSPORT-COST-DIAGNOSTIC-ONLY",
+  "smoke": false,
+  "checked_http_responses": 364608,
+  "median_wall_us_per_completed_request": {
+    "native": 634.5884494500001,
+    "transport": 34.417675450000004,
+    "envelope": 33.031717375
+  },
+  "hypothetical_native_divided_by_25_us": 25.383537978000003
+}
