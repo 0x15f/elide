@@ -14,28 +14,33 @@ final class ModelAttributeStorage
 
     public static function initialized(object $model): bool
     {
-        $class = \get_class($model);
-        if (! isset(self::$properties[$class])) {
-            $properties = [];
-            try {
-                foreach (['attributes', 'classCastCache', 'attributeCastCache', 'casts', 'incrementing', 'primaryKey', 'keyType'] as $name) {
-                    $property = new ReflectionProperty($class, $name);
-                    if ($property->isStatic()) {
-                        return false;
-                    }
-                    $properties[] = $property;
+        $properties = self::$properties[$model::class] ??= self::properties($model::class);
+
+        return $properties !== null
+            && $properties[0]->isInitialized($model)
+            && $properties[1]->isInitialized($model)
+            && $properties[2]->isInitialized($model)
+            && $properties[3]->isInitialized($model)
+            && $properties[4]->isInitialized($model)
+            && $properties[5]->isInitialized($model)
+            && $properties[6]->isInitialized($model);
+    }
+
+    private static function properties(string $class): ?array
+    {
+        $properties = [];
+        try {
+            foreach (['attributes', 'classCastCache', 'attributeCastCache', 'casts', 'incrementing', 'primaryKey', 'keyType'] as $name) {
+                $property = new ReflectionProperty($class, $name);
+                if ($property->isStatic()) {
+                    return null;
                 }
-            } catch (ReflectionException) {
-                return false;
+                $properties[] = $property;
             }
-            self::$properties[$class] = $properties;
-        }
-        foreach (self::$properties[$class] as $property) {
-            if (! $property->isInitialized($model)) {
-                return false;
-            }
+        } catch (ReflectionException) {
+            return null;
         }
 
-        return true;
+        return $properties;
     }
 }

@@ -71,7 +71,8 @@ final class ModelPass extends NodeVisitorAbstract
             }
         }
         $casts = $reflection->getDefaultProperties()['casts'] ?? [];
-        $body = $this->accessors($reflection);
+        $keys = [];
+        $body = $this->accessors($reflection, $keys);
         $primitiveGuards = false;
         foreach ($casts as $key => $cast) {
             if (! is_string($key) || ! is_string($cast)) {
@@ -82,6 +83,7 @@ final class ModelPass extends NodeVisitorAbstract
                 continue;
             }
             $literal = var_export($key, true);
+            $keys[] = $literal;
             $native = ! in_array($cast, ['int', 'integer', 'bool', 'boolean', 'string', 'real', 'float', 'double', 'array', 'json', 'object', 'collection', 'date', 'datetime', 'immutable_date', 'immutable_datetime', 'timestamp'], true);
             $expression = match ($cast) {
                 'int', 'integer' => '(int) $value',
@@ -110,7 +112,7 @@ final class ModelPass extends NodeVisitorAbstract
             $this->diagnostics[] = new Diagnostic('models', 'compiled', $class.'::$'.$key,
                 $primitiveGuard !== null ? 'Primitive cast lookup uses live storage and cache state after native helper binding; changed helpers, casts, key policy or cache layout retain native behavior.' : ($native ? 'Cast lookup compiled; Laravel retains custom/enum/encryption/null policies, caster resolution and caching.' : 'Native cast specialized with exact-class, cast-registry and cached-cast fallback.'), $this->file, $node->getStartLine());
         }
-        $body = [...$body, ...$this->relations($reflection)];
+        $body = [...$body, ...$this->relations($reflection, $keys)];
         $hydration = $this->stockHelpers ? ModelHydrationRecipe::method($reflection, $node) : null;
         if ($hydration !== null) {
             Metadata::useClass($reflection);
@@ -123,9 +125,15 @@ final class ModelPass extends NodeVisitorAbstract
         if ($body === []) {
             return $hydration === null ? null : $node;
         }
+        // A strict literal match does not touch model storage or coerce unusual keys.
+        // Unrecognized reads retain the native pipeline before reflection guards.
+        $keys = array_unique($keys);
+        $recognized = count($keys) <= 4
+            ? '$key === '.implode(' || $key === ', $keys)
+            : 'match ($key) { '.implode(', ', $keys).' => true, default => false }';
         $method = 'public function getAttribute($key) {'."\n".
             ($primitiveGuards ? '        static $__elidePrimitiveCastHelpersWarm;'."\n" : '').
-            '        if (! $key || static::class !== self::class || ! \\Elide\\Runtime\\ModelAttributeStorage::initialized($this)) { return parent::getAttribute($key); }'."\n".
+            '        if (! $key || static::class !== self::class || ! ('.$recognized.') || ! \\Elide\\Runtime\\ModelAttributeStorage::initialized($this)) { return parent::getAttribute($key); }'."\n".
             '        if ($this->classCastCache !== [] || $this->attributeCastCache !== [] || \\function_exists(\'Illuminate\\\\Database\\\\Eloquent\\\\Concerns\\\\array_merge\')) {'."\n".
             '            return parent::getAttribute($key);'."\n        }\n".
             implode("\n", $body)."\n".
@@ -137,7 +145,7 @@ final class ModelPass extends NodeVisitorAbstract
         return $node;
     }
 
-    private function accessors(ReflectionClass $class): array
+    private function accessors(ReflectionClass $class, array &$keys): array
     {
         $fields = [];
         foreach ($class->getMethods() as $method) {
@@ -166,6 +174,7 @@ final class ModelPass extends NodeVisitorAbstract
         $body = [];
         foreach ($fields as $field => $marked) {
             $literal = var_export($field, true);
+            $keys[] = $literal;
             if ($marked) {
                 // Capture the raw value before probing the live Attribute factory.
                 // A setter-only factory can mutate attributes while its getter is probed.
@@ -183,7 +192,7 @@ final class ModelPass extends NodeVisitorAbstract
         return $body;
     }
 
-    private function relations(ReflectionClass $class): array
+    private function relations(ReflectionClass $class, array &$keys): array
     {
         $base = new ReflectionClass('Illuminate\\Database\\Eloquent\\Model');
         $body = [];
@@ -202,6 +211,7 @@ final class ModelPass extends NodeVisitorAbstract
                 continue;
             }
             $literal = var_export($field, true);
+            $keys[] = $literal;
             $body[] = '        if ($key === '.$literal.' && ! \\function_exists(\'Illuminate\\\\Database\\\\Eloquent\\\\Concerns\\\\method_exists\') && ! $this->hasAttribute('.$literal.')) {'."\n".
                 '            return ($this->isRelation('.$literal.') || $this->relationLoaded('.$literal.'))'."\n".
                 '                ? $this->getRelationValue('.$literal.') : $this->throwMissingAttributeExceptionIfApplicable('.$literal.');'."\n        }";

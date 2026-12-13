@@ -7,7 +7,9 @@ require dirname(__DIR__).'/vendor/autoload.php';
 use Elide\Compiler\Compiler;
 use Elide\Configuration;
 use Elide\Project;
+use Elide\Runtime\ModelAttributeStorage;
 use Elide\Support\Filesystem;
+use Illuminate\Database\Eloquent\Model;
 
 if (($argv[1] ?? null) === 'child') {
     $root = $argv[2];
@@ -15,8 +17,12 @@ if (($argv[1] ?? null) === 'child') {
     if ($argv[3] === 'compiled') {
         require $root.'/.elide/autoload.php';
     }
+    class_exists(Model::class);
     $class = $argv[4];
     $scenario = $argv[5];
+    if ($argv[3] === 'compiled' && (new ReflectionMethod($class, 'getAttribute'))->getDeclaringClass()->getName() !== $class) {
+        throw new RuntimeException('Generated attribute dispatch was not exercised.');
+    }
     $GLOBALS['storageMagicEffects'] = [];
     $warnings = [];
     set_error_handler(static function ($severity, $message) use (&$warnings) {
@@ -25,6 +31,26 @@ if (($argv[1] ?? null) === 'child') {
         return true;
     });
     $initializations = 0;
+    if ($scenario === 'dispatch') {
+        $model = new $class;
+        $model->setRawAttributes(['author_id' => 15, 'hits' => '12', '1' => 'numeric']);
+        $storage = new ReflectionProperty(ModelAttributeStorage::class, 'properties');
+        $results = [];
+        foreach (['author_id', '1', 1, true, 1.0, false, null, 0, '0', '', [], new stdClass, 'hits'] as $key) {
+            try {
+                $results[] = $model->getAttribute($key);
+            } catch (Throwable $error) {
+                $results[] = [$error::class, $error->getMessage()];
+            }
+            if ($argv[3] === 'compiled' && isset($storage->getValue()[$class]) !== ($key === 'hits')) {
+                throw new RuntimeException('Only the declared key should run storage checks.');
+            }
+        }
+        restore_error_handler();
+        echo json_encode([$results, $GLOBALS['storageMagicEffects'], $warnings, $initializations], JSON_THROW_ON_ERROR);
+
+        return;
+    }
     if (str_starts_with($scenario, 'lazy-')) {
         $reflection = new ReflectionClass($class);
         if (str_contains($scenario, 'proxy')) {
@@ -72,7 +98,8 @@ $source = <<<'SOURCE'
 <?php
 class StorageMetric extends \Illuminate\Database\Eloquent\Model
 {
-    protected $casts = ['hits' => 'integer'];
+    // Exercise strict match dispatch as well as the short comparison list below.
+    protected $casts = ['flag' => 'bool', 'name' => 'string', 'score' => 'float', 'tags' => 'array', 'hits' => 'integer'];
 }
 class MagicStorageMetric extends \Illuminate\Database\Eloquent\Model
 {
@@ -98,7 +125,11 @@ class MagicStorageMetric extends \Illuminate\Database\Eloquent\Model
 }
 SOURCE;
 $run = static function (array $arguments): string {
-    $process = proc_open([PHP_BINARY, __FILE__, 'child', ...$arguments], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+    $command = [PHP_BINARY];
+    foreach (['opcache.enable_cli', 'opcache.file_update_protection', 'opcache.jit', 'opcache.jit_buffer_size'] as $option) {
+        $command = [...$command, '-d', $option.'='.($option === 'opcache.file_update_protection' ? '0' : ini_get($option))];
+    }
+    $process = proc_open([...$command, __FILE__, 'child', ...$arguments], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
     $stdout = stream_get_contents($pipes[1]);
     $stderr = stream_get_contents($pipes[2]);
     fclose($pipes[1]);
@@ -119,7 +150,7 @@ try {
     if (! str_contains($generated, '__elidePrimitiveCastHelpersWarm')) {
         throw new RuntimeException('Actual ModelPass primitive recipe did not compile.');
     }
-    $scenarios = ['attributes', 'casts', 'classCastCache', 'attributeCastCache', 'incrementing', 'primaryKey', 'keyType'];
+    $scenarios = ['dispatch', 'attributes', 'casts', 'classCastCache', 'attributeCastCache', 'incrementing', 'primaryKey', 'keyType'];
     if (PHP_VERSION_ID >= 80400) {
         $scenarios = [...$scenarios, 'lazy-ghost-empty', 'lazy-ghost-hits', 'lazy-proxy-empty', 'lazy-proxy-hits'];
     }
@@ -135,7 +166,7 @@ try {
             }
         }
     }
-    echo "PASS: actual ModelPass preserves unset storage, custom magic errors/effects and lazy ghost/proxy initialization.\n";
+    echo "PASS: actual ModelPass preserves strict key dispatch, unset storage, custom magic errors/effects and lazy ghost/proxy initialization.\n";
 } finally {
     Filesystem::remove($root);
 }

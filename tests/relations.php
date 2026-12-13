@@ -77,6 +77,11 @@ require __DIR__.'/vendor/autoload.php';
 $GLOBALS['relationHelperCalls'] = 0;
 if (($argv[2] ?? '') === 'shadow') { require __DIR__.'/helpers.php'; }
 if ($argv[1] === 'compiled') { require __DIR__.'/.elide/autoload.php'; }
+class_exists(Illuminate\Database\Eloquent\Model::class);
+class_exists(Illuminate\Database\Eloquent\Relations\Relation::class);
+if ($argv[1] === 'compiled' && (new ReflectionMethod(RelationFixture\Record::class, 'getAttribute'))->getDeclaringClass()->getName() !== RelationFixture\Record::class) {
+    throw new RuntimeException('Compiled RelationFixture\Record attribute dispatch was not exercised.');
+}
 $status = function_exists('opcache_get_status') ? opcache_get_status(false) : false;
 if (ini_get('opcache.enable_cli') && ! ($status['opcache_enabled'] ?? false)) { throw new RuntimeException('Requested OPcache is inactive.'); }
 if (ini_get('opcache.enable_cli') && ini_get('opcache.jit_buffer_size') !== '0' && ! in_array(ini_get('opcache.jit'), ['', '0', 'off', 'disable'], true) && ! ($status['jit']['on'] ?? false)) { throw new RuntimeException('Requested JIT is inactive.'); }

@@ -151,7 +151,23 @@ PHP);
     Filesystem::write($root.'/run.php', <<<'PHP'
 <?php
 require __DIR__.'/vendor/autoload.php';
-if (($argv[1] ?? '') === 'compiled') { require __DIR__.'/.elide/autoload.php'; }
+$mode = $argv[1] ?? 'native';
+if ($mode !== 'native') {
+    require __DIR__.'/.elide/autoload.php';
+}
+// The source loader falls back if any declaration dependency is still cold.
+if ($mode !== 'cold') {
+    class_exists(Illuminate\Database\Eloquent\Model::class);
+    interface_exists(Illuminate\Contracts\Database\Eloquent\CastsAttributes::class);
+    interface_exists(Illuminate\Contracts\Database\Eloquent\CastsInboundAttributes::class);
+    interface_exists(Illuminate\Contracts\Database\Eloquent\Castable::class);
+}
+foreach ([ModelFixture\Metric::class, ModelFixture\AccessorMetric::class] as $model) {
+    $expected = $mode === 'compiled' ? $model : Illuminate\Database\Eloquent\Model::class;
+    if ((new ReflectionMethod($model, 'getAttribute'))->getDeclaringClass()->getName() !== $expected) {
+        throw new RuntimeException("Unexpected $mode attribute dispatch for $model.");
+    }
+}
 $status = function_exists('opcache_get_status') ? opcache_get_status(false) : false;
 if (ini_get('opcache.enable_cli') && ! ($status['opcache_enabled'] ?? false)) { throw new RuntimeException('Requested OPcache is inactive.'); }
 if (ini_get('opcache.enable_cli') && ini_get('opcache.jit_buffer_size') !== '0' && ! in_array(ini_get('opcache.jit'), ['', '0', 'off', 'disable'], true) && ! ($status['jit']['on'] ?? false)) { throw new RuntimeException('Requested JIT is inactive.'); }
@@ -270,9 +286,11 @@ PHP);
     if ($a !== 0) {
         throw new RuntimeException('Original model fixture failed: '.$error);
     }
-    [$b, $generated, $error] = child([PHP_BINARY, $root.'/run.php', 'compiled']);
-    if ($b !== 0 || $original !== $generated) {
-        throw new RuntimeException('Compiled model parity failed: '.$error);
+    foreach (['cold', 'compiled'] as $mode) {
+        [$b, $generated, $error] = child([PHP_BINARY, $root.'/run.php', $mode]);
+        if ($b !== 0 || $original !== $generated) {
+            throw new RuntimeException("Model parity failed ($mode). ".$error);
+        }
     }
     $values = json_decode($original, true, flags: JSON_THROW_ON_ERROR);
     if (array_slice($values, -10) !== [[15, 20, 'raw'], 30, ['null@3', null], [true, 7], 9, [true, 8], 'stored-value', 'caster failed', 15, '5']) {
