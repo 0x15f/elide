@@ -1,0 +1,6 @@
+<?php
+
+namespace Bench;
+
+// The inactive class and the trait intentionally share a source line.
+trait SplitAccessor { protected static function key() { return 'bench.split'; } } if (false) { class SplitFacade { protected static function getFacadeAccessor() { return 'bench.other'; } } }

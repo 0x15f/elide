@@ -1,0 +1,50 @@
+<?php
+
+namespace Bench;
+
+use Illuminate\Support\Facades\Facade;
+
+// Keep both declarations on this line. Their reflection line ranges overlap.
+trait AliasKey { protected static function key() { return 'bench.alias'; } } final class OtherKey { protected static function getFacadeAccessor() { return 'bench.other'; } }
+
+final class AliasFacade extends Facade
+{
+    use AliasKey { key as getFacadeAccessor; }
+}
+
+final class OtherFacade extends Facade
+{
+    protected static function getFacadeAccessor()
+    {
+        return 'bench.other';
+    }
+}
+
+final class AliasValue
+{
+    public function __construct(private string $value) {}
+
+    public function identity(): string
+    {
+        return $this->value;
+    }
+}
+
+final class AliasMiddleware
+{
+    public function handle($request, $next)
+    {
+        if (! $request->is('bench/lifecycle/*')) {
+            return $next($request);
+        }
+
+        $id = $request->header('X-Bench-Request');
+        AliasFacade::swap(new AliasValue('alias-'.$id));
+        OtherFacade::swap(new AliasValue('other-'.$id));
+        $before = AliasFacade::identity();
+        $response = $next($request);
+        $response->headers->set('X-Bench-Alias', $before.','.AliasFacade::identity());
+
+        return $response;
+    }
+}

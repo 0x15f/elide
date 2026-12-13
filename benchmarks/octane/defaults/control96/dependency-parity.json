@@ -1,0 +1,18 @@
+{
+  "status": "EXACT-SHARED-DEPENDENCY-PARITY",
+  "workload_sha256": "41b7592e22583370950eb99d839a38322dff13e5f10408311c41884ca9664185",
+  "common_packages": 78,
+  "arm_specific": {
+    "rawdog": [],
+    "elide": [
+      "0x15f/elide",
+      "nikic/php-parser"
+    ]
+  },
+  "candidate_commit": "a1f221e8faec0ea49d2a653de4c875f32884b647",
+  "archive_sha256": "179bfbbbab8b6896fd3360c62d30ca960455d844bf3892b8ab4a5c55bf05f5ab",
+  "locks": {
+    "rawdog": "b617a952b52b508cf46e3bb7c4cb30677e7abe257b1d6ef3d8ff4949952e74bf",
+    "elide": "ac2da0defc8c494d47f0456f862549aef7409fc19a0a750394995d6511aa41c5"
+  }
+}

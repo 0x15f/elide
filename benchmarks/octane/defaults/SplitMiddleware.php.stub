@@ -1,0 +1,29 @@
+<?php
+
+namespace Bench;
+
+use Illuminate\Support\Facades\Facade;
+
+final class SplitFacade extends Facade
+{
+    use SplitAccessor { key as getFacadeAccessor; }
+}
+
+final class SplitMiddleware
+{
+    public function handle($request, $next)
+    {
+        if (! $request->is('bench/lifecycle/*')) {
+            return $next($request);
+        }
+
+        $id = $request->header('X-Bench-Request');
+        SplitFacade::swap(new AliasValue('split-'.$id));
+        OtherFacade::swap(new AliasValue('other-'.$id));
+        $before = SplitFacade::identity();
+        $response = $next($request);
+        $response->headers->set('X-Bench-Split', $before.','.SplitFacade::identity());
+
+        return $response;
+    }
+}
