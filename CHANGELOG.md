@@ -4,6 +4,48 @@ All notable changes to Elide. Elide is experimental: an implemented transformati
 
 ## Unreleased
 
+## 1.0.0-rc.1
+
+### Patch
+
+- Specialize live container instance returns and stock validation helper checks while retaining guarded native fallbacks.
+- Exclude reproducibility evidence fixtures from package archives while retaining the complete public repository records.
+- Compile discovered HTTP middleware handlers through verified pipeline plans while retaining native state and dispatch fallbacks.
+- Verify method ownership before specializing facade accessors and framework methods. Keep native facade lookup for ambiguous trait aliases and unavailable or replaced is_array. Rebuild generated artifacts for format 96.
+- Check the reflected source file and unique declaration for each class and nested trait before using a method or its defaults. Format 97 supersedes formats 95 and 96 and requires a clean artifact rebuild.
+- Exclude Git worktree pointers and environment files at any depth from Composer distribution archives.
+- Compile numeric ISO plans for verified native Laravel Carbon dates while preserving live DateFactory and custom-subclass fallbacks.
+- Format guarded numeric Carbon ISO layouts through one native date formatter, preserving expanded years, extreme-year fallback and live offset precision.
+- Compile guarded numeric Carbon ISO token plans with native source, helper and instance-state fallbacks.
+- Preserve Carbon regex output and ambient PCRE error state with live native fallbacks for prior errors and unsupported parser settings.
+- Avoid empty middleware argument packing for verified native pipeline dispatch with reference-safe fallbacks.
+- Use native container callbacks when PHP functions needed only by the callback shortcut are disabled or replaced.
+- Skip empty pre-resolution work for supported Laravel containers under the stock helper contract while preserving live bindings, construction, callbacks and scope changes.
+- Skip temporary collections for reviewed CORS path matches while preserving host checks, URL decoding and wildcard behavior.
+- Avoid empty constructor argument packs, redundant reindexing of plain method calls and temporary callbacks when scanning bound controller parameters. Preserve native dispatch when an SDK helper override is detected.
+- Skip deduplication for verified empty Laravel deferred callback queues while preserving array index reset, callback ordering and live termination behavior.
+- Keep event interface discovery native when class_implements is disabled or replaced by a user-defined helper.
+- Preserve deprecation notices and PHP return coercion when a facade accessor shares a warm service key. Recompile applications for artifact format 94.
+- Use Laravel's original container when an active JIT cannot cache the generated parent, avoiding a PHP crash observed with hooked application properties.
+- Bind generated constructor and method dispatch predicates directly to PHP builtins so functions in Elide's generated namespace cannot intercept dependency resolution.
+- Use the verified built-in class lookup when Laravel checks whether a binding is shared. Preserve autoload order, custom helpers and live scope checks.
+- Avoid a discarded immutable timezone conversion for verified Carbon UTC dates after a native warmup. Preserve custom settings, formatter hooks and unsupported timezone behavior through native fallback. Recompile applications for artifact format 95.
+- Skip redundant initialization for warm final Eloquent models under the stock helper contract while preserving live casts, per-row events and native fallbacks.
+- Route unrecognized Eloquent keys straight to Laravel before checking model storage. Keep live storage guards for recognized casts, accessors and relations, and test that the generated method actually runs.
+- Build single-object event payloads directly after Laravel handles the first object event and the dispatcher and array helper pass identity checks. Keep deferred events, transaction hooks and listeners live.
+- Specialize common array lookups and string comparisons on reviewed Laravel sources with http.middleware and framework.stock-helpers enabled. Guard builtin bindings at compilation and class loading, and keep custom and preloaded implementations native.
+- Check common Laravel provider callback sets with direct type checks while retaining live dispatch for custom maps, aliases and relevant objects.
+- Add optional Elide\Rawdog::register() for existing rawdog imports in dynamic and uncompiled code. Literal calls remain eligible for rawdog.inline.
+- Inline supported rawdog 0.1.0 function imports and fully qualified calls as native Laravel expressions under the separate rawdog.inline opt-in.
+- Compile default trim exclusion patterns and warm scalar request cleanup on reviewed Laravel middleware. Preserve live exclusions, nested key limits and callback behavior.
+- Avoid repeated controller callback parsing when gathering route middleware exclusions for verified Laravel actions. Keep live exclusions, attributes and custom helpers observable.
+- Compile guarded empty controller middleware-exclusion metadata while retaining native attribute, helper, source and preloaded-class fallbacks.
+- Compile flat route middleware on supported Laravel 12 and 13 SDKs, skip verified empty and single-item sorts and preserve custom collection helpers and priority comparisons.
+- Compile warm scalar serialization and recursion checks for eligible Laravel 13 models. Keep custom rawdog argument-count helpers on their native path.
+- Support Laravel 12's matching validator placeholder methods and skip string replacement for integer keys and keys shorter than a placeholder.
+- Skip unused parameter parsing for plain HTTP middleware names after native parser warmup. Preserve fresh termination-time middleware gathering, resolution, callbacks and dispatch.
+- Compile guarded input-key parsing and placeholder restoration while preserving recursive copies, live hashes and native helper fallback.
+
 ## 0.1.0-alpha.4
 
 ### Patch

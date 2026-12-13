@@ -20,7 +20,7 @@ use RuntimeException;
 
 final class Compiler
 {
-    public const VERSION = '0.1.0-alpha.4';
+    public const VERSION = '1.0.0-rc.1';
 
     public const FORMAT = 97;
 

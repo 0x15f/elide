@@ -1,5 +1,0 @@
-{
-    "package": "0x15f/elide",
-    "type": "patch",
-    "summary": "Support Laravel 12's matching validator placeholder methods and skip string replacement for integer keys and keys shorter than a placeholder."
-}

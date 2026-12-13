@@ -1,5 +1,0 @@
-{
-    "package": "0x15f/elide",
-    "type": "patch",
-    "summary": "Skip temporary collections for reviewed CORS path matches while preserving host checks, URL decoding and wildcard behavior."
-}
