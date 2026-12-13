@@ -60,7 +60,8 @@ client = ROOT / 'client.php'
 client.write_text('<?php\ndeclare(strict_types=1);\n'
                   'echo json_encode(loadHttp($argv[1], (int)$argv[2], 8), JSON_THROW_ON_ERROR);\n'
                   + http[http.index('function loadHttp('):])
-pairs = 12
+pairs = 20
+measured = 20000
 logs = []
 for pair in range(pairs):
     times = {}
@@ -76,12 +77,13 @@ for pair in range(pairs):
                 (out / 'ready.json').write_bytes(line)
                 state = json.loads(line)
                 if not all(state[k] is True for k in ('opcache', 'jit', 'constructor_ready',
+                                                       'validation_success_ready', 'validation_results_ready',
                                                        'method_ready', 'graph_ready')):
                     raise RuntimeError('Activation failure')
                 if state['internal_warmup_requests'] != 1024 or not state['address'].startswith('127.0.0.1:'):
                     raise RuntimeError('Unexpected worker')
                 url = 'http://' + state['address'] + '/bench'
-                for name, count in [('warm', 256), ('measured', 6000)]:
+                for name, count in [('warm', 256), ('measured', measured)]:
                     result = subprocess.run(PHP + [str(client), url, str(count)], capture_output=True, timeout=120)
                     (out / (name + '.json')).write_bytes(result.stdout)
                     (out / (name + '.stderr')).write_bytes(result.stderr)
@@ -103,8 +105,8 @@ for pair in range(pairs):
             raise RuntimeError('Unexpected server diagnostic')
     logs.append(math.log(times['prior'] / times['candidate']))
 center = statistics.mean(logs)
-radius = 2.201 * statistics.stdev(logs) / math.sqrt(pairs)
-summary = dict(exploratory=True, pairs=pairs, measured=2*pairs*6000, warm=2*pairs*256,
+radius = 2.093024054408263 * statistics.stdev(logs) / math.sqrt(pairs)
+summary = dict(exploratory=True, pairs=pairs, measured=2*pairs*measured, warm=2*pairs*256,
                paired_ratios=list(map(math.exp, logs)), throughput_ratio=math.exp(center),
                two_sided_95=[math.exp(center-radius), math.exp(center+radius)])
 (RESULTS / 'summary.json').write_text(json.dumps(summary, indent=2))
