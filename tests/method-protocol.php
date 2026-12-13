@@ -57,9 +57,16 @@ try {
     if (MethodProtocolAttribute::$events !== []) {
         throw new RuntimeException('Method planning instantiated an attribute.');
     }
+    // Application functions must not intercept compiler-owned dispatch predicates.
+    foreach (['is_string', 'is_array', 'is_object', 'count', 'array_key_exists'] as $helper) {
+        eval('namespace Elide\\Generated; function '.$helper.'(...$arguments) { throw new \\LogicException("Intercepted '.$helper.'"); }');
+    }
     require $root.'/.elide/autoload.php';
     if (! isset(MethodDefinitions::TYPES[MethodProtocolTarget::class])) {
         throw new RuntimeException('Installed method cases were not compiled.');
+    }
+    if (! ((new Elide\Generated\Container)->build(MethodProtocolTarget::class) instanceof MethodProtocolTarget)) {
+        throw new RuntimeException('Generated constructor dispatch failed.');
     }
     $rows = [];
     foreach ([Container::class, Elide\Generated\Container::class] as $type) {
