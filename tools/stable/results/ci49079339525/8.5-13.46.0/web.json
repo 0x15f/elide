@@ -1,0 +1,1066 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "fixture_sha256": {
+    "app/StableWeb/Account.php": "97e78d80fd823441b21f166678cb7242cc04835b26fe8b3b3cc82433b9a3e9fe",
+    "app/StableWeb/Member.php": "4cfb78ce61aebca9cc6655ec95996903cd0e3566969d56607aeddce9e44b2d49",
+    "app/StableWeb/Policy.php": "6fcd3e00c48be7748c2e0cccdd790b345e9d9192d419f1716bffbf5bc9d38279",
+    "app/StableWeb/Scope.php": "33787db4b3bdb9e685184954d2c61a38d26260a469caec572ecf65bc4e708919",
+    "app/StableWeb/Stage.php": "5d43be3e534c19245c1c6aeffbe21b18a273482ae5528cb14407e069c0989a56"
+  },
+  "arms": {
+    "native": {
+      "mode": "native",
+      "php": "8.5.13",
+      "laravel": "13.46.0",
+      "jit": true,
+      "owners": {
+        "application": {
+          "class": "Illuminate\\Foundation\\Application",
+          "file": "vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
+          "sha256": "3f630d948d1b57220bfdc3e1f034ba331016d3e33f59762e4b2cd51d35f6d17f"
+        },
+        "dispatcher": {
+          "class": "Illuminate\\Routing\\ControllerDispatcher",
+          "file": "vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php",
+          "sha256": "9ebc0849a1bce4fee0dcbaeb2fc6157ade907a9ec8a04ad1322f32becbf7faf2"
+        },
+        "account": {
+          "class": "App\\StableWeb\\Account",
+          "file": "app/StableWeb/Account.php",
+          "sha256": "97e78d80fd823441b21f166678cb7242cc04835b26fe8b3b3cc82433b9a3e9fe"
+        },
+        "facade": {
+          "class": "Illuminate\\Support\\Facades\\Facade",
+          "file": "vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php",
+          "sha256": "78d802832873c4b6b23e6c720914a03db720e95277b65afcaa571bdef543ba43"
+        },
+        "scope": {
+          "class": "App\\StableWeb\\Scope",
+          "file": "app/StableWeb/Scope.php",
+          "sha256": "33787db4b3bdb9e685184954d2c61a38d26260a469caec572ecf65bc4e708919"
+        }
+      },
+      "rows": [
+        {
+          "label": "guest-a",
+          "status": 200,
+          "actor": null,
+          "session": "new",
+          "trace": [
+            "before",
+            "state",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": null
+          },
+          "writes": [
+            0,
+            0
+          ]
+        },
+        {
+          "label": "guest-b",
+          "status": 200,
+          "actor": null,
+          "session": "new",
+          "trace": [
+            "before",
+            "state",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": null
+          },
+          "writes": [
+            0,
+            0
+          ]
+        },
+        {
+          "label": "anonymous",
+          "status": 401,
+          "actor": null,
+          "session": "same",
+          "trace": [
+            "before",
+            "terminate:401"
+          ],
+          "body": {
+            "message": "Unauthenticated."
+          },
+          "writes": [
+            0,
+            0
+          ]
+        },
+        {
+          "label": "missing-token",
+          "status": 419,
+          "actor": null,
+          "session": "same",
+          "trace": [
+            "before",
+            "terminate:419"
+          ],
+          "body": {
+            "message": "CSRF token mismatch."
+          },
+          "writes": [
+            0,
+            0
+          ]
+        },
+        {
+          "label": "other-token",
+          "status": 419,
+          "actor": null,
+          "session": "same",
+          "trace": [
+            "before",
+            "terminate:419"
+          ],
+          "body": {
+            "message": "CSRF token mismatch."
+          },
+          "writes": [
+            0,
+            0
+          ]
+        },
+        {
+          "label": "bad-password",
+          "status": 422,
+          "actor": null,
+          "session": "same",
+          "trace": [
+            "before",
+            "login",
+            "terminate:422"
+          ],
+          "body": {
+            "authenticated": false
+          },
+          "writes": [
+            0,
+            0
+          ]
+        },
+        {
+          "label": "login-a",
+          "status": 200,
+          "actor": 1,
+          "session": "rotated",
+          "trace": [
+            "before",
+            "login",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": 1
+          },
+          "writes": [
+            0,
+            0
+          ]
+        },
+        {
+          "label": "stale-login-token",
+          "status": 419,
+          "actor": 1,
+          "session": "same",
+          "trace": [
+            "before",
+            "terminate:419"
+          ],
+          "body": {
+            "message": "CSRF token mismatch."
+          },
+          "writes": [
+            0,
+            0
+          ]
+        },
+        {
+          "label": "prior-cookie",
+          "status": 200,
+          "actor": null,
+          "session": "new",
+          "trace": [
+            "before",
+            "state",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": null
+          },
+          "writes": [
+            0,
+            0
+          ]
+        },
+        {
+          "label": "guest-after-login",
+          "status": 200,
+          "actor": null,
+          "session": "same",
+          "trace": [
+            "before",
+            "state",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": null
+          },
+          "writes": [
+            0,
+            0
+          ]
+        },
+        {
+          "label": "login-b",
+          "status": 200,
+          "actor": 2,
+          "session": "rotated",
+          "trace": [
+            "before",
+            "login",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": 2
+          },
+          "writes": [
+            0,
+            0
+          ]
+        },
+        {
+          "label": "denied-a",
+          "status": 403,
+          "actor": 1,
+          "session": "same",
+          "trace": [
+            "before",
+            "policy:1:2",
+            "terminate:403"
+          ],
+          "body": {
+            "message": "This action is unauthorized."
+          },
+          "writes": [
+            0,
+            0
+          ]
+        },
+        {
+          "label": "allowed-b",
+          "status": 200,
+          "actor": 2,
+          "session": "same",
+          "trace": [
+            "before",
+            "policy:2:2",
+            "change",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": 2,
+            "edits": 1
+          },
+          "writes": [
+            0,
+            1
+          ]
+        },
+        {
+          "label": "denied-b",
+          "status": 403,
+          "actor": 2,
+          "session": "same",
+          "trace": [
+            "before",
+            "policy:2:1",
+            "terminate:403"
+          ],
+          "body": {
+            "message": "This action is unauthorized."
+          },
+          "writes": [
+            0,
+            1
+          ]
+        },
+        {
+          "label": "allowed-a",
+          "status": 200,
+          "actor": 1,
+          "session": "same",
+          "trace": [
+            "before",
+            "policy:1:1",
+            "change",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": 1,
+            "edits": 1
+          },
+          "writes": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "absent",
+          "status": 404,
+          "actor": 1,
+          "session": "same",
+          "trace": [
+            "before",
+            "terminate:404"
+          ],
+          "body": {
+            "message": "No query results for model [App\\StableWeb\\Member] 3"
+          },
+          "writes": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "tampered-cookie",
+          "status": 200,
+          "actor": null,
+          "session": "new",
+          "trace": [
+            "before",
+            "state",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": null
+          },
+          "writes": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "logout-other-token",
+          "status": 419,
+          "actor": 1,
+          "session": "same",
+          "trace": [
+            "before",
+            "terminate:419"
+          ],
+          "body": {
+            "message": "CSRF token mismatch."
+          },
+          "writes": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "still-a",
+          "status": 200,
+          "actor": 1,
+          "session": "same",
+          "trace": [
+            "before",
+            "state",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": 1
+          },
+          "writes": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "logout-a",
+          "status": 200,
+          "actor": null,
+          "session": "rotated",
+          "trace": [
+            "before",
+            "logout",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": null
+          },
+          "writes": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "after-logout",
+          "status": 200,
+          "actor": null,
+          "session": "same",
+          "trace": [
+            "before",
+            "state",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": null
+          },
+          "writes": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "replay",
+          "status": 200,
+          "actor": null,
+          "session": "new",
+          "trace": [
+            "before",
+            "state",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": null
+          },
+          "writes": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "anonymous-again",
+          "status": 401,
+          "actor": null,
+          "session": "same",
+          "trace": [
+            "before",
+            "terminate:401"
+          ],
+          "body": {
+            "message": "Unauthenticated."
+          },
+          "writes": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "still-b",
+          "status": 200,
+          "actor": 2,
+          "session": "same",
+          "trace": [
+            "before",
+            "state",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": 2
+          },
+          "writes": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "allowed-b-again",
+          "status": 200,
+          "actor": 2,
+          "session": "same",
+          "trace": [
+            "before",
+            "policy:2:2",
+            "change",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": 2,
+            "edits": 2
+          },
+          "writes": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": "logout-b",
+          "status": 200,
+          "actor": null,
+          "session": "rotated",
+          "trace": [
+            "before",
+            "logout",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": null
+          },
+          "writes": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": "last-guest",
+          "status": 200,
+          "actor": null,
+          "session": "same",
+          "trace": [
+            "before",
+            "state",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": null
+          },
+          "writes": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "production": {
+      "mode": "production",
+      "php": "8.5.13",
+      "laravel": "13.46.0",
+      "jit": true,
+      "owners": {
+        "application": {
+          "class": "Elide\\Generated\\Application",
+          "file": ".elide-web/Application.php",
+          "sha256": "2de152da61874766cf0596745644974a7c1bda36743c7bf6d6550a8c4378ea64"
+        },
+        "dispatcher": {
+          "class": "Elide\\Generated\\ControllerDispatcher",
+          "file": ".elide-web/ControllerDispatcher.php",
+          "sha256": "8accb8db7533813a4d7acd4453fec398849ad84da76b40874d6d10a7c8102cd2"
+        },
+        "account": {
+          "class": "App\\StableWeb\\Account",
+          "file": ".elide-web/source/app/StableWeb/Account.php",
+          "sha256": "997afbcd5f85f60f85e235f3f68f24f87379297e5e9911bf71169392205f7870"
+        },
+        "facade": {
+          "class": "Illuminate\\Support\\Facades\\Facade",
+          "file": ".elide-web/framework/Facade.php",
+          "sha256": "5bf0be15bb83b4b4e647927a925a2359ac8845d9ee3abfc1c611a3c4a563ffe2"
+        },
+        "scope": {
+          "class": "App\\StableWeb\\Scope",
+          "file": ".elide-web/source/app/StableWeb/Scope.php",
+          "sha256": "151e2d85e37d113cad47a024edf7afa962e9ed3a4d7b6aa4382fdb3efa0b254d"
+        }
+      },
+      "rows": [
+        {
+          "label": "guest-a",
+          "status": 200,
+          "actor": null,
+          "session": "new",
+          "trace": [
+            "before",
+            "state",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": null
+          },
+          "writes": [
+            0,
+            0
+          ]
+        },
+        {
+          "label": "guest-b",
+          "status": 200,
+          "actor": null,
+          "session": "new",
+          "trace": [
+            "before",
+            "state",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": null
+          },
+          "writes": [
+            0,
+            0
+          ]
+        },
+        {
+          "label": "anonymous",
+          "status": 401,
+          "actor": null,
+          "session": "same",
+          "trace": [
+            "before",
+            "terminate:401"
+          ],
+          "body": {
+            "message": "Unauthenticated."
+          },
+          "writes": [
+            0,
+            0
+          ]
+        },
+        {
+          "label": "missing-token",
+          "status": 419,
+          "actor": null,
+          "session": "same",
+          "trace": [
+            "before",
+            "terminate:419"
+          ],
+          "body": {
+            "message": "CSRF token mismatch."
+          },
+          "writes": [
+            0,
+            0
+          ]
+        },
+        {
+          "label": "other-token",
+          "status": 419,
+          "actor": null,
+          "session": "same",
+          "trace": [
+            "before",
+            "terminate:419"
+          ],
+          "body": {
+            "message": "CSRF token mismatch."
+          },
+          "writes": [
+            0,
+            0
+          ]
+        },
+        {
+          "label": "bad-password",
+          "status": 422,
+          "actor": null,
+          "session": "same",
+          "trace": [
+            "before",
+            "login",
+            "terminate:422"
+          ],
+          "body": {
+            "authenticated": false
+          },
+          "writes": [
+            0,
+            0
+          ]
+        },
+        {
+          "label": "login-a",
+          "status": 200,
+          "actor": 1,
+          "session": "rotated",
+          "trace": [
+            "before",
+            "login",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": 1
+          },
+          "writes": [
+            0,
+            0
+          ]
+        },
+        {
+          "label": "stale-login-token",
+          "status": 419,
+          "actor": 1,
+          "session": "same",
+          "trace": [
+            "before",
+            "terminate:419"
+          ],
+          "body": {
+            "message": "CSRF token mismatch."
+          },
+          "writes": [
+            0,
+            0
+          ]
+        },
+        {
+          "label": "prior-cookie",
+          "status": 200,
+          "actor": null,
+          "session": "new",
+          "trace": [
+            "before",
+            "state",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": null
+          },
+          "writes": [
+            0,
+            0
+          ]
+        },
+        {
+          "label": "guest-after-login",
+          "status": 200,
+          "actor": null,
+          "session": "same",
+          "trace": [
+            "before",
+            "state",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": null
+          },
+          "writes": [
+            0,
+            0
+          ]
+        },
+        {
+          "label": "login-b",
+          "status": 200,
+          "actor": 2,
+          "session": "rotated",
+          "trace": [
+            "before",
+            "login",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": 2
+          },
+          "writes": [
+            0,
+            0
+          ]
+        },
+        {
+          "label": "denied-a",
+          "status": 403,
+          "actor": 1,
+          "session": "same",
+          "trace": [
+            "before",
+            "policy:1:2",
+            "terminate:403"
+          ],
+          "body": {
+            "message": "This action is unauthorized."
+          },
+          "writes": [
+            0,
+            0
+          ]
+        },
+        {
+          "label": "allowed-b",
+          "status": 200,
+          "actor": 2,
+          "session": "same",
+          "trace": [
+            "before",
+            "policy:2:2",
+            "change",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": 2,
+            "edits": 1
+          },
+          "writes": [
+            0,
+            1
+          ]
+        },
+        {
+          "label": "denied-b",
+          "status": 403,
+          "actor": 2,
+          "session": "same",
+          "trace": [
+            "before",
+            "policy:2:1",
+            "terminate:403"
+          ],
+          "body": {
+            "message": "This action is unauthorized."
+          },
+          "writes": [
+            0,
+            1
+          ]
+        },
+        {
+          "label": "allowed-a",
+          "status": 200,
+          "actor": 1,
+          "session": "same",
+          "trace": [
+            "before",
+            "policy:1:1",
+            "change",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": 1,
+            "edits": 1
+          },
+          "writes": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "absent",
+          "status": 404,
+          "actor": 1,
+          "session": "same",
+          "trace": [
+            "before",
+            "terminate:404"
+          ],
+          "body": {
+            "message": "No query results for model [App\\StableWeb\\Member] 3"
+          },
+          "writes": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "tampered-cookie",
+          "status": 200,
+          "actor": null,
+          "session": "new",
+          "trace": [
+            "before",
+            "state",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": null
+          },
+          "writes": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "logout-other-token",
+          "status": 419,
+          "actor": 1,
+          "session": "same",
+          "trace": [
+            "before",
+            "terminate:419"
+          ],
+          "body": {
+            "message": "CSRF token mismatch."
+          },
+          "writes": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "still-a",
+          "status": 200,
+          "actor": 1,
+          "session": "same",
+          "trace": [
+            "before",
+            "state",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": 1
+          },
+          "writes": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "logout-a",
+          "status": 200,
+          "actor": null,
+          "session": "rotated",
+          "trace": [
+            "before",
+            "logout",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": null
+          },
+          "writes": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "after-logout",
+          "status": 200,
+          "actor": null,
+          "session": "same",
+          "trace": [
+            "before",
+            "state",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": null
+          },
+          "writes": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "replay",
+          "status": 200,
+          "actor": null,
+          "session": "new",
+          "trace": [
+            "before",
+            "state",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": null
+          },
+          "writes": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "anonymous-again",
+          "status": 401,
+          "actor": null,
+          "session": "same",
+          "trace": [
+            "before",
+            "terminate:401"
+          ],
+          "body": {
+            "message": "Unauthenticated."
+          },
+          "writes": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "still-b",
+          "status": 200,
+          "actor": 2,
+          "session": "same",
+          "trace": [
+            "before",
+            "state",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": 2
+          },
+          "writes": [
+            1,
+            1
+          ]
+        },
+        {
+          "label": "allowed-b-again",
+          "status": 200,
+          "actor": 2,
+          "session": "same",
+          "trace": [
+            "before",
+            "policy:2:2",
+            "change",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": 2,
+            "edits": 2
+          },
+          "writes": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": "logout-b",
+          "status": 200,
+          "actor": null,
+          "session": "rotated",
+          "trace": [
+            "before",
+            "logout",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": null
+          },
+          "writes": [
+            1,
+            2
+          ]
+        },
+        {
+          "label": "last-guest",
+          "status": 200,
+          "actor": null,
+          "session": "same",
+          "trace": [
+            "before",
+            "state",
+            "terminate:200"
+          ],
+          "body": {
+            "actor": null
+          },
+          "writes": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  },
+  "preparation": {
+    "format": 97,
+    "version": "0.1.0-alpha.4",
+    "manifest_sha256": "085d9e00b090a5667a3641a0f6ebb5dfd148cf9c8ed412b88871fcdb93bee537",
+    "compiler_sha256": "55ed665f008fbdec4b21970b9b4a431c599d9843f8ef85b23d07ba376d293e1a",
+    "owners": {
+      ".elide-web/Application.php": "2de152da61874766cf0596745644974a7c1bda36743c7bf6d6550a8c4378ea64",
+      ".elide-web/ControllerDispatcher.php": "8accb8db7533813a4d7acd4453fec398849ad84da76b40874d6d10a7c8102cd2",
+      ".elide-web/source/app/StableWeb/Account.php": "997afbcd5f85f60f85e235f3f68f24f87379297e5e9911bf71169392205f7870",
+      ".elide-web/source/app/StableWeb/Scope.php": "151e2d85e37d113cad47a024edf7afa962e9ed3a4d7b6aa4382fdb3efa0b254d",
+      ".elide-web/framework/Facade.php": "5bf0be15bb83b4b4e647927a925a2359ac8845d9ee3abfc1c611a3c4a563ffe2"
+    }
+  }
+}

@@ -28,7 +28,31 @@ Only the five files in the proof directory are intended for review and publicati
 
 The verifier checks the installed production inventory against the current checkout and runs the scenario oracles over saved observations. Use the tested source for historical replays. Supply `--matrix` with all three proof directories to reject duplicate or missing pairs. Verify archive provenance separately before trusting a downloaded report.
 
-## Format 95 evidence
+## Format 97 evidence
+
+[Normal archive](https://github.com/0x15f/elide/actions/runs/49079339525) and [version rehearsal](https://github.com/0x15f/elide/actions/runs/49079340695) both passed all four scenarios on all three pairs. Both jobs used [0a7cbc8](https://github.com/0x15f/elide/commit/0a7cbc8cb3a50ee45583b406433e9c68d504712f) as their starting point. All three version rehearsals produced the same detached commit from 37 changesets. It has a test-only version string and has never been published. The [additional Octane probes](../../benchmarks/octane/defaults/) check service identity for both trait alias regressions. The four scenarios here also passed on [format 96](https://github.com/0x15f/elide/actions/runs/49079147951) and [its preview](https://github.com/0x15f/elide/actions/runs/49079147226), which missed the split-file case.
+
+| Build, PHP / Laravel | Original archive | SHA-256 of ZIP |
+| --- | --- | --- |
+| [normal 8.5 / 12.77.0](results/ci49079339525/8.5-12.77.0/) | [16661037703](https://github.com/0x15f/elide/actions/runs/49079339525/artifacts/16661037703) | `ab5ff7b07b9289b55a9df9fa2a75ad46e193c21f6c65b9f83e8258527010dea5` |
+| [normal 8.5 / 13.46.0](results/ci49079339525/8.5-13.46.0/) | [16661792191](https://github.com/0x15f/elide/actions/runs/49079339525/artifacts/16661792191) | `33496c83dec742690fba3f9cbbf1aa11013025fb0d11e34055c0a9c71479baff` |
+| [normal 8.6 / 13.46.0](results/ci49079339525/8.6-13.46.0/) | [16660979620](https://github.com/0x15f/elide/actions/runs/49079339525/artifacts/16660979620) | `6c46c443f68afdcb0786fb3a12f41726d1226559c079d4221cbbdc0e5cb5f363` |
+| [preview 8.5 / 12.77.0](results/ci49079340695/8.5-12.77.0/) | [16661124036](https://github.com/0x15f/elide/actions/runs/49079340695/artifacts/16661124036) | `21b23d6e06a3bfeca5368103a36ca231d1f5562d989aa9cd2c53e0f61cb008fe` |
+| [preview 8.5 / 13.46.0](results/ci49079340695/8.5-13.46.0/) | [16661009528](https://github.com/0x15f/elide/actions/runs/49079340695/artifacts/16661009528) | `ae3ba054f500c26af71275b9b89b501b4af90e54b719fcbd53d0e4e6d06ee61d` |
+| [preview 8.6 / 13.46.0](results/ci49079340695/8.6-13.46.0/) | [16661676644](https://github.com/0x15f/elide/actions/runs/49079340695/artifacts/16661676644) | `a11d1c01bce3d2e0aa4d3b4de6b5cc4b17092cb6981cbb71ee4da3a7d0a9335a` |
+
+Run the first command on a checkout with matching production files. Recreate the versioned candidate separately to check the same observations against its exact source.
+
+```sh
+base=0a7cbc8cb3a50ee45583b406433e9c68d504712f
+python3 -B tools/stable/verify.py --matrix --published --commit "$base" tools/stable/results/ci49079339525/*
+work=$(mktemp -d)
+preview=$(python3 -B tools/stable/prepare_preview.py "$base" "$work/preview" 1.0.0-rc.1)
+test "$preview" = 17e105212a4ebbfcbc61d7b527e051ab79809270 &&
+  python3 -B "$work/preview/tools/stable/verify.py" --matrix --commit "$preview" tools/stable/results/ci49079340695/*
+```
+
+## Format 95 evidence (historical)
 
 [Normal archive](https://github.com/0x15f/elide/actions/runs/49077765073) and [version rehearsal](https://github.com/0x15f/elide/actions/runs/49077766742) both passed all four scenarios on all three pairs. Both jobs used [26517c5](https://github.com/0x15f/elide/commit/26517c5a1bf069ff3cb114245507d68f5e1b5f1f) as their starting point. All three version rehearsals produced the same detached commit from 35 changesets. It has a test-only version string and has never been published. These checks do not establish execution of the optional Carbon specialization.
 
