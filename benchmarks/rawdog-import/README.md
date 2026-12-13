@@ -25,3 +25,11 @@ Use isolated Composer dependencies without rawdog and supply the [pinned upstrea
 python3 -B benchmarks/rawdog-import/experiment.py --helper /path/to/functions.php --measure /tmp/elide-import-new
 python3 -B benchmarks/rawdog-import/experiment.py --verify /tmp/elide-import-new/results.json
 ```
+
+## Optional fallback implementation
+
+Format 93 adds [explicit registration](../../docs/reference.md#removing-the-separate-package) for native and dynamic calls. On PHP 8.5.13 with OPcache enabled and JIT disabled for the dump, the registered function and the upstream 0.1.0 function produced the same 14 optimized instructions and live ranges. Only the source location line is removed from each function dump. This check uses the two pinned files and adds no wrapper call. It does not measure latency, and the literal-call timings above do not apply to fallback calls.
+
+```sh
+python3 -B benchmarks/rawdog-import/verify_bridge.py --helper /path/to/functions.php
+```
