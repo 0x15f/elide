@@ -395,6 +395,36 @@
       }
     },
     {
+      "id": "model-hydration",
+      "title": "Warm Eloquent model hydration",
+      "passes": [
+        "models"
+      ],
+      "coverage": [
+        "unverified"
+      ],
+      "contracts": [
+        "framework.stock-helpers"
+      ],
+      "tests": [
+        "tests/models.php"
+      ],
+      "boundary": "Only final direct models on the reviewed Laravel 13.46 source protocol can skip the empty constructor in newInstance([], true). Each row gets a fresh model. Live connection, table, casts, fill, raw attributes and retrieved events remain native. Unsupported declarations, changed initializers or metadata, cold dependencies, helper overrides and other SDK protocols retain native execution. The model runner includes the dedicated hydration differential. Fresh exact-source CI and upstream evidence remain required.",
+      "provenance": [],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Database/Eloquent",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "Historical model coverage supplies no execution evidence for this hydration branch.",
+        "generated_classes": [],
+        "generated_methods": [],
+        "runtime_evidence": []
+      }
+    },
+    {
       "id": "serializers",
       "title": "Optional Spatie Data serialization",
       "passes": [

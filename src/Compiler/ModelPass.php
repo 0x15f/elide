@@ -108,8 +108,16 @@ final class ModelPass extends NodeVisitorAbstract
                 $primitiveGuard !== null ? 'Primitive cast lookup uses live storage and cache state after native helper binding; changed helpers, casts, key policy or cache layout retain native behavior.' : ($native ? 'Cast lookup compiled; Laravel retains custom/enum/encryption/null policies, caster resolution and caching.' : 'Native cast specialized with exact-class, cast-registry and cached-cast fallback.'), $this->file, $node->getStartLine());
         }
         $body = [...$body, ...$this->relations($reflection)];
+        $hydration = $this->stockHelpers ? ModelHydrationRecipe::method($reflection, $node) : null;
+        if ($hydration !== null) {
+            Metadata::useClass($reflection);
+            $node->stmts[] = $hydration;
+            $node->setAttribute('elideStructural', true);
+            $this->diagnostics[] = new Diagnostic('models', 'compiled', $class.'::newInstance',
+                'Warmed plain model hydration allocates fresh instances while preserving native query and retrieved-event dispatch.', $this->file, $node->getStartLine());
+        }
         if ($body === []) {
-            return null;
+            return $hydration === null ? null : $node;
         }
         $method = 'public function getAttribute($key) {'."\n".
             ($primitiveGuards ? '        static $__elidePrimitiveCastHelpersWarm;'."\n" : '').
