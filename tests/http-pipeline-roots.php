@@ -170,3 +170,5 @@ MAINTENANCE);
     Filesystem::remove($root);
 }
 echo "PASS: discovered HTTP pipeline plans, real middleware bodies, native/source fallbacks, live bindings/state and maintenance storage paths.\n";
+
+require __DIR__.'/cors-paths.php';

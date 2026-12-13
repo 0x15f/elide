@@ -1583,6 +1583,65 @@
         "generated_methods": [],
         "runtime_evidence": []
       }
+    },
+    {
+      "id": "cors-paths",
+      "title": "CORS path matching",
+      "passes": [
+        "pipelines"
+      ],
+      "coverage": [
+        "unverified"
+      ],
+      "contracts": [
+        "framework.stock-helpers"
+      ],
+      "tests": [
+        "tests/http-pipeline-roots.php"
+      ],
+      "boundary": "For exact reviewed middleware, request and collection implementations, singleton string matching keeps the live host, full URL, decoded path and wildcard operations. Subclasses, cold or substituted dependencies, unsupported helpers and preloaded middleware use Laravel.",
+      "provenance": [],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Http",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "Historical suite results do not establish execution of this branch.",
+        "generated_classes": [],
+        "generated_methods": [],
+        "runtime_evidence": []
+      }
+    },
+    {
+      "id": "validation-placeholders",
+      "title": "Validation placeholder restoration",
+      "passes": [
+        "validators"
+      ],
+      "coverage": [
+        "unverified"
+      ],
+      "contracts": [],
+      "tests": [
+        "tests/validation-placeholders.php",
+        "tests/validation-placeholders-strict.php"
+      ],
+      "boundary": "Reviewed weakly typed Laravel 12 and 13 validator methods can skip replacement for integer keys and strings shorter than the minimum needle. Recursive copying, order, collisions and live placeholder hashes remain observable. Strict SDK files, subclasses and unsupported helpers stay native.",
+      "provenance": [],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Validation",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "Historical suite results do not establish execution of this branch.",
+        "generated_classes": [],
+        "generated_methods": [],
+        "runtime_evidence": []
+      }
     }
   ],
   "upstream": {

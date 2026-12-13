@@ -267,6 +267,11 @@ final class Compiler
             $frameworkOverlays['map'] += $routerFiles['map'];
             $generated += $routerFiles['files'];
             $diagnostics = [...$diagnostics, ...$routerMiddleware->diagnostics];
+            $cors = new CorsPathCompiler;
+            $corsFiles = $cors->compile($config->root, $stockHelpers);
+            $frameworkOverlays['map'] += $corsFiles['map'];
+            $generated += $corsFiles['files'];
+            $diagnostics = [...$diagnostics, ...$cors->diagnostics];
         }
         if (in_array('container', $config->passes, true)) {
             $callbacks = new ContainerCallbackCompiler;
