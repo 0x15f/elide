@@ -6,14 +6,25 @@ The candidate runs `vendor/bin/elide init`, `compile --json` and `verify --json`
 
 [The original lifecycle oracle](../lifecycle.py) checks four fresh workers per extension with one HTTP worker per server. Each worker completes three sequential cycles of clean state, facade swap and live service binding, a handled 409 and recovery. Each response must match the expected body digest, HTTP status, worker generation, request count and source location. The [fixture](../fixture/Lifecycle.php) verifies the declaring files of facade dispatch, container resolution and resolving callbacks in the worker. This proves method ownership and observed behavior. Internal shortcut counts, concurrent requests and throughput are outside this test.
 
+## Format 97 results
+
+[Run 49079511613](https://github.com/0x15f/elide/actions/runs/49079511613) used protocol [73a22cd](https://github.com/0x15f/elide/commit/73a22cdfa8260d29713a02d3af5b4ef7a52e9158) on Linux x64 with PHP 8.5.13, CLI OPcache and tracing JIT. Both jobs reconstructed the same preview ZIP in UTC with SHA-256 `863326f1b6526ec2cf315fd5fcfd3416a1f23035aa8d43def1bded8df645159c`. All 78 common lock entries matched. Both jobs completed all four worker launches.
+
+Across eight worker generations, the oracle checked all 96 lifecycle responses, including 24 handled HTTP 409s and their recoveries. Both service identities matched before and after every dispatch. Each worker passed health checks before and after its sequence. Each extension's retained records include the original package locks, generated artifact digests, runtime identities, per-request checks and source manifest. Server and setup logs are omitted.
+
+| Extension | Retained records | Original ZIP | SHA-256 |
+| --- | --- | --- | --- |
+| Swoole 6.3.1 | [73 files](ci49079511613/swoole/) | [16660779830](https://github.com/0x15f/elide/actions/runs/49079511613/artifacts/16660779830) | `2837d24c12148845242b8a1394d2e8c9aa0cbdb153889f0df158fe84ebf7ffd3` |
+| OpenSwoole 26.11.1 | [73 files](ci49079511613/openswoole/) | [16661249325](https://github.com/0x15f/elide/actions/runs/49079511613/artifacts/16661249325) | `b9aee8ba09b4feb9ef450de53396675ae60db1ec90a0121dc1f11a1360e44b55` |
+
 ## Replay
 
 Use one extracted archive per extension. The verifier regenerates its isolated copy of the fixture and health checks from this checkout. Keep the original locks, source manifest, dependency parity record and results. Server logs and setup output are unnecessary for replay.
 
 ```sh
 python3 -B -m unittest discover -s benchmarks/octane/defaults
-OCTANE_EXTENSION=swoole python3 -B benchmarks/octane/defaults/rehearse.py verify /path/to/swoole
-OCTANE_EXTENSION=openswoole python3 -B benchmarks/octane/defaults/rehearse.py verify /path/to/openswoole
+OCTANE_EXTENSION=swoole python3 -B benchmarks/octane/defaults/rehearse.py verify benchmarks/octane/defaults/ci49079511613/swoole
+OCTANE_EXTENSION=openswoole python3 -B benchmarks/octane/defaults/rehearse.py verify benchmarks/octane/defaults/ci49079511613/openswoole
 ```
 
 Offline replay verifies recorded results. Rechecking the deployed files and observing live worker ownership require a fresh run.

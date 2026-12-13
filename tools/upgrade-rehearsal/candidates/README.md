@@ -40,3 +40,15 @@ curl -fsSL --proto '=https' https://getcomposer.org/download/2.11.4/composer.pha
 rehearse run "$work/releases" 13.46.0 --composer "$work/composer.phar"
 rehearse verify "$work/releases/proof.json"
 ```
+
+## Hosted format 97 upgrade and rollback
+
+The [Linux matrix](https://github.com/0x15f/elide/actions/runs/49079626778) passed three runtime pairs on the first attempt. Each job used the [pinned workflow](https://github.com/0x15f/elide/blob/0cfe732a018cc2ccdaad29a06f1399e3c01f15bd/.github/workflows/upgrade-rehearsal.yml) to rebuild untagged commit `17e105212a4ebbfcbc61d7b527e051ab79809270`. Both distribution ZIPs matched the local archives by SHA-256. Each installation pair shared 75 identical dependency references. Across all jobs the six mixed-format loads failed before overlay activation, six held workers loaded cold classes from their original directories, and three fresh workers restored the alpha after rollback. All six release directories retained their fingerprints.
+
+| PHP | Laravel | Workflow archive | ZIP SHA-256 |
+| --- | --- | --- | --- |
+| 8.5.13 | [12.77.0](ci49079626778/php8.5-laravel12.json) | [16661905484](https://github.com/0x15f/elide/actions/runs/49079626778/artifacts/16661905484) | `b9d55657eeff7edadc6528d4383d4c1baf8c2195039184d974125313e409dda1` |
+| 8.5.13 | [13.46.0](ci49079626778/php8.5-laravel13.json) | [16661960457](https://github.com/0x15f/elide/actions/runs/49079626778/artifacts/16661960457) | `5a6bf545747692236c8ad734b3491c30439d8a27d731f4ee7c089c2a93708046` |
+| 8.6.0 | [13.46.0](ci49079626778/php8.6-laravel13.json) | [16661930886](https://github.com/0x15f/elide/actions/runs/49079626778/artifacts/16661930886) | `edb7ebc30120e4a4c395c0d38a6345c2e51c989ae517ef674048742c15d8c469` |
+
+The replay command above checks all three retained reports by digest and verifies their runtime, distribution and worker observations. Each JSON file is the original `proof.json` from its linked workflow archive.

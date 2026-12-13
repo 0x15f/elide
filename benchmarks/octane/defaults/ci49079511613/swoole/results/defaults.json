@@ -1,0 +1,56 @@
+{
+  "compiler": "1.0.0-rc.1",
+  "format": 97,
+  "passes": [
+    "container",
+    "facades"
+  ],
+  "intrinsics": [],
+  "sources": [
+    "app"
+  ],
+  "output": ".elide",
+  "config": "2f7fe0e4c8d0511bfc2900d0425f89317d1d2c2c3576b8c8ab7a902b639cce97",
+  "decisions": [
+    [
+      "facades",
+      "compiled",
+      "Bench\\AliasFacade::identity"
+    ],
+    [
+      "facades",
+      "compiled",
+      "Bench\\SplitFacade::identity"
+    ],
+    [
+      "facades",
+      "compiled",
+      "Bench\\LifecycleFacade::read"
+    ],
+    [
+      "container",
+      "fallback",
+      "namespace-helper-binding"
+    ],
+    [
+      "container-callbacks",
+      "compiled",
+      "Illuminate\\Container\\Container::fireResolvingCallbacks"
+    ],
+    [
+      "facade-roots",
+      "compiled",
+      "Illuminate\\Support\\Facades\\Facade::getFacadeRoot"
+    ]
+  ],
+  "artifacts": {
+    "framework/Facade.php": "3ff0af90fb6b32a9fe2380174a2371b2e5e46c086fd02dab3cbdd721a196ccc7",
+    "framework/Container.php": "f2d1e7c46e768d263995b331483d08a7fa86ead85f5568d2a245df785803d261",
+    "source/app/AliasMiddleware.php": "3e757a4d228d0f6916675d7b7828a691e4d3a91d3423399e44e3caf5c6f55a77",
+    "source/app/SplitMiddleware.php": "c3fa68015bd2c822476dda650a235d6031c299e6f62aa4f7d68bc19a49af0ab3",
+    "source/app/Lifecycle.php": "ecc0e870031f9613dcf6c7d2762559e86578122a1fa33fedd7ffa9350ffeced1",
+    "source/app/Workload.php": "a9d54842e4273641df10059f556f66529b7fc064a7d83c9567d524faa4c9ddf3"
+  },
+  "manifest": "d2f3519822686703636b0c67e22fef6fd8be09d7ab8887561e5d3a0790e0e475",
+  "production": "6ae6872dd06ff3d9a31242a01be1f104b2b8ff4b64db45828186f97b15015706"
+}

@@ -1,0 +1,10 @@
+{
+  "extension": "openswoole",
+  "workers": 4,
+  "responses": 48,
+  "handled_errors": 12,
+  "workloads": {
+    "rawdog": "41b7592e22583370950eb99d839a38322dff13e5f10408311c41884ca9664185",
+    "elide": "f5ea3dab1b2f5cb1cad84708a3b2a0d6faf02cef53dbb45bbeefb55e803c800a"
+  }
+}

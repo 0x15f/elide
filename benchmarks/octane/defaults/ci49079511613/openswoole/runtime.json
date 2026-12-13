@@ -1,0 +1,1 @@
+{"php":"8.5.13","os":"Linux","zts":false,"openswoole":"26.11.1","pdo":["sqlite"],"jit":{"enabled":true,"on":true,"kind":5,"opt_level":4,"opt_flags":6,"buffer_size":67108848,"buffer_free":67106491}}
