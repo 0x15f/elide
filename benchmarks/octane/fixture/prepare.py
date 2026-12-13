@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -71,6 +72,18 @@ def create(arm, package):
     (root / "app/Workload.php").write_text(source)
     for name in ("HealthController.php", "Models.php"):
         (root / "app" / name).write_bytes((FIXTURE / name).read_bytes())
+    if os.getenv("OCTANE_OWNERSHIP") == "true":
+        health = root / "app/HealthController.php"
+        text = health.read_text()
+        marker = "        $extension = extension_loaded("
+        if text.count(marker) != 1:
+            raise ValueError("Health endpoint layout changed")
+        # A PHP include in app/ would disable all source overlays, including rawdog.
+        health.write_text(text.replace(marker, """        if (ProbeMiddleware::$generation !== null && request()->header('X-Bench-Ownership') === '1') {
+            return app('files')->getRequire(base_path('bootstrap/ownership.php'));
+        }
+""" + marker))
+        (root / "bootstrap/ownership.php").write_bytes((FIXTURE / "ownership.php").read_bytes())
     (root / "bootstrap/app.php").write_bytes((FIXTURE / "bootstrap.php").read_bytes())
     (root / "bootstrap/providers.php").write_text("<?php return [];\n")
     (root / "elide.php").write_bytes((FIXTURE / "elide.php").read_bytes())

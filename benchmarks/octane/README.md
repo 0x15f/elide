@@ -18,6 +18,12 @@ The client shares the VM with the worker. These are end-to-end loopback results 
 
 The workflow defaults to Swoole 6.3.1. Choose `openswoole` to build OpenSwoole 26.11.1 for a separate fixed sample. Each run uses the same extension in both arms and checks the extension version at setup and on every worker. Analyze OpenSwoole artifacts with `OCTANE_EXTENSION=openswoole python3 -B benchmarks/octane/analyze.py /path/to/artifact/results`. Keep the results separate by extension.
 
+## Optional method ownership checks
+
+Set the workflow input `ownership` to true to record `ownership.json` for each worker. After the normal health and client identity checks, a third untimed call to the same health endpoint checks the PID, generation and request count. It compares loaded method locations and hashes to the installed Laravel sources or the verified Elide artifacts. It reports the Article attribute override separately from a generated trait on Laravel’s Model. Array and string helpers, cast serialization and recursion each have separate records. A native fallback remains visible. Ownership alone does not prove a fast branch ran or explain a throughput change.
+
+The probe is off by default. Enabling it adds a header check to the unmeasured health controller in both apps. The measured workload, models, routes, client and original analyzer stay unchanged.
+
 ## Reproduction
 
 The [workflow](../../.github/workflows/octane-swoole.yml) contains the build and run commands. The archive comment pins the candidate Git commit. Both lockfiles are retained to identify any future dependency drift. To test the protocol and recompute a downloaded complete artifact, run these commands from the repository root.

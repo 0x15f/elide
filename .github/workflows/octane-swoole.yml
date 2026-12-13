@@ -2,6 +2,10 @@ name: Octane Swoole paired HTTP experiment
 on:
   workflow_dispatch:
     inputs:
+      ownership:
+        description: Inspect loaded methods after each completed sample
+        type: boolean
+        default: false
       extension:
         description: Native Octane extension
         type: choice
@@ -16,6 +20,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     env:
+      OCTANE_OWNERSHIP: ${{ inputs.ownership }}
       OCTANE_EXTENSION: ${{ inputs.extension }}
       WORK: ${{ github.workspace }}/octane-work
     steps:
@@ -35,7 +40,7 @@ jobs:
       - name: Build selected extension and prepare both applications
         run: |
           docker build --build-arg OCTANE_EXTENSION="$OCTANE_EXTENSION" --iidfile "$WORK/results/image" -f benchmarks/octane/Dockerfile.runtime benchmarks/octane
-          docker run --rm -v "$WORK:/work" "$(cat "$WORK/results/image")" sh /opt/octane/setup.sh "$GITHUB_SHA"
+          docker run --rm -e OCTANE_OWNERSHIP -v "$WORK:/work" "$(cat "$WORK/results/image")" sh /opt/octane/setup.sh "$GITHUB_SHA"
       - name: Run all pairs in fresh offline containers
         run: python3 -B benchmarks/octane/run.py "$WORK" "$(cat "$WORK/results/image")"
       - name: Preserve results and setup failures

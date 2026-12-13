@@ -77,7 +77,7 @@ def healthcheck(server, arm, path, startup=False):
         connection.close()
 
 
-def run(arm, directory):
+def run(arm, directory, ownership=False):
     result = directory / "result.json"
     server = subprocess.Popen(["sh", "/opt/octane/start.sh", arm, str(PORT)])
     try:
@@ -90,6 +90,9 @@ def run(arm, directory):
         generation = json.loads(result.read_text())["generation"]
         if before != after or not generation.startswith(f"{before['pid']}-"):
             raise RuntimeError("Worker identity or runtime changed during sample")
+        if ownership:
+            from ownership import inspect_worker
+            inspect_worker(arm, directory, PORT, generation, before["pid"])
     finally:
         if server.poll() is None:
             server.terminate()
@@ -105,5 +108,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("arm", choices=("rawdog", "elide"))
     parser.add_argument("directory", type=pathlib.Path)
+    parser.add_argument("--ownership", action="store_true")
     args = parser.parse_args()
-    run(args.arm, args.directory)
+    run(args.arm, args.directory, args.ownership)

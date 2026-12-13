@@ -1,6 +1,7 @@
 """Host orchestration for a single fixed Swoole comparison."""
 import hashlib
 import json
+import os
 import pathlib
 import subprocess
 import sys
@@ -27,6 +28,8 @@ def main(work, image):
         command = ['docker', 'run', '--rm', '--network=none',
                    '-v', f'{work}:/work', '-v', f'{scripts}:/scripts:ro',
                    image, 'python3', '-B', '/scripts/run_arm.py', arm, f'/work/results/{out.name}']
+        if os.getenv('OCTANE_OWNERSHIP') == 'true':
+            command.append('--ownership')
         with (out / 'server.log').open('xb') as log:
             status = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)
         (out / 'exit').write_text(str(status.returncode))
