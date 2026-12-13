@@ -1,5 +1,0 @@
-{
-    "package": "0x15f/elide",
-    "type": "patch",
-    "summary": "Exclude reproducibility evidence fixtures from package archives while retaining the complete public repository records."
-}
