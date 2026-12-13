@@ -255,7 +255,10 @@ final class Compiler
         }
         if (in_array('pipelines', $config->passes, true)) {
             $pipeline = new PipelineCompiler;
-            $pipelineFiles = $pipeline->compile($classes, $config->root, $stockHelpers);
+            $pipelineClasses = in_array('http.middleware', $config->intrinsics, true)
+                ? array_values(array_unique([...$classes, ...HttpRoots::classes()])) : $classes;
+            sort($pipelineClasses);
+            $pipelineFiles = $pipeline->compile($pipelineClasses, $config->root, $stockHelpers);
             $frameworkOverlays['map'] += $pipelineFiles['map'];
             $generated += $pipelineFiles['files'];
             $diagnostics = [...$diagnostics, ...$pipeline->diagnostics];
@@ -321,6 +324,13 @@ final class Compiler
         $frameworkOverlays['map'] += $facadeFiles['map'];
         $generated += $facadeFiles['files'];
         $diagnostics = [...$diagnostics, ...$facades->diagnostics];
+        if (in_array('models', $config->passes, true)) {
+            $carbon = new CarbonIsoCompiler;
+            $carbonFiles = $carbon->compile($config->root);
+            $frameworkOverlays['map'] += $carbonFiles['map'];
+            $generated += $carbonFiles['files'];
+            $diagnostics = [...$diagnostics, ...$carbon->diagnostics];
+        }
         $generated['Facades.php'] = "<?php\nnamespace Elide\\Generated\\Facades;\n// Source facade calls retain their original PHP call site.\n";
         $generated['EloquentDispatch.php'] = EloquentPass::generate($eloquentMethods, $config->root);
         $generated['MacroDispatch.php'] = MacroPass::generate($macros->recipes, $config->root);

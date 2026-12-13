@@ -1,0 +1,5 @@
+{
+    "package": "0x15f/elide",
+    "type": "patch",
+    "summary": "Compile guarded numeric Carbon ISO token plans with native source, helper and instance-state fallbacks."
+}

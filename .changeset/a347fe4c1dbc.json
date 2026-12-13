@@ -1,0 +1,5 @@
+{
+    "package": "0x15f/elide",
+    "type": "patch",
+    "summary": "Compile discovered HTTP middleware handlers through verified pipeline plans while retaining native state and dispatch fallbacks."
+}

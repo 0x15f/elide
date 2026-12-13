@@ -1,8 +1,8 @@
 {
   "format": 1,
-  "status": "current",
+  "status": "stale",
   "scope": "A current source support/release claim requires independent repository, installed application/extensions and upstream proofs for the exact current src/bin/composer.json inventory. Historical proofs remain valid for their recorded source commits.",
-  "reason": "Exact unreleased post-alpha.4 source b22d5a3 matches fresh successful repository, installed and upstream three-pair CI evidence. Compiler version remains alpha.4/format83; this is not evidence for the previously published alpha.4 tag. Historical bounded results remain separate.",
+  "reason": "Unreleased Carbon numeric ISO pure-trait specialization and opt-in HTTP middleware pipeline root expansion change production source after b22d5a3. Fresh exact-source repository, installed and upstream proofs are required; all b22d5a3 and earlier evidence remains immutable historical evidence, not proof for these changes or a new performance claim.",
   "required_runtime_pairs": [
     {
       "php": "8.5",
