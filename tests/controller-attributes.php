@@ -335,3 +335,5 @@ try {
 } finally {
     Filesystem::remove($root);
 }
+
+require __DIR__.'/support/controller-scan.php';
