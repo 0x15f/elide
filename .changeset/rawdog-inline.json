@@ -1,0 +1,5 @@
+{
+    "package": "0x15f/elide",
+    "type": "patch",
+    "summary": "Inline supported rawdog 0.1.0 function imports and fully qualified calls as native Laravel expressions under the separate rawdog.inline opt-in."
+}

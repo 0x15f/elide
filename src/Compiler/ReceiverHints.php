@@ -182,6 +182,9 @@ final class ReceiverHints extends NodeVisitorAbstract
                 || ($parent instanceof Node\Stmt\Foreach_ && $parent->byRef)
                 || $this->scopes[array_key_last($this->scopes)]['byRef'];
             $node->setAttribute('elideReferenceSensitive', $sensitive);
+            if ($parent instanceof Node\Arg && ! $parent->byRef && ! $parent->unpack) {
+                $node->setAttribute('elideOrdinaryArgument', true);
+            }
         }
         $this->parents[] = $node;
 

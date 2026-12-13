@@ -42,9 +42,12 @@ final readonly class Configuration
             }
         }
         foreach ($intrinsics as $intrinsic) {
-            if (! in_array($intrinsic, ['db.raw', 'data.plain', 'data.native', 'data.scope', 'macros.static', 'release.immutable', 'framework.stock-helpers', 'graphs.stages', 'graphs.pure', 'graphs.instances', 'attributes.noop', 'http.middleware', 'controllers.lazy'], true)) {
+            if (! in_array($intrinsic, ['db.raw', 'rawdog.inline', 'data.plain', 'data.native', 'data.scope', 'macros.static', 'release.immutable', 'framework.stock-helpers', 'graphs.stages', 'graphs.pure', 'graphs.instances', 'attributes.noop', 'http.middleware', 'controllers.lazy'], true)) {
                 throw new InvalidArgumentException('Unknown intrinsic: '.$intrinsic);
             }
+        }
+        if (in_array('rawdog.inline', $intrinsics, true) && ! in_array('raw', $passes, true)) {
+            throw new InvalidArgumentException('rawdog.inline requires the raw pass.');
         }
         if (in_array('controllers.lazy', $intrinsics, true) && ! in_array('controllers', $passes, true)) {
             throw new InvalidArgumentException('controllers.lazy requires the controllers pass.');

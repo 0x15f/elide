@@ -22,7 +22,7 @@ final class Compiler
 {
     public const VERSION = '0.1.0-alpha.4';
 
-    public const FORMAT = 84;
+    public const FORMAT = 85;
 
     public function run(Configuration $config, bool $write = true, ?object $application = null): array
     {
@@ -189,6 +189,11 @@ final class Compiler
                 $helperDefinitions += $helpers->definitions;
             }
             if (in_array('raw', $config->passes, true)) {
+                if (in_array('rawdog.inline', $config->intrinsics, true)) {
+                    $rawdog = new RawdogPass($path);
+                    $nodes = (new NodeTraverser($rawdog))->traverse($nodes);
+                    $diagnostics = [...$diagnostics, ...$rawdog->diagnostics];
+                }
                 $raw = new RawExpressionPass($path, in_array('db.raw', $config->intrinsics, true));
                 $nodes = (new NodeTraverser($raw))->traverse($nodes);
                 $diagnostics = [...$diagnostics, ...$raw->diagnostics];

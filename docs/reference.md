@@ -76,6 +76,7 @@ Intrinsics are promises you make about your deployment. Each one unlocks a speci
 | `graphs.instances` | Extends `framework.stock-helpers` | Flattened roots that reuse cached dependencies. |
 | `data.plain`, `data.native`, `data.scope` | Stock Spatie Data resolver and helpers | One of three serializer backends. Pick at most one. |
 | `macros.static` | Reserved `__elide_*` methods may appear in your classes | Materialized Macroable recipes. |
+| `rawdog.inline` | Imported or fully qualified rawdog 0.1.0 calls in value contexts | Direct `Expression` construction for one positional literal. |
 | `db.raw` | `DB::raw()` is never mocked or overridden | Direct `Expression` construction. |
 
 ## Activate in a fresh process
@@ -176,7 +177,7 @@ Edits after `verify` go undetected. Deploy a new verified release instead of cha
 | `events` | Experimental: listener queue checks as a type predicate | Registration order, bindings, queue options, after-commit behavior |
 | `pipelines` | Experimental: literal middleware `handle` calls | Container, parameters, priorities, callbacks, custom pipelines |
 | `config` | Experimental: literal configuration paths | Every value, mutations, defaults, custom storage |
-| `raw` | Direct `Expression` construction (with `db.raw`) | Nothing. No sanitization or binding. |
+| `raw` | Direct `Expression` construction (with `db.raw` or `rawdog.inline`) | Nothing. No sanitization or binding. |
 
 ### How guards work
 
@@ -331,6 +332,14 @@ Every compiled call checks the current registration (tracked in a WeakMap keyed 
 ```
 
 Supported one-argument `DB::raw()` calls become `new Illuminate\Database\Query\Expression(...)`, skipping connection resolution, facade mocks and custom `Connection::raw()` overrides. SQL is used verbatim, exactly like any raw expression. Keep values in bindings; this can't make interpolated SQL safe.
+
+### Existing rawdog imports
+
+Choose `'passes' => ['raw']` with `'intrinsics' => ['rawdog.inline']` to inline `use function Rawdog\rawdog;` calls, including aliases and fully qualified calls. This contract assumes the behavior of `0x15f/rawdog` 0.1.0 throughout the deployment. It works independently of `db.raw`. A different helper definition loaded during compilation keeps its native calls.
+
+The compiler accepts one positional string or numeric literal in a value context, including query builder arguments. For example, `$query->select(rawdog('count(*)'))` compiles to `$query->select(new \Illuminate\Database\Query\Expression('count(*)'))`. Variables, named arguments, unpacking, additional arguments, expressions with side effects and callables keep their original syntax. Even a variable read can issue a warning before Laravel autoloads the expression class.
+
+**Keep the package for any native execution.** An activated overlay can run the compiled sites without rawdog. Dynamic calls, files outside the overlay, fallback sites, original source and uncompiled workers can still require the function. Review diagnostics and test a clean deployment before removing it. To remove the dependency from source as well, use Laravel's `Expression` directly.
 
 ## Profile actual resolutions
 

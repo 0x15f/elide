@@ -12,6 +12,7 @@ use Elide\Compiler\HelperPass;
 use Elide\Compiler\LiteralMethodCalls;
 use Elide\Compiler\MacroCompiler;
 use Elide\Compiler\MacroPass;
+use Elide\Compiler\RawdogPass;
 use Elide\Compiler\RawExpressionPass;
 use Elide\Configuration;
 use Elide\Support\Filesystem;
@@ -47,6 +48,7 @@ try {
     }
     if (class_exists(Node\ArgPlaceholder::class)) {
         $cases = [
+            [new RawdogPass('partial.php'), '<?php \Rawdog\rawdog(?); \Rawdog\rawdog(value: ?); \Rawdog\rawdog("value", ...);'],
             [new RawExpressionPass('partial.php', true), '<?php \\Illuminate\\Support\\Facades\\DB::raw(?);'],
             [new RawExpressionPass('partial.php', true), '<?php \\Illuminate\\Support\\Facades\\DB::raw(value: ?);'],
             [new RawExpressionPass('partial.php', true), '<?php \\Illuminate\\Support\\Facades\\DB::raw("value", ...);'],
