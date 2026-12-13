@@ -47,7 +47,9 @@ def replay():
     os.environ['GIT_NO_REPLACE_OBJECTS'] = '1'
     run('tools/installed-integration/validate_current_proof.py')
     run('compatibility/options/validate.py')
-    scenarios(ROOT, BASE, 'ci49079339525')
+    current = json.loads((ROOT / 'compatibility/options/stability.json').read_bytes())['release_scenarios']
+    directory = Path(current['manifests'][0]['path']).parent.parent.name
+    scenarios(ROOT, current['commit'], directory)
     with tempfile.TemporaryDirectory(prefix='elide-replay-') as work:
         source = Path(work) / 'candidate'
         run(UPGRADE / 'candidate.py', PREVIEW, source, 'prepare')
