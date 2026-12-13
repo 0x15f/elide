@@ -1,0 +1,11 @@
+{
+  "status": "ok",
+  "phase": "complete",
+  "concurrency": 8,
+  "verified": 5000,
+  "warmup": 256,
+  "generation": "12-11b6bbd11480",
+  "warmup_sha256": "8edc65fdc0db183de28227223b61b813a46780cb2f357ca65ac54f42e5b60540",
+  "elapsed_ns": 8233082745,
+  "response_sha256": "7289505abf5cb41a0c74ed76eedf3f473914681206cc2420ba72add72f83d261"
+}

@@ -138,7 +138,7 @@ See the [pass reference](docs/reference.md#compiler-passes), [coverage and roadm
 
 With the unreleased [`rawdog.inline` pass](benchmarks/rawdog-import/), imported calls with literal arguments compile to direct Laravel expressions. The checked loop measured **84.48 ns/op** with OPcache and **47.47 ns/op** with tracing JIT on PHP 8.5.13. Keep the helper for any remaining calls.
 
-On [Octane with identical rawdog calls](docs/experiments/octane-c0cee90.md), unreleased commit `c0cee90` delivered **10.39% higher throughput on Swoole** and **7.36% on OpenSwoole** than stock Laravel with rawdog. The one-sided 95% lower bounds were 9.72% and 6.68%. Each run verified all 200,000 measured responses and 10,240 warmups. These gains cover all enabled passes on a synthetic SQLite workload.
+On [Octane with identical rawdog calls](docs/experiments/octane-ed51ad4.md), unreleased commit `ed51ad4` delivered **11.18% higher throughput on Swoole** and **11.17% on OpenSwoole** than native Laravel with rawdog. The conservative 95% lower bounds were 10.59% and 10.35%. All 420,480 responses passed. The comparison covers all enabled passes on a synthetic SQLite workload. Each compiled worker ran without rawdog.
 
 The [separate Linux confirmation](docs/experiments/linux-confirmation-4fb6ba9.md) at `4fb6ba9` measured **52.35% higher socket HTTP throughput** than native Laravel. Its 50.92% lower bound missed the 60% target. The kernel lower bound of 59.90% also missed.
 
