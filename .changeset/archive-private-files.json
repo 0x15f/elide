@@ -1,0 +1,5 @@
+{
+    "package": "0x15f/elide",
+    "type": "patch",
+    "summary": "Exclude Git worktree pointers and environment files at any depth from Composer distribution archives."
+}

@@ -11,3 +11,6 @@
 /.changeset export-ignore
 /.release export-ignore
 /docs/experiments/results export-ignore
+
+.env export-ignore
+.env.* export-ignore

@@ -25,6 +25,29 @@ function distributionRun(array $command, string $directory, array $environment):
     return $output;
 }
 
+function distributionForbidden(string $name): bool
+{
+    return preg_match('~(^|/)(vendor|tests|benchmarks|site|\.git|\.github|\.cache|build|\.elide[^/]*|\.env(?:\.[^/]*)?)(/|$)|(^|/)composer\.lock$~', $name) === 1;
+}
+
+function distributionArchive(string $composer, string $source, string $directory, string $filename, array $environment): ZipArchive
+{
+    distributionRun([$composer, 'archive', '--format=zip', '--dir='.$directory, '--file='.$filename, '--no-interaction'], $source, $environment);
+    $zip = new ZipArchive;
+    if ($zip->open($directory.'/'.$filename.'.zip') !== true) {
+        throw new RuntimeException('Composer did not produce a readable archive.');
+    }
+    for ($index = 0; $index < $zip->numFiles; $index++) {
+        $name = $zip->getNameIndex($index);
+        if (distributionForbidden($name)) {
+            $zip->close();
+            throw new RuntimeException('Distribution includes a development, generated or private configuration artifact.');
+        }
+    }
+
+    return $zip;
+}
+
 $package = dirname(__DIR__);
 $composer = $argv[1] ?? 'composer';
 $root = sys_get_temp_dir().'/elide-distribution-'.bin2hex(random_bytes(6));
@@ -41,18 +64,32 @@ foreach (['COMPOSER_VENDOR_DIR', 'COMPOSER_BIN_DIR', 'COMPOSER_ROOT_VERSION'] as
 $environment = [...$environment, 'COMPOSER' => 'composer.json', 'COMPOSER_AUTH' => '{}',
     'COMPOSER_HOME' => $root.'/composer-home', 'COMPOSER_CACHE_DIR' => $root.'/composer-cache', 'COMPOSER_NO_INTERACTION' => '1'];
 try {
-    distributionRun([$composer, 'archive', '--format=zip', '--dir='.$root.'/archives', '--file=elide', '--no-interaction'], $package, $environment);
-    $archive = $root.'/archives/elide.zip';
-    $zip = new ZipArchive;
-    if ($zip->open($archive) !== true) {
-        throw new RuntimeException('Composer did not produce a readable archive.');
+    // Test the package rules on synthetic files before archiving the checkout.
+    $fixture = $root.'/fixture';
+    $rules = json_decode(file_get_contents($package.'/composer.json'), true, flags: JSON_THROW_ON_ERROR)['archive'];
+    Filesystem::write($fixture.'/composer.json', json_encode([
+        'name' => 'demo/archive-privacy', 'version' => '1.0.0', 'archive' => $rules,
+    ], JSON_THROW_ON_ERROR));
+    foreach (['.git', 'nested/.git', '.env', '.env.local', 'nested/.env', 'nested/.env.production.local'] as $file) {
+        if (! distributionForbidden($file) || ! distributionForbidden($file.'/sentinel')) {
+            throw new RuntimeException('Archive validation missed a private file or directory.');
+        }
+        Filesystem::write($fixture.'/'.$file, basename($file) === '.git' ? 'gitdir: ../synthetic' : 'synthetic private sentinel');
     }
-    for ($index = 0; $index < $zip->numFiles; $index++) {
-        $name = $zip->getNameIndex($index);
-        if (preg_match('~(^|/)(vendor|tests|benchmarks|site|\.git|\.github|\.cache|build)/|(^|/)\.elide[^/]*(/|$)|(^|/)composer\.lock$|(^|/)\.env($|\.)~', $name)) {
-            throw new RuntimeException('Distribution includes a development, generated or private configuration artifact.');
+    $public = ['README.md', 'docs/.git-guide', 'assets/.environment.css'];
+    foreach ($public as $file) {
+        Filesystem::write($fixture.'/'.$file, 'synthetic public sentinel');
+    }
+    $zip = distributionArchive($composer, $fixture, $root.'/archives', 'fixture', $environment);
+    foreach ($public as $file) {
+        if ($zip->getFromName($file) !== 'synthetic public sentinel') {
+            throw new RuntimeException('Archive rules excluded an unrelated public file.');
         }
     }
+    $zip->close();
+
+    $archive = $root.'/archives/elide.zip';
+    $zip = distributionArchive($composer, $package, $root.'/archives', 'elide', $environment);
     $metadata = json_decode($zip->getFromName('composer.json'), true, flags: JSON_THROW_ON_ERROR);
     $zip->close();
     $definition = [

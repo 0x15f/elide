@@ -40,5 +40,5 @@
         "issues": "https://github.com/0x15f/elide/issues",
         "source": "https://github.com/0x15f/elide"
     },
-    "archive": {"exclude": ["/tools", "/.changeset", "/.release", "/vendor", "/tests", "/benchmarks", "/site", "/.github", "/composer.lock", "/build", "/.elide*", "/.cache", "/docs/experiments/results"]}
+    "archive": {"exclude": [".git", ".env", ".env.*", "/tools", "/.changeset", "/.release", "/vendor", "/tests", "/benchmarks", "/site", "/.github", "/composer.lock", "/build", "/.elide*", "/.cache", "/docs/experiments/results"]}
 }
