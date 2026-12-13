@@ -1,0 +1,106 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\ElideTransactions;
+
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Events\ShouldDispatchAfterCommit;
+use Illuminate\Contracts\Events\ShouldHandleEventsAfterCommit;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Contracts\Queue\ShouldQueueAfterCommit;
+use Illuminate\Database\Connection;
+use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Queue\Jobs\SyncJob;
+use RuntimeException;
+
+final class Ledger
+{
+    public array $trace = [];
+
+    public function __construct(private Connection $writer, private Connection $observer) {}
+
+    public function record(string $kind, string $label): void
+    {
+        $this->trace[] = [
+            $kind, $label,
+            $this->writer->transactionLevel(),
+            $this->writer->table('entries')->where('label', $label)->exists(),
+            $this->observer->table('entries')->where('label', $label)->exists(),
+        ];
+    }
+}
+
+final class Changed
+{
+    public function __construct(public string $label) {}
+}
+
+final class Committed implements ShouldDispatchAfterCommit
+{
+    public function __construct(public string $label) {}
+}
+
+final class ImmediateListener
+{
+    public function __construct(private Ledger $ledger) {}
+
+    public function handle(Changed $event): void
+    {
+        $this->ledger->record('listener', $event->label);
+    }
+}
+
+final class CommittedListener
+{
+    public function __construct(private Ledger $ledger) {}
+
+    public function handle(Committed $event): void
+    {
+        $this->ledger->record('deferred-event', $event->label);
+    }
+}
+
+final class DeferredListener implements ShouldHandleEventsAfterCommit
+{
+    public function __construct(private Ledger $ledger) {}
+
+    public function handle(Changed $event): void
+    {
+        $this->ledger->record('deferred-listener', $event->label);
+    }
+}
+
+final class QueuedListener implements ShouldQueueAfterCommit
+{
+    use InteractsWithQueue;
+
+    public function __construct(private Ledger $ledger) {}
+
+    public function handle(Changed $event): void
+    {
+        if (! $this->job instanceof SyncJob) {
+            throw new RuntimeException('Listener bypassed SyncQueue');
+        }
+        $this->ledger->record('queued-listener', $event->label);
+    }
+}
+
+final class Work implements ShouldQueue
+{
+    use InteractsWithQueue;
+    use Queueable;
+
+    public bool $handled = false;
+
+    public function __construct(public string $label, public string $kind) {}
+
+    public function handle(Ledger $ledger): void
+    {
+        if (! $this->job instanceof SyncJob) {
+            throw new RuntimeException('Job bypassed SyncQueue');
+        }
+        $this->handled = true;
+        $ledger->record($this->kind, $this->label);
+    }
+}

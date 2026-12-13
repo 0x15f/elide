@@ -1,0 +1,60 @@
+name: Installed release scenarios
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'bin/**'
+      - 'composer.json'
+      - 'tools/stable/**'
+      - 'tools/installed-integration/run.py'
+      - 'tools/installed-integration/fixture/**'
+      - '.github/workflows/stable-consumers.yml'
+permissions:
+  contents: read
+jobs:
+  consumer:
+    name: PHP ${{ matrix.php }} / Laravel ${{ matrix.framework }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {php: '8.5', framework: '12.77.0', scaffold: 'v12.12.2'}
+          - {php: '8.5', framework: '13.46.0', scaffold: 'v13.11.0'}
+          - {php: '8.6', framework: '13.46.0', scaffold: 'v13.11.0'}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v2
+          extensions: bcmath, curl, dom, fileinfo, filter, intl, mbstring, openssl, pcntl, pdo_sqlite, simplexml, sqlite3, tokenizer, xml, xmlwriter, zip
+          ini-values: opcache.enable_cli=1, opcache.file_update_protection=0
+          coverage: none
+      - name: Verify proof controls
+        run: |
+          for suite in tools/stable tools/stable/defaults tools/stable/web; do
+            python3 -B -m unittest discover -s "$suite"
+          done
+      - name: Install candidate archive in the official Laravel scaffold
+        run: |
+          python3 -B tools/installed-integration/run.py --package-root . \
+            --output-dir "$RUNNER_TEMP/baseline" --composer "$(command -v composer)" \
+            --php-version '${{ matrix.php }}' --framework-version '${{ matrix.framework }}' \
+            --skeleton-version '${{ matrix.scaffold }}'
+      - name: Run isolated native and compiled scenarios
+        run: python3 -B tools/stable/run.py "$RUNNER_TEMP/baseline" "$RUNNER_TEMP/scenarios"
+      - name: Replay all four scenario oracles
+        run: python3 -B tools/stable/verify.py --commit "$GITHUB_SHA" "$RUNNER_TEMP/scenarios/proof"
+      - name: Retain bounded scenario reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: stable-${{ matrix.php }}-${{ matrix.framework }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/scenarios/proof/*.json
+          if-no-files-found: error

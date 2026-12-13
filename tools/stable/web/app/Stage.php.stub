@@ -1,0 +1,26 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\StableWeb;
+
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+final class Stage
+{
+    public function __construct(private Scope $scope) {}
+
+    public function handle(Request $request, Closure $next): Response
+    {
+        $this->scope->trace[] = 'before';
+
+        return $next($request);
+    }
+
+    public function terminate(Request $request, Response $response): void
+    {
+        $this->scope->trace[] = 'terminate:'.$response->getStatusCode();
+    }
+}

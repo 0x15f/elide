@@ -1,0 +1,17 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\StableWeb;
+
+final class Policy
+{
+    public function __construct(private Scope $scope) {}
+
+    public function update(Member $user, Member $member): bool
+    {
+        $this->scope->trace[] = 'policy:'.$user->getKey().':'.$member->getKey();
+
+        return $user->is($member);
+    }
+}

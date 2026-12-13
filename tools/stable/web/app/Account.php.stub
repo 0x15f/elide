@@ -1,0 +1,49 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\StableWeb;
+
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
+
+final class Account extends Controller
+{
+    public function state(Request $request, Scope $scope): JsonResponse
+    {
+        $scope->trace[] = 'state';
+
+        return new JsonResponse(['actor' => $request->user()?->getKey()]);
+    }
+
+    public function login(Request $request, Scope $scope): JsonResponse
+    {
+        $scope->trace[] = 'login';
+        if (! Auth::attempt($request->only('email', 'password'))) {
+            return new JsonResponse(['authenticated' => false], 422);
+        }
+        $request->session()->regenerate();
+
+        return new JsonResponse(['actor' => Auth::id()]);
+    }
+
+    public function change(Member $member, Scope $scope): JsonResponse
+    {
+        $scope->trace[] = 'change';
+        $member->increment('edits');
+
+        return new JsonResponse(['actor' => Auth::id(), 'edits' => $member->edits]);
+    }
+
+    public function logout(Request $request, Scope $scope): JsonResponse
+    {
+        $scope->trace[] = 'logout';
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return new JsonResponse(['actor' => Auth::id()]);
+    }
+}

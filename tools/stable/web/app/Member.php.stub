@@ -1,0 +1,12 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\StableWeb;
+
+use Illuminate\Foundation\Auth\User;
+
+final class Member extends User
+{
+    public $timestamps = false;
+}
