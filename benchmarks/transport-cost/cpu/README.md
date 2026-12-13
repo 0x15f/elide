@@ -27,3 +27,25 @@ python3 -B benchmarks/transport-cost/cpu/cpu.py verify "$work/results"
 ```
 
 Retain all attempts including partial results. Replay from the recorded diagnostic commit and check its identity against the workflow. The launcher writes `completed` only after container and host checks. The verifier checks that marker, source and runtime witnesses, sample records and recomputed summary. The runner keeps raw PHP errors outside the public records.
+
+## Linux x64 observations
+
+[Run 49079001649](https://github.com/0x15f/elide/actions/runs/49079001649) completed all six orderings on PHP 8.5.13, Laravel 13.46.0 and tracing JIT. All 364,608 responses passed. The [18 measurements](evidence/linux-49079001649/summary.json) use 36 distinct processes. Each cell below gives the median microseconds per completion across six samples.
+
+| Arm | Wall time | Client CPU | Worker CPU |
+| --- | ---: | ---: | ---: |
+| Native Laravel | 485.405 | 82.547 | 485.368 |
+| Transport only | 23.741 | 23.743 | 13.962 |
+| Request and response envelope | 24.101 | 24.084 | 21.984 |
+
+The native median gives a **19.416 µs** budget for 25× throughput, about 51,500 requests/s. In every block, both reduced controls exceeded their own block's budget on wall time and client CPU alone. Worker CPU exceeded it in all six envelope samples and none of the transport-only samples. These checks compare each control to the native worker in the same block, separate from the [earlier transport run](../#linux-x64-feasibility-diagnostic).
+
+The native worker used almost the entire timed interval on CPU. With the Laravel kernel removed, the client used nearly the full interval. The counter windows include boundary reads outside the timer, so CPU estimates can slightly exceed wall time. The largest excess window was under 0.37 ms for a whole 20,000-request sample. Process ticks and scheduled CPU differed by at most 13.31 ms per sample.
+
+On this runner, even the transport-only client's median CPU cost would need to fall by about 18% to fit the target, assuming the same pacing. Client cost changed with the server workload. These controls give no hard limit on future measurements. Keep the original client for performance claims. To investigate the apparent client bottleneck, profile curl transfer and request setup separately in a diagnostic run.
+
+The [retained files](evidence/linux-49079001649/) reproduce all eight members of [archive 16660907951](https://github.com/0x15f/elide/actions/runs/49079001649/artifacts/16660907951), SHA-256 `c78a8dc91c0f3439e85cde52b5aa51673972ceed6f8d813c3b41589efb6de550`. Replay with the [recorded diagnostic source](https://github.com/0x15f/elide/commit/e27b9988d152c4845683f1e4a256f7fdf2850ddf).
+
+```sh
+python3 -B benchmarks/transport-cost/cpu/cpu.py verify benchmarks/transport-cost/cpu/evidence/linux-49079001649
+```

@@ -1,0 +1,348 @@
+{
+  "kind": "TRANSPORT-CPU-DIAGNOSTIC-ONLY",
+  "checked_http_responses": 364608,
+  "median_us_per_completion": {
+    "native": {
+      "wall_us": 485.404871975,
+      "client": {
+        "cpu_us": 82.547304075,
+        "wait_us": 0.15480407499999999
+      },
+      "worker": {
+        "cpu_us": 485.368281925,
+        "wait_us": 0.028247175
+      }
+    },
+    "transport": {
+      "wall_us": 23.740897975,
+      "client": {
+        "cpu_us": 23.742501949999998,
+        "wait_us": 0.002299375
+      },
+      "worker": {
+        "cpu_us": 13.96238205,
+        "wait_us": 0.01284795
+      }
+    },
+    "envelope": {
+      "wall_us": 24.10090435,
+      "client": {
+        "cpu_us": 24.08431285,
+        "wait_us": 0.006320424999999999
+      },
+      "worker": {
+        "cpu_us": 21.983544175,
+        "wait_us": 0.015846225
+      }
+    }
+  },
+  "hypothetical_native_divided_by_25_us": 19.416194879,
+  "measurements": [
+    {
+      "arm": "native",
+      "block": 0,
+      "wall_us": 488.7866027,
+      "client": {
+        "cpu_us": 86.03357465,
+        "wait_us": 0.2047033,
+        "slices": 20003,
+        "window_overhead_us": 116.751
+      },
+      "worker": {
+        "cpu_us": 488.76329025,
+        "wait_us": 0.0219306,
+        "slices": 45,
+        "window_overhead_us": 342.973
+      }
+    },
+    {
+      "arm": "transport",
+      "block": 0,
+      "wall_us": 24.0774827,
+      "client": {
+        "cpu_us": 24.07275205,
+        "wait_us": 0.00742555,
+        "slices": 5,
+        "window_overhead_us": 129.169
+      },
+      "worker": {
+        "cpu_us": 14.1485471,
+        "wait_us": 0.01885405,
+        "slices": 5961,
+        "window_overhead_us": 300.029
+      }
+    },
+    {
+      "arm": "envelope",
+      "block": 0,
+      "wall_us": 23.485438549999998,
+      "client": {
+        "cpu_us": 23.48810695,
+        "wait_us": 0.00149375,
+        "slices": 4,
+        "window_overhead_us": 126.124
+      },
+      "worker": {
+        "cpu_us": 21.56052245,
+        "wait_us": 0.0061962,
+        "slices": 3197,
+        "window_overhead_us": 335.302
+      }
+    },
+    {
+      "arm": "native",
+      "block": 1,
+      "wall_us": 491.62486045,
+      "client": {
+        "cpu_us": 89.4252097,
+        "wait_us": 0.17266405,
+        "slices": 20008,
+        "window_overhead_us": 124.332
+      },
+      "worker": {
+        "cpu_us": 491.59480465,
+        "wait_us": 0.02829225,
+        "slices": 62,
+        "window_overhead_us": 352.277
+      }
+    },
+    {
+      "arm": "envelope",
+      "block": 1,
+      "wall_us": 24.1524169,
+      "client": {
+        "cpu_us": 24.12724605,
+        "wait_us": 0.02080815,
+        "slices": 7,
+        "window_overhead_us": 124.834
+      },
+      "worker": {
+        "cpu_us": 21.9632279,
+        "wait_us": 0.0338432,
+        "slices": 3266,
+        "window_overhead_us": 305.879
+      }
+    },
+    {
+      "arm": "transport",
+      "block": 1,
+      "wall_us": 23.315666750000002,
+      "client": {
+        "cpu_us": 23.31951885,
+        "wait_us": 0.0003305,
+        "slices": 1,
+        "window_overhead_us": 127.417
+      },
+      "worker": {
+        "cpu_us": 13.7669151,
+        "wait_us": 0.0108306,
+        "slices": 5192,
+        "window_overhead_us": 293.281
+      }
+    },
+    {
+      "arm": "transport",
+      "block": 2,
+      "wall_us": 23.584760699999997,
+      "client": {
+        "cpu_us": 23.5877877,
+        "wait_us": 0.0,
+        "slices": 1,
+        "window_overhead_us": 130.111
+      },
+      "worker": {
+        "cpu_us": 13.90595695,
+        "wait_us": 0.0067805,
+        "slices": 5419,
+        "window_overhead_us": 320.8
+      }
+    },
+    {
+      "arm": "native",
+      "block": 2,
+      "wall_us": 476.59942925000007,
+      "client": {
+        "cpu_us": 72.937235,
+        "wait_us": 0.1629643,
+        "slices": 20000,
+        "window_overhead_us": 133.937
+      },
+      "worker": {
+        "cpu_us": 476.56951495,
+        "wait_us": 0.02744475,
+        "slices": 60,
+        "window_overhead_us": 357.545
+      }
+    },
+    {
+      "arm": "envelope",
+      "block": 2,
+      "wall_us": 23.84522165,
+      "client": {
+        "cpu_us": 23.8208321,
+        "wait_us": 0.0193277,
+        "slices": 4,
+        "window_overhead_us": 130.792
+      },
+      "worker": {
+        "cpu_us": 22.01876555,
+        "wait_us": 0.0340257,
+        "slices": 2847,
+        "window_overhead_us": 313.4
+      }
+    },
+    {
+      "arm": "transport",
+      "block": 3,
+      "wall_us": 23.819909,
+      "client": {
+        "cpu_us": 23.8198667,
+        "wait_us": 0.0047976,
+        "slices": 5,
+        "window_overhead_us": 147.396
+      },
+      "worker": {
+        "cpu_us": 14.01880715,
+        "wait_us": 0.01455585,
+        "slices": 5565,
+        "window_overhead_us": 320.12
+      }
+    },
+    {
+      "arm": "envelope",
+      "block": 3,
+      "wall_us": 24.73853895,
+      "client": {
+        "cpu_us": 24.74229385,
+        "wait_us": 0.0005428,
+        "slices": 1,
+        "window_overhead_us": 136.901
+      },
+      "worker": {
+        "cpu_us": 22.6086008,
+        "wait_us": 0.00795635,
+        "slices": 3303,
+        "window_overhead_us": 323.014
+      }
+    },
+    {
+      "arm": "native",
+      "block": 3,
+      "wall_us": 483.85613245,
+      "client": {
+        "cpu_us": 82.4606075,
+        "wait_us": 0.14664385,
+        "slices": 20004,
+        "window_overhead_us": 124.482
+      },
+      "worker": {
+        "cpu_us": 483.81841535,
+        "wait_us": 0.0359464,
+        "slices": 55,
+        "window_overhead_us": 366.387
+      }
+    },
+    {
+      "arm": "envelope",
+      "block": 4,
+      "wall_us": 24.18684945,
+      "client": {
+        "cpu_us": 24.18812505,
+        "wait_us": 0.00377815,
+        "slices": 5,
+        "window_overhead_us": 149.349
+      },
+      "worker": {
+        "cpu_us": 21.87175665,
+        "wait_us": 0.0121711,
+        "slices": 3473,
+        "window_overhead_us": 326.769
+      }
+    },
+    {
+      "arm": "native",
+      "block": 4,
+      "wall_us": 467.20642394999993,
+      "client": {
+        "cpu_us": 66.41565825,
+        "wait_us": 0.10060235,
+        "slices": 20001,
+        "window_overhead_us": 121.588
+      },
+      "worker": {
+        "cpu_us": 467.17509535,
+        "wait_us": 0.0282021,
+        "slices": 61,
+        "window_overhead_us": 361.069
+      }
+    },
+    {
+      "arm": "transport",
+      "block": 4,
+      "wall_us": 23.66188695,
+      "client": {
+        "cpu_us": 23.6651372,
+        "wait_us": 0.00089075,
+        "slices": 2,
+        "window_overhead_us": 126.816
+      },
+      "worker": {
+        "cpu_us": 13.77173595,
+        "wait_us": 0.01114005,
+        "slices": 5584,
+        "window_overhead_us": 316.455
+      }
+    },
+    {
+      "arm": "envelope",
+      "block": 5,
+      "wall_us": 24.0493918,
+      "client": {
+        "cpu_us": 24.04137965,
+        "wait_us": 0.0088627,
+        "slices": 6,
+        "window_overhead_us": 123.681
+      },
+      "worker": {
+        "cpu_us": 22.00386045,
+        "wait_us": 0.01952135,
+        "slices": 3303,
+        "window_overhead_us": 299.92
+      }
+    },
+    {
+      "arm": "transport",
+      "block": 5,
+      "wall_us": 24.40596335,
+      "client": {
+        "cpu_us": 24.4004623,
+        "wait_us": 0.003708,
+        "slices": 8,
+        "window_overhead_us": 125.103
+      },
+      "worker": {
+        "cpu_us": 14.44413565,
+        "wait_us": 0.019747,
+        "slices": 5333,
+        "window_overhead_us": 301.542
+      }
+    },
+    {
+      "arm": "native",
+      "block": 5,
+      "wall_us": 486.9536115,
+      "client": {
+        "cpu_us": 82.63400065,
+        "wait_us": 0.1322697,
+        "slices": 20003,
+        "window_overhead_us": 136.62
+      },
+      "worker": {
+        "cpu_us": 486.9181485,
+        "wait_us": 0.03362105,
+        "slices": 59,
+        "window_overhead_us": 368.32
+      }
+    }
+  ]
+}
