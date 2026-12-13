@@ -22,7 +22,7 @@ if (($argv[1] ?? null) === 'child') {
 
 foreach ([
     'Illuminate\\Support' => ['is_null', 'is_scalar', 'array_values', 'array_keys', 'array_map', 'array_combine', 'is_array'],
-    'Illuminate\\Support\\Traits' => ['func_num_args'],
+    'Illuminate\\Support\\Traits' => ['func_num_args', 'is_scalar', 'is_null'],
     'Illuminate\\Routing' => ['array_pad', 'explode', 'is_null'],
 ] as $namespace => $helpers) {
     foreach ($helpers as $helper) {
