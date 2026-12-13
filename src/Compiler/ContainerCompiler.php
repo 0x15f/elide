@@ -142,10 +142,16 @@ final class ContainerCompiler
                     $notify = 'if (! ('.$guard.')) { '.$notify.' \\Elide\\Runtime\\ClassAttributePlan::warm(); }';
                     $this->diagnostics[] = new Diagnostic('attributes', 'compiled', $class, 'Guarded no-op class-attribute walk; cold/contextual attributes and live handlers retain native reflection.');
                 }
-                $construct = $attributes === [] ? '                return new \\'.$class.'(...$arguments);'
-                    : '                $instance = new \\'.$class.'(...$arguments);'."\n".'                '.$notify."\n".'                return $instance;';
-                $argumentMethod = '__elideArguments_'.substr(hash('sha256', $class), 0, 20);
+                // Even empty constructors must see the native stack after push/pop.
+                $arguments = '';
+                $resolve = '                \\array_pop($this->buildStack);'."\n";
                 if ($parameters !== []) {
+                    $arguments = '...$arguments';
+                    $argumentMethod = '__elideArguments_'.substr(hash('sha256', $class), 0, 20);
+                    $resolve = '                try {'."\n".
+                        '                    $elideParameters = '.($literalOverrides && ! $attributed ? '[]' : '(new \\ReflectionMethod(\\'.$class.'::class, \'__construct\'))->getParameters()').';'."\n".
+                        '                    $arguments = $this->'.$argumentMethod.'($elideParameters);'."\n                }\n".
+                        '                finally { \\array_pop($this->buildStack); }'."\n";
                     $argumentMethods[] = '    private function '.$argumentMethod.'($elideParameters) {'."\n".
                     ($attributed ? '        return $this->resolveDependencies($elideParameters);' : '        $arguments = [];'."\n".implode("\n", $instructions)."\n        return \$arguments;")."\n    }\n";
                 }
@@ -155,11 +161,9 @@ final class ContainerCompiler
                     (is_a($class, 'Illuminate\\Contracts\\Container\\SelfBuilding', true)
                         ? '                if (! in_array($concrete, $this->buildStack, true)) { return $this->buildSelfBuildingInstance($concrete, new \\ReflectionClass($concrete)); }'."\n" : '').
                     '                $this->buildStack[] = $concrete;'."\n".
-                    '                try {'."\n".
-                    '                    $elideParameters = '.($parameters === [] || ($literalOverrides && ! $attributed) ? '[]' : '(new \\ReflectionMethod(\\'.$class.'::class, \'__construct\'))->getParameters()').';'."\n".
-                    ($parameters === [] ? '                    $arguments = [];' : '                    $arguments = $this->'.$argumentMethod.'($elideParameters);')."\n                }\n".
-                    '                finally { array_pop($this->buildStack); }'."\n".
-                    $construct;
+                    $resolve.
+                    ($attributes === [] ? '                return new \\'.$class.'('.$arguments.');'
+                        : '                $instance = new \\'.$class.'('.$arguments.');'."\n".'                '.$notify."\n".'                return $instance;');
                 $this->diagnostics[] = new Diagnostic('container', 'compiled', $class, 'Constructor discovery compiled; Laravel retains resolution and lifetime policies.');
             } catch (\ReflectionException|\LogicException $error) {
                 $this->diagnostics[] = new Diagnostic('container', 'fallback', $class, $error->getMessage());
@@ -175,7 +179,7 @@ final class ContainerCompiler
             ($noopAttributes ? '    private static array $__elideClassAttributePolicies = [];'."\n" : '').
             '    public function build($concrete)'."\n    {\n".
             '        if (! \\is_string($concrete)) { return parent::build($concrete); }'."\n".
-            '        if (! (self::$__elideBuildCallbacks[$this::class] ??= \\Elide\\Runtime\\AttributeCallbacks::stock($this, BuildCallbackPolicy::POLICY))) { return parent::build($concrete); }'."\n".
+            '        if (! (self::$__elideBuildCallbacks[$this::class] ??= \\Elide\\Runtime\\AttributeCallbacks::stock($this, BuildCallbackPolicy::POLICY) && \\Elide\\Runtime\\FrameworkOverlay::stockBuiltins(\\Illuminate\\Container\\Container::class, [\'array_pop\']))) { return parent::build($concrete); }'."\n".
             '        if ('.($literalOverrides ? '! \\is_array($this->with) || ($this->with === [] ? [] : $this->with[\\array_key_last($this->with)]) !== []' : '$this->getLastParameterOverride() !== []').') {'."\n".
             '            return parent::build($concrete);'."\n        }\n".
             '        switch ($concrete) {'."\n".implode("\n", $cases)."\n        }\n".

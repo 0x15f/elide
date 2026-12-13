@@ -189,8 +189,13 @@ if (PHP_VERSION_ID >= 80400) {
 if ($mode !== 'native') {
     $build = (new ReflectionProperty($app, '__elideBuildCallbacks'))->getValue();
     $call = (new ReflectionProperty($app, '__elideCallCallbacks'))->getValue();
-    if (($build[$app::class] ?? false) !== true || ($call[$app::class] ?? false) !== true) { throw new RuntimeException('SDK callback overlay disabled constructor/method plans.'); }
+    // Both injected helpers are defined before the first method call. The stock
+    // control must activate the method plan, and both overrides must go native.
+    $expectedMethod = $argv[2] === 'stock';
+    if (($build[$app::class] ?? null) !== true || ($call[$app::class] ?? null) !== $expectedMethod) { throw new RuntimeException('Unexpected constructor or method policy.'); }
     $policy = (new ReflectionMethod(Illuminate\Container\Container::class, 'fireResolvingCallbacks'))->getStaticVariables()['__elideCallbackPolicies'] ?? [];
+    $accepted = (new ReflectionProperty($app, '__elideCallDefinitions'))->getValue();
+    if (isset($accepted[ContainerCallbackFixture\Target::class]) !== $expectedMethod || ($expectedMethod && !$accepted[ContainerCallbackFixture\Target::class])) { throw new RuntimeException('Unexpected compiled method case eligibility.'); }
     if (($mode === 'cold') !== (($policy[$app::class] ?? false) === true)) { throw new RuntimeException('SDK callback policy activation or preloaded fallback changed.'); }
     $closure = $app->getBindings()[ContainerCallbackFixture\Port::class]['concrete'];
     if (!Elide\Runtime\BindingRecipe::matches($closure, ContainerCallbackFixture\Port::class, ContainerCallbackFixture\Leaf::class, Elide\Generated\GraphDefinition::POLICY['binding'])) { throw new RuntimeException('SDK overlay disabled bound graph recipes.'); }
@@ -256,7 +261,7 @@ foreach (['before', 'after'] as $phase) {
 if ($unknown !== []) { throw new RuntimeException('Callback matching autoloaded a class: '.json_encode($unknown)); }
 echo json_encode($rows, JSON_THROW_ON_ERROR);
 SOURCE);
-    foreach (['early', 'late', 'count-disabled', 'count-redefined', 'count-namespaced'] as $helper) {
+    foreach (['stock', 'early', 'late', 'count-disabled', 'count-redefined', 'count-namespaced'] as $helper) {
         $options = in_array($helper, ['count-disabled', 'count-redefined'], true) ? ['-d', 'disable_functions=count'] : [];
         $rows = [];
         foreach (['native', 'cold', 'preloaded'] as $mode) {

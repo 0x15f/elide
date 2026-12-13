@@ -22,7 +22,7 @@ final class Compiler
 {
     public const VERSION = '0.1.0-alpha.4';
 
-    public const FORMAT = 91;
+    public const FORMAT = 92;
 
     public function run(Configuration $config, bool $write = true, ?object $application = null): array
     {
@@ -135,7 +135,7 @@ final class Compiler
         }
         if (in_array('controllers', $config->passes, true)) {
             $controllers = new ControllerCompiler;
-            $generated['ControllerDispatcher.php'] = $controllers->compile($classes, $config->root);
+            $generated['ControllerDispatcher.php'] = $controllers->compile($classes, $config->root, $stockHelpers);
             $diagnostics = [...$diagnostics, ...$controllers->diagnostics];
         }
         $proxies = [];

@@ -17,10 +17,12 @@ if (($argv[1] ?? '') === 'child') {
     $helper = $argv[4];
     $when = $argv[5];
     require $root.'/app/Target.php';
-    if ($mode === 'compiled') {
+    if ($mode === 'stock') {
+        require $root.'/.stock/autoload.php';
+    } elseif ($mode === 'compiled') {
         require $root.'/.elide/autoload.php';
     }
-    $container = $mode === 'compiled' ? new Container : new Illuminate\Container\Container;
+    $container = $mode !== 'native' ? new Container : new Illuminate\Container\Container;
     $target = Target::class;
     if ($when === 'late') {
         $container->build($target);
@@ -46,6 +48,7 @@ mkdir($root, 0700);
 try {
     Filesystem::write($root.'/app/Target.php', '<?php namespace ConstructorHelperBindingFixture; final class Target { public function __construct(public string $value = "default") {} } final class Failure { public function __construct() { throw new \\RuntimeException("fixture-failure"); } }');
     require $root.'/app/Target.php';
+    (new Compiler)->run(new Configuration($root, classes: [Target::class, Failure::class], passes: ['container', 'graphs'], output: '.stock', intrinsics: ['framework.stock-helpers']));
     $manifest = (new Compiler)->run(new Configuration($root, classes: [Target::class], passes: ['container', 'graphs']));
     if (! array_filter($manifest['diagnostics'], static fn ($diagnostic) => $diagnostic->pass === 'container' && $diagnostic->symbol === 'namespace-helper-binding' && $diagnostic->status === 'fallback')) {
         throw new RuntimeException('Ordinary constructor compilation must report native helper binding fallback.');
@@ -53,7 +56,8 @@ try {
     foreach (['is_null', 'array_pop'] as $helper) {
         foreach (['early', 'late'] as $when) {
             $rows = [];
-            foreach (['native', 'compiled'] as $mode) {
+            $checkStock = $when === 'early' && $helper === 'array_pop';
+            foreach ($checkStock ? ['native', 'compiled', 'stock'] : ['native', 'compiled'] as $mode) {
                 $command = [PHP_BINARY];
                 foreach (['opcache.enable_cli', 'opcache.file_update_protection', 'opcache.jit', 'opcache.jit_buffer_size'] as $option) {
                     $command = [...$command, '-d', $option.'='.ini_get($option)];
@@ -68,7 +72,7 @@ try {
                 }
                 $rows[$mode] = json_decode($output, true, flags: JSON_THROW_ON_ERROR);
             }
-            if ($rows['native'] !== $rows['compiled']) {
+            if ($rows['native'] !== $rows['compiled'] || ($checkStock && $rows['native'] !== $rows['stock'])) {
                 throw new RuntimeException($helper.' '.$when.' binding differs: '.json_encode($rows));
             }
             if (($when === 'early' && $rows['native'][1] < 1)) {
@@ -76,7 +80,7 @@ try {
             }
         }
     }
-    echo "PASS: native/compiled constructor helper effects, overrides, exceptions and first-call binding match in four fresh-process scenarios.\n";
+    echo "PASS: native/compiled constructor helper effects, overrides, exceptions and first-call binding match in ordinary and stock-helper probes.\n";
 } finally {
     Filesystem::remove($root);
 }

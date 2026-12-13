@@ -34,8 +34,37 @@ class MethodProtocolAttribute implements ContextualAttribute
     use MethodProtocolAttributeBehavior;
 }
 class MethodProtocolLeaf {}
+class MethodProtocolEmpty
+{
+    public static Closure $onBuild;
+
+    public function __construct()
+    {
+        (self::$onBuild)(debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 2)[1]['class']);
+    }
+}
 class MethodProtocolTarget
 {
+    public function emptySignature(): array
+    {
+        return [debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 2)[1]['class'], func_get_args()];
+    }
+
+    public function one(MethodProtocolLeaf $leaf): array
+    {
+        return [$leaf::class, array_slice(func_get_args(), 1)];
+    }
+
+    public function variadic(MethodProtocolLeaf ...$leaves): array
+    {
+        return array_keys($leaves);
+    }
+
+    public function referenced(string &$value): string
+    {
+        return $value .= '-changed';
+    }
+
     public function success(#[MethodProtocolAttribute] string $text, ?MethodProtocolLeaf $leaf = null, string $label = 'default'): array
     {
         return [$text, $leaf === null ? null : $leaf::class, $label];
@@ -53,12 +82,12 @@ $root = sys_get_temp_dir().'/elide-method-protocol-'.bin2hex(random_bytes(6));
 mkdir($root, 0700);
 mkdir($root.'/app');
 try {
-    (new Compiler)->run(new Configuration($root, classes: [MethodProtocolTarget::class], passes: ['container', 'methods'], intrinsics: ['framework.stock-helpers']));
+    (new Compiler)->run(new Configuration($root, classes: [MethodProtocolTarget::class, MethodProtocolEmpty::class], passes: ['container', 'methods'], intrinsics: ['framework.stock-helpers']));
     if (MethodProtocolAttribute::$events !== []) {
         throw new RuntimeException('Method planning instantiated an attribute.');
     }
     // Application functions must not intercept compiler-owned dispatch predicates.
-    foreach (['is_string', 'is_array', 'is_object', 'count', 'array_key_exists'] as $helper) {
+    foreach (['is_string', 'is_array', 'is_object', 'count', 'array_key_exists', 'array_merge', 'array_values', 'array_pop'] as $helper) {
         eval('namespace Elide\\Generated; function '.$helper.'(...$arguments) { throw new \\LogicException("Intercepted '.$helper.'"); }');
     }
     require $root.'/.elide/autoload.php';
@@ -67,6 +96,47 @@ try {
     }
     if (! ((new Elide\Generated\Container)->build(MethodProtocolTarget::class) instanceof MethodProtocolTarget)) {
         throw new RuntimeException('Generated constructor dispatch failed.');
+    }
+    $observations = [];
+    foreach ([Container::class, Elide\Generated\Container::class] as $type) {
+        $container = new $type;
+        $stack = new ReflectionProperty(Container::class, 'buildStack');
+        $stack->setValue($container, [4 => 'outer']);
+        $compiled = $type === Elide\Generated\Container::class;
+        $row = [];
+        MethodProtocolEmpty::$onBuild = static function ($owner) use ($compiled, $type, $stack, $container, &$row): void {
+            if ($compiled && $owner !== $type) {
+                throw new RuntimeException('Zero-argument build bypassed the generated dispatcher.');
+            }
+            $row[] = $stack->getValue($container);
+            throw new RuntimeException('constructor failed');
+        };
+        try {
+            $container->build(MethodProtocolEmpty::class);
+            throw new RuntimeException('Expected constructor failure.');
+        } catch (RuntimeException $error) {
+            if ($error->getMessage() !== 'constructor failed') {
+                throw $error;
+            }
+        }
+        $target = new MethodProtocolTarget;
+        foreach ([[], [7 => 'first', 'extra' => 'second', 1 => 'last']] as $extras) {
+            [$owner, $row[]] = $container->call([$target, 'emptySignature'], $extras);
+            if ($compiled && $owner !== $type) {
+                throw new RuntimeException('Empty method bypassed the generated dispatcher.');
+            }
+            $row[] = $container->call([$target, 'one'], $extras);
+        }
+        $row[] = $container->call([$target, 'one'], [MethodProtocolLeaf::class => new MethodProtocolLeaf]);
+        $value = 'value';
+        $row[] = [$container->call([$target, 'referenced'], ['value' => &$value]), $value];
+        $container->bind(MethodProtocolLeaf::class, static fn () => ['named' => new MethodProtocolLeaf, 4 => new MethodProtocolLeaf]);
+        $row[] = $container->call([$target, 'variadic']);
+        $row[] = $stack->getValue($container);
+        $observations[] = $row;
+    }
+    if ($observations[0] !== $observations[1]) {
+        throw new RuntimeException('Empty signatures, stack cleanup, extra arguments, references or variadic keys diverged.');
     }
     $rows = [];
     foreach ([Container::class, Elide\Generated\Container::class] as $type) {

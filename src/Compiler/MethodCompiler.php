@@ -76,7 +76,9 @@ final class MethodCompiler
                 }
                 $instructions = [];
                 $attributed = false;
+                $packed = ! $method->isVariadic();
                 foreach ($method->getParameters() as $parameter) {
+                    $packed = $packed && ! $parameter->isPassedByReference();
                     $type = $parameter->getType();
                     if ($parameter->getAttributes() !== []) {
                         $attributed = true;
@@ -127,6 +129,13 @@ final class MethodCompiler
                     Metadata::useClass($reflection);
                     $definitions[$class] = $definition;
                 }
+                // Only ordinary append-only argument lists are already positional.
+                // Variadic bindings can supply string keys. Keep native reindexing
+                // for them, reference parameters, attribute callbacks and extras.
+                $spread = 'array_values(array_merge($arguments, array_values($remaining)))';
+                if ($packed && ! $attributed) {
+                    $spread = '($remaining === [] ? $arguments : '.$spread.')';
+                }
                 $cases[$key] = '            case '.var_export($key, true).':'."\n".
                     ($method->isStatic() ? '' : '                if (! is_object($callback[0])) { return $this->__elideCallFallback($elideOriginalCallback, $callback, $parameters, $defaultMethod, $elideMode === 1); }'."\n").
                     '                if (! (self::$__elideCallDefinitions[$elideClass] ??= \\Elide\\Runtime\\DefinitionPlan::accepts($elideClass, \\Elide\\Generated\\MethodDefinitions::TYPES[$elideClass]))) { return $this->__elideCallFallback($elideOriginalCallback, $callback, $parameters, $defaultMethod, $elideMode === 1); }'."\n".
@@ -139,7 +148,7 @@ final class MethodCompiler
                     ($attributed ? '                    $elideParameters = (new \\ReflectionMethod(\\'.$class.'::class, '.var_export($method->getName(), true).'))->getParameters();'."\n" : '').
                     implode("\n", $instructions)."\n".
                     ($attributed ? '                    unset($elideParameters);'."\n" : '').
-                    '                    '.($cleanupOnFailure ? 'return ' : '$result = ').'$callback[0]'.($method->isStatic() ? '::' : '->').$method->getName().'(...array_values(array_merge($arguments, array_values($remaining))));'."\n".
+                    '                    '.($cleanupOnFailure ? 'return ' : '$result = ').'$callback[0]'.($method->isStatic() ? '::' : '->').$method->getName().'(...'.$spread.');'."\n".
                     ($cleanupOnFailure ? '' : '                    $completed = true; return $result;'."\n").
                     '                }'."\n".
                     '                finally { if ($pushed'.($cleanupOnFailure ? '' : ' && $completed').') { array_pop($this->buildStack); } }';
@@ -150,13 +159,13 @@ final class MethodCompiler
         ksort($cases);
         ksort($definitions);
 
-        return "<?php\n\nnamespace Elide\\Generated;\n\nuse function array_key_exists, count, is_array, is_object, is_string;\n\nfinal class MethodDefinitions\n{\n".
+        return "<?php\n\nnamespace Elide\\Generated;\n\nuse function array_key_exists, array_merge, array_pop, array_values, count, is_array, is_object, is_string;\n\nfinal class MethodDefinitions\n{\n".
             '    public const TYPES = '.var_export($definitions, true).";\n".
             '    public const CALLBACKS = '.var_export($callbackPolicy, true).";\n}\n\ntrait CallsServices\n{\n".
             '    private static array $__elideCallCallbacks = [];'."\n".
             '    private static array $__elideCallDefinitions = [];'."\n".
             '    public function call($callback, array $parameters = [], $defaultMethod = null)'."\n    {\n".
-            '        if (! (self::$__elideCallCallbacks[$this::class] ??= \\Elide\\Runtime\\AttributeCallbacks::stock($this, MethodDefinitions::CALLBACKS))) { return parent::call($callback, $parameters, $defaultMethod); }'."\n".
+            '        if (! (self::$__elideCallCallbacks[$this::class] ??= \\Elide\\Runtime\\AttributeCallbacks::stock($this, MethodDefinitions::CALLBACKS) && \\Elide\\Runtime\\FrameworkOverlay::stockBuiltins(\\Illuminate\\Container\\BoundMethod::class, [\'array_merge\', \'array_values\', \'array_pop\']))) { return parent::call($callback, $parameters, $defaultMethod); }'."\n".
             '        $elideOriginalCallback = $callback; $elideMode = 0;'."\n".
             '        // Modes: original/array=0, resolved factory=1, invokable object=2, static string=3.'."\n".
             '        if (! is_array($callback)) {'."\n".
