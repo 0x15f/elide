@@ -72,6 +72,29 @@ if ($mode !== 'native') {
     Elide\Runtime\FrameworkOverlay::install(require __DIR__.'/sdk-map.php', __DIR__.'/.elide');
     require __DIR__.'/.elide/autoload.php';
 }
+if (str_starts_with($argv[2], 'count-')) {
+    if ($argv[2] === 'count-redefined') {
+        eval('function count($value, $mode = 0) { throw new LogicException("Callback dispatch called user count"); }');
+    }
+    if ($argv[2] === 'count-namespaced') {
+        eval('namespace Illuminate\\Container; function count($value, $mode = 0) { throw new LogicException("Callback dispatch called namespaced count"); }');
+    }
+    $probe = new Illuminate\Container\Container;
+    $r = [Illuminate\Foundation\Http\FormRequest::class => []];
+    $a = [
+        Illuminate\Contracts\Console\Kernel::class => [],
+        Illuminate\Contracts\Http\Kernel::class => [],
+        Illuminate\Contracts\Validation\ValidatesWhenResolved::class => [],
+        'view' => [static function () { echo 'hit'; }],
+    ];
+    (new ReflectionProperty($probe, 'resolvingCallbacks'))->setValue($probe, $r);
+    (new ReflectionProperty($probe, 'afterResolvingCallbacks'))->setValue($probe, $a);
+    $invoke = new ReflectionMethod($probe, 'fireResolvingCallbacks');
+    $invoke->invoke($probe, 'unused', new ContainerCallbackFixture\Other);
+    class_alias(ContainerCallbackFixture\Other::class, 'View');
+    $invoke->invoke($probe, 'unused', new ContainerCallbackFixture\Other);
+    exit;
+}
 if ($argv[2] === 'early') {
     eval('namespace Illuminate\\Container; function array_merge(...$arrays) { $GLOBALS["mergeEffects"][] = array_map("count", $arrays); return \\array_merge(...$arrays); }');
 }
@@ -181,13 +204,64 @@ if ($mode !== 'native') {
     if (Elide\Runtime\AttributeCallbacks::stock($app, Elide\Generated\BuildCallbackPolicy::POLICY)) { throw new RuntimeException('An unloaded framework file was accepted as method identity.'); }
     Elide\Runtime\DefinitionPlan::framework($original, $expectedFile);
 }
+// Laravel registers these maps via FormRequestServiceProvider, ContextServiceProvider,
+// ApplicationBuilder and ServiceProvider::loadViewsFrom. Test the live sets in both
+// orders, without optional providers, and across alias creation in the same process.
+$probe = new $base;
+$invoke = new ReflectionMethod($probe, 'fireResolvingCallbacks');
+$callbacks = static function (array $keys) use ($event): array {
+    $result = [];
+    foreach ($keys as $key) { $result[$key] = [$event((string) $key)]; }
+    return $result;
+};
+$resolve = $callbacks([Illuminate\Log\Context\Repository::class, Illuminate\Foundation\Http\FormRequest::class]);
+$after = $callbacks([Illuminate\Contracts\Console\Kernel::class, Illuminate\Contracts\Http\Kernel::class, 'view', Illuminate\Contracts\Validation\ValidatesWhenResolved::class]);
+$observer = new class implements Illuminate\Contracts\Validation\ValidatesWhenResolved { public function validateResolved() {} };
+$unknown = [];
+$loader = static function ($name) use (&$unknown) { $unknown[] = $name; };
+$probe->bind(ContainerCallbackFixture\Port::class, ContainerCallbackFixture\Leaf::class);
+foreach (['before', 'after'] as $phase) {
+    if ($phase === 'after') { class_alias(ContainerCallbackFixture\Leaf::class, 'view'); }
+    (new ReflectionProperty($probe, 'resolvingCallbacks'))->setValue($probe, $resolve);
+    (new ReflectionProperty($probe, 'afterResolvingCallbacks'))->setValue($probe, $after);
+    $GLOBALS['events'] = [];
+    $probe->make(ContainerCallbackFixture\Root::class);
+    $rows['provider-graph'][] = $GLOBALS['events'];
+    spl_autoload_register($loader, true, true);
+    foreach ([
+        [$resolve, $after],
+        [array_reverse($resolve), array_reverse($after)],
+        [array_slice($resolve, 1), $after],
+        [$resolve, array_diff_key($after, ['view' => true])],
+        [array_slice($resolve, 1), array_diff_key($after, ['view' => true])],
+        [$resolve, [ContainerCallbackFixture\Other::class => [$event('different')]] + array_slice($after, 1)],
+        [$resolve + $callbacks([ContainerCallbackFixture\Other::class]), $after],
+        [$resolve, ['view' => null] + $after],
+        [$resolve, ['view' => 42] + $after],
+        [$resolve, [0 => []] + array_slice($after, 1)],
+    ] as [$r, $a]) {
+        (new ReflectionProperty($probe, 'resolvingCallbacks'))->setValue($probe, $r);
+        (new ReflectionProperty($probe, 'afterResolvingCallbacks'))->setValue($probe, $a);
+        foreach (['unrelated', 'view', Illuminate\Foundation\Http\FormRequest::class, 0] as $name) {
+            foreach ([new ContainerCallbackFixture\Other, new ContainerCallbackFixture\Leaf, $observer, false] as $object) {
+                $GLOBALS['events'] = [];
+                try { $invoke->invoke($probe, $name, $object); }
+                catch (Throwable $error) { $GLOBALS['events'][] = $error::class; }
+                $rows['provider-callbacks'][] = $GLOBALS['events'];
+            }
+        }
+    }
+    spl_autoload_unregister($loader);
+}
+if ($unknown !== []) { throw new RuntimeException('Callback matching autoloaded a class: '.json_encode($unknown)); }
 echo json_encode($rows, JSON_THROW_ON_ERROR);
 SOURCE);
-    foreach (['early', 'late'] as $helper) {
+    foreach (['early', 'late', 'count-disabled', 'count-redefined', 'count-namespaced'] as $helper) {
+        $options = in_array($helper, ['count-disabled', 'count-redefined'], true) ? ['-d', 'disable_functions=count'] : [];
         $rows = [];
         foreach (['native', 'cold', 'preloaded'] as $mode) {
             $pipes = [];
-            $process = proc_open([PHP_BINARY, $root.'/run.php', $mode, $helper], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+            $process = proc_open([PHP_BINARY, ...$options, $root.'/run.php', $mode, $helper], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
             $output = stream_get_contents($pipes[1]);
             $error = stream_get_contents($pipes[2]);
             fclose($pipes[1]);
@@ -195,7 +269,10 @@ SOURCE);
             if (proc_close($process) !== 0 || $error !== '') {
                 throw new RuntimeException('SDK callback child failed: '.$output.$error);
             }
-            $rows[$mode] = json_decode($output, true, flags: JSON_THROW_ON_ERROR);
+            if (str_starts_with($helper, 'count-') && $output !== 'hit') {
+                throw new RuntimeException('Unexpected callback result for '.$helper.' in '.$mode);
+            }
+            $rows[$mode] = str_starts_with($helper, 'count-') ? $output : json_decode($output, true, flags: JSON_THROW_ON_ERROR);
         }
         if ($rows['native'] !== $rows['cold'] || $rows['native'] !== $rows['preloaded']) {
             throw new RuntimeException('SDK callback overlay changed native behavior: '.json_encode($rows));

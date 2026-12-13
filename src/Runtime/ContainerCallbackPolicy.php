@@ -12,7 +12,7 @@ final class ContainerCallbackPolicy
     public static function accepts(object $container, array $definition): bool
     {
         $owner = 'Illuminate\\Container\\Container';
-        if (! DefinitionPlan::accepts($owner, $definition)) {
+        if (! \function_exists('count') || ! (new \ReflectionFunction('count'))->isInternal() || ! DefinitionPlan::accepts($owner, $definition)) {
             return false;
         }
         $class = new ReflectionClass($container);

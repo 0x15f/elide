@@ -1,0 +1,5 @@
+{
+    "package": "0x15f/elide",
+    "type": "patch",
+    "summary": "Check common Laravel provider callback sets with direct type checks while retaining live dispatch for custom maps, aliases and relevant objects."
+}

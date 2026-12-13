@@ -85,11 +85,12 @@
       ],
       "tests": [
         "tests/application-di.php",
+        "tests/container-callbacks.php",
         "tests/resolution.php",
         "tests/constructor-overrides.php",
         "tests/live-instances.php"
       ],
-      "boundary": "Dynamic bindings, contextual policies, callbacks, overrides and unsupported constructors retain native resolution. Unreleased source 88dda7d additionally returns the current non-null stored Application instance from Container::make only with empty parameters, an unaliased string, empty live contextual/before-callback maps, plain initialized array storage, exact native method protocols and artifact-owned definition/source identities under framework.stock-helpers. Native Application alias/deferred checks still execute; custom method/storage/magic policies and unsupported protocols retain the full native body. Only immutable class metadata is cached; service values remain live. The linked historical CI/upstream evidence predates this optimization; fresh current-source proof is required. Maintained Laravel 12 contextual lookup variants additionally require an empty live build stack and a plain reverse-alias map with an empty current entry; otherwise native pointer and alias lookup effects remain observable through fallback.",
+      "boundary": "The callback overlay checks live provider keys, counts and object types on each resolution. Matching listeners, changed maps and unverified helpers retain existing dispatch. Dynamic bindings, contextual policies, overrides and unsupported constructors retain native resolution. Unreleased source 88dda7d additionally returns the current non-null stored Application instance from Container::make only with empty parameters, an unaliased string, empty live contextual/before-callback maps, plain initialized array storage, exact native method protocols and artifact-owned definition/source identities under framework.stock-helpers. Native Application alias/deferred checks still execute; custom method/storage/magic policies and unsupported protocols retain the full native body. Only immutable class metadata is cached; service values remain live. The linked historical CI/upstream evidence predates this optimization; fresh current-source proof is required. Maintained Laravel 12 contextual lookup variants additionally require an empty live build stack and a plain reverse-alias map with an empty current entry; otherwise native pointer and alias lookup effects remain observable through fallback.",
       "provenance": [
         "candidate-ci",
         "prepared-alpha3-ci-77ff46c"
@@ -505,13 +506,14 @@
         "exercised_native_fallback"
       ],
       "contracts": [
-        "db.raw"
+        "db.raw",
+        "rawdog.inline"
       ],
       "tests": [
         "tests/cli.php",
         "tests/partial-applications.php"
       ],
-      "boundary": "Only explicitly opted-in raw expression sites are eligible; arbitrary database operations are not compiled.",
+      "boundary": "DB::raw and rawdog 0.1.0 have separate opt-ins. The CLI test exercises imported and fully qualified simple rawdog calls with no helper installed, plus fallback diagnostics for unsupported calls. The new import path awaits exact-source CI.",
       "provenance": [
         "candidate-ci",
         "prepared-alpha3-ci-77ff46c"
