@@ -174,7 +174,7 @@ Edits after `verify` go undetected. Deploy a new verified release instead of cha
 | `routes` | Experimental: literal action calls in the dispatcher | Route parameters, custom `callAction`, magic targets |
 | `validators` | Experimental: literal rule calls, a proved success path, plain-rule setup | Input, rules, extensions, rule objects, callbacks, failures |
 | `jobs` | Experimental: job trait metadata in the bus dispatcher | Job and queue state, handlers, pipelines |
-| `events` | Experimental: listener queue checks as a type predicate | Registration order, bindings, queue options, after-commit behavior |
+| `events` | Experimental listener queue checks and object event payloads | Registration order, bindings, queue options, after-commit behavior |
 | `pipelines` | Experimental: literal middleware `handle` calls | Container, parameters, priorities, callbacks, custom pipelines |
 | `config` | Experimental: literal configuration paths | Every value, mutations, defaults, custom storage |
 | `raw` | Direct `Expression` construction (with `db.raw` or `rawdog.inline`) | Nothing. No sanitization or binding. |
@@ -280,7 +280,9 @@ Request cleanup retains nested key limits, skip hooks and custom exclusions. On 
 
 `events` emits an owned `Illuminate\Events\Dispatcher`. Its queue-interface reflection becomes a direct type check when the listener class and `ShouldQueue` are already loaded. Cold symbols use the original reflection inside its original exception handler, so autoload order and caught failures don't change. Listener resolution, `shouldQueue`, payload cloning, queue options and commit callbacks stay with Laravel.
 
-Unreleased: interface lists for already-loaded classes are cached. Listener registrations stay live.
+The dispatcher caches interface lists for already-loaded classes. Listener registrations stay live.
+
+With `framework.stock-helpers`, format 93 also specializes ordinary object events on a verified Laravel dispatcher. The first object event runs the native parser, including autoload of `Arr`. After a successful identity check, later object events use the concrete class name and a one-element payload containing the original object. String events, subclasses and unverified helpers retain the parser. Deferral, transaction callbacks and listener registration order remain under Laravel's control.
 
 ### SDK helper namespaces
 

@@ -653,7 +653,7 @@
         "tests/events.php",
         "tests/event-interfaces.php"
       ],
-      "boundary": "Live listeners, queue choices, wildcard order, hooks and substituted definitions remain native or guarded. The separate installed_extensions matrix additionally proves named event-interface and loaded queue-policy branches in a real installed fixture. Only the native class_implements function can populate the interface cache. Replaced helpers must run on each lookup.",
+      "boundary": "With framework.stock-helpers, the verified dispatcher can construct object payloads directly after native parsing on first use. Live listeners, queue choices, wildcard order, hooks and substituted definitions remain native or guarded. The separate installed_extensions matrix additionally proves named event-interface and loaded queue-policy branches in a real installed fixture. Only the native class_implements function can populate the interface cache. Replaced helpers must run on each lookup.",
       "provenance": [
         "candidate-ci",
         "prepared-alpha3-ci-77ff46c"
