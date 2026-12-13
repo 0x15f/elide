@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "status": "PREREGISTERED",
+  "kind": "PREREGISTERED-FIXED-SAMPLE-LINUX-CONFIRMATION",
+  "candidate_commit": "3eb78bb6d0137dceaca165ffe070c0244fbf45bc",
+  "experiment_id": "linux-x64-3eb78bb-confirm-v4",
+  "platform": "One fresh ubuntu-24.04 GitHub-hosted Linux x64 VM; not dedicated physical hardware",
+  "runtime": {
+    "php": "8.5.13",
+    "zts": false,
+    "base_linux_amd64_child": "sha256:feab1da432e89e2de60c795400be1f4b00d6bc76f50c79c0692c186fa3cce0b1",
+    "opcache_enable_cli": "1",
+    "opcache_file_update_protection": "0",
+    "jit": "tracing",
+    "jit_buffer_size": "64M",
+    "derived_image": "Actual immutable image ID, package inventory, binary/extensions/libraries frozen in prepared proof and root approval; apt rebuild is not claimed byte reproducible"
+  },
+  "workload_sha256": "337ee63a3c10456de4e65dfc8856155f2bd8c617296c2073a62227131d99d366",
+  "canonical_application_sha256": "64191b402fea03884339b7adc457bbe321b1f942410c5d9601fa31fd21b377ef",
+  "canonical_http_sha256": "f650bc0e1b750b950eeeed2d6126291739d3247b8ccd9dedf12a03803d1d094d",
+  "baseline": "Original native Laravel; same original kernel/socket request workload and response verification, unchanged stock flags with models OFF",
+  "kernel": {
+    "pairs": 20,
+    "requests_per_worker": 18000,
+    "measured_requests_total": 720000,
+    "internal_warmup_per_worker": 1024,
+    "one_sided_95_critical": 1.7291328
+  },
+  "socket": {
+    "pairs": 20,
+    "requests_per_worker": 20000,
+    "measured_requests_total": 800000,
+    "concurrency": 8,
+    "internal_warmup_per_worker": 1024,
+    "network_warmup_per_worker": 256,
+    "one_sided_95_critical": 1.96
+  },
+  "acceptance": {
+    "minimum_lower_bound_each": 1.6,
+    "requires_both_kernel_and_socket": true,
+    "paired_log_ratios": true,
+    "sample_variance_denominator": 19,
+    "full_precision_comparison": true
+  },
+  "ordering": "Run kernel once, then full HTTP once even if kernel statistical criterion fails. Do not inspect either statistic before both outputs and correctness checks are complete. Runtime/source/correctness failures stop and remain failed; no retry/resume.",
+  "approval": "Published preregistration plus exact unique run-attempt-1 root approval, binding workflow SHA/ref, ready/plan/runner/candidate/preregistration hashes, uploaded proof artifact ID/digest, expiry at most 30 minutes. Host polling only; close API before exact-CID network detach and original timers.",
+  "retention": "Retain every recoverable failure, raw result, response/source/runtime proof and actual generated artifact witness; missing evidence prevents acceptance. No favorable rerun of the same candidate or environment selection from outcomes.",
+  "interpretation": "The format 93 candidate changes guarded constructor and method argument dispatch, controller parameter scans, middleware, validation, helper lookup and object event parsing. The independent synthetic workload retains its original stock configuration. This experiment measures the combined build and cannot establish individual pass, Octane, raw expression, database or general application gains. Both one-sided lower bounds must reach 1.60. Both earlier measured failures and v3 preflight failure 49069715460 remain recorded. No runtime was created in v3. This pin includes the existing stock screen evidence and identical format 93 production files."
+}

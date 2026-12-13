@@ -8,7 +8,7 @@ def configure(checkout,work,prereg,candidate,experiment,image,export,mode="readi
   if re.fullmatch('[a-f0-9]{40}',s) is None:raise ValueError('full immutable commit required')
  if re.fullmatch('[a-z0-9][a-z0-9-]{5,63}',experiment) is None:raise ValueError('invalid experiment')
  if not work.is_absolute() or work.exists():raise ValueError('fresh absolute work required')
- plan_path='tools/confirmation/plans/'+('linux-formal-v3.json' if mode=='prepare-confirm' else 'linux-readiness-v1.json')
+ plan_path='tools/confirmation/plans/'+('linux-formal-v4.json' if mode=='prepare-confirm' else 'linux-readiness-v1.json')
  if mode=='prepare-confirm':
   plan=json.loads((checkout/plan_path).read_text())
   if plan.get('status')!='PREREGISTERED' or plan.get('candidate_commit')!=candidate or plan.get('experiment_id')!=experiment:raise ValueError('formal plan is pending or identity differs')
