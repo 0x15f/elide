@@ -1,0 +1,5 @@
+{
+    "package": "0x15f/elide",
+    "type": "patch",
+    "summary": "Specialize common array lookups and string comparisons on reviewed Laravel sources with http.middleware and framework.stock-helpers enabled. Guard builtin bindings at compilation and class loading, and keep custom and preloaded implementations native."
+}

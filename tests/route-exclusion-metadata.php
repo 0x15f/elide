@@ -110,6 +110,41 @@ class OverrideProbe extends Probe {
 }
 ');
     Filesystem::write($root.'/Collection.substitute.php', file_get_contents((new ReflectionClass(Collection::class))->getFileName()));
+    Filesystem::write($root.'/action.php', <<<'PHP'
+<?php
+use Illuminate\Routing\Route;
+use ElideTerminationFixture\Plain;
+use ElideTerminationFixture\Excluded;
+use ElideTerminationFixture\MethodExcluded;
+$calls = 0;
+$shadow = static function () {
+    eval('namespace Illuminate\\Support; function explode(...$args) { ++$GLOBALS["calls"]; return \\explode(...$args); }');
+};
+if ($variant === 'action-helper') { $shadow(); }
+if ($variant === 'action-substitute') {
+    eval('namespace Illuminate\\Routing; class RouteAction { public static function containsSerializedClosure(array $action) { ++$GLOBALS["calls"]; return false; } }');
+}
+class CustomRoute extends Route {
+    public function getControllerClass() { ++$GLOBALS['calls']; return parent::getControllerClass(); }
+}
+$route = (new ReflectionClass(Route::class))->newInstanceWithoutConstructor();
+$cases = [];
+$check = static function ($controller, $uses, $excluded = []) use (&$cases) {
+    $controller->action = ['uses' => $uses, 'excluded_middleware' => $excluded];
+    $cases[] = $controller->excludedMiddleware();
+};
+$check($route, Plain::class.'@run');
+$check($route, Plain::class.'@run', ['live']);
+if ($variant === 'action-late') { $shadow(); }
+$check($route, Plain::class.'@alternate');
+$check($route, Excluded::class.'@run');
+$check($route, MethodExcluded::class.'@run', ['extra']);
+$check($route, '\\'.Plain::class.'@run');
+$check($route, static function () {});
+$check((new ReflectionClass(CustomRoute::class))->newInstanceWithoutConstructor(), Plain::class.'@run');
+$vars = (new ReflectionMethod(Route::class, 'excludedControllerMiddleware'))->getStaticVariables();
+echo json_encode(['cases'=>[$cases, $calls], 'ready'=>$vars['__elidePlainActions'] ?? false], JSON_THROW_ON_ERROR);
+PHP);
     Filesystem::write($root.'/run.php', '<?php
 require __DIR__.\'/vendor/autoload.php\';
 $mode = $argv[1] ?? \'native\';
@@ -119,6 +154,7 @@ if ($variant === \'preloaded-route\') class_exists(Illuminate\\Routing\\Route::c
 require __DIR__.\'/app/Fixtures.php\';
 if ($mode === \'compiled\') require __DIR__.\'/.elide/autoload.php\';
 require __DIR__.\'/Probes.php\';
+if (str_starts_with($variant, \'action-\')) { require __DIR__.\'/action.php\'; exit; }
 $feature = method_exists(Illuminate\\Routing\\Route::class, \'attributeProvidedControllerMiddlewareExclusions\');
 if ($variant === \'active-helper\') eval(\'namespace Illuminate\\\\Support; function array_filter($items, $callback=null, $mode=0) { $GLOBALS["events"][]="active-array-filter"; return ["observable-helper-result"]; }\');
 $GLOBALS[\'events\'] = [];
@@ -237,6 +273,17 @@ echo json_encode([\'runtime\'=>$runtime,\'cases\'=>$out,\'definitions\'=>$defini
             throw new RuntimeException('Tracing JIT was requested but not active in the child.');
         }
         $checks[$variant] = ['cases' => count($compiled['cases']), 'definitions' => $compiled['definitions'], 'hits' => $compiled['hits'], 'parity' => true, 'runtime' => $compiled['runtime']];
+    }
+    if ($enabled && str_contains(file_get_contents($root.'/.elide/framework/Route.php'), '$__elidePlainActions')) {
+        foreach (['action-ordinary', 'action-helper', 'action-late', 'action-substitute'] as $variant) {
+            $native = $invoke('native', $variant);
+            $compiled = $invoke('compiled', $variant);
+            $expected = in_array($variant, ['action-ordinary', 'action-late'], true);
+            if ($native['cases'] !== $compiled['cases'] || $compiled['ready'] !== $expected || $native['ready']) {
+                throw new RuntimeException('Controller callback shortcut mismatch: '.$variant);
+            }
+            $checks[$variant] = ['ready' => $expected, 'parity' => true];
+        }
     }
     // Rejected generated-byte mutation must not be hidden by metadata caching.
     $target = $root.'/.elide/'.($enabled ? 'framework/Route.php' : 'framework/Controller.php');

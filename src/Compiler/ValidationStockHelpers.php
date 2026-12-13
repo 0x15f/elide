@@ -18,7 +18,7 @@ final class ValidationStockHelpers
         if (! $stockHelpers) {
             return $method;
         }
-        if (! in_array($method->name->toString(), ['__elide_builtinSuccess', 'setRules', 'addRules', 'replacePlaceholders', 'validated'], true)) {
+        if (! in_array($method->name->toString(), ['__elide_builtinSuccess', 'setRules', 'addRules', 'replacePlaceholders', 'parseData', 'validated'], true)) {
             throw new LogicException('Validation stock helper recipe is unsupported.');
         }
         (new NodeTraverser(new class($method->name->toString()) extends NodeVisitorAbstract
@@ -64,7 +64,7 @@ final class ValidationStockHelpers
                     && $node->name->toString() === 'function_exists' && count($node->args) === 1
                     && $node->args[0]->value instanceof Node\Scalar\String_
                     && str_starts_with(strtolower($node->args[0]->value->value), 'illuminate\\')) {
-                    if ($this->recipe !== 'replacePlaceholders' || ! in_array($node->args[0]->value->value,
+                    if (! in_array($this->recipe, ['replacePlaceholders', 'parseData'], true) || ! in_array($node->args[0]->value->value,
                         ['Illuminate\\Validation\\str_replace', 'Illuminate\\Validation\\is_array'], true)) {
                         throw new LogicException('Validation stock helper literal guard is unsupported.');
                     }

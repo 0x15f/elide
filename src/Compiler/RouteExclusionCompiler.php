@@ -8,9 +8,11 @@ use Elide\Diagnostic;
 use Elide\Source\Definition;
 use Elide\Source\Metadata;
 use Elide\Source\StableClass;
+use Elide\Source\Syntax;
 use LogicException;
 use PhpParser\Node\Stmt\Class_;
 use PhpParser\ParserFactory;
+use PhpParser\PrettyPrinter\Standard;
 use ReflectionClass;
 use ReflectionException;
 use ReflectionMethod;
@@ -93,6 +95,7 @@ final class RouteExclusionCompiler
             }
             $prefix = GeneratedSyntax::method('private function guard() { if ('.$guard.') { return []; } }');
             $method->stmts = [...$prefix->stmts, ...$method->stmts];
+            $action = self::simpleAction($framework, $root, $definitions);
             $declarations = (new ParserFactory)->createForNewestSupportedVersion()->parse('<?php class Metadata { private const __ELIDE_EMPTY_EXCLUSION_PLANS = '.var_export($plans, true).'; private const __ELIDE_EMPTY_EXCLUSION_DEFINITIONS = '.var_export($definitions, true).'; private static array $__elideEmptyExclusionDefinitions = []; }');
             $metadata = $declarations[0] ?? null;
             if (! $metadata instanceof Class_) {
@@ -103,6 +106,16 @@ final class RouteExclusionCompiler
             $this->diagnostics[] = new Diagnostic('routes', 'compiled', 'controller-exclusion-attributes', 'Entirely attribute-free controller metadata skips warm empty reflection/collection work; cold dependencies, any attributes, substituted definitions and live dependency helper overrides retain the native method.');
 
             $generated = $framework->generate();
+            if ($action !== []) {
+                $source = $generated['files']['framework/Route.php'];
+                $start = strpos($source, 'public function excludedControllerMiddleware()');
+                $guardAt = $start === false ? false : strpos($source, 'if (!$this->isControllerAction())', $start);
+                $returnAt = $start === false ? false : strpos($source, 'return $this->attributeProvidedControllerMiddlewareExclusions($controllerClass, $controllerMethod);', $start);
+                if ($guardAt !== false && $returnAt !== false && $guardAt < $returnAt) {
+                    $source = substr_replace($source, $action[1], $returnAt, 0);
+                    $generated['files']['framework/Route.php'] = substr_replace($source, $action[0], $guardAt, 0);
+                }
+            }
             $generated['map'][$route]['allow_loaded'] = true;
 
             return $generated;
@@ -111,6 +124,69 @@ final class RouteExclusionCompiler
 
             return $empty;
         }
+    }
+
+    // Both handling and termination request exclusions. Keep that live attribute call, but
+    // avoid reconstructing the same class and method twice for known plain controller names.
+    private static function simpleAction(FrameworkClass $framework, string $root, array &$definitions): array
+    {
+        $actions = [
+            'Illuminate\\Routing\\Route' => '09c9362619252a9f8cde31dc5ded6fd19fc0e38dafae711903aa17bb71169f2b',
+            'Illuminate\\Routing\\RouteAction' => '941a290950bd89234513ff3adc140a61d39ffcbf9a36bf75cfcf144373e801a3',
+            'Illuminate\\Support\\Str' => '007c2964dcc5209ef24f85e58125237665dfc8cd92fb047d63b298288117ff62',
+        ];
+        $checks = $live = [];
+        foreach ($actions as $name => $hash) {
+            $class = new ReflectionClass($name);
+            $file = $class->getFileName();
+            if ($class->getName() !== $name || $file === false || ! is_file($file) || Syntax::digest($file) !== $hash) {
+                return [];
+            }
+            if ($name === 'Illuminate\\Routing\\Route') {
+                continue;
+            }
+            Metadata::useClass($class);
+            $definitions += Definition::of($class, $root);
+            $key = var_export($name, true);
+            $checks[] = '\\class_exists('.$key.', false) && \\Elide\\Runtime\\DefinitionPlan::accepts('.$key.', self::__ELIDE_EMPTY_EXCLUSION_DEFINITIONS)';
+        }
+        foreach (['Routing\\is_string', 'Support\\is_null', 'Support\\is_iterable', 'Support\\str_starts_with', 'Support\\str_contains', 'Support\\explode'] as $name) {
+            $live[] = '! \\function_exists('.var_export('Illuminate\\'.$name, true).')';
+        }
+        foreach (['is_array', 'is_string', 'is_null', 'is_iterable', 'str_starts_with', 'str_contains', 'explode'] as $name) {
+            $name = var_export($name, true);
+            $checks[] = '\\function_exists('.$name.') && (new \\ReflectionFunction('.$name.'))->isInternal()';
+        }
+        $method = $framework->declaration->getMethod('excludedControllerMiddleware');
+        if ($method === null || count($method->stmts ?? []) !== 3) {
+            return [];
+        }
+        $prefix = GeneratedSyntax::method(strtr(<<<'PHP'
+private function prefix() {
+    static $__elidePlainActions, $__elideActionMetadata;
+    if ($__elidePlainActions && $this::class === self::class
+        && isset($this->action) && \is_array($this->action) && isset($this->action['uses']) && \is_string($this->action['uses']) && __LIVE__) {
+        $parts = \explode('@', $this->action['uses'], 2);
+        if (isset($parts[1]) && isset(self::__ELIDE_EMPTY_EXCLUSION_PLANS[$parts[0]][$parts[1]])) {
+            return $this->attributeProvidedControllerMiddlewareExclusions($parts[0], $parts[1]);
+        }
+    }
+}
+PHP, ['__LIVE__' => implode(' && ', $live)]));
+        // Prime every native helper lookup before eliding a parse. Never cache the action or attributes.
+        $prime = GeneratedSyntax::method(strtr(<<<'PHP'
+private function prime() {
+    if ($__elidePlainActions === null && $this::class === self::class
+        && __LIVE__ && ($__elideActionMetadata ??= (__CHECKS__)) && isset($this->action) && \is_array($this->action) && isset($this->action['uses'])
+        && \is_string($this->action['uses']) && \is_string($controllerClass) && \is_string($controllerMethod)
+        && $this->action['uses'] === $controllerClass.'@'.$controllerMethod && isset(self::__ELIDE_EMPTY_EXCLUSION_PLANS[$controllerClass][$controllerMethod])) {
+        $__elidePlainActions = true;
+    }
+}
+PHP, ['__LIVE__' => implode(' && ', $live), '__CHECKS__' => implode(' && ', $checks)]));
+        $printer = new Standard;
+
+        return [MethodBodySource::singleLine($printer->prettyPrint($prefix->stmts)), MethodBodySource::singleLine($printer->prettyPrint($prime->stmts))];
     }
 
     private const DEPENDENCIES = [

@@ -27,9 +27,31 @@ final class FrameworkOverlay
         }
         spl_autoload_register(static function (string $class) use ($active, $directory): void {
             if (isset($active[$class])) {
-                require $directory.'/'.$active[$class]['file'];
+                $entry = $active[$class];
+                // Recheck at declaration, since helpers may be loaded after activation.
+                if (isset($entry['builtins']) && ! self::stockBuiltins($class, $entry['builtins'])) {
+                    $source = self::source($entry['original']);
+                    DefinitionPlan::framework($source, $source);
+                    require_once $source;
+
+                    return;
+                }
+                require $directory.'/'.$entry['file'];
             }
         }, true, true);
+    }
+
+    /** @param list<string> $names */
+    public static function stockBuiltins(string $class, array $names): bool
+    {
+        $scope = \substr($class, 0, \strrpos($class, '\\') + 1);
+        foreach ($names as $name) {
+            if (\function_exists($scope.$name) || ! \function_exists($name) || ! (new \ReflectionFunction($name))->isInternal()) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /** Called inside a generated pure-declaration file, immediately before its conditional class. */

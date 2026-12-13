@@ -150,7 +150,7 @@ final class MethodCompiler
         ksort($cases);
         ksort($definitions);
 
-        return "<?php\n\nnamespace Elide\\Generated;\n\nfinal class MethodDefinitions\n{\n".
+        return "<?php\n\nnamespace Elide\\Generated;\n\nuse function array_key_exists, count, is_array, is_object, is_string;\n\nfinal class MethodDefinitions\n{\n".
             '    public const TYPES = '.var_export($definitions, true).";\n".
             '    public const CALLBACKS = '.var_export($callbackPolicy, true).";\n}\n\ntrait CallsServices\n{\n".
             '    private static array $__elideCallCallbacks = [];'."\n".

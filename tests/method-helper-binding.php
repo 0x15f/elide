@@ -22,7 +22,9 @@ if (($argv[1] ?? '') === 'child') {
     $container = $mode === 'compiled' ? new Container : new Illuminate\Container\Container;
     $target = new Target;
     if ($when === 'late') {
-        $container->call([$target, 'answer']);
+        if ($container->call([$target, 'answer']) !== []) {
+            throw new RuntimeException('Expected an unmodified call before installing the late helper.');
+        }
     }
     $GLOBALS['method_helper_effects'] = 0;
     $body = $helper === 'array_merge' ? 'function array_merge(...$arrays)' : 'function array_values($array)';
@@ -62,8 +64,11 @@ try {
             if ($rows['native'] !== $rows['compiled']) {
                 throw new RuntimeException($helper.' '.$when.' binding differs: '.json_encode($rows));
             }
-            if (($when === 'early' && $rows['native'][1] < 1) || ($when === 'late' && $rows['native'][1] !== 0)) {
-                throw new RuntimeException('Probe did not exercise the expected PHP helper binding: '.json_encode($rows));
+            // A warmed namespace lookup can bind differently with OPcache. Require
+            // the exact native result and effect count for either binding outcome.
+            $intercepted = $rows['native'][0] === ['helper-value'] && $rows['native'][1] > 0;
+            if (! $intercepted && ! ($when === 'late' && $rows['native'] === [[], 0])) {
+                throw new RuntimeException($helper.' '.$when.' unexpected native binding: '.json_encode($rows));
             }
         }
     }

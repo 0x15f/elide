@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace Elide\Compiler;
 
 use Elide\Diagnostic;
+use Elide\Runtime\FrameworkOverlay;
 use Elide\Source\Definition;
 use Elide\Source\Metadata;
+use Elide\Source\Syntax;
 use LogicException;
 use PhpParser\Node;
 use ReflectionClass;
@@ -79,7 +81,20 @@ final class ContainerCallbackCompiler
                     'The separately verified resolver body keeps native declaration and closure source ranges.');
             }
 
-            return ['files' => ['framework/Container.php' => $source], 'map' => [$class => ['file' => 'framework/Container.php', 'original' => $original, 'allow_loaded' => true]]];
+            $entry = ['file' => 'framework/Container.php', 'original' => $original, 'allow_loaded' => true];
+            // The live prefix is emitted only under the stock-helper contract.
+            if ($makePrefix !== null && in_array(Syntax::digest($file), [
+                'fae6eca6d7d0421c9d9d237349eb91ecdd5b33caebfa6fe3befc019f5f57daf8',
+                'f9d84127dfb36836a5b54c6c1620f12cfb8a794e516e3c2b2f9c06999c9c359f',
+            ], true) && FrameworkOverlay::stockBuiltins($class, ['is_null'])) {
+                $entry['builtins'] = ['is_null'];
+                $source = str_replace('namespace Illuminate\\Container;', 'namespace Illuminate\\Container; use function is_null;', $source, $replacements);
+                if ($replacements !== 1) {
+                    throw new LogicException('Ambiguous builtin specialization site.');
+                }
+            }
+
+            return ['files' => ['framework/Container.php' => $source], 'map' => [$class => $entry]];
         } catch (LogicException|\ReflectionException $error) {
             $this->diagnostics[] = new Diagnostic('container-callbacks', 'fallback', $class.'::fireResolvingCallbacks', $error->getMessage());
 

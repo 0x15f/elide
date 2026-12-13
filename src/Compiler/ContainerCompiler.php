@@ -99,7 +99,7 @@ final class ContainerCompiler
                         $instructions[] = '                    try {'."\n".
                             '                        $elideAbstract = $this->getAlias('.$key.');'."\n".
                             '                        $elideConcrete = $this->getContextualConcrete($elideAbstract);'."\n".
-                            '                        $elideVariadic = is_array($elideConcrete)'."\n".
+                            '                        $elideVariadic = \\is_array($elideConcrete)'."\n".
                             '                            ? array_map(fn ($abstract) => $this->resolve($abstract), $elideConcrete)'."\n".
                             '                            : $this->make('.$key.');'."\n".
                             '                    } catch (\\Illuminate\\Contracts\\Container\\BindingResolutionException $error) {'."\n".
@@ -174,7 +174,7 @@ final class ContainerCompiler
             '    private static array $__elideBuildDefinitions = [];'."\n".
             ($noopAttributes ? '    private static array $__elideClassAttributePolicies = [];'."\n" : '').
             '    public function build($concrete)'."\n    {\n".
-            '        if (! is_string($concrete)) { return parent::build($concrete); }'."\n".
+            '        if (! \\is_string($concrete)) { return parent::build($concrete); }'."\n".
             '        if (! (self::$__elideBuildCallbacks[$this::class] ??= \\Elide\\Runtime\\AttributeCallbacks::stock($this, BuildCallbackPolicy::POLICY))) { return parent::build($concrete); }'."\n".
             '        if ('.($literalOverrides ? '! \\is_array($this->with) || ($this->with === [] ? [] : $this->with[\\array_key_last($this->with)]) !== []' : '$this->getLastParameterOverride() !== []').') {'."\n".
             '            return parent::build($concrete);'."\n        }\n".

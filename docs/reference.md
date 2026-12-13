@@ -69,7 +69,7 @@ Intrinsics are promises you make about your deployment. Each one unlocks a speci
 | `framework.stock-helpers` | SDK namespaces never gain helper-function overrides during the process | Constructor/method injection, graph stages and per-call-check-free SDK overlays. See [SDK helper namespaces](#sdk-helper-namespaces). |
 | `release.immutable` | Release files never change after `verify` | A cheap activation header instead of fingerprint scans. See [Immutable release contract](#immutable-release-contract). |
 | `controllers.lazy` | Elide exclusively owns its two generated controller symbols, and your integration permits their delayed loading | Defers controller declarations and their parent-definition guard until first autoload. Requires `controllers`. See [Lazy controller declarations](#lazy-controller-declarations). |
-| `http.middleware` | Nothing extra | Default global HTTP middleware become constructor-compilation candidates. |
+| `http.middleware` | Nothing extra | Discover global middleware. With `pipelines` and `framework.stock-helpers`, also specialize supported `Arr` and `Str` methods. |
 | `attributes.noop` | Nothing extra | Skipping no-op class-attribute walks. |
 | `graphs.stages` | Extends `framework.stock-helpers` | Inert warm branches of `getConcrete`, `getExtenders` and `isShared` in graph factories. |
 | `graphs.pure` | Extends `framework.stock-helpers` | Flattening warm structural graphs into nested `new` expressions. |
@@ -246,7 +246,7 @@ Unreleased: eligible literal accessors read a warm `resolvedInstance` entry in t
 
 `models` compiles native casts (scalar, float, JSON, object, collection, date, timestamp), direct entry into custom cast pipelines, traditional and `Attribute` accessor lookup, and typed relation lookup. Casters, accessors and relations still come from live factories, with Laravel's lazy loading, caching and writeback. Changed cast registries, cached casts, missing attributes, custom pipelines and subclasses fall back.
 
-Unreleased, with `framework.stock-helpers`: primitive casts read current cast definitions and cache only immutable decisions. Private storage shadows and uninitialized storage fall back.
+Unreleased, with `framework.stock-helpers`: primitive casts read current cast definitions and cache only immutable decisions. Private storage shadows and uninitialized storage fall back. Generated `getAttribute()` methods compare keys strictly against the compiled casts, accessors and relations. Unrelated keys go straight to Laravel without reflecting on model storage. A cold dependency can cause the whole model to load from its original file. Check the declaring class of `getAttribute()` in the worker to confirm activation.
 
 ### Route action calls
 
@@ -271,6 +271,10 @@ Unreleased: recursive placeholder replacement reuses current needles; FormReques
 `pipelines` emits an owned `Illuminate\Pipeline\Pipeline`. Known public `handle` methods get literal calls inside Laravel's middleware closure and exception frame. Container replacements, parameters, priorities, repeated `$next` calls, callbacks and routing hooks stay live. Custom pipelines, other method names and substituted middleware stay native. When the parser matches the stock body, bare middleware class names get literal parse results.
 
 Unreleased, with `framework.stock-helpers`: an exact Router with a flat middleware list (no exclusions, aliases or groups) skips collection transformations, and stock parsers cache up to 64 parses of at most 4,096 bytes each. Sorting, priorities and construction stay live. No middleware or request object is cached.
+
+With both `http.middleware` and `framework.stock-helpers`, the pipeline pass also specializes common operations in reviewed versions of `Illuminate\Support\Arr` and `Illuminate\Support\Str`. These classes affect **all callers in the worker**, including code outside middleware. Direct array lookups use integer or string keys. Missing and nested keys keep Laravel's lookup logic. String comparisons handle single string needles and retain native case folding and iterable handling. Preloaded classes, unknown source hashes and helper overrides detected at declaration keep native implementations. The stock helper contract applies for the rest of the process.
+
+Request cleanup retains nested key limits, skip hooks and custom exclusions. On termination Laravel still gathers the current middleware list, resolves each entry and invokes its termination hook when present. Only plain names qualify for the warmed parser shortcut. Parameterized names use the original parser.
 
 ### Event listeners
 
@@ -335,7 +339,7 @@ Supported one-argument `DB::raw()` calls become `new Illuminate\Database\Query\E
 
 ### Existing rawdog imports
 
-Choose `'passes' => ['raw']` with `'intrinsics' => ['rawdog.inline']` to inline `use function Rawdog\rawdog;` calls, including aliases and fully qualified calls. This contract assumes the behavior of `0x15f/rawdog` 0.1.0 throughout the deployment. It works independently of `db.raw`. A different helper definition loaded during compilation keeps its native calls.
+Choose `'passes' => ['raw']` with `'intrinsics' => ['rawdog.inline']` to inline `use function Rawdog\rawdog;` calls, including aliases and fully qualified calls. This contract assumes stock `0x15f/rawdog` 0.1.0 behavior, no changes to its helper namespace and Laravel’s ordinary `Expression` constructor throughout the deployment. It works independently of `db.raw`. A different helper definition loaded during compilation keeps its native calls.
 
 The compiler accepts one positional string or numeric literal in a value context, including query builder arguments. For example, `$query->select(rawdog('count(*)'))` compiles to `$query->select(new \Illuminate\Database\Query\Expression('count(*)'))`. Variables, named arguments, unpacking, additional arguments, expressions with side effects and callables keep their original syntax. Even a variable read can issue a warning before Laravel autoloads the expression class.
 

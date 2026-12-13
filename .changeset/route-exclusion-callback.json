@@ -1,0 +1,5 @@
+{
+    "package": "0x15f/elide",
+    "type": "patch",
+    "summary": "Avoid repeated controller callback parsing when gathering route middleware exclusions for verified Laravel actions. Keep live exclusions, attributes and custom helpers observable."
+}
