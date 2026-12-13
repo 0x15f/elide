@@ -63,7 +63,12 @@ final class ContainerCallbackCompiler
                 $this->diagnostics[] = new Diagnostic('container-transients', 'compiled', $class.'::resolve', 'Warm transient preamble preserves the native stack and live construction.');
             }
             if ($makePrefix !== null && $resolveBody === null && $insertions === []) {
-                $this->diagnostics[] = new Diagnostic('container-transients', 'fallback', $class.'::resolve', 'Unsupported transient resolver protocol.');
+                // Laravel 12 performs stack-sensitive contextual lookup even with
+                // an empty map. This optional optimization is inapplicable there.
+                $legacy = NativeMethod::matches(NativeMethod::read($class, 'getContextualConcrete'), ...LiveInstanceProtocol::LEGACY_METHODS['getContextualConcrete']);
+                $this->diagnostics[] = $legacy
+                    ? new Diagnostic('container-transients', 'skipped', $class.'::resolve', 'Native contextual lookup observes the build stack.')
+                    : new Diagnostic('container-transients', 'fallback', $class.'::resolve', 'Unsupported transient resolver protocol.');
             }
             if ($callbacks) {
                 $this->diagnostics[] = new Diagnostic('container-callbacks', 'compiled', $class.'::fireResolvingCallbacks',
