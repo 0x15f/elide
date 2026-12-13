@@ -15,6 +15,8 @@ final class RawdogPass extends NodeVisitorAbstract
 
     private const SOURCE_SHA256 = '94e84e9fd12239c96e6ac63539f7f096aaf733253097cdcdcac42c90aeae89aa';
 
+    private const BRIDGE_SHA256 = '08b9d948210d863bf9adf0a245efa6e6c594ea2decfc1f5e7cf228dca96de24d';
+
     public array $diagnostics = [];
 
     public function __construct(private readonly string $file) {}
@@ -60,6 +62,6 @@ final class RawdogPass extends NodeVisitorAbstract
 
         $file = (new \ReflectionFunction(self::FUNCTION_NAME))->getFileName();
 
-        return $file !== false && is_file($file) && hash_file('sha256', $file) === self::SOURCE_SHA256;
+        return $file !== false && is_file($file) && in_array(hash_file('sha256', $file), [self::SOURCE_SHA256, self::BRIDGE_SHA256], true);
     }
 }

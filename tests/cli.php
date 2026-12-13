@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require dirname(__DIR__).'/vendor/autoload.php';
+require_once __DIR__.'/support/php-child.php';
 
 use Elide\Support\Filesystem;
 
@@ -138,11 +139,63 @@ PHP);
     expect($code === 0, 'Execute imported rawdog calls without the helper: '.$error);
     [$code] = run([...$cli, 'clean', '--project='.$root]);
     expect($code === 0, 'Clean import overlay');
+    // The original 0.1.0 helper with only its PHPDoc token removed.
+    $source = '';
+    foreach (token_get_all(file_get_contents($package.'/src/Runtime/rawdog.php')) as $token) {
+        if (! is_array($token) || $token[0] !== T_DOC_COMMENT) {
+            $source .= is_array($token) ? $token[1] : $token;
+        }
+    }
+    expect(hash('sha256', $source) === 'cbacb72fb0d382052072a320bc5cfb3d3a30ce209437ca1810acc2bec2608788', 'Keep the executable rawdog 0.1.0 source unchanged');
+    // The application chooses when to register the bridge. No Composer autoload side effects.
+    Filesystem::write($root.'/bridge.php', <<<'PHP'
+<?php
+require_once __DIR__.'/vendor/autoload.php';
+$existing = function_exists('Rawdog\rawdog');
+Elide\Rawdog::register();
+Elide\Rawdog::register();
+if (!$existing && !function_exists('Rawdog\rawdog')) { exit(10); }
+PHP);
+    Filesystem::write($root.'/dynamic.php', <<<'PHP'
+<?php
+use function Rawdog\rawdog as sql;
+require_once __DIR__.'/vendor/autoload.php';
+if (function_exists('Rawdog\rawdog')) { exit(1); }
+require __DIR__.'/bridge.php';
+if ($argv[1] === 'compiled') { require __DIR__.'/.elide/autoload.php'; }
+$grammar = new Illuminate\Database\Query\Grammars\Grammar(new Illuminate\Database\Connection(null));
+$values = array_map(fn ($e) => $e->getValue($grammar), Demo\Greeting::expressions());
+if ($values !== ['sum(price)', 'count(*)', 0, 2.5, 'avg(price)']) { exit(2); }
+$call = sql(...);
+foreach (['count(*)', 4, 1.5, false, null, new stdClass] as $value) {
+    foreach ([sql($value), sql(value: $value), sql(...[$value]), $call($value)] as $item) {
+        if ($item::class !== Illuminate\Database\Query\Expression::class || $item->getValue($grammar) !== $value) { exit(3); }
+    }
+}
+try { Demo\Greeting::unsupported('count(*)'); exit(4); }
+catch (InvalidArgumentException $e) {
+    if ($e->getMessage() !== 'rawdog() does not accept bindings; use a query builder binding method.') { exit(5); }
+}
+try { sql(); exit(6); } catch (ArgumentCountError $e) {}
+PHP);
+    [$code, $output, $error] = run([PHP_BINARY, '-d', 'auto_prepend_file='.$root.'/bridge.php', $package.'/bin/elide', 'compile', '--project='.$root, '--json']);
+    expect($code === 0 && $error === '', 'Compile with registered bridge: '.$error);
+    $report = json_decode($output, true, flags: JSON_THROW_ON_ERROR);
+    expect($sites === array_count_values(array_column(array_filter($report['diagnostics'], fn ($d) => $d['pass'] === 'raw'), 'status')), 'Bridge retains identical literal and fallback counts');
+    foreach (['native', 'compiled'] as $mode) {
+        [$code, , $error] = run(testPhpChild($root.'/dynamic.php', $mode));
+        expect($code === 0 && $error === '', 'Bridge survives '.$mode.' execution without a separate helper package: '.$error);
+    }
+    [$code] = run([...$cli, 'clean', '--project='.$root]);
+    expect($code === 0, 'Clean bridge overlay');
+
     Filesystem::write($root.'/elide.php', "<?php return ['passes' => ['raw'], 'intrinsics' => ['db.raw']];");
     [$code, $output] = run([...$cli, 'analyze', '--project='.$root, '--json']);
     expect($code === 0 && ! array_filter(json_decode($output, true, flags: JSON_THROW_ON_ERROR)['diagnostics'], fn ($d) => $d['pass'] === 'raw'), 'db.raw alone never compiles rawdog');
     Filesystem::write($root.'/elide.php', "<?php return ['passes' => ['raw'], 'intrinsics' => ['rawdog.inline']];");
     Filesystem::write($root.'/custom.php', '<?php namespace Rawdog; function rawdog($value) { return "custom"; }');
+    [$code, , $error] = run([PHP_BINARY, '-r', 'require $argv[1]; require $argv[2]; exit(\Rawdog\rawdog(0) === "custom" ? 0 : 1);', $root.'/custom.php', $root.'/bridge.php']);
+    expect($code === 0 && $error === '', 'An already defined helper wins');
     [$code, $output] = run([PHP_BINARY, '-d', 'auto_prepend_file='.$root.'/custom.php', $package.'/bin/elide', 'analyze', '--project='.$root, '--json']);
     expect($code === 0, 'Custom function analysis runs');
     expect(count(array_filter(json_decode($output, true, flags: JSON_THROW_ON_ERROR)['diagnostics'], fn ($d) => $d['pass'] === 'raw' && $d['status'] === 'fallback')) === 12, 'Custom helper remains native');
