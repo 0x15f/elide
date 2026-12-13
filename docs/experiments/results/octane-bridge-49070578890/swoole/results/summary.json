@@ -1,0 +1,10 @@
+{
+  "extension": "swoole",
+  "commit": "d9209e5a6e3d13709a17c2e11a4a72f01499d0b5",
+  "workers": {
+    "rawdog": "12-5bf7ac46aa9f",
+    "elide": "12-797d92ebf01f"
+  },
+  "responses": 18,
+  "handled_errors": 6
+}

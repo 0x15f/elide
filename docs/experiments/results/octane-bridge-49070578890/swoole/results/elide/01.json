@@ -1,0 +1,35 @@
+{
+  "status": 200,
+  "generation": "12-797d92ebf01f",
+  "count": "1",
+  "body": {
+    "health": {
+      "php": "8.5.13",
+      "swoole": "6.3.1",
+      "octane": "v2.27.0",
+      "rawdog_installed": false,
+      "rawdog_function": true,
+      "elide_installed": true,
+      "app_class": "Elide\\Generated\\Application",
+      "pid": 12,
+      "opcache": true,
+      "jit": true,
+      "jit_kind": 5,
+      "jit_buffer_size": 67108848,
+      "raw_compiled": true,
+      "workload_sha256": "f5ea3dab1b2f5cb1cad84708a3b2a0d6faf02cef53dbb45bbeefb55e803c800a",
+      "rawdog_calls": 0
+    },
+    "phase": "before",
+    "controller": ".elide/source/app/BridgeController.php",
+    "controller_sha256": "9f0d4a0a356df9e583d80937122f72506bb0798f1c43e4b4c57ddba0c70a75ff",
+    "helper": "elide/src/Runtime/rawdog.php",
+    "helper_sha256": "08b9d948210d863bf9adf0a245efa6e6c594ea2decfc1f5e7cf228dca96de24d",
+    "row": {
+      "literal_value": 1,
+      "dynamic_value": 2,
+      "named_value": 4,
+      "callable_value": 5
+    }
+  }
+}

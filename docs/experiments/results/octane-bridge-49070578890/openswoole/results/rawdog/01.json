@@ -1,0 +1,35 @@
+{
+  "status": 200,
+  "generation": "12-89bfc98f24aa",
+  "count": "1",
+  "body": {
+    "health": {
+      "php": "8.5.13",
+      "openswoole": "26.11.1",
+      "octane": "v2.27.0",
+      "rawdog_installed": true,
+      "rawdog_function": true,
+      "elide_installed": false,
+      "app_class": "Illuminate\\Foundation\\Application",
+      "pid": 12,
+      "opcache": true,
+      "jit": true,
+      "jit_kind": 5,
+      "jit_buffer_size": 67108848,
+      "raw_compiled": false,
+      "workload_sha256": "41b7592e22583370950eb99d839a38322dff13e5f10408311c41884ca9664185",
+      "rawdog_calls": 3
+    },
+    "phase": "before",
+    "controller": "app/BridgeController.php",
+    "controller_sha256": "1d5e30b8771acf64bbd07495f7fe23914248416ae25d1c5330869cb649dc140f",
+    "helper": "rawdog/src/functions.php",
+    "helper_sha256": "94e84e9fd12239c96e6ac63539f7f096aaf733253097cdcdcac42c90aeae89aa",
+    "row": {
+      "literal_value": 1,
+      "dynamic_value": 2,
+      "named_value": 4,
+      "callable_value": 5
+    }
+  }
+}

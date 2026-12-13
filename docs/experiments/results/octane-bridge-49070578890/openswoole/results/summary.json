@@ -1,0 +1,10 @@
+{
+  "extension": "openswoole",
+  "commit": "d9209e5a6e3d13709a17c2e11a4a72f01499d0b5",
+  "workers": {
+    "rawdog": "12-89bfc98f24aa",
+    "elide": "12-996cbbc2654a"
+  },
+  "responses": 18,
+  "handled_errors": 6
+}
