@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "status": "Experimental source tooling; source tests only, no native Linux application readiness or performance claim",
-  "candidate_pin": "1c86a9aa85365d96454e21c4ef94d44f02039fac",
+  "candidate_pin": "4fb6ba95e49addd28e7bf213641c9a05ab390b3b",
   "canonical_original_sha256": {
     "application.php": "64191b402fea03884339b7adc457bbe321b1f942410c5d9601fa31fd21b377ef",
     "http.php": "f650bc0e1b750b950eeeed2d6126291739d3247b8ccd9dedf12a03803d1d094d",
@@ -22,7 +22,7 @@
     "tools/confirmation/originals/application.php": "64191b402fea03884339b7adc457bbe321b1f942410c5d9601fa31fd21b377ef",
     "tools/confirmation/originals/http.php": "f650bc0e1b750b950eeeed2d6126291739d3247b8ccd9dedf12a03803d1d094d",
     "tools/confirmation/originals/Workload.php": "337ee63a3c10456de4e65dfc8856155f2bd8c617296c2073a62227131d99d366",
-    "tools/confirmation/prepare-adapter/prepare-linux.py": "fa328a66b06e0dbe5c4062d8188ed047fd2a95856fa29e86f4fe931188467ea9",
+    "tools/confirmation/prepare-adapter/prepare-linux.py": "99c7db0e734647088a5cfb0eab7ca5441440fcd58d9d314b557228516ae70b0b",
     "tools/confirmation/prepare-adapter/helper-proof.php": "8755a2634a0af89e14655aa17c19ffe68dd5c98f9842a5308ff2c39f702f2ea7",
     "tools/confirmation/prepare-adapter/helper-proof-original.php": "9123abdd35fadce7b109251d86f2d7c4dd892168a34b84654bc65e19b557d25f",
     "tools/confirmation/prepare-adapter/runtime-inventory.php": "a47f90f78b33d692c6aca0ec3abf139e23e3bc5a3444fa6a612fe3b61be9d0bc",
@@ -37,15 +37,16 @@
     "tools/confirmation/oci/seal_preparation.py": "d67715cf5b217582130329e9c73c733164a0a2f4c983112835feadd2dd1d590c",
     "tools/confirmation/oci/evidence_plan.py": "7d91e03c492245b6d9782300d87e2de24d0a379a2e44132c782cc5ffaf8bfd91",
     "tools/confirmation/oci/export_evidence.py": "5afa5f6845b344f86e21ca00045cfc84dc5c75314cbfc0ef066eea4839a3db65",
-    "tools/confirmation/oci/configure.py": "5ddf8bd14ddb0c1fa386b1fb18dd77e5cf83cb82359477a0f60f7bb9e505ced5",
+    "tools/confirmation/oci/configure.py": "903ff26c2b155bd5ca429b47063ec8d1cf20d4992f70e1592543747e55d4f305",
     "tools/confirmation/oci/test_export.py": "ef996bf97bff30236c20c31f9838513798b5e5b605937fda0520968e8bf486f1",
     "tools/confirmation/oci/test_launcher.py": "add8d6d11dea5d24c75f9ffee6b86b6dcc4bfe8c9e18be8bbcc6f15641168928",
     "tools/confirmation/oci/test_integration.py": "fdadc6d7b7fe5e6365e667acbe1189ca461b6553bf7fb735e033c5de65d830ba",
     "tools/confirmation/README.md": "9a749ba602f0278c5e2c901c225bf23c56a56b7b40eb201f88fba01a28b81fcf",
     "tools/confirmation/plans/linux-readiness-v1.json": "ec5d152bad5dfa45daddd80a765a8e185f18686c5e38b5debaffc074bb0321ef",
-    ".github/workflows/synthetic-confirmation-linux.yml": "7d968d1db044a289cda294a2b5540b48b051ee9d73e33b7a96a643a15340fc85",
+    ".github/workflows/synthetic-confirmation-linux.yml": "7838aaad058d1a69f7c976494b7ec76102810cd4b0acb2335fbf4f9bf24f54c4",
     "tools/confirmation/plans/linux-formal-v1.json": "a2749e80db3ac0fdc56723c92d725e2485b47a27704111d294285c6d031b0c06",
-    "tools/confirmation/oci/test_configure.py": "ee4831c243eb68f75742fe6d0d94809a01d3adf97527f4866d13ee8546e020b2",
-    "tools/confirmation/oci/test_formal_workflow.py": "d424b16d00ac64ce48e08fe78d901dc03e7fc4d08db83a75141be4d5e8837b11"
+    "tools/confirmation/oci/test_configure.py": "c930d97334b97fe1f24b9853f6fc60d3ada007de98d714a94edb5f0394bceb32",
+    "tools/confirmation/oci/test_formal_workflow.py": "d424b16d00ac64ce48e08fe78d901dc03e7fc4d08db83a75141be4d5e8837b11",
+    "tools/confirmation/plans/linux-formal-v2.json": "fe0564cc34da5ecb2360c787fd6a1abaca53866c944d0782652116830812d2bb"
   }
 }
