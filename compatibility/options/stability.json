@@ -151,13 +151,15 @@
       "compiler_requires": [],
       "activation_requires": [],
       "activation_any": [],
-      "behavior": "Casts and relations use live model state. Primitive storage shortcuts need stock helpers. Custom storage or unverified helpers retain native behavior.",
-      "next_gate": "Prove hydration, date serialization, accessor writeback and lazy-load isolation on each pair. Loaded methods alone are insufficient.",
+      "behavior": "Casts and relations use live state. Primitive storage shortcuts need stock helpers. For recognized Carbon versions, a verified warm UTC conversion can skip discarded immutable timezone work. Unsupported settings, formatter hooks and other timezones retain native handling.",
+      "next_gate": "Verify hydration, date serialization, accessor writeback and lazy loading in installed applications. Count actual immutable UTC shortcuts and fallbacks separately from warmup.",
       "source": "src/Compiler/ModelPass.php",
       "tests": [
         "tests/model-primitive-cast.php",
         "tests/model-storage-magic.php",
-        "tests/carbon-laravel-dates.php"
+        "tests/carbon-laravel-dates.php",
+        "tests/carbon-numeric-iso.php",
+        "tests/carbon-pcre-state.php"
       ]
     },
     {
@@ -673,25 +675,25 @@
     }
   ],
   "release_scenarios": {
-    "commit": "fd37cc58190e9729d04c0572aeeae1a89d7718d9",
+    "commit": "26517c5a1bf069ff3cb114245507d68f5e1b5f1f",
     "manifests": [
       {
         "php": "8.5",
         "laravel": "12",
-        "path": "tools/stable/results/ci49075312149/8.5-12.77.0/manifest.json",
-        "sha256": "30e23342901767d1b532028a3ba7e16d1b5c01142c743e7bd2ff8f04f7926d77"
+        "path": "tools/stable/results/ci49077765073/8.5-12.77.0/manifest.json",
+        "sha256": "19aeffb685411da099f2696b3067d4404da2acb41dda89bd7da14534273f7251"
       },
       {
         "php": "8.5",
         "laravel": "13",
-        "path": "tools/stable/results/ci49075312149/8.5-13.46.0/manifest.json",
-        "sha256": "5dae6a9c9011b235f2e6dc62d887bce04c0fc727053423deeb383d64e8bd230d"
+        "path": "tools/stable/results/ci49077765073/8.5-13.46.0/manifest.json",
+        "sha256": "60bb562ca21d16a4c39aa87b6dee12292eae54f3693629e202a31027f9e37c14"
       },
       {
         "php": "8.6",
         "laravel": "13",
-        "path": "tools/stable/results/ci49075312149/8.6-13.46.0/manifest.json",
-        "sha256": "a703ec577acdfacfc107f87387766a254b132e073383d0b7de6c11c2f92562c7"
+        "path": "tools/stable/results/ci49077765073/8.6-13.46.0/manifest.json",
+        "sha256": "e33ba49231a26048cecf01bc04d78e0b0cc3014613554390e0b414f89e14e21e"
       }
     ]
   }

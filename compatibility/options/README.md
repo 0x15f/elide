@@ -23,6 +23,12 @@ Three additional [installed scenarios](../../tools/stable/) cover two simulated 
 
 The `route:show` selector belongs to controller parameter handling. It cannot establish execution of the separate `routes` pass. The installed fixture on Laravel 12.77 compiled two action methods but retained native signature and exclusion metadata. Laravel 13.46 compiled all four targets. Likewise, seeing a generated validator file does not demonstrate a particular rule shortcut.
 
+## Carbon immutable conversions
+
+In format 95, the experimental `models` pass can specialize `CarbonImmutable::instance()` for exact mutable Carbon or Laravel Carbon inputs with only the UTC timezone setting. It still creates the immutable value and reads the live settings. The first eligible call applies settings normally. Later calls may skip a discarded timezone conversion when the dependency, helper, clock, formatter, parser and year guards all pass. This change is independent of the `release.immutable` deployment option.
+
+The [date comparison](../../tests/carbon-laravel-dates.php) checks native and generated results for repeated UTC conversions, other zones, additional settings and a changed formatter. When the Creator overlay is emitted, the test also checks that the guard warmed and that replacement helpers and clone hooks remain observable. These checks do not count warm shortcut hits in installed applications. The release scenarios do not enable `models`.
+
 ## Dependency semantics
 
 - `configuration_requires` lists direct requirements enforced when constructing the configuration.

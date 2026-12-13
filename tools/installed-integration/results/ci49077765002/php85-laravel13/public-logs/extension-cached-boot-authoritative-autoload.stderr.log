@@ -1,0 +1,13 @@
+Class App\ElideEventsJobs\Trace located in ./app/ElideEventsJobs/Fixture.php does not comply with psr-4 autoloading standard (rule: App\ => ./app). Skipping.
+Class App\ElideEventsJobs\Marker located in ./app/ElideEventsJobs/Fixture.php does not comply with psr-4 autoloading standard (rule: App\ => ./app). Skipping.
+Class App\ElideEventsJobs\Payload located in ./app/ElideEventsJobs/Fixture.php does not comply with psr-4 autoloading standard (rule: App\ => ./app). Skipping.
+Class App\ElideEventsJobs\Dependency located in ./app/ElideEventsJobs/Fixture.php does not comply with psr-4 autoloading standard (rule: App\ => ./app). Skipping.
+Class App\ElideEventsJobs\Listener located in ./app/ElideEventsJobs/Fixture.php does not comply with psr-4 autoloading standard (rule: App\ => ./app). Skipping.
+Class App\ElideEventsJobs\Replacement located in ./app/ElideEventsJobs/Fixture.php does not comply with psr-4 autoloading standard (rule: App\ => ./app). Skipping.
+Class App\ElideEventsJobs\Wildcard located in ./app/ElideEventsJobs/Fixture.php does not comply with psr-4 autoloading standard (rule: App\ => ./app). Skipping.
+Class App\ElideEventsJobs\InterfaceListener located in ./app/ElideEventsJobs/Fixture.php does not comply with psr-4 autoloading standard (rule: App\ => ./app). Skipping.
+Class App\ElideEventsJobs\Stops located in ./app/ElideEventsJobs/Fixture.php does not comply with psr-4 autoloading standard (rule: App\ => ./app). Skipping.
+Class App\ElideEventsJobs\ThrowsListener located in ./app/ElideEventsJobs/Fixture.php does not comply with psr-4 autoloading standard (rule: App\ => ./app). Skipping.
+Class App\ElideEventsJobs\QueuedListener located in ./app/ElideEventsJobs/Fixture.php does not comply with psr-4 autoloading standard (rule: App\ => ./app). Skipping.
+Class App\ElideEventsJobs\WorkMiddleware located in ./app/ElideEventsJobs/Fixture.php does not comply with psr-4 autoloading standard (rule: App\ => ./app). Skipping.
+Class App\ElideEventsJobs\Work located in ./app/ElideEventsJobs/Fixture.php does not comply with psr-4 autoloading standard (rule: App\ => ./app). Skipping.

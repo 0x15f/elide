@@ -160,12 +160,12 @@ Current test registration is checked against the current `composer.json`.
 ### Current compiler evidence
 
 [`current-proof.json`](current-proof.json) binds the 134 production files from
-[fd37cc5](https://github.com/0x15f/elide/commit/fd37cc58190e9729d04c0572aeeae1a89d7718d9)
-to [repository tests](https://github.com/0x15f/elide/actions/runs/49075312076),
-[installed applications](installed-current-fd37cc5.json) and
-[upstream tests](https://github.com/0x15f/elide/actions/runs/49075311393).
+[26517c5](https://github.com/0x15f/elide/commit/26517c5a1bf069ff3cb114245507d68f5e1b5f1f)
+to [repository tests](https://github.com/0x15f/elide/actions/runs/49077765050),
+[installed applications](installed-current-26517c5.json) and
+[upstream tests](https://github.com/0x15f/elide/actions/runs/49077764910).
 These results cover
-unreleased artifact format 94. The version string alone cannot identify this build.
+unreleased artifact format 95. The version string alone cannot identify this build.
 
 | PHP | Laravel | Full tests per arm | Skips per arm | Full failures and errors | Selected routing errors per arm |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -175,11 +175,11 @@ unreleased artifact format 94. The version string alone cannot identify this bui
 
 The full runs use instrumentation. The separate selected runs exercise production
 artifacts without counters. On Laravel 12, native and compiled selected routing
-runs both exited with errors. The [selected comparison](../tools/upstream-tests/results/ci49075311393-php8.5-laravel12-production-selected.json)
+runs both exited with errors. The [selected comparison](../tools/upstream-tests/results/ci49077764910-php8.5-laravel12-production-selected.json)
 retains every shared failure. A [separate order diagnostic](../docs/experiments/laravel12-routing-order.md) reproduces all 20 errors in both arms when the routing tests run first. Skips, warnings and assertion counts remain in the
 reports. Passing the comparison means no additional failing cases were observed.
 
-The [installed application run](https://github.com/0x15f/elide/actions/runs/49075312080)
+The [installed application run](https://github.com/0x15f/elide/actions/runs/49077765002)
 compares native and compiled responses, including validation errors, exceptions
 and recovery. A separate diagnostic build verifies eligible and fallback execution
 for constructors, method calls, graphs, facades, pipelines and controllers.
@@ -188,9 +188,13 @@ not establish that every generated optimization executed.
 
 The [installed release scenarios](../tools/stable/) also exercised the exact CLI defaults, two browser sessions, SQLite savepoints and a separate queue worker on all three pairs. The default profile leaves constructor resolution native without the stock helper contract. Its separate diagnostic exercised callback decisions and both facade lookup paths.
 
+Format 95 adds a guarded UTC conversion for immutable Carbon dates under the experimental models option. The installed counters do not measure that branch. The [local comparison](../benchmarks/octane/utc-screen/) isolates the runtime change on Swoole. Composer archives also exclude Git metadata and environment files.
+
 Format 94 narrows two shortcuts. Facades with deprecated accessors or a declared return type other than string or nullable string use native root resolution. The container checks that its callback probes use PHP builtins. Rebuild artifacts when changing formats, including during a rollback.
 
 ### Retained evidence
+
+The [format 94 record](proof-history/fd37cc5.json) covers the facade and callback guard changes before the UTC optimization.
 
 The [format 91 record](proof-history/0caaa9c.json) identifies the compiler used for the [Octane HTTP results](../docs/experiments/octane-ed51ad4.md) and [deployment test](../docs/experiments/octane-switch.md). The [format 92 record](proof-history/a7e952c.json) identifies the compiler used for [automatic recycling](../benchmarks/octane/recycle.md). The [format 93 record](proof-history/37445a6.json) identifies the production source for the [Linux confirmation](../docs/experiments/linux-confirmation-3eb78bb.md) and [Octane comparison](../docs/experiments/octane-30a8a4f.md). These measurements remain specific to that compiler.
 
