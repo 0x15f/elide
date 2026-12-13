@@ -10,6 +10,16 @@ The [installed defaults scenario](../../tools/stable/defaults/) uses an unmodifi
 
 Three additional [installed scenarios](../../tools/stable/) cover two simulated browsers, SQLite transactions and a SQLite queue worker. They use larger sets of passes with stock helpers. Treat behavior on these opt-in profiles separately from the default profile. The [existing installed integration suite](../README.md) also uses seven passes with `framework.stock-helpers`, `graphs.stages` and `graphs.pure`. Its lazy profile adds `controllers.lazy`. None of these broader fixtures demonstrates that every eligible branch ran.
 
+## Facade aliases and method ownership
+
+**Avoid artifacts from formats 95 and 96, including the default profile.** In format 95, a trait method aliased to `getFacadeAccessor` could share source lines with a neighboring accessor. A warm facade could then resolve the wrong service. Format 96 closed the neighboring-method case but could still read an inactive declaration of the consuming class in a separate trait file.
+
+Format 97 checks the reflected file and requires a unique owner declaration when identifying methods and defaults. It follows trait aliases and nested traits. SDK methods also need a matching declared name and source span. An unproven facade accessor keeps Laravel’s own lookup. Rebuild into a fresh artifact directory, verify it and replace workers before switching traffic.
+
+The [facade regression](../../tests/facade-roots.php) exercises the same-line alias, warm cache changes, substitute definitions and unavailable or replaced builtins. The [method ownership regression](../../tests/sdk-method-ownership.php) checks split files, inactive declarations, nested traits and default expressions. The [three-version replay](../facade-alias/) reproduces both earlier failures and the corrected result. These are repository checks. The installed three-pair defaults scenario uses a conventional string accessor.
+
+A separate [Octane rehearsal](../../benchmarks/octane/defaults/) tested an untagged format 97 version candidate on PHP 8.5.13 and Laravel 13.46. Both service identities matched across 96 sequential responses on Swoole and OpenSwoole. That check covers one runtime pair. It does not count shortcut hits or measure throughput.
+
 ## Evidence levels
 
 | Label | Count | What the verifier checks |
@@ -25,7 +35,7 @@ The `route:show` selector belongs to controller parameter handling. It cannot es
 
 ## Carbon immutable conversions
 
-In format 95, the experimental `models` pass can specialize `CarbonImmutable::instance()` for exact mutable Carbon or Laravel Carbon inputs with only the UTC timezone setting. It still creates the immutable value and reads the live settings. The first eligible call applies settings normally. Later calls may skip a discarded timezone conversion when the dependency, helper, clock, formatter, parser and year guards all pass. This change is independent of the `release.immutable` deployment option.
+The experimental `models` pass can specialize `CarbonImmutable::instance()` for exact mutable Carbon or Laravel Carbon inputs with only the UTC timezone setting. It still creates the immutable value and reads the live settings. The first eligible call applies settings normally. Later calls may skip a discarded timezone conversion when the dependency, helper, clock, formatter, parser and year guards all pass. This change is independent of the `release.immutable` deployment option.
 
 The [date comparison](../../tests/carbon-laravel-dates.php) checks native and generated results for repeated UTC conversions, other zones, additional settings and a changed formatter. When the Creator overlay is emitted, the test also checks that the guard warmed and that replacement helpers and clone hooks remain observable. These checks do not count warm shortcut hits in installed applications. The release scenarios do not enable `models`.
 

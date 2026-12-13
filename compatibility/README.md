@@ -160,12 +160,12 @@ Current test registration is checked against the current `composer.json`.
 ### Current compiler evidence
 
 [`current-proof.json`](current-proof.json) binds the 134 production files from
-[26517c5](https://github.com/0x15f/elide/commit/26517c5a1bf069ff3cb114245507d68f5e1b5f1f)
-to [repository tests](https://github.com/0x15f/elide/actions/runs/49077765050),
-[installed applications](installed-current-26517c5.json) and
-[upstream tests](https://github.com/0x15f/elide/actions/runs/49077764910).
+[0a7cbc8](https://github.com/0x15f/elide/commit/0a7cbc8cb3a50ee45583b406433e9c68d504712f)
+to [repository tests](https://github.com/0x15f/elide/actions/runs/49079339510),
+[installed applications](installed-current-0a7cbc8.json) and
+[upstream tests](https://github.com/0x15f/elide/actions/runs/49079338639).
 These results cover
-unreleased artifact format 95. The version string alone cannot identify this build.
+unreleased artifact format 97. The version string alone cannot identify this build.
 
 | PHP | Laravel | Full tests per arm | Skips per arm | Full failures and errors | Selected routing errors per arm |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -175,11 +175,11 @@ unreleased artifact format 95. The version string alone cannot identify this bui
 
 The full runs use instrumentation. The separate selected runs exercise production
 artifacts without counters. On Laravel 12, native and compiled selected routing
-runs both exited with errors. The [selected comparison](../tools/upstream-tests/results/ci49077764910-php8.5-laravel12-production-selected.json)
+runs both exited with errors. The [selected comparison](../tools/upstream-tests/results/ci49079338639-php8.5-laravel12-production-selected.json)
 retains every shared failure. A [separate order diagnostic](../docs/experiments/laravel12-routing-order.md) reproduces all 20 errors in both arms when the routing tests run first. Skips, warnings and assertion counts remain in the
 reports. Passing the comparison means no additional failing cases were observed.
 
-The [installed application run](https://github.com/0x15f/elide/actions/runs/49077765002)
+The [installed application run](https://github.com/0x15f/elide/actions/runs/49079339715)
 compares native and compiled responses, including validation errors, exceptions
 and recovery. A separate diagnostic build verifies eligible and fallback execution
 for constructors, method calls, graphs, facades, pipelines and controllers.
@@ -188,11 +188,15 @@ not establish that every generated optimization executed.
 
 The [installed release scenarios](../tools/stable/) also exercised the exact CLI defaults, two browser sessions, SQLite savepoints and a separate queue worker on all three pairs. The default profile leaves constructor resolution native without the stock helper contract. Its separate diagnostic exercised callback decisions and both facade lookup paths.
 
-Format 95 adds a guarded UTC conversion for immutable Carbon dates under the experimental models option. The installed counters do not measure that branch. The [local comparison](../benchmarks/octane/utc-screen/) isolates the runtime change on Swoole. Composer archives also exclude Git metadata and environment files.
+Format 97 requires a unique class or trait declaration in the reflected file before specializing a method or a default value. Use a clean build and restart long-lived workers. The [facade regression replay](facade-alias/) demonstrates why formats 95 and 96 are unsuitable. The [Octane checks](../benchmarks/octane/defaults/) compare the service itself, including when a response body looks correct.
+
+Format 95 added a guarded UTC conversion for immutable Carbon dates under the experimental models option. The installed counters do not measure that branch. The [local comparison](../benchmarks/octane/utc-screen/) isolates the runtime change on Swoole. Composer archives also exclude Git metadata and environment files.
 
 Format 94 narrows two shortcuts. Facades with deprecated accessors or a declared return type other than string or nullable string use native root resolution. The container checks that its callback probes use PHP builtins. Rebuild artifacts when changing formats, including during a rollback.
 
 ### Retained evidence
+
+The [format 95 record](proof-history/26517c5.json) and [format 96 tests](https://github.com/0x15f/elide/actions/runs/49079147976) predate the complete trait alias regression suite.
 
 The [format 94 record](proof-history/fd37cc5.json) covers the facade and callback guard changes before the UTC optimization.
 

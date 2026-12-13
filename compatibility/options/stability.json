@@ -41,7 +41,8 @@
         "tests/application-di.php",
         "tests/container-callbacks.php",
         "tests/constructor-helper-binding.php",
-        "tests/live-instances.php"
+        "tests/live-instances.php",
+        "tests/sdk-method-ownership.php"
       ]
     },
     {
@@ -58,13 +59,14 @@
         "framework.stock-helpers"
       ],
       "activation_any": [],
-      "behavior": "Without the helper contract the inherited method dispatcher runs. Unsupported signatures and method bindings retain native handling.",
+      "behavior": "Without the helper contract the inherited method dispatcher runs. Ambiguous defaults, unsupported signatures and method bindings retain native handling.",
       "next_gate": "Add installed method bindings, overrides, named and reference cases outside the simple probe.",
       "source": "src/Compiler/MethodCompiler.php",
       "tests": [
         "tests/methods.php",
         "tests/static-methods.php",
-        "tests/method-helper-binding.php"
+        "tests/method-helper-binding.php",
+        "tests/sdk-method-ownership.php"
       ]
     },
     {
@@ -82,7 +84,8 @@
       "source": "src/Compiler/ControllerCompiler.php",
       "tests": [
         "tests/controller-attributes.php",
-        "tests/route-signatures.php"
+        "tests/route-signatures.php",
+        "tests/sdk-method-ownership.php"
       ]
     },
     {
@@ -95,12 +98,13 @@
       "compiler_requires": [],
       "activation_requires": [],
       "activation_any": [],
-      "behavior": "Facade calls resolve the live root. Deprecated, by-reference, parameterized and unsupported return-type accessors retain their lookup calls.",
-      "next_gate": "Extend the installed fixture beyond its conventional string accessor to dynamic accessors, coerced keys, deprecations and custom root resolution.",
+      "behavior": "Facade calls resolve the live root. Ambiguous accessor ownership, renamed trait methods, deprecations, by-reference returns, parameters and unsupported return types keep the native lookup. The cache shortcut requires the original is_array builtin.",
+      "next_gate": "Extend trait alias and inactive declaration checks to each installed runtime pair. Include coerced keys, deprecations and custom resolution.",
       "source": "src/Compiler/FacadeCompiler.php",
       "tests": [
         "tests/facades.php",
-        "tests/facade-roots.php"
+        "tests/facade-roots.php",
+        "tests/sdk-method-ownership.php"
       ]
     },
     {
@@ -138,7 +142,8 @@
       "source": "src/Compiler/EloquentPass.php",
       "tests": [
         "tests/models.php",
-        "tests/relations.php"
+        "tests/relations.php",
+        "tests/sdk-method-ownership.php"
       ]
     },
     {
@@ -181,7 +186,8 @@
       "source": "src/Compiler/SerializerPass.php",
       "tests": [
         "tests/serializers.php",
-        "tests/nested-serializers.php"
+        "tests/nested-serializers.php",
+        "tests/sdk-method-ownership.php"
       ]
     },
     {
@@ -675,25 +681,25 @@
     }
   ],
   "release_scenarios": {
-    "commit": "26517c5a1bf069ff3cb114245507d68f5e1b5f1f",
+    "commit": "0a7cbc8cb3a50ee45583b406433e9c68d504712f",
     "manifests": [
       {
         "php": "8.5",
         "laravel": "12",
-        "path": "tools/stable/results/ci49077765073/8.5-12.77.0/manifest.json",
-        "sha256": "19aeffb685411da099f2696b3067d4404da2acb41dda89bd7da14534273f7251"
+        "path": "tools/stable/results/ci49079339525/8.5-12.77.0/manifest.json",
+        "sha256": "b18166d760a27529b843aee16f723216b84f3ff5fe379fdf10eeed6fd6e4a260"
       },
       {
         "php": "8.5",
         "laravel": "13",
-        "path": "tools/stable/results/ci49077765073/8.5-13.46.0/manifest.json",
-        "sha256": "60bb562ca21d16a4c39aa87b6dee12292eae54f3693629e202a31027f9e37c14"
+        "path": "tools/stable/results/ci49079339525/8.5-13.46.0/manifest.json",
+        "sha256": "7f9a46bfc583bf9b52b4eaf2e867a3ace106ff7a35fabe843ba2baddaa001a67"
       },
       {
         "php": "8.6",
         "laravel": "13",
-        "path": "tools/stable/results/ci49077765073/8.6-13.46.0/manifest.json",
-        "sha256": "e33ba49231a26048cecf01bc04d78e0b0cc3014613554390e0b414f89e14e21e"
+        "path": "tools/stable/results/ci49079339525/8.6-13.46.0/manifest.json",
+        "sha256": "f48c05f6dbf2bdc2369437896e7bb6a273e4ae7032b2076bf442d8e3b656fccb"
       }
     ]
   }
