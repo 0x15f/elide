@@ -1,0 +1,2686 @@
+{
+  "id": 49055487628,
+  "name": "Tests",
+  "node_id": "WFR_kwLOWO8yXc8AAAALa-9WjA",
+  "head_branch": "main",
+  "head_sha": "4fb6ba95e49addd28e7bf213641c9a05ab390b3b",
+  "path": ".github/workflows/tests.yml",
+  "display_title": "perf: specialize singleton CORS matches with native URL and wildcard \u2026",
+  "run_number": 219,
+  "event": "push",
+  "status": "completed",
+  "conclusion": "success",
+  "workflow_id": 449221971,
+  "check_suite_id": 132617058555,
+  "check_suite_node_id": "CS_kwDOWO8yXc8AAAAe4Je4-w",
+  "url": "https://api.github.com/repos/0x15f/elide/actions/runs/49055487628",
+  "html_url": "https://github.com/0x15f/elide/actions/runs/49055487628",
+  "pull_requests": [],
+  "created_at": "2026-12-13T02:16:37Z",
+  "updated_at": "2026-12-13T02:22:55Z",
+  "actor": {
+    "login": "0x15f",
+    "id": 17521434,
+    "node_id": "MDQ6VXNlcjE3NTIxNDM0",
+    "avatar_url": "https://avatars.githubusercontent.com/u/17521434?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/0x15f",
+    "html_url": "https://github.com/0x15f",
+    "followers_url": "https://api.github.com/users/0x15f/followers",
+    "following_url": "https://api.github.com/users/0x15f/following{/other_user}",
+    "gists_url": "https://api.github.com/users/0x15f/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/0x15f/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/0x15f/subscriptions",
+    "organizations_url": "https://api.github.com/users/0x15f/orgs",
+    "repos_url": "https://api.github.com/users/0x15f/repos",
+    "events_url": "https://api.github.com/users/0x15f/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/0x15f/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "run_attempt": 1,
+  "referenced_workflows": [],
+  "run_started_at": "2026-12-13T02:16:37Z",
+  "triggering_actor": {
+    "login": "0x15f",
+    "id": 17521434,
+    "node_id": "MDQ6VXNlcjE3NTIxNDM0",
+    "avatar_url": "https://avatars.githubusercontent.com/u/17521434?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/0x15f",
+    "html_url": "https://github.com/0x15f",
+    "followers_url": "https://api.github.com/users/0x15f/followers",
+    "following_url": "https://api.github.com/users/0x15f/following{/other_user}",
+    "gists_url": "https://api.github.com/users/0x15f/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/0x15f/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/0x15f/subscriptions",
+    "organizations_url": "https://api.github.com/users/0x15f/orgs",
+    "repos_url": "https://api.github.com/users/0x15f/repos",
+    "events_url": "https://api.github.com/users/0x15f/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/0x15f/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "jobs_url": "https://api.github.com/repos/0x15f/elide/actions/runs/49055487628/jobs",
+  "logs_url": "https://api.github.com/repos/0x15f/elide/actions/runs/49055487628/logs",
+  "check_suite_url": "https://api.github.com/repos/0x15f/elide/check-suites/132617058555",
+  "artifacts_url": "https://api.github.com/repos/0x15f/elide/actions/runs/49055487628/artifacts",
+  "cancel_url": "https://api.github.com/repos/0x15f/elide/actions/runs/49055487628/cancel",
+  "rerun_url": "https://api.github.com/repos/0x15f/elide/actions/runs/49055487628/rerun",
+  "previous_attempt_url": null,
+  "workflow_url": "https://api.github.com/repos/0x15f/elide/actions/workflows/449221971",
+  "head_commit": {
+    "id": "4fb6ba95e49addd28e7bf213641c9a05ab390b3b",
+    "tree_id": "ab7f11793d1f6117a4e905cc34ed8f0c3ed5b923",
+    "message": "perf: specialize singleton CORS matches with native URL and wildcard checks",
+    "timestamp": "2026-12-13T02:16:33Z",
+    "author": {
+      "name": "Jake Casto",
+      "email": "jake@lynndigital.com"
+    },
+    "committer": {
+      "name": "Jake Casto",
+      "email": "jake@lynndigital.com"
+    }
+  },
+  "repository": {
+    "id": 1492071005,
+    "node_id": "R_kgDOWO8yXQ",
+    "name": "elide",
+    "full_name": "0x15f/elide",
+    "private": false,
+    "owner": {
+      "login": "0x15f",
+      "id": 17521434,
+      "node_id": "MDQ6VXNlcjE3NTIxNDM0",
+      "avatar_url": "https://avatars.githubusercontent.com/u/17521434?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/0x15f",
+      "html_url": "https://github.com/0x15f",
+      "followers_url": "https://api.github.com/users/0x15f/followers",
+      "following_url": "https://api.github.com/users/0x15f/following{/other_user}",
+      "gists_url": "https://api.github.com/users/0x15f/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/0x15f/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/0x15f/subscriptions",
+      "organizations_url": "https://api.github.com/users/0x15f/orgs",
+      "repos_url": "https://api.github.com/users/0x15f/repos",
+      "events_url": "https://api.github.com/users/0x15f/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/0x15f/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "html_url": "https://github.com/0x15f/elide",
+    "description": "Ahead-of-time transpilation for Laravel applications.",
+    "fork": false,
+    "url": "https://api.github.com/repos/0x15f/elide",
+    "forks_url": "https://api.github.com/repos/0x15f/elide/forks",
+    "keys_url": "https://api.github.com/repos/0x15f/elide/keys{/key_id}",
+    "collaborators_url": "https://api.github.com/repos/0x15f/elide/collaborators{/collaborator}",
+    "teams_url": "https://api.github.com/repos/0x15f/elide/teams",
+    "hooks_url": "https://api.github.com/repos/0x15f/elide/hooks",
+    "issue_events_url": "https://api.github.com/repos/0x15f/elide/issues/events{/number}",
+    "events_url": "https://api.github.com/repos/0x15f/elide/events",
+    "assignees_url": "https://api.github.com/repos/0x15f/elide/assignees{/user}",
+    "branches_url": "https://api.github.com/repos/0x15f/elide/branches{/branch}",
+    "tags_url": "https://api.github.com/repos/0x15f/elide/tags",
+    "blobs_url": "https://api.github.com/repos/0x15f/elide/git/blobs{/sha}",
+    "git_tags_url": "https://api.github.com/repos/0x15f/elide/git/tags{/sha}",
+    "git_refs_url": "https://api.github.com/repos/0x15f/elide/git/refs{/sha}",
+    "trees_url": "https://api.github.com/repos/0x15f/elide/git/trees{/sha}",
+    "statuses_url": "https://api.github.com/repos/0x15f/elide/statuses/{sha}",
+    "languages_url": "https://api.github.com/repos/0x15f/elide/languages",
+    "stargazers_url": "https://api.github.com/repos/0x15f/elide/stargazers",
+    "contributors_url": "https://api.github.com/repos/0x15f/elide/contributors",
+    "subscribers_url": "https://api.github.com/repos/0x15f/elide/subscribers",
+    "subscription_url": "https://api.github.com/repos/0x15f/elide/subscription",
+    "commits_url": "https://api.github.com/repos/0x15f/elide/commits{/sha}",
+    "git_commits_url": "https://api.github.com/repos/0x15f/elide/git/commits{/sha}",
+    "comments_url": "https://api.github.com/repos/0x15f/elide/comments{/number}",
+    "issue_comment_url": "https://api.github.com/repos/0x15f/elide/issues/comments{/number}",
+    "contents_url": "https://api.github.com/repos/0x15f/elide/contents/{+path}",
+    "compare_url": "https://api.github.com/repos/0x15f/elide/compare/{base}...{head}",
+    "merges_url": "https://api.github.com/repos/0x15f/elide/merges",
+    "archive_url": "https://api.github.com/repos/0x15f/elide/{archive_format}{/ref}",
+    "downloads_url": "https://api.github.com/repos/0x15f/elide/downloads",
+    "issues_url": "https://api.github.com/repos/0x15f/elide/issues{/number}",
+    "pulls_url": "https://api.github.com/repos/0x15f/elide/pulls{/number}",
+    "milestones_url": "https://api.github.com/repos/0x15f/elide/milestones{/number}",
+    "notifications_url": "https://api.github.com/repos/0x15f/elide/notifications{?since,all,participating}",
+    "labels_url": "https://api.github.com/repos/0x15f/elide/labels{/name}",
+    "releases_url": "https://api.github.com/repos/0x15f/elide/releases{/id}",
+    "deployments_url": "https://api.github.com/repos/0x15f/elide/deployments"
+  },
+  "head_repository": {
+    "id": 1492071005,
+    "node_id": "R_kgDOWO8yXQ",
+    "name": "elide",
+    "full_name": "0x15f/elide",
+    "private": false,
+    "owner": {
+      "login": "0x15f",
+      "id": 17521434,
+      "node_id": "MDQ6VXNlcjE3NTIxNDM0",
+      "avatar_url": "https://avatars.githubusercontent.com/u/17521434?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/0x15f",
+      "html_url": "https://github.com/0x15f",
+      "followers_url": "https://api.github.com/users/0x15f/followers",
+      "following_url": "https://api.github.com/users/0x15f/following{/other_user}",
+      "gists_url": "https://api.github.com/users/0x15f/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/0x15f/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/0x15f/subscriptions",
+      "organizations_url": "https://api.github.com/users/0x15f/orgs",
+      "repos_url": "https://api.github.com/users/0x15f/repos",
+      "events_url": "https://api.github.com/users/0x15f/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/0x15f/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "html_url": "https://github.com/0x15f/elide",
+    "description": "Ahead-of-time transpilation for Laravel applications.",
+    "fork": false,
+    "url": "https://api.github.com/repos/0x15f/elide",
+    "forks_url": "https://api.github.com/repos/0x15f/elide/forks",
+    "keys_url": "https://api.github.com/repos/0x15f/elide/keys{/key_id}",
+    "collaborators_url": "https://api.github.com/repos/0x15f/elide/collaborators{/collaborator}",
+    "teams_url": "https://api.github.com/repos/0x15f/elide/teams",
+    "hooks_url": "https://api.github.com/repos/0x15f/elide/hooks",
+    "issue_events_url": "https://api.github.com/repos/0x15f/elide/issues/events{/number}",
+    "events_url": "https://api.github.com/repos/0x15f/elide/events",
+    "assignees_url": "https://api.github.com/repos/0x15f/elide/assignees{/user}",
+    "branches_url": "https://api.github.com/repos/0x15f/elide/branches{/branch}",
+    "tags_url": "https://api.github.com/repos/0x15f/elide/tags",
+    "blobs_url": "https://api.github.com/repos/0x15f/elide/git/blobs{/sha}",
+    "git_tags_url": "https://api.github.com/repos/0x15f/elide/git/tags{/sha}",
+    "git_refs_url": "https://api.github.com/repos/0x15f/elide/git/refs{/sha}",
+    "trees_url": "https://api.github.com/repos/0x15f/elide/git/trees{/sha}",
+    "statuses_url": "https://api.github.com/repos/0x15f/elide/statuses/{sha}",
+    "languages_url": "https://api.github.com/repos/0x15f/elide/languages",
+    "stargazers_url": "https://api.github.com/repos/0x15f/elide/stargazers",
+    "contributors_url": "https://api.github.com/repos/0x15f/elide/contributors",
+    "subscribers_url": "https://api.github.com/repos/0x15f/elide/subscribers",
+    "subscription_url": "https://api.github.com/repos/0x15f/elide/subscription",
+    "commits_url": "https://api.github.com/repos/0x15f/elide/commits{/sha}",
+    "git_commits_url": "https://api.github.com/repos/0x15f/elide/git/commits{/sha}",
+    "comments_url": "https://api.github.com/repos/0x15f/elide/comments{/number}",
+    "issue_comment_url": "https://api.github.com/repos/0x15f/elide/issues/comments{/number}",
+    "contents_url": "https://api.github.com/repos/0x15f/elide/contents/{+path}",
+    "compare_url": "https://api.github.com/repos/0x15f/elide/compare/{base}...{head}",
+    "merges_url": "https://api.github.com/repos/0x15f/elide/merges",
+    "archive_url": "https://api.github.com/repos/0x15f/elide/{archive_format}{/ref}",
+    "downloads_url": "https://api.github.com/repos/0x15f/elide/downloads",
+    "issues_url": "https://api.github.com/repos/0x15f/elide/issues{/number}",
+    "pulls_url": "https://api.github.com/repos/0x15f/elide/pulls{/number}",
+    "milestones_url": "https://api.github.com/repos/0x15f/elide/milestones{/number}",
+    "notifications_url": "https://api.github.com/repos/0x15f/elide/notifications{?since,all,participating}",
+    "labels_url": "https://api.github.com/repos/0x15f/elide/labels{/name}",
+    "releases_url": "https://api.github.com/repos/0x15f/elide/releases{/id}",
+    "deployments_url": "https://api.github.com/repos/0x15f/elide/deployments"
+  },
+  "jobs": [
+    {
+      "id": 150894399716,
+      "run_id": 49055487628,
+      "workflow_name": "Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/0x15f/elide/actions/runs/49055487628",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWO8yXc8AAAAjIgHQ5A",
+      "head_sha": "4fb6ba95e49addd28e7bf213641c9a05ab390b3b",
+      "url": "https://api.github.com/repos/0x15f/elide/actions/jobs/150894399716",
+      "html_url": "https://github.com/0x15f/elide/actions/runs/49055487628/job/150894399716",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-13T02:16:37Z",
+      "started_at": "2026-12-13T02:16:40Z",
+      "completed_at": "2026-12-13T02:21:31Z",
+      "name": "PHP 8.5 / Laravel 12",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-13T02:16:40Z",
+          "completed_at": "2026-12-13T02:16:41Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-13T02:16:41Z",
+          "completed_at": "2026-12-13T02:16:44Z"
+        },
+        {
+          "name": "Run shivammathur/setup-php@v2",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-13T02:16:44Z",
+          "completed_at": "2026-12-13T02:16:46Z"
+        },
+        {
+          "name": "Run php tools/release-test.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-13T02:16:46Z",
+          "completed_at": "2026-12-13T02:16:47Z"
+        },
+        {
+          "name": "Run php tools/release.php status --json",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-13T02:16:47Z",
+          "completed_at": "2026-12-13T02:16:47Z"
+        },
+        {
+          "name": "Run php tools/compatibility.php validate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-13T02:16:47Z",
+          "completed_at": "2026-12-13T02:16:47Z"
+        },
+        {
+          "name": "Benchmark evidence durability fault tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-13T02:16:47Z",
+          "completed_at": "2026-12-13T02:16:48Z"
+        },
+        {
+          "name": "Linux confirmation protocol fault tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-13T02:16:48Z",
+          "completed_at": "2026-12-13T02:16:48Z"
+        },
+        {
+          "name": "Run composer validate --strict",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-13T02:16:48Z",
+          "completed_at": "2026-12-13T02:16:48Z"
+        },
+        {
+          "name": "Run composer update --with='laravel/framework:^12.0' --no-interaction --prefer-dist",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-13T02:16:48Z",
+          "completed_at": "2026-12-13T02:16:52Z"
+        },
+        {
+          "name": "Record actual runtime and resolved SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-13T02:16:52Z",
+          "completed_at": "2026-12-13T02:16:52Z"
+        },
+        {
+          "name": "Installed pipeline instrumentation selectors",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-13T02:16:52Z",
+          "completed_at": "2026-12-13T02:16:52Z"
+        },
+        {
+          "name": "Validation builtin success differential (JIT)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-13T02:16:52Z",
+          "completed_at": "2026-12-13T02:16:53Z"
+        },
+        {
+          "name": "Validation adversarial differential (JIT)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-13T02:16:53Z",
+          "completed_at": "2026-12-13T02:16:55Z"
+        },
+        {
+          "name": "Validation stock helper contract (JIT)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-13T02:16:55Z",
+          "completed_at": "2026-12-13T02:17:14Z"
+        },
+        {
+          "name": "Validation parser differential (JIT)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-13T02:17:14Z",
+          "completed_at": "2026-12-13T02:17:14Z"
+        },
+        {
+          "name": "Run composer verify",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-13T02:17:14Z",
+          "completed_at": "2026-12-13T02:19:27Z"
+        },
+        {
+          "name": "Run composer test:distribution",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-13T02:19:27Z",
+          "completed_at": "2026-12-13T02:19:29Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 tests/dispatch.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-13T02:19:29Z",
+          "completed_at": "2026-12-13T02:19:29Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/receivers.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-13T02:19:29Z",
+          "completed_at": "2026-12-13T02:19:30Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/source-dependencies.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-13T02:19:30Z",
+          "completed_at": "2026-12-13T02:19:31Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/declaration-identity.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-13T02:19:31Z",
+          "completed_at": "2026-12-13T02:19:32Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/dispatch-identity.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-13T02:19:32Z",
+          "completed_at": "2026-12-13T02:19:33Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/static-methods.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-13T02:19:33Z",
+          "completed_at": "2026-12-13T02:19:33Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/inherited-methods.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-13T02:19:33Z",
+          "completed_at": "2026-12-13T02:19:33Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/factory-methods.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-12-13T02:19:33Z",
+          "completed_at": "2026-12-13T02:19:34Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/controller-attributes.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-13T02:19:34Z",
+          "completed_at": "2026-12-13T02:19:34Z"
+        },
+        {
+          "name": "Lazy controller declarations differential (JIT)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-12-13T02:19:34Z",
+          "completed_at": "2026-12-13T02:19:39Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/route-signatures.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-12-13T02:19:39Z",
+          "completed_at": "2026-12-13T02:19:39Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/reference-returns.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30,
+          "started_at": "2026-12-13T02:19:39Z",
+          "completed_at": "2026-12-13T02:19:39Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/macros.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-13T02:19:39Z",
+          "completed_at": "2026-12-13T02:19:40Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/helpers.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-12-13T02:19:40Z",
+          "completed_at": "2026-12-13T02:19:40Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/macro-modes.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33,
+          "started_at": "2026-12-13T02:19:40Z",
+          "completed_at": "2026-12-13T02:19:41Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/models.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 34,
+          "started_at": "2026-12-13T02:19:41Z",
+          "completed_at": "2026-12-13T02:19:42Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/serializers.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 35,
+          "started_at": "2026-12-13T02:19:42Z",
+          "completed_at": "2026-12-13T02:19:43Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/nested-serializers.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 36,
+          "started_at": "2026-12-13T02:19:43Z",
+          "completed_at": "2026-12-13T02:19:44Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/nested-serializers.php --scope",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 37,
+          "started_at": "2026-12-13T02:19:44Z",
+          "completed_at": "2026-12-13T02:19:45Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/nested-serializers.php --scope --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 38,
+          "started_at": "2026-12-13T02:19:45Z",
+          "completed_at": "2026-12-13T02:19:47Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/pipelines.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 39,
+          "started_at": "2026-12-13T02:19:47Z",
+          "completed_at": "2026-12-13T02:19:49Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/pipelines.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 40,
+          "started_at": "2026-12-13T02:19:49Z",
+          "completed_at": "2026-12-13T02:19:51Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/http-pipeline-roots.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 41,
+          "started_at": "2026-12-13T02:19:51Z",
+          "completed_at": "2026-12-13T02:19:54Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/events.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 42,
+          "started_at": "2026-12-13T02:19:54Z",
+          "completed_at": "2026-12-13T02:19:55Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/events.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 43,
+          "started_at": "2026-12-13T02:19:55Z",
+          "completed_at": "2026-12-13T02:19:57Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/relations.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 44,
+          "started_at": "2026-12-13T02:19:57Z",
+          "completed_at": "2026-12-13T02:19:58Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/guarded-dispatch.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 45,
+          "started_at": "2026-12-13T02:19:58Z",
+          "completed_at": "2026-12-13T02:19:58Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/jobs.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 46,
+          "started_at": "2026-12-13T02:19:58Z",
+          "completed_at": "2026-12-13T02:20:00Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/jobs.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 47,
+          "started_at": "2026-12-13T02:20:00Z",
+          "completed_at": "2026-12-13T02:20:02Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/validators.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 48,
+          "started_at": "2026-12-13T02:20:02Z",
+          "completed_at": "2026-12-13T02:20:04Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/validators.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 49,
+          "started_at": "2026-12-13T02:20:04Z",
+          "completed_at": "2026-12-13T02:20:07Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/validation-http.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 50,
+          "started_at": "2026-12-13T02:20:07Z",
+          "completed_at": "2026-12-13T02:20:08Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/validation-http.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 51,
+          "started_at": "2026-12-13T02:20:08Z",
+          "completed_at": "2026-12-13T02:20:10Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/routes.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 52,
+          "started_at": "2026-12-13T02:20:10Z",
+          "completed_at": "2026-12-13T02:20:12Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/routes.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 53,
+          "started_at": "2026-12-13T02:20:12Z",
+          "completed_at": "2026-12-13T02:20:14Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/route-exclusion-metadata.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 54,
+          "started_at": "2026-12-13T02:20:14Z",
+          "completed_at": "2026-12-13T02:20:15Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/route-exclusion-metadata.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 55,
+          "started_at": "2026-12-13T02:20:15Z",
+          "completed_at": "2026-12-13T02:20:16Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/default-scopes.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 56,
+          "started_at": "2026-12-13T02:20:16Z",
+          "completed_at": "2026-12-13T02:20:16Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/profile-calls.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 57,
+          "started_at": "2026-12-13T02:20:16Z",
+          "completed_at": "2026-12-13T02:20:17Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/facades.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 58,
+          "started_at": "2026-12-13T02:20:17Z",
+          "completed_at": "2026-12-13T02:20:17Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/config.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 59,
+          "started_at": "2026-12-13T02:20:17Z",
+          "completed_at": "2026-12-13T02:20:17Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/config.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 60,
+          "started_at": "2026-12-13T02:20:17Z",
+          "completed_at": "2026-12-13T02:20:18Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/config.php --smoke",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 61,
+          "started_at": "2026-12-13T02:20:18Z",
+          "completed_at": "2026-12-13T02:20:18Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/application-di.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 62,
+          "started_at": "2026-12-13T02:20:18Z",
+          "completed_at": "2026-12-13T02:20:18Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/resolution.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 63,
+          "started_at": "2026-12-13T02:20:18Z",
+          "completed_at": "2026-12-13T02:20:19Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/resolution.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 64,
+          "started_at": "2026-12-13T02:20:19Z",
+          "completed_at": "2026-12-13T02:20:19Z"
+        },
+        {
+          "name": "Run php -d zend.exception_ignore_args=0 -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graphs.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 65,
+          "started_at": "2026-12-13T02:20:19Z",
+          "completed_at": "2026-12-13T02:20:19Z"
+        },
+        {
+          "name": "Run php -d zend.exception_ignore_args=1 -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graphs.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 66,
+          "started_at": "2026-12-13T02:20:19Z",
+          "completed_at": "2026-12-13T02:20:20Z"
+        },
+        {
+          "name": "Run php -d zend.exception_ignore_args=1 -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graphs.php --stages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 67,
+          "started_at": "2026-12-13T02:20:20Z",
+          "completed_at": "2026-12-13T02:20:20Z"
+        },
+        {
+          "name": "Run php -d zend.exception_ignore_args=0 -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graphs.php --stages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 68,
+          "started_at": "2026-12-13T02:20:20Z",
+          "completed_at": "2026-12-13T02:20:21Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graph-helper-frames.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 69,
+          "started_at": "2026-12-13T02:20:21Z",
+          "completed_at": "2026-12-13T02:20:21Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graph-helper-frames.php --stages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 70,
+          "started_at": "2026-12-13T02:20:21Z",
+          "completed_at": "2026-12-13T02:20:21Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graph-getter-overrides.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 71,
+          "started_at": "2026-12-13T02:20:21Z",
+          "completed_at": "2026-12-13T02:20:22Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/live-instances.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 72,
+          "started_at": "2026-12-13T02:20:22Z",
+          "completed_at": "2026-12-13T02:20:23Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/carbon-numeric-iso.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 73,
+          "started_at": "2026-12-13T02:20:23Z",
+          "completed_at": "2026-12-13T02:20:38Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/carbon-laravel-dates.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 74,
+          "started_at": "2026-12-13T02:20:38Z",
+          "completed_at": "2026-12-13T02:20:53Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/carbon-pcre-state.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 75,
+          "started_at": "2026-12-13T02:20:53Z",
+          "completed_at": "2026-12-13T02:20:54Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graph-getter-overrides.php --stages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 76,
+          "started_at": "2026-12-13T02:20:54Z",
+          "completed_at": "2026-12-13T02:20:54Z"
+        },
+        {
+          "name": "Run php -d zend.exception_ignore_args=0 -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graph-attributes.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 77,
+          "started_at": "2026-12-13T02:20:54Z",
+          "completed_at": "2026-12-13T02:20:55Z"
+        },
+        {
+          "name": "Run php -d zend.exception_ignore_args=1 -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graph-attributes.php --stages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 78,
+          "started_at": "2026-12-13T02:20:55Z",
+          "completed_at": "2026-12-13T02:20:55Z"
+        },
+        {
+          "name": "Run php -d zend.exception_ignore_args=1 -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graph-attributes.php --stages --noop",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 79,
+          "started_at": "2026-12-13T02:20:55Z",
+          "completed_at": "2026-12-13T02:20:55Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/class-attributes.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 80,
+          "started_at": "2026-12-13T02:20:55Z",
+          "completed_at": "2026-12-13T02:20:56Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/application.php --smoke --graphs",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 81,
+          "started_at": "2026-12-13T02:20:56Z",
+          "completed_at": "2026-12-13T02:20:56Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/application.php --smoke --graph-stages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 82,
+          "started_at": "2026-12-13T02:20:56Z",
+          "completed_at": "2026-12-13T02:21:00Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/application.php --smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 83,
+          "started_at": "2026-12-13T02:21:00Z",
+          "completed_at": "2026-12-13T02:21:03Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/constructor-overrides.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 84,
+          "started_at": "2026-12-13T02:21:03Z",
+          "completed_at": "2026-12-13T02:21:03Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/constructor-overrides.php --graphs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 85,
+          "started_at": "2026-12-13T02:21:03Z",
+          "completed_at": "2026-12-13T02:21:03Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/constructor-overrides.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 86,
+          "started_at": "2026-12-13T02:21:03Z",
+          "completed_at": "2026-12-13T02:21:04Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/constructor-overrides.php --graphs --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 87,
+          "started_at": "2026-12-13T02:21:04Z",
+          "completed_at": "2026-12-13T02:21:04Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/pure-graphs.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 88,
+          "started_at": "2026-12-13T02:21:04Z",
+          "completed_at": "2026-12-13T02:21:05Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/eager-loading.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 89,
+          "started_at": "2026-12-13T02:21:05Z",
+          "completed_at": "2026-12-13T02:21:06Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/cached-graphs.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 90,
+          "started_at": "2026-12-13T02:21:06Z",
+          "completed_at": "2026-12-13T02:21:06Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/cached-graphs.php --smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 91,
+          "started_at": "2026-12-13T02:21:06Z",
+          "completed_at": "2026-12-13T02:21:07Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/cached-graphs.php --smoke --mixed --defaults --inherited --traits",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 92,
+          "started_at": "2026-12-13T02:21:07Z",
+          "completed_at": "2026-12-13T02:21:07Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/application.php --smoke --pure-graphs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 93,
+          "started_at": "2026-12-13T02:21:07Z",
+          "completed_at": "2026-12-13T02:21:12Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/application.php --smoke --cached-graphs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 94,
+          "started_at": "2026-12-13T02:21:12Z",
+          "completed_at": "2026-12-13T02:21:18Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/http.php --smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 95,
+          "started_at": "2026-12-13T02:21:18Z",
+          "completed_at": "2026-12-13T02:21:24Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/application.php --smoke --assignment-graphs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 96,
+          "started_at": "2026-12-13T02:21:24Z",
+          "completed_at": "2026-12-13T02:21:28Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/dependency-protocol.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 97,
+          "started_at": "2026-12-13T02:21:28Z",
+          "completed_at": "2026-12-13T02:21:30Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 194,
+          "started_at": "2026-12-13T02:21:30Z",
+          "completed_at": "2026-12-13T02:21:30Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 195,
+          "started_at": "2026-12-13T02:21:30Z",
+          "completed_at": "2026-12-13T02:21:30Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/0x15f/elide/check-runs/150894399716",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000014133,
+      "runner_name": "GitHub Actions 1000014133",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150894399928,
+      "run_id": 49055487628,
+      "workflow_name": "Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/0x15f/elide/actions/runs/49055487628",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWO8yXc8AAAAjIgHRuA",
+      "head_sha": "4fb6ba95e49addd28e7bf213641c9a05ab390b3b",
+      "url": "https://api.github.com/repos/0x15f/elide/actions/jobs/150894399928",
+      "html_url": "https://github.com/0x15f/elide/actions/runs/49055487628/job/150894399928",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-13T02:16:37Z",
+      "started_at": "2026-12-13T02:16:40Z",
+      "completed_at": "2026-12-13T02:22:54Z",
+      "name": "PHP 8.6 / Laravel 13",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-13T02:16:41Z",
+          "completed_at": "2026-12-13T02:16:41Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-13T02:16:41Z",
+          "completed_at": "2026-12-13T02:16:45Z"
+        },
+        {
+          "name": "Run shivammathur/setup-php@v2",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-13T02:16:45Z",
+          "completed_at": "2026-12-13T02:16:48Z"
+        },
+        {
+          "name": "Run php tools/release-test.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-13T02:16:48Z",
+          "completed_at": "2026-12-13T02:16:48Z"
+        },
+        {
+          "name": "Run php tools/release.php status --json",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-13T02:16:48Z",
+          "completed_at": "2026-12-13T02:16:48Z"
+        },
+        {
+          "name": "Run php tools/compatibility.php validate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-13T02:16:48Z",
+          "completed_at": "2026-12-13T02:16:49Z"
+        },
+        {
+          "name": "Benchmark evidence durability fault tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-13T02:16:49Z",
+          "completed_at": "2026-12-13T02:16:49Z"
+        },
+        {
+          "name": "Linux confirmation protocol fault tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-13T02:16:49Z",
+          "completed_at": "2026-12-13T02:16:50Z"
+        },
+        {
+          "name": "Run composer validate --strict",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-13T02:16:50Z",
+          "completed_at": "2026-12-13T02:16:50Z"
+        },
+        {
+          "name": "Run composer update --with='laravel/framework:^13.0' --no-interaction --prefer-dist",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-13T02:16:50Z",
+          "completed_at": "2026-12-13T02:16:54Z"
+        },
+        {
+          "name": "Record actual runtime and resolved SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-13T02:16:54Z",
+          "completed_at": "2026-12-13T02:16:54Z"
+        },
+        {
+          "name": "Installed pipeline instrumentation selectors",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-13T02:16:54Z",
+          "completed_at": "2026-12-13T02:16:54Z"
+        },
+        {
+          "name": "Validation builtin success differential (JIT)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-13T02:16:54Z",
+          "completed_at": "2026-12-13T02:16:55Z"
+        },
+        {
+          "name": "Validation adversarial differential (JIT)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-13T02:16:55Z",
+          "completed_at": "2026-12-13T02:17:00Z"
+        },
+        {
+          "name": "Validation stock helper contract (JIT)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-13T02:17:00Z",
+          "completed_at": "2026-12-13T02:17:28Z"
+        },
+        {
+          "name": "Validation parser differential (JIT)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-13T02:17:28Z",
+          "completed_at": "2026-12-13T02:17:28Z"
+        },
+        {
+          "name": "Run composer verify",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-13T02:17:28Z",
+          "completed_at": "2026-12-13T02:20:21Z"
+        },
+        {
+          "name": "Run composer test:distribution",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-13T02:20:21Z",
+          "completed_at": "2026-12-13T02:20:24Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 tests/dispatch.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-13T02:20:24Z",
+          "completed_at": "2026-12-13T02:20:24Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/receivers.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-13T02:20:24Z",
+          "completed_at": "2026-12-13T02:20:25Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/source-dependencies.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-13T02:20:25Z",
+          "completed_at": "2026-12-13T02:20:26Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/declaration-identity.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-13T02:20:26Z",
+          "completed_at": "2026-12-13T02:20:27Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/dispatch-identity.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-13T02:20:27Z",
+          "completed_at": "2026-12-13T02:20:28Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/static-methods.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-13T02:20:28Z",
+          "completed_at": "2026-12-13T02:20:29Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/inherited-methods.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-13T02:20:29Z",
+          "completed_at": "2026-12-13T02:20:29Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/factory-methods.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-12-13T02:20:29Z",
+          "completed_at": "2026-12-13T02:20:29Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/controller-attributes.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-13T02:20:29Z",
+          "completed_at": "2026-12-13T02:20:30Z"
+        },
+        {
+          "name": "Lazy controller declarations differential (JIT)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-12-13T02:20:30Z",
+          "completed_at": "2026-12-13T02:20:34Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/route-signatures.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-12-13T02:20:34Z",
+          "completed_at": "2026-12-13T02:20:35Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/reference-returns.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30,
+          "started_at": "2026-12-13T02:20:35Z",
+          "completed_at": "2026-12-13T02:20:35Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/macros.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-13T02:20:35Z",
+          "completed_at": "2026-12-13T02:20:35Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/helpers.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-12-13T02:20:35Z",
+          "completed_at": "2026-12-13T02:20:36Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/macro-modes.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33,
+          "started_at": "2026-12-13T02:20:36Z",
+          "completed_at": "2026-12-13T02:20:37Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/models.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 34,
+          "started_at": "2026-12-13T02:20:37Z",
+          "completed_at": "2026-12-13T02:20:39Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/serializers.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 35,
+          "started_at": "2026-12-13T02:20:39Z",
+          "completed_at": "2026-12-13T02:20:40Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/nested-serializers.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 36,
+          "started_at": "2026-12-13T02:20:40Z",
+          "completed_at": "2026-12-13T02:20:41Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/nested-serializers.php --scope",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 37,
+          "started_at": "2026-12-13T02:20:41Z",
+          "completed_at": "2026-12-13T02:20:43Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/nested-serializers.php --scope --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 38,
+          "started_at": "2026-12-13T02:20:43Z",
+          "completed_at": "2026-12-13T02:20:44Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/pipelines.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 39,
+          "started_at": "2026-12-13T02:20:44Z",
+          "completed_at": "2026-12-13T02:20:47Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/pipelines.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 40,
+          "started_at": "2026-12-13T02:20:47Z",
+          "completed_at": "2026-12-13T02:20:49Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/http-pipeline-roots.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 41,
+          "started_at": "2026-12-13T02:20:49Z",
+          "completed_at": "2026-12-13T02:20:53Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/events.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 42,
+          "started_at": "2026-12-13T02:20:53Z",
+          "completed_at": "2026-12-13T02:20:54Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/events.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 43,
+          "started_at": "2026-12-13T02:20:54Z",
+          "completed_at": "2026-12-13T02:20:56Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/relations.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 44,
+          "started_at": "2026-12-13T02:20:56Z",
+          "completed_at": "2026-12-13T02:20:57Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/guarded-dispatch.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 45,
+          "started_at": "2026-12-13T02:20:57Z",
+          "completed_at": "2026-12-13T02:20:57Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/jobs.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 46,
+          "started_at": "2026-12-13T02:20:57Z",
+          "completed_at": "2026-12-13T02:20:59Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/jobs.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 47,
+          "started_at": "2026-12-13T02:20:59Z",
+          "completed_at": "2026-12-13T02:21:01Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/validators.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 48,
+          "started_at": "2026-12-13T02:21:01Z",
+          "completed_at": "2026-12-13T02:21:04Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/validators.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 49,
+          "started_at": "2026-12-13T02:21:04Z",
+          "completed_at": "2026-12-13T02:21:07Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/validation-http.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 50,
+          "started_at": "2026-12-13T02:21:07Z",
+          "completed_at": "2026-12-13T02:21:09Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/validation-http.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 51,
+          "started_at": "2026-12-13T02:21:09Z",
+          "completed_at": "2026-12-13T02:21:11Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/routes.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 52,
+          "started_at": "2026-12-13T02:21:11Z",
+          "completed_at": "2026-12-13T02:21:14Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/routes.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 53,
+          "started_at": "2026-12-13T02:21:14Z",
+          "completed_at": "2026-12-13T02:21:17Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/route-exclusion-metadata.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 54,
+          "started_at": "2026-12-13T02:21:17Z",
+          "completed_at": "2026-12-13T02:21:18Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/route-exclusion-metadata.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 55,
+          "started_at": "2026-12-13T02:21:18Z",
+          "completed_at": "2026-12-13T02:21:19Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/default-scopes.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 56,
+          "started_at": "2026-12-13T02:21:19Z",
+          "completed_at": "2026-12-13T02:21:20Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/profile-calls.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 57,
+          "started_at": "2026-12-13T02:21:20Z",
+          "completed_at": "2026-12-13T02:21:20Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/facades.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 58,
+          "started_at": "2026-12-13T02:21:20Z",
+          "completed_at": "2026-12-13T02:21:21Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/config.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 59,
+          "started_at": "2026-12-13T02:21:21Z",
+          "completed_at": "2026-12-13T02:21:21Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/config.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 60,
+          "started_at": "2026-12-13T02:21:21Z",
+          "completed_at": "2026-12-13T02:21:22Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/config.php --smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 61,
+          "started_at": "2026-12-13T02:21:22Z",
+          "completed_at": "2026-12-13T02:21:22Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/application-di.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 62,
+          "started_at": "2026-12-13T02:21:22Z",
+          "completed_at": "2026-12-13T02:21:23Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/resolution.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 63,
+          "started_at": "2026-12-13T02:21:23Z",
+          "completed_at": "2026-12-13T02:21:23Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/resolution.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 64,
+          "started_at": "2026-12-13T02:21:23Z",
+          "completed_at": "2026-12-13T02:21:23Z"
+        },
+        {
+          "name": "Run php -d zend.exception_ignore_args=0 -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graphs.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 65,
+          "started_at": "2026-12-13T02:21:23Z",
+          "completed_at": "2026-12-13T02:21:24Z"
+        },
+        {
+          "name": "Run php -d zend.exception_ignore_args=1 -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graphs.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 66,
+          "started_at": "2026-12-13T02:21:24Z",
+          "completed_at": "2026-12-13T02:21:24Z"
+        },
+        {
+          "name": "Run php -d zend.exception_ignore_args=1 -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graphs.php --stages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 67,
+          "started_at": "2026-12-13T02:21:24Z",
+          "completed_at": "2026-12-13T02:21:25Z"
+        },
+        {
+          "name": "Run php -d zend.exception_ignore_args=0 -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graphs.php --stages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 68,
+          "started_at": "2026-12-13T02:21:25Z",
+          "completed_at": "2026-12-13T02:21:25Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graph-helper-frames.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 69,
+          "started_at": "2026-12-13T02:21:25Z",
+          "completed_at": "2026-12-13T02:21:26Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graph-helper-frames.php --stages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 70,
+          "started_at": "2026-12-13T02:21:26Z",
+          "completed_at": "2026-12-13T02:21:26Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graph-getter-overrides.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 71,
+          "started_at": "2026-12-13T02:21:26Z",
+          "completed_at": "2026-12-13T02:21:26Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/live-instances.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 72,
+          "started_at": "2026-12-13T02:21:26Z",
+          "completed_at": "2026-12-13T02:21:28Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/carbon-numeric-iso.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 73,
+          "started_at": "2026-12-13T02:21:28Z",
+          "completed_at": "2026-12-13T02:21:44Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/carbon-laravel-dates.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 74,
+          "started_at": "2026-12-13T02:21:44Z",
+          "completed_at": "2026-12-13T02:22:02Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/carbon-pcre-state.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 75,
+          "started_at": "2026-12-13T02:22:02Z",
+          "completed_at": "2026-12-13T02:22:03Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graph-getter-overrides.php --stages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 76,
+          "started_at": "2026-12-13T02:22:03Z",
+          "completed_at": "2026-12-13T02:22:03Z"
+        },
+        {
+          "name": "Run php -d zend.exception_ignore_args=0 -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graph-attributes.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 77,
+          "started_at": "2026-12-13T02:22:03Z",
+          "completed_at": "2026-12-13T02:22:03Z"
+        },
+        {
+          "name": "Run php -d zend.exception_ignore_args=1 -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graph-attributes.php --stages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 78,
+          "started_at": "2026-12-13T02:22:03Z",
+          "completed_at": "2026-12-13T02:22:04Z"
+        },
+        {
+          "name": "Run php -d zend.exception_ignore_args=1 -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graph-attributes.php --stages --noop",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 79,
+          "started_at": "2026-12-13T02:22:04Z",
+          "completed_at": "2026-12-13T02:22:04Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/class-attributes.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 80,
+          "started_at": "2026-12-13T02:22:04Z",
+          "completed_at": "2026-12-13T02:22:05Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/application.php --smoke --graphs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 81,
+          "started_at": "2026-12-13T02:22:05Z",
+          "completed_at": "2026-12-13T02:22:10Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/application.php --smoke --graph-stages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 82,
+          "started_at": "2026-12-13T02:22:10Z",
+          "completed_at": "2026-12-13T02:22:15Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/application.php --smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 83,
+          "started_at": "2026-12-13T02:22:15Z",
+          "completed_at": "2026-12-13T02:22:18Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/constructor-overrides.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 84,
+          "started_at": "2026-12-13T02:22:18Z",
+          "completed_at": "2026-12-13T02:22:18Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/constructor-overrides.php --graphs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 85,
+          "started_at": "2026-12-13T02:22:19Z",
+          "completed_at": "2026-12-13T02:22:19Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/constructor-overrides.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 86,
+          "started_at": "2026-12-13T02:22:19Z",
+          "completed_at": "2026-12-13T02:22:19Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/constructor-overrides.php --graphs --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 87,
+          "started_at": "2026-12-13T02:22:19Z",
+          "completed_at": "2026-12-13T02:22:20Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/pure-graphs.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 88,
+          "started_at": "2026-12-13T02:22:20Z",
+          "completed_at": "2026-12-13T02:22:21Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/eager-loading.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 89,
+          "started_at": "2026-12-13T02:22:21Z",
+          "completed_at": "2026-12-13T02:22:21Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/cached-graphs.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 90,
+          "started_at": "2026-12-13T02:22:21Z",
+          "completed_at": "2026-12-13T02:22:22Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/cached-graphs.php --smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 91,
+          "started_at": "2026-12-13T02:22:22Z",
+          "completed_at": "2026-12-13T02:22:23Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/cached-graphs.php --smoke --mixed --defaults --inherited --traits",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 92,
+          "started_at": "2026-12-13T02:22:23Z",
+          "completed_at": "2026-12-13T02:22:23Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/application.php --smoke --pure-graphs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 93,
+          "started_at": "2026-12-13T02:22:23Z",
+          "completed_at": "2026-12-13T02:22:30Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/application.php --smoke --cached-graphs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 94,
+          "started_at": "2026-12-13T02:22:30Z",
+          "completed_at": "2026-12-13T02:22:37Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/http.php --smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 95,
+          "started_at": "2026-12-13T02:22:37Z",
+          "completed_at": "2026-12-13T02:22:45Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/application.php --smoke --assignment-graphs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 96,
+          "started_at": "2026-12-13T02:22:45Z",
+          "completed_at": "2026-12-13T02:22:51Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/dependency-protocol.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 97,
+          "started_at": "2026-12-13T02:22:51Z",
+          "completed_at": "2026-12-13T02:22:53Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 194,
+          "started_at": "2026-12-13T02:22:53Z",
+          "completed_at": "2026-12-13T02:22:53Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 195,
+          "started_at": "2026-12-13T02:22:53Z",
+          "completed_at": "2026-12-13T02:22:53Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/0x15f/elide/check-runs/150894399928",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000014134,
+      "runner_name": "GitHub Actions 1000014134",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150894399989,
+      "run_id": 49055487628,
+      "workflow_name": "Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/0x15f/elide/actions/runs/49055487628",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWO8yXc8AAAAjIgHR9Q",
+      "head_sha": "4fb6ba95e49addd28e7bf213641c9a05ab390b3b",
+      "url": "https://api.github.com/repos/0x15f/elide/actions/jobs/150894399989",
+      "html_url": "https://github.com/0x15f/elide/actions/runs/49055487628/job/150894399989",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-13T02:16:37Z",
+      "started_at": "2026-12-13T02:16:40Z",
+      "completed_at": "2026-12-13T02:22:23Z",
+      "name": "PHP 8.5 / Laravel 13",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-13T02:16:40Z",
+          "completed_at": "2026-12-13T02:16:41Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-13T02:16:41Z",
+          "completed_at": "2026-12-13T02:16:44Z"
+        },
+        {
+          "name": "Run shivammathur/setup-php@v2",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-13T02:16:44Z",
+          "completed_at": "2026-12-13T02:16:47Z"
+        },
+        {
+          "name": "Run php tools/release-test.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-13T02:16:47Z",
+          "completed_at": "2026-12-13T02:16:47Z"
+        },
+        {
+          "name": "Run php tools/release.php status --json",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-13T02:16:47Z",
+          "completed_at": "2026-12-13T02:16:47Z"
+        },
+        {
+          "name": "Run php tools/compatibility.php validate",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-13T02:16:47Z",
+          "completed_at": "2026-12-13T02:16:48Z"
+        },
+        {
+          "name": "Benchmark evidence durability fault tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-13T02:16:48Z",
+          "completed_at": "2026-12-13T02:16:49Z"
+        },
+        {
+          "name": "Linux confirmation protocol fault tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-13T02:16:49Z",
+          "completed_at": "2026-12-13T02:16:50Z"
+        },
+        {
+          "name": "Run composer validate --strict",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-13T02:16:50Z",
+          "completed_at": "2026-12-13T02:16:50Z"
+        },
+        {
+          "name": "Run composer update --with='laravel/framework:^13.0' --no-interaction --prefer-dist",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-13T02:16:50Z",
+          "completed_at": "2026-12-13T02:16:54Z"
+        },
+        {
+          "name": "Record actual runtime and resolved SDK",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-13T02:16:54Z",
+          "completed_at": "2026-12-13T02:16:54Z"
+        },
+        {
+          "name": "Installed pipeline instrumentation selectors",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-13T02:16:54Z",
+          "completed_at": "2026-12-13T02:16:55Z"
+        },
+        {
+          "name": "Validation builtin success differential (JIT)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-13T02:16:55Z",
+          "completed_at": "2026-12-13T02:16:55Z"
+        },
+        {
+          "name": "Validation adversarial differential (JIT)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-13T02:16:55Z",
+          "completed_at": "2026-12-13T02:16:59Z"
+        },
+        {
+          "name": "Validation stock helper contract (JIT)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-13T02:16:59Z",
+          "completed_at": "2026-12-13T02:17:24Z"
+        },
+        {
+          "name": "Validation parser differential (JIT)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-13T02:17:24Z",
+          "completed_at": "2026-12-13T02:17:24Z"
+        },
+        {
+          "name": "Run composer verify",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-13T02:17:24Z",
+          "completed_at": "2026-12-13T02:20:00Z"
+        },
+        {
+          "name": "Run composer test:distribution",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-13T02:20:00Z",
+          "completed_at": "2026-12-13T02:20:02Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 tests/dispatch.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-13T02:20:02Z",
+          "completed_at": "2026-12-13T02:20:03Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/receivers.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-13T02:20:03Z",
+          "completed_at": "2026-12-13T02:20:04Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/source-dependencies.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-13T02:20:04Z",
+          "completed_at": "2026-12-13T02:20:05Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/declaration-identity.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-13T02:20:05Z",
+          "completed_at": "2026-12-13T02:20:05Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/dispatch-identity.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-13T02:20:05Z",
+          "completed_at": "2026-12-13T02:20:07Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/static-methods.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-13T02:20:07Z",
+          "completed_at": "2026-12-13T02:20:07Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/inherited-methods.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-13T02:20:07Z",
+          "completed_at": "2026-12-13T02:20:07Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/factory-methods.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-12-13T02:20:07Z",
+          "completed_at": "2026-12-13T02:20:07Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/controller-attributes.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-13T02:20:07Z",
+          "completed_at": "2026-12-13T02:20:08Z"
+        },
+        {
+          "name": "Lazy controller declarations differential (JIT)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 28,
+          "started_at": "2026-12-13T02:20:08Z",
+          "completed_at": "2026-12-13T02:20:12Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/route-signatures.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-12-13T02:20:12Z",
+          "completed_at": "2026-12-13T02:20:12Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/reference-returns.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30,
+          "started_at": "2026-12-13T02:20:12Z",
+          "completed_at": "2026-12-13T02:20:13Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/macros.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-12-13T02:20:13Z",
+          "completed_at": "2026-12-13T02:20:13Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/helpers.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-12-13T02:20:13Z",
+          "completed_at": "2026-12-13T02:20:14Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/macro-modes.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33,
+          "started_at": "2026-12-13T02:20:14Z",
+          "completed_at": "2026-12-13T02:20:15Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/models.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 34,
+          "started_at": "2026-12-13T02:20:15Z",
+          "completed_at": "2026-12-13T02:20:17Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/serializers.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 35,
+          "started_at": "2026-12-13T02:20:17Z",
+          "completed_at": "2026-12-13T02:20:17Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/nested-serializers.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 36,
+          "started_at": "2026-12-13T02:20:17Z",
+          "completed_at": "2026-12-13T02:20:18Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/nested-serializers.php --scope",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 37,
+          "started_at": "2026-12-13T02:20:18Z",
+          "completed_at": "2026-12-13T02:20:20Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/nested-serializers.php --scope --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 38,
+          "started_at": "2026-12-13T02:20:20Z",
+          "completed_at": "2026-12-13T02:20:21Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/pipelines.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 39,
+          "started_at": "2026-12-13T02:20:21Z",
+          "completed_at": "2026-12-13T02:20:24Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/pipelines.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 40,
+          "started_at": "2026-12-13T02:20:24Z",
+          "completed_at": "2026-12-13T02:20:26Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/http-pipeline-roots.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 41,
+          "started_at": "2026-12-13T02:20:26Z",
+          "completed_at": "2026-12-13T02:20:29Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/events.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 42,
+          "started_at": "2026-12-13T02:20:29Z",
+          "completed_at": "2026-12-13T02:20:31Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/events.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 43,
+          "started_at": "2026-12-13T02:20:31Z",
+          "completed_at": "2026-12-13T02:20:32Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/relations.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 44,
+          "started_at": "2026-12-13T02:20:32Z",
+          "completed_at": "2026-12-13T02:20:33Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/guarded-dispatch.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 45,
+          "started_at": "2026-12-13T02:20:33Z",
+          "completed_at": "2026-12-13T02:20:33Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/jobs.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 46,
+          "started_at": "2026-12-13T02:20:33Z",
+          "completed_at": "2026-12-13T02:20:35Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/jobs.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 47,
+          "started_at": "2026-12-13T02:20:35Z",
+          "completed_at": "2026-12-13T02:20:37Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/validators.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 48,
+          "started_at": "2026-12-13T02:20:37Z",
+          "completed_at": "2026-12-13T02:20:40Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/validators.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 49,
+          "started_at": "2026-12-13T02:20:40Z",
+          "completed_at": "2026-12-13T02:20:42Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/validation-http.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 50,
+          "started_at": "2026-12-13T02:20:42Z",
+          "completed_at": "2026-12-13T02:20:44Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/validation-http.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 51,
+          "started_at": "2026-12-13T02:20:44Z",
+          "completed_at": "2026-12-13T02:20:46Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/routes.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 52,
+          "started_at": "2026-12-13T02:20:46Z",
+          "completed_at": "2026-12-13T02:20:49Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/routes.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 53,
+          "started_at": "2026-12-13T02:20:49Z",
+          "completed_at": "2026-12-13T02:20:52Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/route-exclusion-metadata.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 54,
+          "started_at": "2026-12-13T02:20:52Z",
+          "completed_at": "2026-12-13T02:20:53Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/route-exclusion-metadata.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 55,
+          "started_at": "2026-12-13T02:20:53Z",
+          "completed_at": "2026-12-13T02:20:54Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/default-scopes.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 56,
+          "started_at": "2026-12-13T02:20:54Z",
+          "completed_at": "2026-12-13T02:20:54Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/profile-calls.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 57,
+          "started_at": "2026-12-13T02:20:54Z",
+          "completed_at": "2026-12-13T02:20:55Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/facades.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 58,
+          "started_at": "2026-12-13T02:20:55Z",
+          "completed_at": "2026-12-13T02:20:55Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/config.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 59,
+          "started_at": "2026-12-13T02:20:55Z",
+          "completed_at": "2026-12-13T02:20:55Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/config.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 60,
+          "started_at": "2026-12-13T02:20:55Z",
+          "completed_at": "2026-12-13T02:20:56Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/config.php --smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 61,
+          "started_at": "2026-12-13T02:20:56Z",
+          "completed_at": "2026-12-13T02:20:56Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/application-di.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 62,
+          "started_at": "2026-12-13T02:20:56Z",
+          "completed_at": "2026-12-13T02:20:57Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/resolution.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 63,
+          "started_at": "2026-12-13T02:20:57Z",
+          "completed_at": "2026-12-13T02:20:57Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/resolution.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 64,
+          "started_at": "2026-12-13T02:20:57Z",
+          "completed_at": "2026-12-13T02:20:58Z"
+        },
+        {
+          "name": "Run php -d zend.exception_ignore_args=0 -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graphs.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 65,
+          "started_at": "2026-12-13T02:20:58Z",
+          "completed_at": "2026-12-13T02:20:58Z"
+        },
+        {
+          "name": "Run php -d zend.exception_ignore_args=1 -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graphs.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 66,
+          "started_at": "2026-12-13T02:20:58Z",
+          "completed_at": "2026-12-13T02:20:58Z"
+        },
+        {
+          "name": "Run php -d zend.exception_ignore_args=1 -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graphs.php --stages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 67,
+          "started_at": "2026-12-13T02:20:58Z",
+          "completed_at": "2026-12-13T02:20:59Z"
+        },
+        {
+          "name": "Run php -d zend.exception_ignore_args=0 -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graphs.php --stages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 68,
+          "started_at": "2026-12-13T02:20:59Z",
+          "completed_at": "2026-12-13T02:20:59Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graph-helper-frames.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 69,
+          "started_at": "2026-12-13T02:20:59Z",
+          "completed_at": "2026-12-13T02:21:00Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graph-helper-frames.php --stages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 70,
+          "started_at": "2026-12-13T02:21:00Z",
+          "completed_at": "2026-12-13T02:21:00Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graph-getter-overrides.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 71,
+          "started_at": "2026-12-13T02:21:00Z",
+          "completed_at": "2026-12-13T02:21:00Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/live-instances.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 72,
+          "started_at": "2026-12-13T02:21:00Z",
+          "completed_at": "2026-12-13T02:21:02Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/carbon-numeric-iso.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 73,
+          "started_at": "2026-12-13T02:21:02Z",
+          "completed_at": "2026-12-13T02:21:17Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/carbon-laravel-dates.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 74,
+          "started_at": "2026-12-13T02:21:17Z",
+          "completed_at": "2026-12-13T02:21:34Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/carbon-pcre-state.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 75,
+          "started_at": "2026-12-13T02:21:34Z",
+          "completed_at": "2026-12-13T02:21:34Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graph-getter-overrides.php --stages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 76,
+          "started_at": "2026-12-13T02:21:34Z",
+          "completed_at": "2026-12-13T02:21:35Z"
+        },
+        {
+          "name": "Run php -d zend.exception_ignore_args=0 -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graph-attributes.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 77,
+          "started_at": "2026-12-13T02:21:35Z",
+          "completed_at": "2026-12-13T02:21:35Z"
+        },
+        {
+          "name": "Run php -d zend.exception_ignore_args=1 -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graph-attributes.php --stages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 78,
+          "started_at": "2026-12-13T02:21:35Z",
+          "completed_at": "2026-12-13T02:21:36Z"
+        },
+        {
+          "name": "Run php -d zend.exception_ignore_args=1 -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/graph-attributes.php --stages --noop",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 79,
+          "started_at": "2026-12-13T02:21:36Z",
+          "completed_at": "2026-12-13T02:21:36Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/class-attributes.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 80,
+          "started_at": "2026-12-13T02:21:36Z",
+          "completed_at": "2026-12-13T02:21:37Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/application.php --smoke --graphs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 81,
+          "started_at": "2026-12-13T02:21:37Z",
+          "completed_at": "2026-12-13T02:21:41Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/application.php --smoke --graph-stages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 82,
+          "started_at": "2026-12-13T02:21:41Z",
+          "completed_at": "2026-12-13T02:21:46Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/application.php --smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 83,
+          "started_at": "2026-12-13T02:21:46Z",
+          "completed_at": "2026-12-13T02:21:49Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/constructor-overrides.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 84,
+          "started_at": "2026-12-13T02:21:49Z",
+          "completed_at": "2026-12-13T02:21:49Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/constructor-overrides.php --graphs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 85,
+          "started_at": "2026-12-13T02:21:49Z",
+          "completed_at": "2026-12-13T02:21:50Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/constructor-overrides.php --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 86,
+          "started_at": "2026-12-13T02:21:50Z",
+          "completed_at": "2026-12-13T02:21:50Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/constructor-overrides.php --graphs --stock-helpers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 87,
+          "started_at": "2026-12-13T02:21:50Z",
+          "completed_at": "2026-12-13T02:21:51Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/pure-graphs.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 88,
+          "started_at": "2026-12-13T02:21:51Z",
+          "completed_at": "2026-12-13T02:21:51Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/eager-loading.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 89,
+          "started_at": "2026-12-13T02:21:51Z",
+          "completed_at": "2026-12-13T02:21:52Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/cached-graphs.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 90,
+          "started_at": "2026-12-13T02:21:52Z",
+          "completed_at": "2026-12-13T02:21:53Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/cached-graphs.php --smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 91,
+          "started_at": "2026-12-13T02:21:53Z",
+          "completed_at": "2026-12-13T02:21:53Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/cached-graphs.php --smoke --mixed --defaults --inherited --traits",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 92,
+          "started_at": "2026-12-13T02:21:53Z",
+          "completed_at": "2026-12-13T02:21:54Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/application.php --smoke --pure-graphs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 93,
+          "started_at": "2026-12-13T02:21:54Z",
+          "completed_at": "2026-12-13T02:22:00Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/application.php --smoke --cached-graphs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 94,
+          "started_at": "2026-12-13T02:22:00Z",
+          "completed_at": "2026-12-13T02:22:07Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/http.php --smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 95,
+          "started_at": "2026-12-13T02:22:07Z",
+          "completed_at": "2026-12-13T02:22:14Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M benchmarks/application.php --smoke --assignment-graphs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 96,
+          "started_at": "2026-12-13T02:22:14Z",
+          "completed_at": "2026-12-13T02:22:20Z"
+        },
+        {
+          "name": "Run php -d opcache.enable_cli=1 -d opcache.file_update_protection=0 -d opcache.jit=tracing -d opcache.jit_buffer_size=64M tests/dependency-protocol.php",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 97,
+          "started_at": "2026-12-13T02:22:20Z",
+          "completed_at": "2026-12-13T02:22:21Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 194,
+          "started_at": "2026-12-13T02:22:21Z",
+          "completed_at": "2026-12-13T02:22:22Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 195,
+          "started_at": "2026-12-13T02:22:22Z",
+          "completed_at": "2026-12-13T02:22:22Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/0x15f/elide/check-runs/150894399989",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000014132,
+      "runner_name": "GitHub Actions 1000014132",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

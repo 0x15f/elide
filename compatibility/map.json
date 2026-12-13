@@ -4885,7 +4885,7 @@
   "current_proof": {
     "status": "current",
     "matrix": "compatibility/current-proof.json",
-    "sha256": "72b30015dca75d40fe6d8d821cd54b0fe09c06e2aa261f7d26c13e0b986b7abf",
-    "note": "Fresh exact-source 1c86a9a bounded repository, installed and upstream evidence; unreleased post-alpha.4 source, not the published alpha.4 tag. Earlier source proofs remain historical; new route-exclusion branch has no inherited generated-execution claim."
+    "sha256": "bc5e9c84d094b11ba7e4052c86c0faf79d32fb836ddd757cf4a82d8cc8c1eb77",
+    "note": "All three producers tested 4fb6ba9. Test outcomes include native skips and shared errors. Individual branch coverage and HTTP performance require separate evidence."
   }
 }
