@@ -1,5 +1,0 @@
-{
-    "package": "0x15f/elide",
-    "type": "patch",
-    "summary": "Skip redundant initialization for warm final Eloquent models under the stock helper contract while preserving live casts, per-row events and native fallbacks."
-}

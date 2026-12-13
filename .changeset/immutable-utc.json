@@ -1,5 +1,0 @@
-{
-    "package": "0x15f/elide",
-    "type": "patch",
-    "summary": "Avoid a discarded immutable timezone conversion for verified Carbon UTC dates after a native warmup. Preserve custom settings, formatter hooks and unsupported timezone behavior through native fallback. Recompile applications for artifact format 95."
-}

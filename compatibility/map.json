@@ -4887,7 +4887,7 @@
   "current_proof": {
     "status": "current",
     "matrix": "compatibility/current-proof.json",
-    "sha256": "98190119a2f84a8243bb776ce5c844bff7fbb2ddc483f17168253609379f78cb",
-    "note": "All three producers tested 0a7cbc8. Test outcomes include native skips and shared errors. Individual branch coverage and HTTP performance require separate evidence."
+    "sha256": "e63ab589dee3ef05973ac7b99ad7068702fe85afc93889955015a0a601197ecc",
+    "note": "Reviewed release rehearsal a0964f9b459cbafdfa03a7f3300d727e4de003a9. See the scope in current-proof.json."
   }
 }

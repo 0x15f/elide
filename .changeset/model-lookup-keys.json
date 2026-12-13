@@ -1,5 +1,0 @@
-{
-    "package": "0x15f/elide",
-    "type": "patch",
-    "summary": "Route unrecognized Eloquent keys straight to Laravel before checking model storage. Keep live storage guards for recognized casts, accessors and relations, and test that the generated method actually runs."
-}

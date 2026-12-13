@@ -1,5 +1,0 @@
-{
-    "package": "0x15f/elide",
-    "type": "patch",
-    "summary": "Add optional Elide\\Rawdog::register() for existing rawdog imports in dynamic and uncompiled code. Literal calls remain eligible for rawdog.inline."
-}
