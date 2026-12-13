@@ -38,6 +38,25 @@ Only the five files in the proof directory are intended for review and publicati
 
 The verifier checks the installed production inventory against the current checkout and runs the scenario oracles over saved observations. Use the tested source for historical replays. Supply `--matrix` with all three proof directories to reject duplicate or missing pairs. Verify archive provenance separately before trusting a downloaded report.
 
+## Format 97 alpha.5 rehearsal
+
+The [installed run](https://github.com/0x15f/elide/actions/runs/49124021498) passed all four scenarios on all three pairs at [`a0964f9`](https://github.com/0x15f/elide/commit/a0964f9b459cbafdfa03a7f3300d727e4de003a9). This untagged `0.1.0-alpha.5` build has the same Git tree as [`73d2925`](https://github.com/0x15f/elide/commit/73d29254a70fe9063c3bcdd772ab6a70eb878c49). The checks used a local Composer archive and do not establish Packagist availability.
+
+| PHP / Laravel | Original archive | SHA-256 of ZIP |
+| --- | --- | --- |
+| [8.5 / 12.77.0](results/ci49124021498/8.5-12.77.0/) | [16680455992](https://github.com/0x15f/elide/actions/runs/49124021498/artifacts/16680455992) | `345697bbf3b539f5ad0251ac2473df1177d6ff34f79e3139231124e76cde2dc2` |
+| [8.5 / 13.46.0](results/ci49124021498/8.5-13.46.0/) | [16680760419](https://github.com/0x15f/elide/actions/runs/49124021498/artifacts/16680760419) | `62725366e22fc58900fa3de557bd8da5baa084a0cdaf01554f70178db338ae70` |
+| [8.6 / 13.46.0](results/ci49124021498/8.6-13.46.0/) | [16679504407](https://github.com/0x15f/elide/actions/runs/49124021498/artifacts/16679504407) | `969e9bfc2eaab86e85a0f6ce7638cadf528d659c4fae3e55b09ba13d27989b29` |
+
+Recreate the source from full Git history and verify the reports against that tree.
+
+```sh
+work=$(mktemp -d)
+candidate=$(python3 -B tools/stable/prepare_preview.py 73fe59ffd49d4ff4f8aacb54238485e242d1f2a4 "$work/alpha" 0.1.0-alpha.5)
+test "$candidate" = a0964f9b459cbafdfa03a7f3300d727e4de003a9 &&
+  python3 -B "$work/alpha/tools/stable/verify.py" --matrix --commit "$candidate" tools/stable/results/ci49124021498/*
+```
+
 ## Format 97 evidence
 
 [Normal archive](https://github.com/0x15f/elide/actions/runs/49079339525) and [version rehearsal](https://github.com/0x15f/elide/actions/runs/49079340695) both passed all four scenarios on all three pairs. Both jobs used [0a7cbc8](https://github.com/0x15f/elide/commit/0a7cbc8cb3a50ee45583b406433e9c68d504712f) as their starting point. All three version rehearsals produced the same detached commit from 37 changesets. It has a test-only version string and has never been published. The [additional Octane probes](../../benchmarks/octane/defaults/) check service identity for both trait alias regressions. The four scenarios here also passed on [format 96](https://github.com/0x15f/elide/actions/runs/49079147951) and [its preview](https://github.com/0x15f/elide/actions/runs/49079147226), which missed the split-file case.
