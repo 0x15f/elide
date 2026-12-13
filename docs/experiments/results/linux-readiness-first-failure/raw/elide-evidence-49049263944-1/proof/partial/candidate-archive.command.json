@@ -1,0 +1,10 @@
+{
+  "command": [
+    "git",
+    "archive",
+    "--format=zip",
+    "--output=/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/candidate.zip",
+    "3c6aff8e778191729673c1df6cb2bed8a51e0c8f"
+  ],
+  "exit": 0
+}

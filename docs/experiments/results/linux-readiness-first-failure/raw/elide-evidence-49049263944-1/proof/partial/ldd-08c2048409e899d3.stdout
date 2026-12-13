@@ -1,0 +1,4 @@
+	linux-vdso.so.1 (0x00007f0da05b1000)
+	libsodium.so.23 => /lib/x86_64-linux-gnu/libsodium.so.23 (0x00007f0da052d000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f0da0339000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f0da05b3000)

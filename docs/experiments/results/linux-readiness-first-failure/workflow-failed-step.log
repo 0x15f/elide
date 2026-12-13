@@ -1,0 +1,22 @@
+readiness	Run clockless preparation and freeze inside isolated owned runtime	﻿2026-12-13T01:06:38.4276721Z ##[group]Run python3 tools/confirmation/oci/readiness.py --config "$RUNNER_TEMP/elide-confirmation-$GITHUB_RUN_ID-1/config.json"
+readiness	Run clockless preparation and freeze inside isolated owned runtime	2026-12-13T01:06:38.4277262Z ^[[36;1mpython3 tools/confirmation/oci/readiness.py --config "$RUNNER_TEMP/elide-confirmation-$GITHUB_RUN_ID-1/config.json"^[[0m
+readiness	Run clockless preparation and freeze inside isolated owned runtime	2026-12-13T01:06:38.4312471Z shell: /usr/bin/bash -e {0}
+readiness	Run clockless preparation and freeze inside isolated owned runtime	2026-12-13T01:06:38.4312624Z ##[endgroup]
+readiness	Run clockless preparation and freeze inside isolated owned runtime	2026-12-13T01:06:53.3199779Z Traceback (most recent call last):
+readiness	Run clockless preparation and freeze inside isolated owned runtime	2026-12-13T01:06:53.3200729Z   File "/home/runner/work/elide/elide/tools/confirmation/oci/readiness.py", line 68, in <module>
+readiness	Run clockless preparation and freeze inside isolated owned runtime	2026-12-13T01:06:53.3201615Z     p=argparse.ArgumentParser();p.add_argument('--config',type=pathlib.Path,required=True);a=p.parse_args();print(json.dumps(run(a.config)))
+readiness	Run clockless preparation and freeze inside isolated owned runtime	2026-12-13T01:06:53.3208608Z                                                                                                                              ^^^^^^^^^^^^^
+readiness	Run clockless preparation and freeze inside isolated owned runtime	2026-12-13T01:06:53.3209326Z   File "/home/runner/work/elide/elide/tools/confirmation/oci/readiness.py", line 62, in run
+readiness	Run clockless preparation and freeze inside isolated owned runtime	2026-12-13T01:06:53.3209785Z     raise failure
+readiness	Run clockless preparation and freeze inside isolated owned runtime	2026-12-13T01:06:53.3210182Z   File "/home/runner/work/elide/elide/tools/confirmation/oci/readiness.py", line 39, in run
+readiness	Run clockless preparation and freeze inside isolated owned runtime	2026-12-13T01:06:53.3211731Z     runtime.exec(['python3',str(paths['adapter']/'prepare-linux.py'),'--checkout',str(paths['checkout']),'--originals',str(paths['originals']),'--output',str(output),'--php','/usr/local/bin/php','--composer',str(paths['composer']),'--composer-sha256',c['composer_sha256'],'--preregistration',c['preregistration'],'--plan-path',c['plan_path'],'--workflow-path',c['workflow_path'],'--experiment',c['experiment'],'--candidate',c['candidate']],c['metadata'])
+readiness	Run clockless preparation and freeze inside isolated owned runtime	2026-12-13T01:06:53.3213374Z   File "/home/runner/work/elide/elide/tools/confirmation/oci/launcher.py", line 62, in exec
+readiness	Run clockless preparation and freeze inside isolated owned runtime	2026-12-13T01:06:53.3214326Z     return self.call(['exec','--workdir',str(self.work),self.cid,'env','-i','PATH=/usr/local/bin:/usr/bin:/bin',
+readiness	Run clockless preparation and freeze inside isolated owned runtime	2026-12-13T01:06:53.3214871Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+readiness	Run clockless preparation and freeze inside isolated owned runtime	2026-12-13T01:06:53.3215377Z   File "/home/runner/work/elide/elide/tools/confirmation/oci/launcher.py", line 30, in call
+readiness	Run clockless preparation and freeze inside isolated owned runtime	2026-12-13T01:06:53.3215970Z     need(code==0,'Docker operation failed; evidence retained')
+readiness	Run clockless preparation and freeze inside isolated owned runtime	2026-12-13T01:06:53.3216505Z   File "/home/runner/work/elide/elide/tools/confirmation/oci/launcher.py", line 9, in need
+readiness	Run clockless preparation and freeze inside isolated owned runtime	2026-12-13T01:06:53.3216910Z     if not ok:raise Abort(msg)
+readiness	Run clockless preparation and freeze inside isolated owned runtime	2026-12-13T01:06:53.3217139Z               ^^^^^^^^^^^^^^^^
+readiness	Run clockless preparation and freeze inside isolated owned runtime	2026-12-13T01:06:53.3217432Z launcher.Abort: Docker operation failed; evidence retained
+readiness	Run clockless preparation and freeze inside isolated owned runtime	2026-12-13T01:06:53.3337746Z ##[error]Process completed with exit code 1.

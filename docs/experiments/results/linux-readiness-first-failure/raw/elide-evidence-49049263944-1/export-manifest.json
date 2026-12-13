@@ -1,0 +1,154 @@
+{
+  "logs/oci-journal.json": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/oci-journal.json",
+    "sha256": "a0b2d2a7b166fe44ba07a1c24d17fd942072d7dba21903cb255fdcd53b32e753"
+  },
+  "logs/readiness-status.json": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/readiness-status.json",
+    "sha256": "814bac606c74daaea977eb38798cf766af3f36f1585a715795413f773971730d"
+  },
+  "logs/image-inventory.json": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/image-inventory.json",
+    "sha256": "99ec081d494d196dc02055d8022b64d2cec4bf1ac55ea845bf786210b2120fdb"
+  },
+  "logs/image-build.log": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/image-build.log",
+    "sha256": "2b09a19ac714c62ee7e1f38740ec40051a94c8298554757e07ed15c708b1289d"
+  },
+  "proof/partial/candidate-archive.command.json": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/candidate-archive.command.json",
+    "sha256": "3da3a4d595234d9506bea5935d15df5e62fe214caf4804dc8d3a29935a63ec1d"
+  },
+  "proof/partial/candidate-archive.stderr": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/candidate-archive.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "proof/partial/candidate-archive.stdout": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/candidate-archive.stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "proof/partial/canonical-helper37.json": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/canonical-helper37.json",
+    "sha256": "b00f0b34d5fbf3779abc673e15ad2fe91934d25d0a8b577cc40cfc2625b3f6c8"
+  },
+  "proof/partial/canonical-reference-export.command.json": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/canonical-reference-export.command.json",
+    "sha256": "e205e23689dcd08bc097c774c06833836f74460bc3e4d310972be4f94132b54e"
+  },
+  "proof/partial/canonical-reference-export.stderr": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/canonical-reference-export.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "proof/partial/canonical-reference-export.stdout": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/canonical-reference-export.stdout",
+    "sha256": "e64a9f4cec246a72b8534d0a678c472a1673fdfdad8c5ce20ea639bcef8d782d"
+  },
+  "proof/partial/canonical-sdk-composer.lock": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/canonical-sdk-composer.lock",
+    "sha256": "65c15211a471d3eea56882d3f72739194a2848d845f32d9e74a9008f363e31e7"
+  },
+  "proof/partial/clockless-adaptation.json": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/clockless-adaptation.json",
+    "sha256": "e6494dcc95d207d7536484c8c4295d5f2ba246766a4c986122d050868f3b4c95"
+  },
+  "proof/partial/clockless-native.command.json": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/clockless-native.command.json",
+    "sha256": "27fcfd966e1e4d5b4f11ba2f443997902427e730bb9aaf6302a489a77c7b1514"
+  },
+  "proof/partial/clockless-native.stderr": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/clockless-native.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "proof/partial/clockless-native.stdout": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/clockless-native.stdout",
+    "sha256": "ecbc433e293b0dc4142b149fb8bc68e8de65546049c81f75f9db2bf95c36916a"
+  },
+  "proof/partial/clockless-stock.command.json": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/clockless-stock.command.json",
+    "sha256": "5d59a194f1125b49f28ab90d1f5131fe29002789fcf6e36e1647e1cadfd13c92"
+  },
+  "proof/partial/clockless-stock.stderr": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/clockless-stock.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "proof/partial/clockless-stock.stdout": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/clockless-stock.stdout",
+    "sha256": "9aef357af259463dddcd9e81f33508d817099918d7bf8077f8efdb08acf61a30"
+  },
+  "proof/partial/composer-dist-install.command.json": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/composer-dist-install.command.json",
+    "sha256": "2a58bbe00eee56e8c2e77a831c16ecd4a0ee83e52d2c93bd66dd03f61a73df7e"
+  },
+  "proof/partial/composer-dist-install.stderr": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/composer-dist-install.stderr",
+    "sha256": "1bfbe32cea64527b626a9ad235ec8502ebc0ad1d769783f5b50d11b4449ed224"
+  },
+  "proof/partial/composer-dist-install.stdout": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/composer-dist-install.stdout",
+    "sha256": "dac04dda7966b04d2eb83ba22b729e4025f820bba102192effa983b1fa377af8"
+  },
+  "proof/partial/helper37.command.json": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/helper37.command.json",
+    "sha256": "23625992c86155280b54d543710edee84df1cfc73ba8780fb457992154684d54"
+  },
+  "proof/partial/helper37.stderr": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/helper37.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "proof/partial/helper37.stdout": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/helper37.stdout",
+    "sha256": "a66fdf861ff13f911898146278fcf38863158c46b213d2902574936d73f8973f"
+  },
+  "proof/partial/ldd-08c2048409e899d3.command.json": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/ldd-08c2048409e899d3.command.json",
+    "sha256": "f1d38ae10f64418a59b459ebc81482ce6edbd8a687689a7e8414f445b443c314"
+  },
+  "proof/partial/ldd-08c2048409e899d3.stderr": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/ldd-08c2048409e899d3.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "proof/partial/ldd-08c2048409e899d3.stdout": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/ldd-08c2048409e899d3.stdout",
+    "sha256": "61d199d7268cb0677ce23be5e80e58a408ab43ef5a7fd3d53183d47bcf44ba8b"
+  },
+  "proof/partial/ldd-9d529d7a8322be9c.command.json": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/ldd-9d529d7a8322be9c.command.json",
+    "sha256": "b9e24a157ea6bbe89ccf5a3d7b4461c03ebebaf6141787a6217ec1936ae14492"
+  },
+  "proof/partial/ldd-9d529d7a8322be9c.stderr": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/ldd-9d529d7a8322be9c.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "proof/partial/ldd-9d529d7a8322be9c.stdout": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/ldd-9d529d7a8322be9c.stdout",
+    "sha256": "ed1b9d7a34218b2804a232d8347f7041df89aabee38bc974a1c692a8b7ebe4d4"
+  },
+  "proof/partial/plan.json": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/plan.json",
+    "sha256": "ec5d152bad5dfa45daddd80a765a8e185f18686c5e38b5debaffc074bb0321ef"
+  },
+  "proof/partial/runtime-inventory.command.json": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/runtime-inventory.command.json",
+    "sha256": "915147a94fab456247bd1abda512b3953e7ccb39a6d2d581a5b08de661ef681a"
+  },
+  "proof/partial/runtime-inventory.stderr": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/runtime-inventory.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "proof/partial/runtime-inventory.stdout": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/runtime-inventory.stdout",
+    "sha256": "67d624c3c5dc05de9e11d1cf2670bec6cf474e656b099f3479f8984d48fca894"
+  },
+  "proof/partial/runtime-shared-libraries.json": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/runtime-shared-libraries.json",
+    "sha256": "fe0976f3142fe68931fae114cc6868ba291188bde82c7080c8b997d4eaa4b7b8"
+  },
+  "proof/partial/runtime.json": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/runtime.json",
+    "sha256": "d08ccd1c2cf808a2068d20d05c9a864b29d00470620f20880631ecbaf7b6e66f"
+  },
+  "proof/partial/workflow.yml": {
+    "source": "/home/runner/work/_temp/elide-confirmation-49049263944-1/preparation/proof/workflow.yml",
+    "sha256": "ea37c02e180959578e631269e5bcefeacd7c5b2f86b60792627b38ef6660e70e"
+  }
+}

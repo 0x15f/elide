@@ -1,0 +1,75 @@
+name: Synthetic Linux readiness
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: This published workflow only performs clockless readiness
+        type: choice
+        options: [readiness]
+        default: readiness
+      preregistration_commit:
+        description: Full published tooling and readiness plan commit
+        type: string
+        required: true
+      candidate_commit:
+        description: Full public candidate commit
+        type: string
+        required: true
+      experiment_id:
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: elide-linux-readiness-${{ inputs.experiment_id }}
+  cancel-in-progress: false
+jobs:
+  readiness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.preregistration_commit }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build exact-base local runtime before preparation
+        env:
+          REQUEST_MODE: ${{ inputs.mode }}
+        run: |
+          test "$REQUEST_MODE" = readiness
+          mkdir "$RUNNER_TEMP/elide-runtime-build"
+          cp tools/confirmation/oci/Dockerfile.prototype "$RUNNER_TEMP/elide-runtime-build/Dockerfile"
+          docker build --platform linux/amd64 --progress plain --iidfile "$RUNNER_TEMP/elide-runtime-build/image-id" "$RUNNER_TEMP/elide-runtime-build" > "$RUNNER_TEMP/elide-runtime-build/build.log" 2>&1
+      - name: Create owned same-path work and immutable image inventory
+        env:
+          REQUEST_PREREG: ${{ inputs.preregistration_commit }}
+          REQUEST_CANDIDATE: ${{ inputs.candidate_commit }}
+          REQUEST_EXPERIMENT: ${{ inputs.experiment_id }}
+        run: |
+          python3 tools/confirmation/oci/configure.py --checkout "$GITHUB_WORKSPACE" --work "$RUNNER_TEMP/elide-confirmation-$GITHUB_RUN_ID-1" --prereg "$REQUEST_PREREG" --candidate "$REQUEST_CANDIDATE" --experiment "$REQUEST_EXPERIMENT" --image "$(cat "$RUNNER_TEMP/elide-runtime-build/image-id")" --export "$RUNNER_TEMP/elide-evidence-$GITHUB_RUN_ID-1"
+          cp "$RUNNER_TEMP/elide-runtime-build/build.log" "$RUNNER_TEMP/elide-confirmation-$GITHUB_RUN_ID-1/image-build.log"
+          python3 tools/confirmation/oci/image_inventory.py --image-id "$(cat "$RUNNER_TEMP/elide-runtime-build/image-id")" --dockerfile tools/confirmation/oci/Dockerfile.prototype --build-log "$RUNNER_TEMP/elide-confirmation-$GITHUB_RUN_ID-1/image-build.log" --output "$RUNNER_TEMP/elide-confirmation-$GITHUB_RUN_ID-1/image-inventory.json"
+      - name: Fetch exact public Composer PHAR and verify bytes
+        run: |
+          curl --proto '=https' --tlsv1.2 --fail --show-error --location https://getcomposer.org/download/2.11.4/composer.phar --output "$RUNNER_TEMP/elide-confirmation-$GITHUB_RUN_ID-1/composer.phar"
+          python3 - <<'PY'
+          import os,pathlib,hashlib
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/('elide-confirmation-'+os.environ['GITHUB_RUN_ID']+'-1')/'composer.phar'
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de'
+          PY
+      - name: Run clockless preparation and freeze inside isolated owned runtime
+        run: python3 tools/confirmation/oci/readiness.py --config "$RUNNER_TEMP/elide-confirmation-$GITHUB_RUN_ID-1/config.json"
+      - name: Retain recoverable proof and failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: elide-linux-readiness-${{ github.run_id }}-v1
+          path: |
+            ${{ runner.temp }}/elide-evidence-${{ github.run_id }}-1/
+            ${{ runner.temp }}/elide-runtime-build/build.log
+          archive: true
+          overwrite: false
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90

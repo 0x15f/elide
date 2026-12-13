@@ -1,0 +1,7 @@
+{
+  "mode": "readiness",
+  "timing_started": false,
+  "approval_polled": false,
+  "status": "FAILED_RETAINED",
+  "failure_type": "Abort"
+}

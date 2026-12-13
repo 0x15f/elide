@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/usr/local/bin/php",
+    "/home/runner/work/_temp/elide-confirmation-49049263944-1/composer.phar",
+    "update",
+    "--prefer-dist",
+    "--no-scripts",
+    "--no-plugins",
+    "--no-progress",
+    "--no-interaction"
+  ],
+  "exit": 0
+}

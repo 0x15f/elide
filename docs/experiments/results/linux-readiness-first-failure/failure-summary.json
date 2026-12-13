@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "status": "FAILED_RETAINED",
+  "kind": "untimed_readiness_failure",
+  "run_id": 49049263944,
+  "artifact_id": 16648536796,
+  "preregistration_commit": "d4a39bdaf0e1e5766d1d7b0b874a9406154d24aa",
+  "candidate_commit": "3c6aff8e778191729673c1df6cb2bed8a51e0c8f",
+  "timing_started": false,
+  "approval_polled": false,
+  "complete_readiness_pass": false,
+  "complete_freeze_produced": false,
+  "performance_claim": false,
+  "partial_checks": {
+    "native": {
+      "exit": 0,
+      "clockless_correctness_cycles": 1025,
+      "measured_cycles": 0
+    },
+    "stock": {
+      "exit": 0,
+      "clockless_correctness_cycles": 1025,
+      "measured_cycles": 0
+    },
+    "response_hashes_equal": true,
+    "helper37": {
+      "exit": 0,
+      "helpers": 37,
+      "equivalence_recorded": true
+    }
+  },
+  "failure": {
+    "stage": "preparation adapter source-owner merge",
+    "adapter_line": 122,
+    "docker_exec_exit": 1,
+    "exception": "TypeError: 'list' object is not a mapping",
+    "native_owners_original_type": "list",
+    "stock_owners_original_type": "object"
+  },
+  "cleanup": {
+    "exact_owned_cid": "94d6c2e5117494a3797ab8fc05003f603d9e60ec4221c72aee2b68db1696d2c8",
+    "stop_exit": 0,
+    "remove_exit": 0
+  },
+  "zip": {
+    "bytes": 68224,
+    "sha256": "3087a79303509d5086eb099c161acc67186f3a91cb1bc6005bda23278f0b8626",
+    "file_members": 40,
+    "all_downloaded_members_byte_identical": true
+  },
+  "duplicate_build_logs": {
+    "bytes_each": 16401,
+    "sha256": "2b09a19ac714c62ee7e1f38740ec40051a94c8298554757e07ed15c708b1289d",
+    "both_retained": true
+  },
+  "original_export_manifest_records_verified": 38
+}

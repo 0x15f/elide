@@ -1,0 +1,7 @@
+{
+  "command": [
+    "ldd",
+    "/usr/local/bin/php"
+  ],
+  "exit": 0
+}

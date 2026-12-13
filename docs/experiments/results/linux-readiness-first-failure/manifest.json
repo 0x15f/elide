@@ -1,0 +1,453 @@
+{
+  "schema": 1,
+  "kind": "retained_first_linux_untimed_readiness_failure",
+  "run_id": 49049263944,
+  "artifact_id": 16648536796,
+  "original_artifact_zip_sha256": "3087a79303509d5086eb099c161acc67186f3a91cb1bc6005bda23278f0b8626",
+  "original_artifact_zip_bytes": 68224,
+  "files": [
+    {
+      "file": "raw/elide-evidence-49049263944-1/export-manifest.json",
+      "source_id": "artifact/elide-evidence-49049263944-1/export-manifest.json",
+      "original_sha256": "2406e3fd8ca8fea70986acecdeb37a79c9e451f0dc78e71004b71d502125c1fc",
+      "original_bytes": 9397,
+      "export_sha256": "2406e3fd8ca8fea70986acecdeb37a79c9e451f0dc78e71004b71d502125c1fc",
+      "export_bytes": 9397,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/logs/image-inventory.json",
+      "source_id": "artifact/elide-evidence-49049263944-1/logs/image-inventory.json",
+      "original_sha256": "99ec081d494d196dc02055d8022b64d2cec4bf1ac55ea845bf786210b2120fdb",
+      "original_bytes": 4609,
+      "export_sha256": "99ec081d494d196dc02055d8022b64d2cec4bf1ac55ea845bf786210b2120fdb",
+      "export_bytes": 4609,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/logs/image-build.log",
+      "source_id": "artifact/elide-evidence-49049263944-1/logs/image-build.log",
+      "original_sha256": "2b09a19ac714c62ee7e1f38740ec40051a94c8298554757e07ed15c708b1289d",
+      "original_bytes": 16401,
+      "export_sha256": "2b09a19ac714c62ee7e1f38740ec40051a94c8298554757e07ed15c708b1289d",
+      "export_bytes": 16401,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/logs/oci-journal.json",
+      "source_id": "artifact/elide-evidence-49049263944-1/logs/oci-journal.json",
+      "original_sha256": "a0b2d2a7b166fe44ba07a1c24d17fd942072d7dba21903cb255fdcd53b32e753",
+      "original_bytes": 38939,
+      "export_sha256": "a0b2d2a7b166fe44ba07a1c24d17fd942072d7dba21903cb255fdcd53b32e753",
+      "export_bytes": 38939,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/logs/readiness-status.json",
+      "source_id": "artifact/elide-evidence-49049263944-1/logs/readiness-status.json",
+      "original_sha256": "814bac606c74daaea977eb38798cf766af3f36f1585a715795413f773971730d",
+      "original_bytes": 139,
+      "export_sha256": "814bac606c74daaea977eb38798cf766af3f36f1585a715795413f773971730d",
+      "export_bytes": 139,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/candidate-archive.stderr",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/candidate-archive.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0,
+      "export_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export_bytes": 0,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/candidate-archive.command.json",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/candidate-archive.command.json",
+      "original_sha256": "3da3a4d595234d9506bea5935d15df5e62fe214caf4804dc8d3a29935a63ec1d",
+      "original_bytes": 228,
+      "export_sha256": "3da3a4d595234d9506bea5935d15df5e62fe214caf4804dc8d3a29935a63ec1d",
+      "export_bytes": 228,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/candidate-archive.stdout",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/candidate-archive.stdout",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0,
+      "export_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export_bytes": 0,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/canonical-helper37.json",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/canonical-helper37.json",
+      "original_sha256": "b00f0b34d5fbf3779abc673e15ad2fe91934d25d0a8b577cc40cfc2625b3f6c8",
+      "original_bytes": 1911,
+      "export_sha256": "b00f0b34d5fbf3779abc673e15ad2fe91934d25d0a8b577cc40cfc2625b3f6c8",
+      "export_bytes": 1911,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/canonical-reference-export.command.json",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/canonical-reference-export.command.json",
+      "original_sha256": "e205e23689dcd08bc097c774c06833836f74460bc3e4d310972be4f94132b54e",
+      "original_bytes": 388,
+      "export_sha256": "e205e23689dcd08bc097c774c06833836f74460bc3e4d310972be4f94132b54e",
+      "export_bytes": 388,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/canonical-reference-export.stderr",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/canonical-reference-export.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0,
+      "export_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export_bytes": 0,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/canonical-reference-export.stdout",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/canonical-reference-export.stdout",
+      "original_sha256": "e64a9f4cec246a72b8534d0a678c472a1673fdfdad8c5ce20ea639bcef8d782d",
+      "original_bytes": 119,
+      "export_sha256": "e64a9f4cec246a72b8534d0a678c472a1673fdfdad8c5ce20ea639bcef8d782d",
+      "export_bytes": 119,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/canonical-sdk-composer.lock",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/canonical-sdk-composer.lock",
+      "original_sha256": "65c15211a471d3eea56882d3f72739194a2848d845f32d9e74a9008f363e31e7",
+      "original_bytes": 251198,
+      "export_sha256": "65c15211a471d3eea56882d3f72739194a2848d845f32d9e74a9008f363e31e7",
+      "export_bytes": 251198,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/clockless-adaptation.json",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/clockless-adaptation.json",
+      "original_sha256": "e6494dcc95d207d7536484c8c4295d5f2ba246766a4c986122d050868f3b4c95",
+      "original_bytes": 396,
+      "export_sha256": "e6494dcc95d207d7536484c8c4295d5f2ba246766a4c986122d050868f3b4c95",
+      "export_bytes": 396,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/clockless-native.command.json",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/clockless-native.command.json",
+      "original_sha256": "27fcfd966e1e4d5b4f11ba2f443997902427e730bb9aaf6302a489a77c7b1514",
+      "original_bytes": 457,
+      "export_sha256": "27fcfd966e1e4d5b4f11ba2f443997902427e730bb9aaf6302a489a77c7b1514",
+      "export_bytes": 457,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/clockless-native.stderr",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/clockless-native.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0,
+      "export_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export_bytes": 0,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/clockless-native.stdout",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/clockless-native.stdout",
+      "original_sha256": "ecbc433e293b0dc4142b149fb8bc68e8de65546049c81f75f9db2bf95c36916a",
+      "original_bytes": 751,
+      "export_sha256": "ecbc433e293b0dc4142b149fb8bc68e8de65546049c81f75f9db2bf95c36916a",
+      "export_bytes": 751,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/clockless-stock.command.json",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/clockless-stock.command.json",
+      "original_sha256": "5d59a194f1125b49f28ab90d1f5131fe29002789fcf6e36e1647e1cadfd13c92",
+      "original_bytes": 456,
+      "export_sha256": "5d59a194f1125b49f28ab90d1f5131fe29002789fcf6e36e1647e1cadfd13c92",
+      "export_bytes": 456,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/clockless-stock.stderr",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/clockless-stock.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0,
+      "export_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export_bytes": 0,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/clockless-stock.stdout",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/clockless-stock.stdout",
+      "original_sha256": "9aef357af259463dddcd9e81f33508d817099918d7bf8077f8efdb08acf61a30",
+      "original_bytes": 6945,
+      "export_sha256": "9aef357af259463dddcd9e81f33508d817099918d7bf8077f8efdb08acf61a30",
+      "export_bytes": 6945,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/composer-dist-install.command.json",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/composer-dist-install.command.json",
+      "original_sha256": "2a58bbe00eee56e8c2e77a831c16ecd4a0ee83e52d2c93bd66dd03f61a73df7e",
+      "original_bytes": 259,
+      "export_sha256": "2a58bbe00eee56e8c2e77a831c16ecd4a0ee83e52d2c93bd66dd03f61a73df7e",
+      "export_bytes": 259,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/composer-dist-install.stderr",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/composer-dist-install.stderr",
+      "original_sha256": "1bfbe32cea64527b626a9ad235ec8502ebc0ad1d769783f5b50d11b4449ed224",
+      "original_bytes": 13893,
+      "export_sha256": "1bfbe32cea64527b626a9ad235ec8502ebc0ad1d769783f5b50d11b4449ed224",
+      "export_bytes": 13893,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/composer-dist-install.stdout",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/composer-dist-install.stdout",
+      "original_sha256": "dac04dda7966b04d2eb83ba22b729e4025f820bba102192effa983b1fa377af8",
+      "original_bytes": 44,
+      "export_sha256": "dac04dda7966b04d2eb83ba22b729e4025f820bba102192effa983b1fa377af8",
+      "export_bytes": 44,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/helper37.command.json",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/helper37.command.json",
+      "original_sha256": "23625992c86155280b54d543710edee84df1cfc73ba8780fb457992154684d54",
+      "original_bytes": 753,
+      "export_sha256": "23625992c86155280b54d543710edee84df1cfc73ba8780fb457992154684d54",
+      "export_bytes": 753,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/helper37.stderr",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/helper37.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0,
+      "export_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export_bytes": 0,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/helper37.stdout",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/helper37.stdout",
+      "original_sha256": "a66fdf861ff13f911898146278fcf38863158c46b213d2902574936d73f8973f",
+      "original_bytes": 2081,
+      "export_sha256": "a66fdf861ff13f911898146278fcf38863158c46b213d2902574936d73f8973f",
+      "export_bytes": 2081,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/ldd-08c2048409e899d3.command.json",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/ldd-08c2048409e899d3.command.json",
+      "original_sha256": "f1d38ae10f64418a59b459ebc81482ce6edbd8a687689a7e8414f445b443c314",
+      "original_bytes": 119,
+      "export_sha256": "f1d38ae10f64418a59b459ebc81482ce6edbd8a687689a7e8414f445b443c314",
+      "export_bytes": 119,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/ldd-08c2048409e899d3.stderr",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/ldd-08c2048409e899d3.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0,
+      "export_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export_bytes": 0,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/ldd-08c2048409e899d3.stdout",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/ldd-08c2048409e899d3.stdout",
+      "original_sha256": "61d199d7268cb0677ce23be5e80e58a408ab43ef5a7fd3d53183d47bcf44ba8b",
+      "original_bytes": 234,
+      "export_sha256": "61d199d7268cb0677ce23be5e80e58a408ab43ef5a7fd3d53183d47bcf44ba8b",
+      "export_bytes": 234,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/ldd-9d529d7a8322be9c.command.json",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/ldd-9d529d7a8322be9c.command.json",
+      "original_sha256": "b9e24a157ea6bbe89ccf5a3d7b4461c03ebebaf6141787a6217ec1936ae14492",
+      "original_bytes": 72,
+      "export_sha256": "b9e24a157ea6bbe89ccf5a3d7b4461c03ebebaf6141787a6217ec1936ae14492",
+      "export_bytes": 72,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/ldd-9d529d7a8322be9c.stderr",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/ldd-9d529d7a8322be9c.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0,
+      "export_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export_bytes": 0,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/plan.json",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/plan.json",
+      "original_sha256": "ec5d152bad5dfa45daddd80a765a8e185f18686c5e38b5debaffc074bb0321ef",
+      "original_bytes": 918,
+      "export_sha256": "ec5d152bad5dfa45daddd80a765a8e185f18686c5e38b5debaffc074bb0321ef",
+      "export_bytes": 918,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/ldd-9d529d7a8322be9c.stdout",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/ldd-9d529d7a8322be9c.stdout",
+      "original_sha256": "ed1b9d7a34218b2804a232d8347f7041df89aabee38bc974a1c692a8b7ebe4d4",
+      "original_bytes": 3213,
+      "export_sha256": "ed1b9d7a34218b2804a232d8347f7041df89aabee38bc974a1c692a8b7ebe4d4",
+      "export_bytes": 3213,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/runtime-inventory.command.json",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/runtime-inventory.command.json",
+      "original_sha256": "915147a94fab456247bd1abda512b3953e7ccb39a6d2d581a5b08de661ef681a",
+      "original_bytes": 361,
+      "export_sha256": "915147a94fab456247bd1abda512b3953e7ccb39a6d2d581a5b08de661ef681a",
+      "export_bytes": 361,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/runtime-inventory.stderr",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/runtime-inventory.stderr",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0,
+      "export_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "export_bytes": 0,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/runtime-inventory.stdout",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/runtime-inventory.stdout",
+      "original_sha256": "67d624c3c5dc05de9e11d1cf2670bec6cf474e656b099f3479f8984d48fca894",
+      "original_bytes": 863,
+      "export_sha256": "67d624c3c5dc05de9e11d1cf2670bec6cf474e656b099f3479f8984d48fca894",
+      "export_bytes": 863,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/runtime-shared-libraries.json",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/runtime-shared-libraries.json",
+      "original_sha256": "fe0976f3142fe68931fae114cc6868ba291188bde82c7080c8b997d4eaa4b7b8",
+      "original_bytes": 5023,
+      "export_sha256": "fe0976f3142fe68931fae114cc6868ba291188bde82c7080c8b997d4eaa4b7b8",
+      "export_bytes": 5023,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/runtime.json",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/runtime.json",
+      "original_sha256": "d08ccd1c2cf808a2068d20d05c9a864b29d00470620f20880631ecbaf7b6e66f",
+      "original_bytes": 299,
+      "export_sha256": "d08ccd1c2cf808a2068d20d05c9a864b29d00470620f20880631ecbaf7b6e66f",
+      "export_bytes": 299,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-runtime-build/build.log",
+      "source_id": "artifact/elide-runtime-build/build.log",
+      "original_sha256": "2b09a19ac714c62ee7e1f38740ec40051a94c8298554757e07ed15c708b1289d",
+      "original_bytes": 16401,
+      "export_sha256": "2b09a19ac714c62ee7e1f38740ec40051a94c8298554757e07ed15c708b1289d",
+      "export_bytes": 16401,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "raw/elide-evidence-49049263944-1/proof/partial/workflow.yml",
+      "source_id": "artifact/elide-evidence-49049263944-1/proof/partial/workflow.yml",
+      "original_sha256": "ea37c02e180959578e631269e5bcefeacd7c5b2f86b60792627b38ef6660e70e",
+      "original_bytes": 3960,
+      "export_sha256": "ea37c02e180959578e631269e5bcefeacd7c5b2f86b60792627b38ef6660e70e",
+      "export_bytes": 3960,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "workflow-failed-step.log",
+      "source_id": "workflow/failed-step-log",
+      "original_sha256": "505f750b44f52095face87a6ec06ad162964bd4cfbaca1ff863bb7fbe9a3e85d",
+      "original_bytes": 4433,
+      "export_sha256": "505f750b44f52095face87a6ec06ad162964bd4cfbaca1ff863bb7fbe9a3e85d",
+      "export_bytes": 4433,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "artifact-api.json",
+      "source_id": "github/artifact-api",
+      "original_sha256": "d19254b16f3be790add475f6393c7a41d3bebab36cd7a3465c9782fbd1dc3cc6",
+      "original_bytes": 685,
+      "export_sha256": "d19254b16f3be790add475f6393c7a41d3bebab36cd7a3465c9782fbd1dc3cc6",
+      "export_bytes": 685,
+      "mode": "verbatim",
+      "transformations": []
+    },
+    {
+      "file": "REPORT.md",
+      "source_id": "authored/REPORT.md",
+      "original_sha256": "fdb174205b2c0b1d1e6314a6c09cc3475068ef1113e9e43e6c0ebd3d197439cf",
+      "original_bytes": 4289,
+      "export_sha256": "fdb174205b2c0b1d1e6314a6c09cc3475068ef1113e9e43e6c0ebd3d197439cf",
+      "export_bytes": 4289,
+      "mode": "authored_report",
+      "transformations": []
+    },
+    {
+      "file": "failure-summary.json",
+      "source_id": "authored/failure-summary.json",
+      "original_sha256": "7691e63b897d55a80319f9ba70e253bbbce154752d710e82ad3d050ec021d01a",
+      "original_bytes": 1655,
+      "export_sha256": "7691e63b897d55a80319f9ba70e253bbbce154752d710e82ad3d050ec021d01a",
+      "export_bytes": 1655,
+      "mode": "authored_summary",
+      "transformations": []
+    }
+  ],
+  "normalization": "None. Artifact raw files, command records, status/runtime metadata, API metadata and failed-step log are byte-verbatim; public CI runner paths and public tooling code are retained.",
+  "originals": "Original ZIP and all source files preserved; private source lookup is not included in public export.",
+  "scope": "Failed untimed readiness only. No complete readiness/freeze, measured run or performance/acceptance claim."
+}
