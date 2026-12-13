@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "kind": "FINAL-OWNED-RUNTIME-CLEANUP",
+  "run_id": "49069715460",
+  "status": "NO-OWNED-RUNTIME-RECORDED",
+  "target_cid": null,
+  "prepared_proof_overwritten": false
+}

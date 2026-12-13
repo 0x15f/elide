@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/usr/local/bin/php",
+    "-d",
+    "opcache.enable_cli=1",
+    "-d",
+    "opcache.file_update_protection=0",
+    "-d",
+    "opcache.jit=tracing",
+    "-d",
+    "opcache.jit_buffer_size=64M",
+    "/home/runner/work/_temp/elide-confirmation-49069856423-1/checkout/tools/confirmation/prepare-adapter/helper-proof.php",
+    "/home/runner/work/_temp/elide-confirmation-49069856423-1/preparation/frozen",
+    "/home/runner/work/_temp/elide-confirmation-49069856423-1/preparation/fixtures/elide-application-benchmark-872683f91106",
+    "/home/runner/work/_temp/elide-confirmation-49069856423-1/preparation/proof",
+    "/home/runner/work/_temp/elide-confirmation-49069856423-1/preparation/proof/canonical-helper37.json"
+  ],
+  "exit": 0
+}

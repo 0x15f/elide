@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "kind": "source_preflight_failure",
+  "run_id": 49069715460,
+  "run_attempt": 1,
+  "candidate_commit": "37445a622b2a3877ade316655f5ef39b07464166",
+  "preregistration_commit": "e2d586d4356c2ebfdcf0888fde063e6220fc7988",
+  "experiment_id": "linux-x64-37445a6-confirm-v3",
+  "source_final_artifact": {
+    "id": 16657915157,
+    "name": "elide-linux-readiness-49069715460-v1",
+    "bytes": 751,
+    "sha256": "4c54e1b255be8d4c2d843c35b050b1386ee5209f686a0cdeca52060849a10e92"
+  },
+  "failed_step": "Validate exact published source and first attempt before preparation",
+  "error": "ValueError: Measured sources changed after candidate freeze",
+  "changed_paths_in_frozen_tree": [
+    "benchmarks/stock-screen/README.md",
+    "benchmarks/stock-screen/verify.py"
+  ],
+  "prepared": false,
+  "approved": false,
+  "measured": false,
+  "verbatim_records": [
+    {
+      "file": "cleanup-manifest.json",
+      "source_id": "elide-cleanup-evidence-49069715460-1/cleanup-manifest.json",
+      "original_sha256": "a7fc137f00957381cc71d274c6fda85b0a04ed164e05259aca6c86b03bb7b1f8",
+      "original_bytes": 210,
+      "export_sha256": "a7fc137f00957381cc71d274c6fda85b0a04ed164e05259aca6c86b03bb7b1f8",
+      "export_bytes": 210,
+      "mode": "verbatim"
+    },
+    {
+      "file": "cleanup-status.json",
+      "source_id": "elide-cleanup-evidence-49069715460-1/cleanup-status.json",
+      "original_sha256": "9f08dc7f39f819140855f5262c5c57342b1e3fdb12f1b6d4ff4f3707a4234d38",
+      "original_bytes": 188,
+      "export_sha256": "9f08dc7f39f819140855f5262c5c57342b1e3fdb12f1b6d4ff4f3707a4234d38",
+      "export_bytes": 188,
+      "mode": "verbatim"
+    }
+  ]
+}

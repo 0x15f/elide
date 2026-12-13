@@ -1,0 +1,20 @@
+{
+  "id": 16658326887,
+  "node_id": "MDg6QXJ0aWZhY3QxNjY1ODMyNjg4Nw==",
+  "name": "elide-linux-readiness-49069856423-v1",
+  "size_in_bytes": 102231207,
+  "url": "https://api.github.com/repos/0x15f/elide/actions/artifacts/16658326887",
+  "archive_download_url": "https://api.github.com/repos/0x15f/elide/actions/artifacts/16658326887/zip",
+  "expired": false,
+  "digest": "sha256:198d7390606cd423195180186166127c99074b310b6cffd0c5c7ed7c68027ba9",
+  "created_at": "2026-12-13T05:21:47Z",
+  "updated_at": "2026-12-13T05:21:47Z",
+  "expires_at": "2027-03-13T05:05:26Z",
+  "workflow_run": {
+    "id": 49069856423,
+    "repository_id": 1492071005,
+    "head_repository_id": 1492071005,
+    "head_branch": "main",
+    "head_sha": "eb3b38203ab9e5eb8d4657c5a894fc38351da650"
+  }
+}

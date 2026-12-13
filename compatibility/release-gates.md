@@ -26,7 +26,13 @@ passing synchronous fixtures cannot establish those modes.
 
 ## Performance and source identity
 
-The [Linux confirmation](../docs/experiments/linux-confirmation-4fb6ba9.md)
+The [format 93 Linux confirmation](../docs/experiments/linux-confirmation-3eb78bb.md)
+passed both 60% lower bounds on the original synthetic workload. The
+[Octane comparison](../docs/experiments/octane-30a8a4f.md) against installed Rawdog
+measured gains of 15.22% on Swoole and 14.69% on OpenSwoole. The
+[optional helper migration](../benchmarks/octane/bridge/) passed separate live checks.
+
+The [previous Linux confirmation](../docs/experiments/linux-confirmation-4fb6ba9.md)
 missed the 60% target on both lower bounds. The [later HTTP comparison](../benchmarks/stock-screen/)
 measured a 10.56% improvement for format 93 over that Elide build. It used no native Laravel
 arm and cannot establish the target. The earlier [synthetic result](../docs/experiments/elide-60-attempt3.md)

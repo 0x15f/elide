@@ -140,7 +140,9 @@ With the unreleased [`rawdog.inline` pass](benchmarks/rawdog-import/), imported 
 
 On [Octane with identical rawdog calls](docs/experiments/octane-30a8a4f.md), unreleased commit `30a8a4f` delivered **15.22% higher throughput on Swoole** and **14.69% on OpenSwoole** than native Laravel with rawdog. The conservative 95% lower bounds were 14.62% and 13.99%. All 420,480 responses passed. The comparison covers all enabled passes on a synthetic SQLite workload. Each compiled worker ran without rawdog.
 
-The [separate Linux confirmation](docs/experiments/linux-confirmation-4fb6ba9.md) at `4fb6ba9` measured **52.35% higher socket HTTP throughput** than native Laravel. Its 50.92% lower bound missed the 60% target. The kernel lower bound of 59.90% also missed.
+The [format 93 Linux confirmation](docs/experiments/linux-confirmation-3eb78bb.md) at `3eb78bb` measured **63.58% higher TCP HTTP throughput** over native Laravel on the original synthetic persistent-worker workload. Both conservative 95% lower bounds cleared 60% with **62.94% for HTTP** and **73.28% for the kernel**. All 1.52 million measured responses and cycles passed verification. This workload excludes database queries and Octane.
+
+The [previous Linux confirmation](docs/experiments/linux-confirmation-4fb6ba9.md) at `4fb6ba9` measured **52.35% higher socket HTTP throughput** than native Laravel. Its 50.92% lower bound missed the 60% target. The kernel lower bound of 59.90% also missed.
 
 The earlier [alpha.3 confirmation](docs/experiments/elide-60-alpha3-77ff46c.md) **failed the preregistered 60% socket target**: paired gain **+63.84%**, conservative lower bound **+54.55%** against the required +60%. All 1.52 million measured responses/cycles passed correctness checks. Complete samples and the earlier infrastructure-failed attempt remain published separately. A subsequent [isolation correction](docs/experiments/elide-60-alpha3-77ff46c.md#isolation-correction) found that an older owned benchmark app and database remained running, so the alpha.3 attempt was also protocol-nonconforming; original samples and audits remain preserved.
 

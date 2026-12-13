@@ -1,0 +1,53 @@
+[
+  {
+    "stage": "kernel",
+    "status": "EXITED",
+    "started_at_utc": "2026-12-13T05:07:15.238905+00:00",
+    "command": [
+      "/usr/local/bin/php",
+      "-d",
+      "opcache.enable_cli=1",
+      "-d",
+      "opcache.file_update_protection=0",
+      "-d",
+      "opcache.jit=tracing",
+      "-d",
+      "opcache.jit_buffer_size=64M",
+      "/home/runner/work/_temp/elide-confirmation-49069856423-1/preparation/frozen/benchmarks/application.php",
+      "--cached-graphs",
+      "--requests=18000",
+      "--confirm=stock",
+      "--json"
+    ],
+    "exit_code": 0,
+    "ended_at_utc": "2026-12-13T05:13:45.675085+00:00",
+    "correctness_valid": true,
+    "raw_sha256": "5eebd012e481424e0f567db302d83e1e411b1e8c15b31ce92663435645995546"
+  },
+  {
+    "stage": "socket",
+    "status": "EXITED",
+    "started_at_utc": "2026-12-13T05:13:45.747266+00:00",
+    "command": [
+      "/usr/local/bin/php",
+      "-d",
+      "opcache.enable_cli=1",
+      "-d",
+      "opcache.file_update_protection=0",
+      "-d",
+      "opcache.jit=tracing",
+      "-d",
+      "opcache.jit_buffer_size=64M",
+      "/home/runner/work/_temp/elide-confirmation-49069856423-1/preparation/frozen/benchmarks/http.php",
+      "--mode=stock",
+      "--pairs=20",
+      "--requests=20000",
+      "--concurrency=8",
+      "--warmup=256"
+    ],
+    "exit_code": 0,
+    "ended_at_utc": "2026-12-13T05:21:18.119121+00:00",
+    "correctness_valid": true,
+    "raw_sha256": "b5ca20d2eff44755f6f6085ef52c6f505c7bc36e5c7692f303cb7eebbc138aa1"
+  }
+]

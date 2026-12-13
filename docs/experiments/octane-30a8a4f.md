@@ -13,7 +13,7 @@ The [fixed protocol](https://github.com/0x15f/elide/blob/30a8a4f/benchmarks/octa
 
 Each runtime completed 20 alternating pairs in 40 fresh containers. All 200,000 measured responses and 10,240 warmups per runtime passed the status, body, request identity, generation and worker count checks. No pairs were excluded or repeated. The geometric mean uses paired throughput ratios. The one-sided lower bound subtracts 1.96 standard errors on the log scale before exponentiation.
 
-The gain covers [all enabled passes](../../benchmarks/octane/fixture/elide.php). It cannot establish how much came from raw expressions, Eloquent or another pass. The runtimes ran on different machines. Neither this comparison nor the [earlier one](octane-ed51ad4.md) ranks server extensions or measures a specific production application. The [registered fallback test](../../benchmarks/octane/bridge/) covers mixed calls separately. The timed workers had no remaining helper calls. The [Linux confirmation](linux-confirmation-4fb6ba9.md) uses a different workload and baseline.
+The gain covers [all enabled passes](../../benchmarks/octane/fixture/elide.php). It cannot establish how much came from raw expressions, Eloquent or another pass. The runtimes ran on different machines. Neither this comparison nor the [earlier one](octane-ed51ad4.md) ranks server extensions or measures a specific production application. The [registered fallback test](../../benchmarks/octane/bridge/) covers mixed calls separately. The timed workers had no remaining helper calls. The [Linux confirmation](linux-confirmation-3eb78bb.md) uses a different workload and baseline.
 
 ## What workers loaded
 

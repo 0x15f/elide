@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "kind": "FINAL-CLEANUP-EVIDENCE",
+  "files": {
+    "cleanup-status.json": {
+      "sha256": "9f08dc7f39f819140855f5262c5c57342b1e3fdb12f1b6d4ff4f3707a4234d38",
+      "bytes": 188
+    }
+  }
+}

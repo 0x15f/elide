@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "decision": "approve-one-execution",
+  "approval_version": 1,
+  "repository": "0x15f/elide",
+  "workflow_run_id": "49069856423",
+  "workflow_run_attempt": 1,
+  "experiment_id": "linux-x64-3eb78bb-confirm-v4",
+  "candidate_commit": "3eb78bb6d0137dceaca165ffe070c0244fbf45bc",
+  "preregistration_commit": "eb3b38203ab9e5eb8d4657c5a894fc38351da650",
+  "plan_sha256": "d17cd1b97600f67282e014ecc7a107e012ba0d354b385643b0de26eb0862e9f6",
+  "runner_sha256": "cabab37854e3aaff5ad129808cad55a342c22014319e451d5d804fd887ac333d",
+  "workflow_sha256": "dbad1c00ea95962aace74c95983e3bcc78e7b869aeba605fd5d03693e948a702",
+  "ready_sha256": "58396f22c603c66d0b045286fcb4814b101312719a9dfc052cbd9cc331186e4b",
+  "prepared_artifact_id": 16657681391,
+  "prepared_artifact_digest": "8cadd6ecf6df5de21882fa652668798997afc596f496436e092c692640c103a7",
+  "executed_workflow_commit": "eb3b38203ab9e5eb8d4657c5a894fc38351da650",
+  "executed_workflow_ref": "0x15f/elide/.github/workflows/synthetic-confirmation-linux.yml@refs/heads/main",
+  "genuine_executed_change_reviewed": true,
+  "approved_at_utc": "2026-12-13T05:07:07+00:00",
+  "expires_at_utc": "2026-12-13T05:27:07+00:00",
+  "review_note": "Both reviews verified the prepared archive, all 134 production files, unchanged workload and rules, and matching untimed checks. The stock artifact includes guarded dispatch and event code. Local probes exercised event parsing and controller scans. The v3 source rejection remains recorded. Authorize one execution and retain all failures. Inspect results only after both stages finish."
+}
