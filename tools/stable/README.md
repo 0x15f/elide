@@ -28,7 +28,31 @@ Only the five files in the proof directory are intended for review and publicati
 
 The verifier checks the installed production inventory against the current checkout and runs the scenario oracles over saved observations. Use the tested source for historical replays. Supply `--matrix` with all three proof directories to reject duplicate or missing pairs. Verify archive provenance separately before trusting a downloaded report.
 
-## Format 94 evidence
+## Format 95 evidence
+
+[Normal archive](https://github.com/0x15f/elide/actions/runs/49077765073) and [version rehearsal](https://github.com/0x15f/elide/actions/runs/49077766742) both passed all four scenarios on all three pairs. Both jobs used [26517c5](https://github.com/0x15f/elide/commit/26517c5a1bf069ff3cb114245507d68f5e1b5f1f) as their starting point. All three version rehearsals produced the same detached commit from 35 changesets. It has a test-only version string and has never been published. These checks do not establish execution of the optional Carbon specialization.
+
+| Build, PHP / Laravel | Original archive | SHA-256 of ZIP |
+| --- | --- | --- |
+| [normal 8.5 / 12.77.0](results/ci49077765073/8.5-12.77.0/) | [16660559307](https://github.com/0x15f/elide/actions/runs/49077765073/artifacts/16660559307) | `c4b9c1cf26bcea1bacf39d4c0847c12644edc925ebfe0fcd22ac4af06bc57301` |
+| [normal 8.5 / 13.46.0](results/ci49077765073/8.5-13.46.0/) | [16661145301](https://github.com/0x15f/elide/actions/runs/49077765073/artifacts/16661145301) | `9c05463100f484c77f5483cb1c2892521585c9f3fcc3f137180ecb47d7a5b588` |
+| [normal 8.6 / 13.46.0](results/ci49077765073/8.6-13.46.0/) | [16660459815](https://github.com/0x15f/elide/actions/runs/49077765073/artifacts/16660459815) | `6fe83294664d8d8612c1914fbcfbbbaa71fabfd92be5cbc1a0bb5fdb700f13e9` |
+| [preview 8.5 / 12.77.0](results/ci49077766742/8.5-12.77.0/) | [16659904496](https://github.com/0x15f/elide/actions/runs/49077766742/artifacts/16659904496) | `df37ab2c331c263a3ee90194db7d8adfe7890ded5548caa8624092a83e56b882` |
+| [preview 8.5 / 13.46.0](results/ci49077766742/8.5-13.46.0/) | [16660604114](https://github.com/0x15f/elide/actions/runs/49077766742/artifacts/16660604114) | `2d606c87208a76e81406af3828be3e8d10d1a99a6063dbbec1bd7da7b3ec7253` |
+| [preview 8.6 / 13.46.0](results/ci49077766742/8.6-13.46.0/) | [16660693791](https://github.com/0x15f/elide/actions/runs/49077766742/artifacts/16660693791) | `fe9249f4c255d0159be4de123d31a0d8dcea9f0ba254e65c81263fec44ca4d83` |
+
+Run the first command on a checkout with matching production files. Recreate the versioned candidate separately to check the same observations against its exact source.
+
+```sh
+base=26517c5a1bf069ff3cb114245507d68f5e1b5f1f
+python3 -B tools/stable/verify.py --matrix --published --commit "$base" tools/stable/results/ci49077765073/*
+work=$(mktemp -d)
+preview=$(python3 -B tools/stable/prepare_preview.py "$base" "$work/preview" 1.0.0-rc.1)
+test "$preview" = 23b0c4a2d70e265f641011058d3b15d2e973dcab &&
+  python3 -B "$work/preview/tools/stable/verify.py" --matrix --commit "$preview" tools/stable/results/ci49077766742/*
+```
+
+## Format 94 evidence (historical)
 
 [Run 49075312149](https://github.com/0x15f/elide/actions/runs/49075312149) passed all four scenarios in all three jobs on the first attempt at [fd37cc5](https://github.com/0x15f/elide/commit/fd37cc58190e9729d04c0572aeeae1a89d7718d9). The archived package was built from that commit. This check does not install a newly released version from Packagist.
 

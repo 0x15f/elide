@@ -1,0 +1,326 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "config_sha256": "2f7fe0e4c8d0511bfc2900d0425f89317d1d2c2c3576b8c8ab7a902b639cce97",
+  "compiler": "0.1.0-alpha.4",
+  "php": "8.5.13",
+  "laravel": "13.46.0",
+  "overlay_sha256": {
+    "production": {
+      "framework/Container.php": "f2d1e7c46e768d263995b331483d08a7fa86ead85f5568d2a245df785803d261",
+      "framework/Facade.php": "56d9d706926088346ff40c17677bb4a699e89db8f5e8c5163e83906b329fb363"
+    },
+    "diagnostic": {
+      "framework/Container.php": "b25e2e676995aa4e44f9bb1326797a521808f88184252a8680c545a15e2f5654",
+      "framework/Facade.php": "aea033292b05f114fca88edfe249bdddbb4d22ba36ccb6212527c31b105df0db"
+    }
+  },
+  "format": 95,
+  "passes": [
+    "container",
+    "facades"
+  ],
+  "intrinsics": [],
+  "required_decisions": [
+    [
+      "container",
+      "fallback",
+      "namespace-helper-binding"
+    ],
+    [
+      "container-callbacks",
+      "compiled",
+      "Illuminate\\Container\\Container::fireResolvingCallbacks"
+    ],
+    [
+      "facade-roots",
+      "compiled",
+      "Illuminate\\Support\\Facades\\Facade::getFacadeRoot"
+    ],
+    [
+      "facades",
+      "compiled",
+      "App\\ElideProbe\\ProbeFacade::value"
+    ]
+  ],
+  "production_manifest_sha256": "d94ae74cc1c0dab663eaa7c52510d021e83b955cd70dc9ac291189119e6df64d",
+  "diagnostic_manifest_sha256": "0c70e16c99aa80660a797930e131a7d89cc23c0483357745471bd32df2b41381",
+  "observations": {
+    "native": {
+      "values": {
+        "direct": [
+          "leaf",
+          "alpha"
+        ],
+        "cold": "alpha",
+        "warm": "alpha",
+        "swapped": "beta",
+        "unknown": "fallback-beta",
+        "rebound": "alpha",
+        "override": [
+          "override",
+          "beta"
+        ],
+        "recovery": [
+          "leaf",
+          "beta"
+        ]
+      },
+      "events": [
+        [
+          "resolving",
+          [
+            "override",
+            "beta"
+          ]
+        ],
+        [
+          "after",
+          [
+            "override",
+            "beta"
+          ]
+        ],
+        [
+          "resolving",
+          [
+            "leaf",
+            "beta"
+          ]
+        ],
+        [
+          "after",
+          [
+            "leaf",
+            "beta"
+          ]
+        ]
+      ],
+      "namespace_pops": 3,
+      "owners": {
+        "Container": {
+          "origin": "native",
+          "sha256": "f9d84127dfb36836a5b54c6c1620f12cfb8a794e516e3c2b2f9c06999c9c359f"
+        },
+        "Facade": {
+          "origin": "native",
+          "sha256": "78d802832873c4b6b23e6c720914a03db720e95277b65afcaa571bdef543ba43"
+        }
+      },
+      "hits": [],
+      "php": "8.5.13",
+      "framework": "13.46.0"
+    },
+    "production": {
+      "values": {
+        "direct": [
+          "leaf",
+          "alpha"
+        ],
+        "cold": "alpha",
+        "warm": "alpha",
+        "swapped": "beta",
+        "unknown": "fallback-beta",
+        "rebound": "alpha",
+        "override": [
+          "override",
+          "beta"
+        ],
+        "recovery": [
+          "leaf",
+          "beta"
+        ]
+      },
+      "events": [
+        [
+          "resolving",
+          [
+            "override",
+            "beta"
+          ]
+        ],
+        [
+          "after",
+          [
+            "override",
+            "beta"
+          ]
+        ],
+        [
+          "resolving",
+          [
+            "leaf",
+            "beta"
+          ]
+        ],
+        [
+          "after",
+          [
+            "leaf",
+            "beta"
+          ]
+        ]
+      ],
+      "namespace_pops": 3,
+      "owners": {
+        "Container": {
+          "origin": "production",
+          "sha256": "f2d1e7c46e768d263995b331483d08a7fa86ead85f5568d2a245df785803d261"
+        },
+        "Facade": {
+          "origin": "production",
+          "sha256": "56d9d706926088346ff40c17677bb4a699e89db8f5e8c5163e83906b329fb363"
+        }
+      },
+      "hits": [],
+      "php": "8.5.13",
+      "framework": "13.46.0"
+    },
+    "preloaded": {
+      "values": {
+        "direct": [
+          "leaf",
+          "alpha"
+        ],
+        "cold": "alpha",
+        "warm": "alpha",
+        "swapped": "beta",
+        "unknown": "fallback-beta",
+        "rebound": "alpha",
+        "override": [
+          "override",
+          "beta"
+        ],
+        "recovery": [
+          "leaf",
+          "beta"
+        ]
+      },
+      "events": [
+        [
+          "resolving",
+          [
+            "override",
+            "beta"
+          ]
+        ],
+        [
+          "after",
+          [
+            "override",
+            "beta"
+          ]
+        ],
+        [
+          "resolving",
+          [
+            "leaf",
+            "beta"
+          ]
+        ],
+        [
+          "after",
+          [
+            "leaf",
+            "beta"
+          ]
+        ]
+      ],
+      "namespace_pops": 3,
+      "owners": {
+        "Container": {
+          "origin": "native",
+          "sha256": "f9d84127dfb36836a5b54c6c1620f12cfb8a794e516e3c2b2f9c06999c9c359f"
+        },
+        "Facade": {
+          "origin": "native",
+          "sha256": "78d802832873c4b6b23e6c720914a03db720e95277b65afcaa571bdef543ba43"
+        }
+      },
+      "hits": [],
+      "php": "8.5.13",
+      "framework": "13.46.0"
+    },
+    "diagnostic": {
+      "values": {
+        "direct": [
+          "leaf",
+          "alpha"
+        ],
+        "cold": "alpha",
+        "warm": "alpha",
+        "swapped": "beta",
+        "unknown": "fallback-beta",
+        "rebound": "alpha",
+        "override": [
+          "override",
+          "beta"
+        ],
+        "recovery": [
+          "leaf",
+          "beta"
+        ]
+      },
+      "events": [
+        [
+          "resolving",
+          [
+            "override",
+            "beta"
+          ]
+        ],
+        [
+          "after",
+          [
+            "override",
+            "beta"
+          ]
+        ],
+        [
+          "resolving",
+          [
+            "leaf",
+            "beta"
+          ]
+        ],
+        [
+          "after",
+          [
+            "leaf",
+            "beta"
+          ]
+        ]
+      ],
+      "namespace_pops": 3,
+      "owners": {
+        "Container": {
+          "origin": "diagnostic",
+          "sha256": "b25e2e676995aa4e44f9bb1326797a521808f88184252a8680c545a15e2f5654"
+        },
+        "Facade": {
+          "origin": "diagnostic",
+          "sha256": "aea033292b05f114fca88edfe249bdddbb4d22ba36ccb6212527c31b105df0db"
+        }
+      },
+      "hits": [
+        "callbacks.skip",
+        "root.lookup",
+        "method.literal",
+        "root.cached",
+        "method.literal",
+        "root.cached",
+        "method.literal",
+        "root.cached",
+        "method.dynamic",
+        "root.lookup",
+        "method.literal",
+        "callbacks.dispatch",
+        "callbacks.dispatch"
+      ],
+      "php": "8.5.13",
+      "framework": "13.46.0"
+    }
+  },
+  "probe_sha256": "7e8a137059f9120f3794564265eedb3fa349424ada870d3990c407142040c75e",
+  "runner_sha256": "4fcde8bbc097c2fecf98195cccbf78c628b3881fa2f861fdbcd047092511b9f7"
+}
