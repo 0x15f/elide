@@ -1,0 +1,23 @@
+{
+  "status": "SOURCE-CHECK-PASS",
+  "compiler_version": "0.1.0-alpha.4",
+  "compiler_format": 83,
+  "expression_sha256": "aaf54d9ca8acc38f056551d5ce0223de2b40da6d364c7b9ea3f555ea24f89ea8",
+  "rawdog_commit": "610797b932b207f5347c78c2f6b03ebb03682345",
+  "rawdog_sha256": "94e84e9fd12239c96e6ac63539f7f096aaf733253097cdcdcac42c90aeae89aa",
+  "compiled_method_ast_identical_to_direct": true,
+  "compiled_source_sha256": "a9b84d21f871cdf262a7d0ab6dd9cf7c876be3dbd20da48367deeb40c8d49ba3",
+  "direct_source_sha256": "175246aa42559373e3194baa618f0882fb547522c1fdc052c588d37e4ddf4a69",
+  "intrinsic_contract": "Explicit db.raw bypasses facade mocking and connection selection/overrides; no transparent default-semantics claim.",
+  "files": {
+    "app/ElideCase.php": "6e2681a9aaf8ec55e2154321561a51009edb924d66da4eb465a36dfb3b5282c7",
+    "app/RawdogCase.php": "12270d8e9497ac5c03e10c42515a8debf9f9fe381a6214abc0445aa44e83aa38",
+    "app/DirectCase.php": "175246aa42559373e3194baa618f0882fb547522c1fdc052c588d37e4ddf4a69",
+    ".elide/source/app/ElideCase.php": "a9b84d21f871cdf262a7d0ab6dd9cf7c876be3dbd20da48367deeb40c8d49ba3",
+    ".elide/manifest.json": "c9dede46f32ce7db38511eb1648e5ca98f371d957050362fa97b73c98ef3766c"
+  },
+  "production_code_reference": "1c86a9aa85365d96454e21c4ef94d44f02039fac",
+  "raw_expression_pass_sha256": "a6225fb0e998acf55f9e97e3edae8bbf886a467d52df378496d6cbf190f3db44",
+  "original_source_proof_sha256": "ff3d407cf94f9083b29e4f6a49087cad6711f5eb9562313a7e9b2ad3a6186f8e",
+  "scope": "Historical source witness selected without local paths; portable prepare.php reconstructs the authored fixture and verifies actual generated method identity."
+}

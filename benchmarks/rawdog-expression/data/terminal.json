@@ -1,0 +1,10 @@
+{
+  "status": "COMPLETE",
+  "failure": null,
+  "protocol_sha256": "d39a167a86c1a669859bc24eb6408b08c5fb9a1104603a9d73860c5277534c65",
+  "ended_at": "2026-12-13T01:41:34.074185+00:00",
+  "configurations_completed": [
+    "opcache-jit-off",
+    "opcache-tracing-jit"
+  ]
+}

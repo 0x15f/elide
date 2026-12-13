@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "scope": "Portable authored harness and compact complete historical raw-expression experiment; no upstream implementation source copied.",
+  "files": {
+    "README.md": {
+      "sha256": "5b6e79eb0c80cbc2b3fcccb4b6ec9cc633ee9bcf558a68b75fa1282ef38759a3",
+      "bytes": 5635
+    },
+    "analysis.py": {
+      "sha256": "06afef115e26f933c90bf22614b736bca08d91dd113d19c389b151f75295a1da",
+      "bytes": 2096
+    },
+    "data/correctness.json": {
+      "sha256": "d4273d603ca790fb7d1bd83e65499790be4ec4fc58e3c8315a05df82fe7f3c3f",
+      "bytes": 2644
+    },
+    "data/observations.json": {
+      "sha256": "7a429d47fc5acc8346ce39b2646ec0848d38b201b3f43c811d8d8ebe60e4f9ef",
+      "bytes": 172909
+    },
+    "data/preliminary-diagnostic.json": {
+      "sha256": "be65ba2c4123081d1fec323bdf3a253c1e5cb57cf6e056bfc42a1b8c9e401752",
+      "bytes": 515
+    },
+    "data/protocol.json": {
+      "sha256": "d39a167a86c1a669859bc24eb6408b08c5fb9a1104603a9d73860c5277534c65",
+      "bytes": 4438
+    },
+    "data/provenance.json": {
+      "sha256": "900d7ee254772d9e694ff3d932ed621f8451861ca2d31b23c40ea87a16241b8a",
+      "bytes": 150106
+    },
+    "data/source-certificate.json": {
+      "sha256": "b201baf0e6b80b6c544c673921646a3a270ff44843ab05d227a0d8b6fb471a7d",
+      "bytes": 1675
+    },
+    "data/start.json": {
+      "sha256": "2d5ad6c1913530af1512879f631a1dcdd009b72e052eeb7e3d729141f59c09e4",
+      "bytes": 167
+    },
+    "data/summary.json": {
+      "sha256": "58a768d6473070950741646901b20cd7c92f737c9629ce381967ab05efc74915",
+      "bytes": 6972
+    },
+    "data/terminal.json": {
+      "sha256": "56149ac72c7802206b6c0703b543e412e5a2910d72f17351f8d25aae0a0f5d0d",
+      "bytes": 271
+    },
+    "loop-template.txt": {
+      "sha256": "34eb5c76adb02c47e2e5670fc51a9a31a26c24b9b8b7eebb2e8309aa1027ca3f",
+      "bytes": 608
+    },
+    "prepare.php": {
+      "sha256": "ed21cb7d3c101808d36863825b1b4b52357cadeca55202bf2d592f6475a53f36",
+      "bytes": 3800
+    },
+    "run.py": {
+      "sha256": "a402b317361fa42fc5776f5178c958d6fb9e5078551d053eb1a45fa1525e6007",
+      "bytes": 7437
+    },
+    "verify.py": {
+      "sha256": "ff3428f1227546c8dcdf0382610f8cd316b749e00cf56407da06de67cfdb376b",
+      "bytes": 4629
+    },
+    "worker.php": {
+      "sha256": "531c09856d57babec58c8e13d770478ce39df72916a6bdb6c567bd5007d5ece2",
+      "bytes": 2533
+    }
+  }
+}

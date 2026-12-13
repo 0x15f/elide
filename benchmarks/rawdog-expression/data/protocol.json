@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "status": "FIXED-BEFORE-MAIN-TIMING",
+  "primary_comparison": "Elide checked-loop time / rawdog checked-loop time; lower is faster",
+  "reference_comparison": "Elide / direct constructor checked-loop time",
+  "noninferiority_margin": 1.05,
+  "one_sided_95_t29": 1.6991270265335,
+  "two_sided_95_t29": 2.0452296421327,
+  "blocks": 30,
+  "arm_orders": [
+    [
+      "rawdog",
+      "elide",
+      "direct"
+    ],
+    [
+      "rawdog",
+      "direct",
+      "elide"
+    ],
+    [
+      "elide",
+      "rawdog",
+      "direct"
+    ],
+    [
+      "elide",
+      "direct",
+      "rawdog"
+    ],
+    [
+      "direct",
+      "rawdog",
+      "elide"
+    ],
+    [
+      "direct",
+      "elide",
+      "rawdog"
+    ],
+    [
+      "rawdog",
+      "elide",
+      "direct"
+    ],
+    [
+      "rawdog",
+      "direct",
+      "elide"
+    ],
+    [
+      "elide",
+      "rawdog",
+      "direct"
+    ],
+    [
+      "elide",
+      "direct",
+      "rawdog"
+    ],
+    [
+      "direct",
+      "rawdog",
+      "elide"
+    ],
+    [
+      "direct",
+      "elide",
+      "rawdog"
+    ],
+    [
+      "rawdog",
+      "elide",
+      "direct"
+    ],
+    [
+      "rawdog",
+      "direct",
+      "elide"
+    ],
+    [
+      "elide",
+      "rawdog",
+      "direct"
+    ],
+    [
+      "elide",
+      "direct",
+      "rawdog"
+    ],
+    [
+      "direct",
+      "rawdog",
+      "elide"
+    ],
+    [
+      "direct",
+      "elide",
+      "rawdog"
+    ],
+    [
+      "rawdog",
+      "elide",
+      "direct"
+    ],
+    [
+      "rawdog",
+      "direct",
+      "elide"
+    ],
+    [
+      "elide",
+      "rawdog",
+      "direct"
+    ],
+    [
+      "elide",
+      "direct",
+      "rawdog"
+    ],
+    [
+      "direct",
+      "rawdog",
+      "elide"
+    ],
+    [
+      "direct",
+      "elide",
+      "rawdog"
+    ],
+    [
+      "rawdog",
+      "elide",
+      "direct"
+    ],
+    [
+      "rawdog",
+      "direct",
+      "elide"
+    ],
+    [
+      "elide",
+      "rawdog",
+      "direct"
+    ],
+    [
+      "elide",
+      "direct",
+      "rawdog"
+    ],
+    [
+      "direct",
+      "rawdog",
+      "elide"
+    ],
+    [
+      "direct",
+      "elide",
+      "rawdog"
+    ]
+  ],
+  "measured_iterations_per_worker": 1000000,
+  "warm_iterations_per_worker": 4096,
+  "configs": {
+    "opcache-jit-off": [
+      "-d",
+      "opcache.enable_cli=1",
+      "-d",
+      "opcache.file_update_protection=0",
+      "-d",
+      "opcache.jit=disable",
+      "-d",
+      "opcache.jit_buffer_size=0"
+    ],
+    "opcache-tracing-jit": [
+      "-d",
+      "opcache.enable_cli=1",
+      "-d",
+      "opcache.file_update_protection=0",
+      "-d",
+      "opcache.jit=tracing",
+      "-d",
+      "opcache.jit_buffer_size=64M"
+    ]
+  },
+  "primary_config": "opcache-jit-off",
+  "secondary_config": "opcache-tracing-jit, reported separately; no pooling/selection",
+  "all_primary_workers_require_same_rawdog_helper": true,
+  "dependency_free_activation_check": "Separate functional check (not a benchmark arm) loads actual compiled Elide source with Rawdog function absent",
+  "loop_cost_note": "Absolute ns/op includes new/helper operation, getValue, value equality, checksum and loop work; no overhead subtraction and no claim entire loop is constructor cost",
+  "acceptance": "Noninferiority is established separately per config only when all workers correct and paired one-sided95 upper time-ratio <=1.05. Improvement only if two-sided95 upper time-ratio <1. No HTTP inference.",
+  "retention": "Every scheduled command/stdout/stderr/exit and result retained, no retries, no exclusions; correctness/runtime failure stops campaign with no acceptance.",
+  "preliminary_record": "One 100-iteration activation-without-rawdog diagnostic was executed before protocol freeze; retained separately, not pooled or used to choose fixed counts/margin.",
+  "source_proof_sha256": "ff3d407cf94f9083b29e4f6a49087cad6711f5eb9562313a7e9b2ad3a6186f8e",
+  "files": {
+    "prepare.php": "4d954eedeabcb9a0b5d1d27fd2f10637fb992fd676ea6a984b36e19760fba208",
+    "worker.php": "0e05dcb5111080c6e1f94e281e1266e96d1d7ce387b3c0789a6f3e4f423bc501",
+    "run.py": "8b50fe2e7b3bf2d6be7d57bc18d5a16d2736bcd36b69392725f05fb6edc4d79a",
+    "public-rawdog/functions.php": "94e84e9fd12239c96e6ac63539f7f096aaf733253097cdcdcac42c90aeae89aa"
+  },
+  "host": {
+    "os": "Darwin",
+    "release": "24.6.0",
+    "machine": "arm64",
+    "php_binary_sha256": "7a80c99086627f94965e2e9dc73d0d0d8538e5826f36bb1aa568d4f053758416"
+  }
+}

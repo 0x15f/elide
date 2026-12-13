@@ -1,0 +1,23 @@
+<?php
+
+declare(strict_types=1);
+
+namespace ElideExpressionBenchmark;
+
+final class CLASSNAME
+{
+    public static function run(int $count, \Illuminate\Database\Grammar $grammar): int
+    {
+        $values = ['sum(total)', 'count(*)'];
+        $checksum = 0;
+        for ($i = 0; $i < $count; $i++) {
+            $value = $values[$i & 1];
+            $expression = OPERATION;
+            if ($expression->getValue($grammar) !== $value) {
+                throw new \RuntimeException('Expression value mismatch');
+            }
+            $checksum += \strlen($value);
+        }
+        return $checksum;
+    }
+}

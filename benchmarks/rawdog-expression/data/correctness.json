@@ -1,0 +1,125 @@
+{
+  "status": "PASS",
+  "value_cases": [
+    {
+      "case": 0,
+      "type": "string",
+      "same_value": true,
+      "fresh_native_expression": true
+    },
+    {
+      "case": 1,
+      "type": "string",
+      "same_value": true,
+      "fresh_native_expression": true
+    },
+    {
+      "case": 2,
+      "type": "int",
+      "same_value": true,
+      "fresh_native_expression": true
+    },
+    {
+      "case": 3,
+      "type": "int",
+      "same_value": true,
+      "fresh_native_expression": true
+    },
+    {
+      "case": 4,
+      "type": "int",
+      "same_value": true,
+      "fresh_native_expression": true
+    },
+    {
+      "case": 5,
+      "type": "float",
+      "same_value": true,
+      "fresh_native_expression": true
+    },
+    {
+      "case": 6,
+      "type": "float",
+      "same_value": true,
+      "fresh_native_expression": true
+    },
+    {
+      "case": 7,
+      "type": "float",
+      "same_value": true,
+      "fresh_native_expression": true
+    },
+    {
+      "case": 8,
+      "type": "float",
+      "same_value": true,
+      "fresh_native_expression": true
+    },
+    {
+      "case": 9,
+      "type": "null",
+      "same_value": true,
+      "fresh_native_expression": true
+    },
+    {
+      "case": 10,
+      "type": "bool",
+      "same_value": true,
+      "fresh_native_expression": true
+    },
+    {
+      "case": 11,
+      "type": "bool",
+      "same_value": true,
+      "fresh_native_expression": true
+    },
+    {
+      "case": 12,
+      "type": "array",
+      "same_value": true,
+      "fresh_native_expression": true
+    },
+    {
+      "case": 13,
+      "type": "array",
+      "same_value": true,
+      "fresh_native_expression": true
+    },
+    {
+      "case": 14,
+      "type": "class@anonymous",
+      "same_value": true,
+      "fresh_native_expression": true
+    },
+    {
+      "case": 15,
+      "type": "resource (stream)",
+      "same_value": true,
+      "fresh_native_expression": true
+    },
+    {
+      "case": 16,
+      "type": "Closure",
+      "same_value": true,
+      "fresh_native_expression": true
+    }
+  ],
+  "argument_effects": [
+    "argument"
+  ],
+  "argument_error": [
+    "LogicException",
+    "argument failure"
+  ],
+  "unsupported_forms_retained": [
+    "named",
+    "unpack",
+    "zero",
+    "extra",
+    "first_class_callable"
+  ],
+  "compiled_source_sha256": "16d27d8a6caea2022212e1d66d1adc3844579c0987a769a95a579a97e6b8125d",
+  "scope": "Explicit db.raw contract. Native facade/connection override equivalence is intentionally not asserted.",
+  "loaded_kind": "compiled_application_overlay",
+  "original_sha256": "69c58b7de44b9ff36df54f9af7c55bdc08b4ed32ff81748fe6eca565afb4b582"
+}

@@ -1,0 +1,3968 @@
+{
+  "schema": 1,
+  "original_protocol_sha256": "d39a167a86c1a669859bc24eb6408b08c5fb9a1104603a9d73860c5277534c65",
+  "original_evidence_manifest_sha256": "3db5d6d025f872132fe815453433261ba5e7cf5dd23a2cd940ae3c7d9b98378e",
+  "selection": "All 180 main timing workers retained; no filtering. Original records remain hash-identified; absolute local paths are omitted from compact views.",
+  "workers": [
+    {
+      "id": "opcache-jit-off/01-1-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "ce3795dc0a6946deb904a0d7379a31f20b02bb85fc7a5802c23b541f6d6830e2",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/01-2-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "faabd1c44cd5392ab8270cfdbc3b24f52f15b3da484e7b09af274093f9c5ddeb",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/01-3-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "9f578019bd27b29fb6c56b84a6b325fccfcc4cd7b2144cd4aef8f6103141a0b5",
+          "bytes": 670
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/02-1-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "48f57b149613fa3d0343c0d7c67fdf481eda6bc028907e169a47e9dfb6193d01",
+          "bytes": 672
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/02-2-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "c01be625e169972d574d90627228aca72f671d850c2bfbb9d7cac585795ff124",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/02-3-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "0dbc8977fa7193d26ea3a568acccab5a4f91187ccd59d2195ba1bbd6fff399c4",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/03-1-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "3027b2584afe7d0e2a59945bd4c758634965f0c89edb7b53bbcf0a04c1460815",
+          "bytes": 689
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/03-2-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "8cf24761b13c2997a1fac926b1e37178a34560e3a66dba80a7efa1c0348042be",
+          "bytes": 675
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/03-3-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "093f053a59b6a47a9db616e1bd6f5a7fd7e6e1a2db6223b8f0da360b4e165c41",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/04-1-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "5b00ac13708d50437f85e53924c3811b44d673e453f48ac3fe6490adbd0cda0c",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/04-2-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "a185ba03586e177d72ba0ab77d292990a76c154b40fbe6b6e35209108e685451",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/04-3-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "683bea3844a8b0b2468d9ec759c777f0a0f3c3f5546c8de7d59ae6f00debc284",
+          "bytes": 675
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/05-1-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "08036202d4e4beeb4d5b9ec76dd3f451800bc7ddaf1ff9073428cf66c910a150",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/05-2-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "5767320693311f9d5e19d0731730c549a673e9abd0ca37b82259496f3ee766cc",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/05-3-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "d68d17092486a715f788df83a598ee782fc7fad9d1e938346c2152ef06f8e0d3",
+          "bytes": 685
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/06-1-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "52019df9be70f009453a1f8ec71bf83c1e0ab22d3c5b4b4d020560743a7a0720",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/06-2-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "3a3e3240d43e1669625256272ab54452119311e9fa63f2148173f03872daa62c",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/06-3-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "e68314fd708aea0d795e0eae58ce7c38b1c515019c906100b9842467ef03bdea",
+          "bytes": 675
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/07-1-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "cf31ff688c44e8d6bbfe2097c90a04adb25a7e6b624c1f2f292dc7c4861911d8",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/07-2-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "ad6285c374a3c41f6754617f779f8b916edd74ef1926d0d32ce1cefc36b0cc10",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/07-3-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "771a77b0948d713b19c3394fa096fc0bd8b760f74e8b08629d2018b5c91524e7",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/08-1-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "a7735d9e50a78696c10142c619fabb910c26061ab33cd4da077205a3e735c73e",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/08-2-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "bf8747fc90998be599862f3fe8e6874face741c1e266f3fed7375e8b7598fa27",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/08-3-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "de2cbd974a9780882179728eb02cbb9946c444aa484f3361def9a6db5f0e27b9",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/09-1-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "072827c3aa4e8851fcbf9e156b7cb49cb977a951780533fbbbe46fead568e066",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/09-2-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "5bfb9f38b958a3fd4a2b4c7a08db741084df244ce865a5bf7edf992b77527b4e",
+          "bytes": 675
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/09-3-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "8fbbe715336b6e2c9966dc25151a05ba93e37f6f15869a039b8656d38a94da9e",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/10-1-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "106f3d77e356f7bddc802374eeb74b2316e778b0b056a28055f8f241837b6876",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/10-2-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "6d31c488c4e90701d09621656b7e3612be672398b9f2ab800e5b2cd2580d3f8e",
+          "bytes": 671
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/10-3-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "4227d608355610e77650a20e87b2df7b56f303702bbf1ef283672a9303c4db83",
+          "bytes": 675
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/11-1-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "16276b74c83faad72cc692424f66a4e22db891b311cb5da404390b47749687f5",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/11-2-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "6551e0ef6090dc40d4a2da1f97f80e411f0d6d8bf796cde7bc9e5633aa67df2f",
+          "bytes": 675
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/11-3-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "511b7e7b6a2c37f07e55e9f37141bf809139b571f874494c9481937727aa6d11",
+          "bytes": 689
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/12-1-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "383c506b8a9af737974b82c1f2ff11380d16ecdcd5601b4291badd7e1a71ed3c",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/12-2-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "8ad13e30c7926993946018d89ce1469650d4052163e8e1fb94d0ae3de6c87779",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/12-3-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "805516d3637213202a25096507033c26216e7665a86017f371df73c2f217b9bc",
+          "bytes": 675
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/13-1-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "0c6aa70f44ec78b1982970a3a84f6a2f1c438b3b69f3fe9999fde5b6fc251852",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/13-2-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "4660f24e6fe2dea7535bf15fea6fcb02977bd9a7c3dc8f0708ddf46b8b214f65",
+          "bytes": 686
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/13-3-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "ce14ad9f585687038bda81d7105ea3b7d5ce1c00a6ae2d0e8e77ea3587eda652",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/14-1-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "b1ddcc9c47cdb52e4c10262c9b25074fef06197b2a28a9a2d7da6458df35d39d",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/14-2-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "f9aaa82e30a910cdb864bf3102fd3d6ef28885af30c35dbe8f7e86bbf8693fe3",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/14-3-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "69a415a70a7e52eb8ef3544513e87bdf39f534cfa8983708e92e082965691836",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/15-1-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "f3b88373204e7038206b50b1e4cb09691a1f1543b98eb67818be6f89c20dfbc3",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/15-2-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "8b0cacbdf21dc999a1acbcd5c3c3f972fb643d590d22a6185da61b2c59b77d3b",
+          "bytes": 675
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/15-3-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "7ff671ebf1ce77f4ec46b6a2c170dc437cc2f0ba234ec103c3655e481ae11e6f",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/16-1-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "252fe3a7e06d124e81dfee90c428783a6885b192abaad759cb6ac2688b15ae8b",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/16-2-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "19faf7d1ded236cdf9fc0387c7382192fc6d21bfc931047dc4a0a7893f99b639",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/16-3-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "cbff7a358e645638e6f9c8e26359415ad72f06d5af878be03c34fb34826069f7",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/17-1-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "01b58b0fc0e79235e5e27a9079a974f265ae969d69488ef70e8bf7fa04082591",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/17-2-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "17764166e8365e5e24d5646f3da8d8561638223699a7a43e5f6e6b4b3a232d35",
+          "bytes": 670
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/17-3-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "92add4d73a809194886585799653e5c31ae79c2e1398eb0ecd1ccae992d6f86d",
+          "bytes": 685
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/18-1-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "d715225defc391e4e40e3263fa29e6637498b657344e1c2dad91d3e70dc768de",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/18-2-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "95051caaed8dd285006e6f6b5fc6133d7ae7a9d8c339718a3c5bb93ffde631c9",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/18-3-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "8633e681081180965b66d816c6c2f043a34bcefe04df7bb54a58a32bac8f2f74",
+          "bytes": 670
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/19-1-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "4c6398963137a665ca2ce542fcac87267bedab2b0bd3d322fb018124877bd927",
+          "bytes": 675
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/19-2-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "8a0204e4d96c7dc4ae9061e16ed52bb411a9fc73b79d487b33e9f5cbb2d55ddd",
+          "bytes": 684
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/19-3-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "54aff78084a29c20f91c62050c341c84f41108c70e745e95470eddb5610059df",
+          "bytes": 672
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/20-1-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "c705504bfc1e9f879a948e0fadc33a7b7de9d07141262f8dee28baa62fde454a",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/20-2-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "3977e5690d5eb6d94cf92cae8885b314663bfe2e3652eb3deee39b70cba057da",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/20-3-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "a158407081b4759420124236d45454b1537f15e314460edd1032a2033b26c548",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/21-1-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "9a565c2ff58b495cc8c2b944326d8dfd2290af41a97f58d367cedb64e5886ee1",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/21-2-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "db67bc799ef629bdda23ba8daff23ed802cf5ad195588d443ddc493ac1615898",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/21-3-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "120a1704e8a02fed91515c04c196f7b05398f5592a76c5872be3b73dbc2bd5b7",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/22-1-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "f23dd48a3c49be6a46332d3b72efd695f6dde87a842f016796b5a796dcfb019e",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/22-2-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "441ea749b713486799e5011dd791364893cef4a954d3477e127b6928bfcb40ad",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/22-3-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "64e7c8ec5057ff910ae28af727f47d479ca5acd9da6b941bc0946a38de5fe885",
+          "bytes": 672
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/23-1-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "6baba6d18ed6ad1b53178b21e57a8328438971e93d67433aa744868bae4a2408",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/23-2-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "a3775f9ec73a670ed9b0e2c1a584ea31a9d69ddb50be0a52147731032df1fdb7",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/23-3-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "b47bd5a7af7c87ea305267c319038eb0cf0a7a5bd5fa2c135f1bae21aa3a3937",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/24-1-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "36e86eb0148c06ae8cca868beb4d9476f0e98304eedaf791d8ddc3f55b3ed185",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/24-2-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "ce2236a9eb7640c4dab26347dab8b326def035c11ed4680b0c8d8e5902b3262c",
+          "bytes": 689
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/24-3-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "32baec13504ac3703723c45bf0a2de06ad1bdeb8c6872efd9022525c3d00da68",
+          "bytes": 675
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/25-1-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "011a73538a23c093d9f225fc52e5b603de6bb01125081e2c1418a5b4aa4fc00e",
+          "bytes": 675
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/25-2-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "3297e3ee36b16e726cd3415baf256ff0b71ff4c046cf8566ac6f04737527a17c",
+          "bytes": 688
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/25-3-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "8685ebc028215d67aed401bf4a0926d4b5a7b9bee108198d892efeb77121bce5",
+          "bytes": 675
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/26-1-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "aa7a505eaec1800f5f85acc893bb2fa7da33d7ee6c91f563c8d5bb66e93b0cc1",
+          "bytes": 675
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/26-2-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "28cca40df146109830cc2b322ac771c1bb8e861adf06c18355cff313ef0adbb5",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/26-3-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "9875701f186bd228d9e58a098597bc96351e8c00d5818c54c9cf76ee724d66f3",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/27-1-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "87453a1ece39f9d09f780628afc52e77f413b61f1e8881f47ad2deb54ce35d1a",
+          "bytes": 688
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/27-2-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "e4872f4e516bca86da7e289014d2d8c640cf4b5c311148621ebf25c0abb1185e",
+          "bytes": 675
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/27-3-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "5bb2f71100178e8b8d27d46839822c82b73a11c0b7edef77f63f0865447df66d",
+          "bytes": 671
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/28-1-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "6ab9a05abd34abc7bfbe45bfa0a3a9f2bbb156223e8aa04aa34b1c4916608577",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/28-2-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "535153107af7f024f4d98c8e56fd8ab6797d99857695e946676b154e12c84278",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/28-3-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "c8da09dc08934c204db998d1aa8e58a859d2d7fe1202d77f9c89b1c883221f2a",
+          "bytes": 674
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/29-1-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "374f13ee809e1e5e0a688c36c96beca7a71ab55fd6d219a4153346233a43a156",
+          "bytes": 673
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/29-2-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "9922c6defcae0812c4a8219282e81fb06ad1edb209ffa1f28c09473475ee9a71",
+          "bytes": 675
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/29-3-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "eeb8b267a94e1a9c84b7a945746c5cd3c1c116e1b2bc314c7a13849ab78f6589",
+          "bytes": 686
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/30-1-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "3bfba86e8e40644fa92276f05d3433de02a91a3dea70ddc931395525aecca7f9",
+          "bytes": 675
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "e27bcd66f1dc35a4cf14da2fc57156350555926de8d850fd46797c1d35263e31",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/30-2-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "453ccf0a91aee7848edc67b8d1f8b5fe944b4683b7b77b64894d1a19f9dfd7be",
+          "bytes": 689
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "fca31a28f1f40346395b4becf42c689b8b7db5b5f72efbbca9984c49fa3c3cb3",
+          "bytes": 410
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-jit-off/30-3-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "dbe6449738aa0b577b327b9c872dab206af458f24af01566fb02adb49f24482b",
+          "bytes": 675
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5f2345a9407caeeeb664d475e6872d86590ef2bbf79f2fb6e639df293309e3fb",
+          "bytes": 411
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/01-1-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "81c6b7c0d3522caea6ec9de14feefce5f0b9d0ee61b4fdf6502be6874f223454",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/01-2-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "b2bd2eba5a6b6ef736fae3550182c932bb287e33ccc74ee3df43a15e7e064320",
+          "bytes": 701
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/01-3-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "f17be802577c6b5a85a32f6a9f7fc842313e05cda623c6075a9fe82d93b0f0e2",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/02-1-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "582d28e8a91d3df6bc012d5d9542f2fb2122ddc3ce0bfaa7396051059cd53452",
+          "bytes": 685
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/02-2-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "d3de2d86839b31a026c7efbe55be933903a00e9ab956e9d03600ff463ea23ed2",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/02-3-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "c468dbd81ba28d606631a817add633268eb42727a3f2282e0c10915285e1e9ca",
+          "bytes": 700
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/03-1-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "1735cee09bddb6fc2e911b488c67837e81a2969dedd722e9f51ea2ba705199d3",
+          "bytes": 703
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/03-2-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "2419c21d9a78c439a75bdcea2d6c7fba2834b60958fc3b69f18c527a26e02dcc",
+          "bytes": 685
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/03-3-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "22b105652299b5a8540b09c923166a380435c491b2a45e7ec26135121a49c693",
+          "bytes": 686
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/04-1-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "20d5a5d1b5be6da748cc0890157fbb7ba8358c8bee081cda97c57f8f9ca602b6",
+          "bytes": 701
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/04-2-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "e59fd4f93d78daaf176208a55227657ca111029106c88ccd363495ec45a16330",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/04-3-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "673b8dbc0a5a2b5c9be5109d8d4a7a46551ad67c5522c0754553ef589dab9b8e",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/05-1-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "9569577cd1772166d98f3aaaeb307d00b7a710940f0bf53b5e12c99d0346d5cb",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/05-2-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "3bd14f4380ca3db7e59517cbebe73d7d59d817bfa5be99c823e9800989aaec7c",
+          "bytes": 689
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/05-3-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "8bf057e19c2e2a0dbfd2139ddfd4cb6c0872bdb5ce5574c20218f893763eff30",
+          "bytes": 701
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/06-1-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "f4130a5eeb95d1ef500f0b835206b73f63caa8097a6639ba1dc67d8ff4187706",
+          "bytes": 686
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/06-2-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "a30fbe8ce407dac4f6f64965bb525216d731a02c28fdbd3fd2240bfd2ad8f44b",
+          "bytes": 701
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/06-3-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "59212fb6fdd62ae3d5d4b1f9ac3db1539af331916fe7da3a2594b16bb3a8cc52",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/07-1-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "eaecb01e73237fadac5d43e3de9b763f21a37b43de957e8afcf773ff45851636",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/07-2-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "d522cfa7cdc4e5181fe4c3b9989c7bdb0fa5d687017046044e4aa099287cfd9b",
+          "bytes": 699
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/07-3-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "21123a1776b9e94cf5f4da585a921c6a5461335a6dfb63dc7add13f00d45da55",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/08-1-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "6c7b83e55cc75a6c298114eaf56a319ed848b29ccde27c712083bbd36792b5ca",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/08-2-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "5743b41d4c3876dc925c3b9f453f903fcd994388f62681d51433450d22632e99",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/08-3-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "c07cd5410a2a3a9727be28d1885b3de2b4f0655d74f1e88da210220d4f5f6261",
+          "bytes": 701
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/09-1-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "8ce07caf90ff50f190e0604d79326fcdb3dea6422da2cfe0673eb76eda4de593",
+          "bytes": 701
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/09-2-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "18d3127aed3bbe2829e4d87e99cde602591776729451fe60d96970379731020b",
+          "bytes": 689
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/09-3-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "69fe9317835e1fc2ed5ee746bd996a02a4f1cb47c8d21453800f529b9f77a5cb",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/10-1-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "03fb8be801d8c53b73cfb4752ea6c6555084a669a37a51be64d532822463b731",
+          "bytes": 703
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/10-2-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "2a06067d294810d1e875673cbec16f11dca1a85b1bc39497703d54f42a08402f",
+          "bytes": 686
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/10-3-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "11e398dd28edcb1e1978b51a32428650a993c348725628e08851b38df4f69a4a",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/11-1-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "a278ae83b808762ac7821930b2dfaa72f6a6657b91ba962decec57d7872b121d",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/11-2-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "fce69b9d8d7aca9dd4e1cee9bc68605d8af09437a28123d25616118766f3d2c8",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/11-3-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "a11291e3dc421f8147edc14b7c33ff6e8f6db4d366581a277698468d81333757",
+          "bytes": 701
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/12-1-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "a4b4c2d3b3493adb1b3595993199f9793d309b9806e7251ccda861a674f4e4ab",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/12-2-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "bf8eb8817b7b05d4d9ef7568162d037edf1f12659e9d1b36cc65427135332cb2",
+          "bytes": 701
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/12-3-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "fd1410df90039c604eb178c40e9f9aa29160793e12610a56c84ee2b306af2ad2",
+          "bytes": 686
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/13-1-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "134310b9e8bca78d06e391b11d098e6e59b2366ab34e3034d12fd3ba29eccf20",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/13-2-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "1a6641e39d754bd4304546280ab4b70f808264bc9eb5c87c52eac76cfa146ebe",
+          "bytes": 701
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/13-3-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "20a704dcef8a14f97632d405992859de15a21edd1257f51ad03dd62d06662e46",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/14-1-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "9e29136aff056a52fadf0a561c8c81d34fecbbb0acd1b0964b6813820d425d7a",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/14-2-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "8b09fc1baed264d2bcce59c163a7fd864e0287a584e4aec82510e9ac4eac421c",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/14-3-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "fd2f6fb0f5d84a1078c66902a1e1679d85dc49d4be0c09f127cfdef1eff58690",
+          "bytes": 700
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/15-1-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "9052ec370f3d30a7c81fdf1baad78748c9b96b1b2322d8f4b9b21f8c3f84b04f",
+          "bytes": 701
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/15-2-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "deab3be2bdffbc54f4b4f5feb696d04a39b6ef00e97b09b3e28295c017de8c07",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/15-3-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "5f4129643f778da5a8c2014da18be3594bafcdae220f50fc7d58e37ffbb0f6b0",
+          "bytes": 684
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/16-1-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "d50b136f99c6546e51d6012b00a9913ccdd03ed0f34e0d8166e0191088af1cfe",
+          "bytes": 701
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/16-2-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "fa1bbbe10212ed4e55d74da0f9f0585fde59357063e7e1999b98ddcf1b165c23",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/16-3-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "24a69920a4986b002fdedfb5c1ac3e2c132dd382d0d8252da356e823c2aa6619",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/17-1-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "ce08abb52e50a0bf3722ca6f8f3808b133feedc68ce23f842a42c2c577fc9646",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/17-2-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "0c4502ec4f904beafb2c3bb94ad9df9eef0efaa6ba72ca255222a0782ffb9cf6",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/17-3-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "1bb5f420a7f71e4b87a894d2a53cbe295781807cee34e8cafee409d84702621a",
+          "bytes": 701
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/18-1-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "3ceee38ba6bd7a4f2a4496575a21b8aa5a1f5f69721c0fc21b741b063b0f5228",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/18-2-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "6644e19c2cc2ea9e9665a4ee0d4f75549c0b8b36106709d63256f9dde24106b6",
+          "bytes": 701
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/18-3-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "b3236c4cf8af287fc92c7ae2be3b3b45d37bc3e93e0128c88e4b033a06f3497c",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/19-1-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "254c75e13c0ad227675fd05f3273d6e767dc72185d020f6528c851e5a34bd9f3",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/19-2-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "a8ed17cd6fc77cc75f354ecf41318c5e6f0cc9a33e3cfad55c306b3693d4f7a2",
+          "bytes": 700
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/19-3-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "6a7f4caabb836c4cbd5e5ce8d5866080cef39f669fb6e8524b9c49b6369aaf5c",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/20-1-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "128299c3765b6b4708367f50fa8fd7acc24e70b401cc274a0726a1a10861adb6",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/20-2-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "e1aba49c8e4bb4ccea3b9027fd036d56199bec995e2170cb1860acb3eac6ac1e",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/20-3-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "048266f8d62cd8c8a221c649964cf74fdd415506082c228324209432c8e6141c",
+          "bytes": 701
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/21-1-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "4df89d2ee7cd161deb7d070533b87082519d94ecf4dd222f2e112c75ed53740b",
+          "bytes": 701
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/21-2-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "edd7bbe2169431e23f350654d4b002cf5f903d5f75b04f7166eef6c45cc6f836",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/21-3-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "6334a49f622ca4b85a18a37491fbc7b5cf12f5d7586e69e127f3ef2cef7cce0b",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/22-1-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "a8d09b585791dba095a3350d948a81b80159a62db1efdedc0b08265ee2e6bbcd",
+          "bytes": 701
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/22-2-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "ce297f535fa0e13cd4377d650cc74b864f8592fa19c4eff47f521174878e55a6",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/22-3-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "ca05b22bd811c36117311b45756424ff7d3babc4a970575c9cb14c2048b17bab",
+          "bytes": 686
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/23-1-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "482d47bb16e9d9224fcb3732074e98462a5f0a047a1794d593d32923c4b2da15",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/23-2-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "8089acf0cf3cfeb65a22063f5b6a1c820c2b08d546bbfbf737415b39679c196f",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/23-3-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "be56c5706bb48f2c95db0d9485101033e10fcabd3072fd65fc32fbf43c1c0def",
+          "bytes": 701
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/24-1-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "b2e30228d28301b6472f2bc65205327e46e65258ad10df696ee3127c183eb0ee",
+          "bytes": 685
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/24-2-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "fabd5d0c15665cdf5453f237569525da00eb5da299b275c5999a1786b9b4f21d",
+          "bytes": 701
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/24-3-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "35252cb84a3e12878dd82e82d7a6b2c91c4b0da48d81fc5af83a1a66a150a830",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/25-1-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "81d18809c08a09b98c3c6cb22be686fb093a0374fafd421f495eb99af0f65817",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/25-2-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "d6fca4e01c87d1f681dbcd3e4abe147b2bd35fcb14e33e9b69ee5ec024c5e9d4",
+          "bytes": 701
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/25-3-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "68b37c7e814e924e714924f3ca2ea0cb5213fe306e8152a0a8580c9766281930",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/26-1-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "16beb2358481efc1055074c55392a3c005e77f7ce4f7e7ea07f7d3464c1556d9",
+          "bytes": 689
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/26-2-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "5dd891f52638b3496128a5e29860c8431d97cc449554b3f5d63832a1f45b1c1c",
+          "bytes": 686
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/26-3-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "fe7e59cc5981f25793d3a0b5f422a8e05f238850f023cf5f8698465fc886163f",
+          "bytes": 701
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/27-1-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "159d1ac917951dc16293949eafe727c7c8c931c9227a28373f15478267b00cbb",
+          "bytes": 701
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/27-2-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "bc37fc005ca2410b62f14ac9cc7709eb850a961f9c98e9d513f0e51726355480",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/27-3-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "75416b6eb6ac90f5cdc7f4d1e287b16497c6e5661d5e1035374e5672ad8c36f0",
+          "bytes": 684
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/28-1-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "ff35ad1f891a53e275519ba267f4e66fe72d73706b35938a1b1885a745f066ae",
+          "bytes": 698
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/28-2-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "0ff5834cafa95eaf1be6c1ffef339aff78a8206b5c51c282e959f0adc6d8e60a",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/28-3-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "801ef6043571cc8876f59d4f82b7819a45b6546cf6c0b505cd89a6aafa962e62",
+          "bytes": 684
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/29-1-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "a8a0fc781886a10a3f4cf7cd62d30ff03a9a31aae080518c21d1ede2130868bd",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/29-2-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "7ef48a27ea80cdc5c4e69822579bf616ffeb320d9fc86bd7bc56b1ab3cd1e35b",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/29-3-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "f97cde538fcf2de867b19c5b9ecc043a8c07c169aa2af3782023ba0f6e459b46",
+          "bytes": 701
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/30-1-direct",
+      "original_records": {
+        "stdout": {
+          "sha256": "39af5d852eaf91cd199121fa5315e43bfbd8c4dd99daf7dd074edcb407ad38bc",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "5339dd2e89c0ac9fdc0350f75764f89c227df9a911148bd363b3e10db1bd5c9c",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/30-2-elide",
+      "original_records": {
+        "stdout": {
+          "sha256": "45bce026c9d8fb056b9b57d87c96599161d55d74b6b7ab57d636d747a6237053",
+          "bytes": 701
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "704ce40f8c04c388f684823e90bc22c54761f6b17acadbbc32e360eb54984a6e",
+          "bytes": 412
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    },
+    {
+      "id": "opcache-tracing-jit/30-3-rawdog",
+      "original_records": {
+        "stdout": {
+          "sha256": "57dcbd46816c6b5839aa6b93fc1d81937ecd9d92e10b1efeed2a3fd7294dba9d",
+          "bytes": 687
+        },
+        "stderr": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        "status.json": {
+          "sha256": "3e42a2ad3dbeab9d1167d20261ad6305bdea31103ffc09c30f25558345966de2",
+          "bytes": 16
+        },
+        "command.json": {
+          "sha256": "564e43bd79ff534f9d2a2a1101f3cafa081bdb04456f8a772815aa523907c46f",
+          "bytes": 413
+        }
+      },
+      "transformation": "Selected original numeric/runtime/status fields; original absolute loaded-file and PHP-binary paths omitted. No measured value changed."
+    }
+  ]
+}
