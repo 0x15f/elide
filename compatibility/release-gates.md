@@ -28,6 +28,10 @@ passing synchronous fixtures cannot establish those modes.
 
 The [isolated replay](facade-alias/) reproduces both failure cases on the published alpha.4 source and verifies the correction. A trait method aliased as `getFacadeAccessor` can share its source lines with an unrelated accessor. The compiler can then select the wrong service key for a warm facade. This affects the default profile. Format 96 fixed the single-file case but missed a duplicate class declaration in a separate trait file. Keep both development formats out of production. On alpha.4, disable the facade and manager passes before rebuilding, including during rollback. Format 97 checks the owning file and unique declaration, including nested traits. Rebuild every artifact and restart workers before switching. The successful rehearsals below cover their listed cases and predate this regression test.
 
+## Alpha.5 release proposal
+
+The [alpha.5 proof](release-proofs/) belongs to the prepared package. The [six fresh Composer installations](../tools/upgrade-rehearsal/alpha5/) reproduced both errors on alpha.4 and confirmed the correction with alpha.5 defaults on Laravel 12 and 13. The original PR snapshot and the independent rehearsal have identical Git trees. Preparing the release changes the compiler version, so the release workflow verifies a matching set of records before proposing the updated pointers. The development checkout keeps its own proof.
+
 ## Candidate scope and untagged rehearsal
 
 The proposed first release covers the CLI defaults only. Keep `container` and `facades` enabled, with no intrinsics. The [option matrix](options/) lists the other 17 passes and 14 intrinsics as experimental. This scope excludes coroutine overlap, preload, forced termination, external queue and session drivers and uninterrupted deployments under load. The shared routing errors remain visible in the reports.

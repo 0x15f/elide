@@ -159,7 +159,9 @@ Current test registration is checked against the current `composer.json`.
 
 ### Current compiler evidence
 
-[`current-proof.json`](current-proof.json) binds the 134 production files from
+See the [version-specific release proofs](release-proofs/) for the prepared alpha.5 build. The development evidence below covers its pre-versioning source. On a prepared release, `current-proof.json` points to the matching versioned evidence.
+
+The [development proof](proof-history/0a7cbc8.json) binds the 134 production files from
 [0a7cbc8](https://github.com/0x15f/elide/commit/0a7cbc8cb3a50ee45583b406433e9c68d504712f)
 to [repository tests](https://github.com/0x15f/elide/actions/runs/49079339510),
 [installed applications](installed-current-0a7cbc8.json) and
