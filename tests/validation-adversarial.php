@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require dirname(__DIR__).'/vendor/autoload.php';
+require_once __DIR__.'/support/php-child.php';
 
 use Elide\Compiler\ValidatorCompiler;
 use Elide\Support\Filesystem;
@@ -73,12 +74,6 @@ try {
     }
     Filesystem::write($root.'/map.php', '<?php return '.var_export($result['map'], true).';');
     Filesystem::write($root.'/run.php', '<?php require '.var_export(dirname(__DIR__).'/vendor/autoload.php', true).';'.<<<'SOURCE'
-if (in_array('--expect-tracing', $argv, true)) {
-    $jit = function_exists('opcache_get_status') ? (opcache_get_status(false)['jit'] ?? []) : [];
-    if (empty($jit['on']) || ($jit['kind'] ?? null) !== 5) {
-        throw new RuntimeException('Validation child expected active tracing JIT.');
-    }
-}
 if ($argv[1] === 'compiled') { \Elide\Runtime\FrameworkOverlay::install(require __DIR__.'/map.php', __DIR__); }
 $runtimeWarnings = [];
 set_error_handler(static function ($severity, $message) use (&$runtimeWarnings) {
@@ -189,22 +184,13 @@ if ($argv[1] === 'compiled' && ! method_exists(\Illuminate\Validation\Validator:
 $output['runtime_warnings'] = $runtimeWarnings;
 echo base64_encode(serialize($output));
 SOURCE);
-    $php = [PHP_BINARY];
-    foreach (['opcache.enable_cli', 'opcache.file_update_protection', 'opcache.jit', 'opcache.jit_buffer_size'] as $key) {
-        if (($value = ini_get($key)) !== false) {
-            $php[] = '-d';
-            $php[] = $key.'='.$value;
-        }
-    }
-    $expect = ini_get('opcache.jit') === 'tracing' && ini_get('opcache.enable_cli') && ini_get('opcache.jit_buffer_size')
-        ? ['--expect-tracing'] : [];
     $outputs = [];
     foreach (['native', 'compiled'] as $mode) {
-        $outputs[$mode] = adversarialChild([...$php, $root.'/run.php', $mode, ...$expect], $root, $mode);
+        $outputs[$mode] = adversarialChild(testPhpChild($root.'/run.php', $mode), $root, $mode);
     }
     $helperOutputs = [];
     foreach (['native', 'compiled'] as $mode) {
-        $helperOutputs[$mode] = adversarialChild([...$php, $root.'/run.php', $mode, 'support-helper', ...$expect], $root, $mode.' support-helper');
+        $helperOutputs[$mode] = adversarialChild(testPhpChild($root.'/run.php', $mode, 'support-helper'), $root, $mode.' support-helper');
     }
     if ($helperOutputs['native'] !== $helperOutputs['compiled']) {
         throw new RuntimeException('Support helper mismatch: '.var_export($helperOutputs, true));

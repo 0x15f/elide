@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require dirname(__DIR__).'/vendor/autoload.php';
+require_once __DIR__.'/support/php-child.php';
 
 use Elide\Compiler\Compiler;
 use Elide\Configuration;
@@ -89,11 +90,7 @@ SOURCE);
     for ($trial = 0; $trial < $trials; $trial++) {
         foreach ([...array_slice($modes, $trial), ...array_slice($modes, 0, $trial)] as $mode) {
             foreach ($mode === 'noopstock' ? ['stock'] : ['late', 'early', 'stock'] as $phase) {
-                $command = [PHP_BINARY];
-                foreach (['opcache.enable_cli', 'opcache.jit', 'opcache.jit_buffer_size'] as $option) {
-                    $command = [...$command, '-d', $option.'='.ini_get($option)];
-                }
-                $process = proc_open([...$command, '-d', 'opcache.file_update_protection=0', $root.'/run.php', $mode, in_array('--benchmark', $argv, true) ? '--benchmark' : 'check', $phase], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+                $process = proc_open(testPhpChild('-d', 'opcache.file_update_protection=0', $root.'/run.php', $mode, in_array('--benchmark', $argv, true) ? '--benchmark' : 'check', $phase), [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
                 $output = stream_get_contents($pipes[1]);
                 $error = stream_get_contents($pipes[2]);
                 fclose($pipes[1]);
@@ -124,7 +121,7 @@ class_alias(PendingAttributeContract::class, 'Illuminate\Contracts\Container\Con
 if (\Elide\Runtime\ClassAttributePlan::inert(PendingTarget::class, [PendingAttribute::class])) { throw new RuntimeException('A stale negative marker relationship survived alias declaration.'); }
 echo 'marker';
 SOURCE);
-    $process = proc_open([PHP_BINARY, $root.'/marker.php'], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+    $process = proc_open(testPhpChild($root.'/marker.php'), [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
     $output = stream_get_contents($pipes[1]);
     $error = stream_get_contents($pipes[2]);
     fclose($pipes[1]);

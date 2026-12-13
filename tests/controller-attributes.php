@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require dirname(__DIR__).'/vendor/autoload.php';
+require_once __DIR__.'/support/php-child.php';
 
 if (ini_get('opcache.enable_cli')) {
     $status = opcache_get_status(false);
@@ -181,7 +182,7 @@ try {
     Filesystem::write($root.'/fake.php', '<?php namespace Illuminate\\Routing; final class ControllerDispatcher {}');
     Filesystem::write($root.'/startup.php', '<?php require '.var_export(dirname(__DIR__).'/vendor/autoload.php', true).'; require __DIR__.\'/fake.php\'; try { require __DIR__.\'/.immutable/autoload.php\'; } catch (RuntimeException $error) { if (str_contains($error->getMessage(), \'compiled framework definition\') && !class_exists(\'Elide\\\\Generated\\\\ControllerDispatcher\', false)) { echo \'rejected\'; exit; } throw $error; } throw new RuntimeException(\'Substituted final framework parent was accepted.\');');
     $pipes = [];
-    $process = proc_open([PHP_BINARY, $root.'/startup.php'], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+    $process = proc_open(testPhpChild($root.'/startup.php'), [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
     $output = stream_get_contents($pipes[1]);
     $error = stream_get_contents($pipes[2]);
     fclose($pipes[1]);

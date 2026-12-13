@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require dirname(__DIR__).'/vendor/autoload.php';
+require_once __DIR__.'/support/php-child.php';
 
 use Elide\Compiler\GeneratedSyntax;
 use Elide\Compiler\ValidationStockHelpers;
@@ -71,7 +72,7 @@ if (! str_contains($guarded, 'private function __elide_builtinSuccess(') || ! st
 }
 
 foreach ($helpers as $helper) {
-    $process = proc_open([PHP_BINARY, __FILE__, '--helper', $helper], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+    $process = proc_open(testPhpChild(__FILE__, '--helper', $helper), [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
     $output = stream_get_contents($pipes[1]);
     $error = stream_get_contents($pipes[2]);
     fclose($pipes[1]);

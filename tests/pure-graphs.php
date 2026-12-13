@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require dirname(__DIR__).'/vendor/autoload.php';
+require_once __DIR__.'/support/php-child.php';
 
 use Elide\Compiler\Compiler;
 use Elide\Configuration;
@@ -127,7 +128,7 @@ SOURCE);
         }
     }
     $pipes = [];
-    $process = proc_open([PHP_BINARY, dirname(__DIR__).'/bin/elide', 'explain', '--project='.$root, '--json', '--no-autoload'], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+    $process = proc_open(testPhpChild(dirname(__DIR__).'/bin/elide', 'explain', '--project='.$root, '--json', '--no-autoload'), [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
     $report = stream_get_contents($pipes[1]);
     $error = stream_get_contents($pipes[2]);
     fclose($pipes[1]);
@@ -345,12 +346,7 @@ SOURCE);
     $results = [];
     foreach (['native', 'compiled'] as $mode) {
         $pipes = [];
-        $flags = [];
-        foreach (['opcache.enable_cli', 'opcache.file_update_protection', 'opcache.jit', 'opcache.jit_buffer_size', 'zend.exception_ignore_args'] as $setting) {
-            $flags[] = '-d';
-            $flags[] = $setting.'='.ini_get($setting);
-        }
-        $process = proc_open([PHP_BINARY, ...$flags, $root.'/run.php', dirname(__DIR__).'/vendor/autoload.php', $mode], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+        $process = proc_open(testPhpChild('-d', 'zend.exception_ignore_args='.ini_get('zend.exception_ignore_args'), $root.'/run.php', dirname(__DIR__).'/vendor/autoload.php', $mode), [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
         $output = stream_get_contents($pipes[1]);
         $error = stream_get_contents($pipes[2]);
         fclose($pipes[1]);

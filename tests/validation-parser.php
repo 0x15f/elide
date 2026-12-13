@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require dirname(__DIR__).'/vendor/autoload.php';
+require_once __DIR__.'/support/php-child.php';
 
 use Elide\Compiler\ValidationRuleParserCompiler;
 use Elide\Support\Filesystem;
@@ -49,7 +50,7 @@ echo json_encode($output, JSON_THROW_ON_ERROR);
 SOURCE);
     $outputs = [];
     foreach (['native', 'compiled'] as $mode) {
-        $process = proc_open([PHP_BINARY, $root.'/run.php', $mode], [1 => ['pipe', 'w'], 2 => ['file', $root.'/child-stderr.log', 'w']], $pipes);
+        $process = proc_open(testPhpChild($root.'/run.php', $mode), [1 => ['pipe', 'w'], 2 => ['file', $root.'/child-stderr.log', 'w']], $pipes);
         $outputs[$mode] = stream_get_contents($pipes[1]);
         fclose($pipes[1]);
         $exit = proc_close($process);
