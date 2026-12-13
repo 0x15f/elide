@@ -26,3 +26,25 @@ Retain `$work/results` even on failure. It contains only benchmark metadata, ser
 - A continuous 2 ms Excimer CPU timer starts after warmup. The observer records stack counts with the leaf first. The three route tags cover 3,000 twenty-row feeds, 1,000 single-item reads and 1,000 validated POST requests per arm. Untagged events such as observer work between callbacks remain separate. Inclusive counts overlap and cannot be added together. PHP builtins can appear in their caller.
 - Laravel's QueryExecuted listener requires two SQLite queries on every feed and item request, and one on every POST. Its reported duration includes Laravel connection work such as preparation and fetching. Laravel rounds individual query wall times to 0.01 ms. Callback wall times include profiling, listener work, scheduling delays and response writes. They measure neither pure SQLite time nor CPU time.
 - The worker profile cannot attribute CPU consumed by the external client, server master or other processes. A single profiled pair can suggest optimization targets. It cannot quantify how much a change would save or establish a performance ceiling.
+
+## Linux results for format 93
+
+[Run 49075632711](https://github.com/0x15f/elide/actions/runs/49075632711) verified 21,024 responses across four workers, including 1,024 warmup responses. The measured requests executed 36,000 SQLite queries. The [observations](../../../docs/experiments/results/octane-profile-49075632711/) also include two earlier local setup failures and one separately verified ARM64 Swoole run.
+
+| Elide worker | Feed share of worker CPU samples | Model::toArray in feed | Model::addCastAttributesToArray in feed | Container::make in validated POST |
+| --- | ---: | ---: | ---: | ---: |
+| [Swoole](../../../docs/experiments/results/octane-profile-49075632711/linux-swoole/summary.json) | 73.84% | 42.99% | 33.63% | 27.13% |
+| [OpenSwoole](../../../docs/experiments/results/octane-profile-49075632711/linux-openswoole/summary.json) | 72.42% | 38.95% | 31.48% | 28.85% |
+
+Method columns count route samples that include that frame. They overlap and cannot be added. Both profiles point to Eloquent serialization on the 20-row feed and container resolution on the validated POST. The SQL timer covered 6.95% and 6.57% of the Elide feed callback wall time respectively. Wall time and CPU sample shares use different denominators.
+
+```sh
+for profile in linux-swoole linux-openswoole local-arm64-swoole; do
+  python3 -B benchmarks/octane/profile/replay.py "docs/experiments/results/octane-profile-49075632711/$profile"
+done
+```
+
+| Original archive | SHA-256 |
+| --- | --- |
+| [Swoole](https://github.com/0x15f/elide/actions/runs/49075632711/artifacts/16660640092) | `ad0ce900d164f916fdd33261d96e5fcdd56fb784a24e670f8969ed3b435dbbea` |
+| [OpenSwoole](https://github.com/0x15f/elide/actions/runs/49075632711/artifacts/16659672951) | `2887fcec0f6856b5b06cc54ffe462bdf606038a583df424143650f1c267d0660` |

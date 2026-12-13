@@ -1,0 +1,47 @@
+{
+  "kind": "Local ARM64 Linux Swoole diagnostic setup failures",
+  "candidate_commit": "30a8a4f7d1389152f2cba9c2f4d5cb8006053e02",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "failed",
+      "arm": "rawdog",
+      "phase": "measured",
+      "warmup": 256,
+      "warmup_sha256": "8edc65fdc0db183de28227223b61b813a46780cb2f357ca65ac54f42e5b60540",
+      "verified_measured_batch": false,
+      "partial_response_counters_including_warmup": 4631,
+      "client_failure": {
+        "request": 262,
+        "error": "ValueError",
+        "reason": "status=500 body_prefix_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "worker_exit": 1,
+      "candidate_worker_started": false,
+      "client_record_sha256": "22f20426ac3e1416085c406ddc23a43d16cd0b2a9e358a58b72e2f3e8f74db04",
+      "observer_proof_sha256": "1e30fec68206b4554794757cf7d8a5c65329619f2707738e041026ed86d35978",
+      "diagnosis": "The client rejected an empty HTTP 500 response. This attempt did not capture a server exception."
+    },
+    {
+      "attempt": 2,
+      "status": "failed",
+      "arm": "rawdog",
+      "phase": "measured",
+      "warmup": 256,
+      "warmup_sha256": "8edc65fdc0db183de28227223b61b813a46780cb2f357ca65ac54f42e5b60540",
+      "verified_measured_batch": false,
+      "partial_response_counters_including_warmup": 4631,
+      "client_failure": {
+        "request": 256,
+        "error": "ValueError",
+        "reason": "status=500 body_prefix_sha256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "worker_exit": 1,
+      "candidate_worker_started": false,
+      "client_record_sha256": "9c7dd554449833107546adbac6b7cae103b4824911f251cdb771605f35a29514",
+      "observer_proof_sha256": "35bd99be6d0baba30712e2b08ffb94e88a3c85620eb447966ff9f6b1aff8402f",
+      "diagnosis": "The diagnostic tried to resolve the default database connection through a flushed Octane sandbox. The observer now inspects the warmed SQLite connection."
+    }
+  ],
+  "scope": "Neither incomplete worker contributes performance data. The third attempt used a corrected observer."
+}
