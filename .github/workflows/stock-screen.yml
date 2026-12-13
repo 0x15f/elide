@@ -1,0 +1,48 @@
+name: Exploratory stock HTTP comparison
+on:
+  push:
+    branches: [bench/stock-screen]
+    paths: ['benchmarks/stock-screen/**', '.github/workflows/stock-screen.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      WORK: ${{ runner.temp }}/stock-screen
+      PRIOR: 4fb6ba95e49addd28e7bf213641c9a05ab390b3b
+      CANDIDATE: 13a40af9782deb140b9cef3004263f2ca8b2efc8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prepare immutable PHP runtime and both revisions
+        run: |
+          test "$(uname -m)" = x86_64
+          mkdir -p "$WORK/results"
+          cp -R tools/confirmation/originals "$WORK/"
+          cp benchmarks/stock-screen/screen.py "$WORK/"
+          docker build -f tools/confirmation/oci/Dockerfile.prototype --iidfile "$WORK/results/image" tools/confirmation/oci
+          curl -fsSL https://getcomposer.org/download/2.11.4/composer.phar -o "$WORK/composer.phar"
+          echo "564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de  $WORK/composer.phar" | sha256sum -c -
+          for arm in prior candidate; do
+            revision=$PRIOR
+            if [ "$arm" = candidate ]; then revision=$CANDIDATE; fi
+            echo "$revision" > "$WORK/results/$arm.commit"
+            mkdir -p "$WORK/$arm/benchmarks"
+            git archive "$revision" src bin composer.json | tar xf - -C "$WORK/$arm"
+            cp docs/experiments/results/kernel-b22-vs-alpha4/fixture/sdk-composer.lock "$WORK/$arm/composer.lock"
+            cp "$WORK/originals/application.php" "$WORK/$arm/benchmarks/"
+            docker run --rm --entrypoint php -v "$WORK:/work" -w "/work/$arm" "$(cat "$WORK/results/image")" /work/composer.phar install --no-plugins --no-scripts --no-interaction --prefer-dist
+          done
+      - name: Measure the full fixed sample with offline loopback
+        run: docker run --network=none --rm -v "$WORK:/work" -w /work "$(cat "$WORK/results/image")" -B screen.py
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: stock-screen-${{ github.run_id }}
+          path: ${{ env.WORK }}/results
+          if-no-files-found: error
