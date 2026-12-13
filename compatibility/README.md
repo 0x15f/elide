@@ -89,7 +89,7 @@ records a bounded application-owned fixture in an official Laravel scaffold.
 passed all three pairs at `d55ddf58220c3934e876d1b30be38e329de90560` using an
 installed candidate Composer archive. Native behavior matched an untouched
 production artifact and, independently, a diagnostic artifact. All 110 package
-production files match the recorded archive and current source. Reports and
+production files matched that archive and its historical source. Reports and
 132 public command logs retain exact hashes, runtime, dependencies, job and
 artifact provenance; independent privacy review cleared their exact bytes.
 
@@ -155,22 +155,36 @@ logs are validated against production file bytes from their recorded Git commit;
 these read-only Git objects are evidence provenance, not Composer repositories.
 Current test registration is checked against the current `composer.json`.
 
-[`current-proof.json`](current-proof.json) now links exact prepared alpha.3 /
-FORMAT 83 source `77ff46c` to successful [repository CI](https://github.com/0x15f/elide/actions/runs/49025174998),
-[installed consumers](installed-current-77ff46c.json), and
-[upstream CI](https://github.com/0x15f/elide/actions/runs/49025225673) on all three
-supported pairs. The installed opt-in `controllers.lazy` proof records cold
-controller/dispatcher declarations, owned first resolution, unchanged complete
-controller source, independent native/untouched-production parity and new
-six-family diagnostic accepted/fallback execution. Default upstream tests do not
-enable that opt-in.
+### Current compiler evidence
 
-Full upstream native runs had no errors/failures, with 13,919 tests per mode on
-Laravel 12 and 17,192 on Laravel 13; skips, warnings and assertion deltas remain
-recorded. Uninstrumented selected Laravel 12 retained 20 shared routing errors
-in both modes. Differential success does not turn that baseline into an all-pass
-upstream result. Current proof reconstructs case outcomes from original retained
-JUnit/process/activation evidence and checks their exact hashes.
+[`current-proof.json`](current-proof.json) binds the 131 production files from
+[0caaa9c](https://github.com/0x15f/elide/commit/0caaa9c777aca2a383b0beb0a037b208c77b1247)
+to [repository tests](https://github.com/0x15f/elide/actions/runs/49062876800),
+[installed applications](installed-current-0caaa9c.json) and
+[upstream tests](https://github.com/0x15f/elide/actions/runs/49062988422).
+The merge at `ed51ad4` has the same production files. These results cover
+unreleased artifact format 91. The version string alone cannot identify this build.
+
+| PHP | Laravel | Full tests per arm | Skips per arm | Full failures and errors | Selected routing errors per arm |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 8.5.13 | 12.77.0 | 13,919 | 684 | 0 | 20 |
+| 8.5.13 | 13.46.0 | 17,192 | 901 | 0 | 0 |
+| 8.6.0 | 13.46.0 | 17,192 | 901 | 0 | 0 |
+
+The full runs use instrumentation. The separate selected runs exercise production
+artifacts without counters. On Laravel 12, native and compiled selected routing
+runs both exited with errors. The [original comparison](../tools/upstream-tests/results/ci49062988422-php8.5-laravel12-production-selected.json)
+retains every shared failure. A [separate order diagnostic](../docs/experiments/laravel12-routing-order.md) reproduces all 20 errors in both arms when the routing tests run first. Skips, warnings and assertion counts remain in the
+reports. Passing the comparison means no additional failing cases were observed.
+
+The [installed application run](https://github.com/0x15f/elide/actions/runs/49062986733)
+compares native and compiled responses, including validation errors, exceptions
+and recovery. A separate diagnostic build verifies eligible and fallback execution
+for constructors, method calls, graphs, facades, pipelines and controllers.
+It also checks lazy controllers and cached application boot. These checks do
+not establish that every generated optimization executed.
+
+### Retained evidence
 
 [The f7426a9 bundle](proof-history/f7426a9.json) and
 [the prepared alpha.3 bundle](proof-history/77ff46c.json) retain immutable source,
@@ -200,5 +214,3 @@ Provider discovery/deferred lifecycle is native Laravel behavior in this fixture
 this does not claim compiled provider bodies or arbitrary-provider conformance.
 Real daemon/async workers, sessions, database transactions, preload and deployment
 switching remain open. This is functional evidence and makes no HTTP speed claim.
-The current pointer retains the original repository/upstream source77 proofs:
-MAIN d891 changes tools and evidence, while all 110 production files are identical.
