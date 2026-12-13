@@ -1491,6 +1491,98 @@
         "generated_methods": [],
         "runtime_evidence": []
       }
+    },
+    {
+      "id": "container-transients",
+      "title": "Empty transient resolution preamble",
+      "passes": [
+        "container"
+      ],
+      "coverage": [
+        "unverified"
+      ],
+      "contracts": [
+        "framework.stock-helpers"
+      ],
+      "tests": [
+        "tests/live-instances.php"
+      ],
+      "boundary": "The supported Laravel 13 resolver can skip alias, before-callback and contextual checks only for string keys with no parameters, no alias or current instance, empty context and before-callback maps, and verified native methods and storage. Construction, events and cleanup stay live. Unsupported resolvers use native execution.",
+      "provenance": [],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Container",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "Historical suite results do not establish execution of this branch.",
+        "generated_classes": [],
+        "generated_methods": [],
+        "runtime_evidence": []
+      }
+    },
+    {
+      "id": "router-trivial-sort",
+      "title": "Flat middleware sorting",
+      "passes": [
+        "pipelines"
+      ],
+      "coverage": [
+        "unverified"
+      ],
+      "contracts": [
+        "framework.stock-helpers"
+      ],
+      "tests": [
+        "tests/router-middleware.php",
+        "tests/router-middleware-helpers.php",
+        "tests/router-middleware-hooks.php"
+      ],
+      "boundary": "Reviewed Laravel 12 and 13 protocols can bypass sorting an empty or single flat list after dependency and storage checks. Unknown middleware, dynamic priorities, aliases, groups, exclusions and unsupported declarations retain native sorting.",
+      "provenance": [],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Routing",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "Historical suite results do not establish execution of this branch.",
+        "generated_classes": [],
+        "generated_methods": [],
+        "runtime_evidence": []
+      }
+    },
+    {
+      "id": "carbon-native-format",
+      "title": "Numeric Carbon date formatting",
+      "passes": [
+        "models"
+      ],
+      "coverage": [
+        "unverified"
+      ],
+      "contracts": [],
+      "tests": [
+        "tests/carbon-laravel-dates.php",
+        "tests/carbon-numeric-iso.php",
+        "tests/carbon-pcre-state.php"
+      ],
+      "boundary": "Four warmed ISO layouts use a native date formatter under reviewed Carbon and Laravel protocols. Unsupported date classes and parser settings, minimum integer years and altered offset precision retain the original parser.",
+      "provenance": [],
+      "upstream": {
+        "status": "unverified",
+        "suite": "Database/Eloquent",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "Historical suite results do not establish execution of this branch.",
+        "generated_classes": [],
+        "generated_methods": [],
+        "runtime_evidence": []
+      }
     }
   ],
   "upstream": {
