@@ -49,3 +49,19 @@ python3 -B tools/upgrade-rehearsal/rehearse.py verify "$work/releases/proof.json
 Use a fresh directory per attempt. The trees are disposable and read-only after compilation, so cleanup can require restoring owner write permissions. Only the bounded proof or failure record should be considered for publication after review. Keep Composer logs, worker stderr, release trees and local paths private.
 
 During local harness development a blocked dependency download stopped before installation. A second attempt correctly rejected a missing generated facade owner because the facade call lived outside the scanned application. Moving that call into [the fixture](Read.php.stub) let the compiler discover it. An intermediate Laravel 13 run passed before the final handoff evidence was added. Only the two complete runs under the current protocol are recorded above.
+
+## Hosted upgrade and rollback
+
+[Run 49075970864](https://github.com/0x15f/elide/actions/runs/49075970864) exercised the public alpha.4 distribution and unreleased format 94 on Linux x64. Each pair installed identical versions and references of 75 shared dependencies. Across three pairs, all six mixed-format activations failed before registration and all six old-process cold loads stayed in their original release. Each rollback restored the original application behavior.
+
+| Report | Original archive | SHA-256 of ZIP |
+| --- | --- | --- |
+| [PHP 8.5.13 / Laravel 12.77](evidence/ci49075970864/php8.5-laravel12.json) | [16659926894](https://github.com/0x15f/elide/actions/runs/49075970864/artifacts/16659926894) | `81d23154b111ab2b4a3f45a4ba47dbc7ab609794cdbbe3abcfebfadb595b2af9` |
+| [PHP 8.5.13 / Laravel 13.46](evidence/ci49075970864/php8.5-laravel13.json) | [16660550753](https://github.com/0x15f/elide/actions/runs/49075970864/artifacts/16660550753) | `750adca1f0c857c27564150c58e9233f42718c7661d60640c7d526375b9b4bc4` |
+| [PHP 8.6.0 / Laravel 13.46](evidence/ci49075970864/php8.6-laravel13.json) | [16659762751](https://github.com/0x15f/elide/actions/runs/49075970864/artifacts/16659762751) | `e18e311802bd58ce43ae8d14a809cbc074a21abc71f54d95c78ec9f32084ecf4` |
+
+```sh
+for report in tools/upgrade-rehearsal/evidence/ci49075970864/*.json; do
+  python3 -B tools/upgrade-rehearsal/rehearse.py verify "$report"
+done
+```

@@ -24,3 +24,14 @@ OCTANE_EXTENSION=openswoole python3 -B benchmarks/octane/reload/probe.py verify 
 ```
 
 Replay checks lock digests, shared fixture identities, ordered observations, response hashes and the final summary. Each successful extension run must have 20 application responses including four handled errors, six health checks, two reloads and four distinct worker generations. Runtime state files contain per-server secrets and must stay inside the isolated fixture. Only allowlisted process IDs and settings appear in the trace. Exclude setup logs from public evidence.
+
+## Format 94 results
+
+[Run 49075847037](https://github.com/0x15f/elide/actions/runs/49075847037) passed on both extensions at [66889a5](https://github.com/0x15f/elide/commit/66889a5fa896ea95ef1748fd87fdd39dfea957af). All four reloads returned while the original request was still pending. Each original worker completed its response and retired. The replacements served requests under the same master and manager processes. Across both arms and extensions, all 40 application responses (including eight controlled 409 responses) and 12 health checks matched.
+
+| Retained records | Original artifact | ZIP SHA-256 |
+| --- | --- | --- |
+| [Swoole](../../../docs/experiments/results/octane-reload-49075847037/swoole/) | [16659598724](https://github.com/0x15f/elide/actions/runs/49075847037/artifacts/16659598724) | `032f61567c64c20de5c747924289c66e2e65a7dff38595f92d5e3109f402dc66` |
+| [OpenSwoole](../../../docs/experiments/results/octane-reload-49075847037/openswoole/) | [16658959899](https://github.com/0x15f/elide/actions/runs/49075847037/artifacts/16658959899) | `40fd6a87aea8a9e371b0ffe7842ca2ea10edd8d05b07d24e3c01ec0a17b5ba3d` |
+
+This check holds one request at a known point. It cannot establish uninterrupted availability under load or isolation between overlapping coroutines.

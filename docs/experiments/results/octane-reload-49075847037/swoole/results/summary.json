@@ -1,0 +1,9 @@
+{
+  "extension": "swoole",
+  "format": 94,
+  "generations": 4,
+  "reloads": 2,
+  "health_checks": 6,
+  "application_responses": 20,
+  "handled_errors": 4
+}
