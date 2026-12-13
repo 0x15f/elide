@@ -22,7 +22,7 @@ final class Compiler
 {
     public const VERSION = '0.1.0-alpha.4';
 
-    public const FORMAT = 86;
+    public const FORMAT = 87;
 
     public function run(Configuration $config, bool $write = true, ?object $application = null): array
     {
@@ -279,6 +279,11 @@ final class Compiler
             $frameworkOverlays['map'] += $terminationFiles['map'];
             $generated += $terminationFiles['files'];
             $diagnostics = [...$diagnostics, ...$termination->diagnostics];
+            $deferred = new DeferredCallbackCompiler;
+            $deferredFiles = $deferred->compile($config->root, $stockHelpers);
+            $frameworkOverlays['map'] += $deferredFiles['map'];
+            $generated += $deferredFiles['files'];
+            $diagnostics = [...$diagnostics, ...$deferred->diagnostics];
             $cors = new CorsPathCompiler;
             $corsFiles = $cors->compile($config->root, $stockHelpers);
             $frameworkOverlays['map'] += $corsFiles['map'];

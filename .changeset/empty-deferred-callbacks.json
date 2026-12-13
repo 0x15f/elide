@@ -1,0 +1,5 @@
+{
+    "package": "0x15f/elide",
+    "type": "patch",
+    "summary": "Skip deduplication for verified empty Laravel deferred callback queues while preserving array index reset, callback ordering and live termination behavior."
+}

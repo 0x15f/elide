@@ -586,7 +586,7 @@
         "tests/router-middleware-helpers.php",
         "tests/http-pipeline-roots.php"
       ],
-      "boundary": "Custom parsers/pipelines, aliases, hooks, late substitutions and unsupported list protocols retain native behavior. Unreleased source 88dda7d additionally calls a proved middleware handle directly in the native carry closure when the exact supported native carry protocol, artifact-owned pipeline/middleware definitions and live handle selector match under framework.stock-helpers. Only object middleware or string middleware with an empty parsed parameter array qualify; static/reference-returning/by-reference-parameter handlers, nonempty parameters, callable/custom pipelines and unsupported protocols retain the existing packing/unpacking dispatch. Container resolution, handleCarry and handleException remain live. The linked historical CI/upstream evidence predates this optimization; fresh current-source proof is required. Unreleased post-b22 source expands pipeline plans to installed default HTTP middleware roots only under http.middleware; definitions, live container bindings, middleware state, selector and existing direct-call/reference guards remain live. The new regression covers discovered roots, real middleware bodies, source substitutions and native fallback, live state/bindings and maintenance storage paths. This does not establish current CI, compatibility-wide generated execution or a performance gain. All linked upstream/history evidence predates this root expansion; fresh current-source proof is required. The termination parser may reuse plain middleware names after native parser warmup under framework.stock-helpers. Parameterized names, custom kernels and unsupported protocols continue through native parsing. Every middleware is still resolved and checked for termination.",
+      "boundary": "Custom parsers/pipelines, aliases, hooks, late substitutions and unsupported list protocols retain native behavior. Unreleased source 88dda7d additionally calls a proved middleware handle directly in the native carry closure when the exact supported native carry protocol, artifact-owned pipeline/middleware definitions and live handle selector match under framework.stock-helpers. Only object middleware or string middleware with an empty parsed parameter array qualify; static/reference-returning/by-reference-parameter handlers, nonempty parameters, callable/custom pipelines and unsupported protocols retain the existing packing/unpacking dispatch. Container resolution, handleCarry and handleException remain live. The linked historical CI/upstream evidence predates this optimization; fresh current-source proof is required. Unreleased post-b22 source expands pipeline plans to installed default HTTP middleware roots only under http.middleware; definitions, live container bindings, middleware state, selector and existing direct-call/reference guards remain live. The new regression covers discovered roots, real middleware bodies, source substitutions and native fallback, live state/bindings and maintenance storage paths. This does not establish current CI, compatibility-wide generated execution or a performance gain. All linked upstream/history evidence predates this root expansion; fresh current-source proof is required. The termination parser may reuse plain middleware names after native parser warmup under framework.stock-helpers. Parameterized names, custom kernels and unsupported protocols continue through native parsing. Every middleware is still resolved and checked for termination. Empty deferred collections may skip duplicate removal only after native warmup. Nonempty and custom collections keep native deduplication and dispatch.",
       "provenance": [
         "candidate-ci",
         "prepared-alpha3-ci-77ff46c"
@@ -653,7 +653,7 @@
         "tests/events.php",
         "tests/event-interfaces.php"
       ],
-      "boundary": "Live listeners, queue choices, wildcard order, hooks and substituted definitions remain native or guarded. The separate installed_extensions matrix additionally proves named event-interface and loaded queue-policy branches in a real installed fixture.",
+      "boundary": "Live listeners, queue choices, wildcard order, hooks and substituted definitions remain native or guarded. The separate installed_extensions matrix additionally proves named event-interface and loaded queue-policy branches in a real installed fixture. Only the native class_implements function can populate the interface cache. Replaced helpers must run on each lookup.",
       "provenance": [
         "candidate-ci",
         "prepared-alpha3-ci-77ff46c"
@@ -4887,7 +4887,7 @@
   "current_proof": {
     "status": "stale",
     "matrix": "compatibility/current-proof.json",
-    "sha256": "82801d510177a2e0aa9b82efa3abac6a5f62f74ce2ace25d78d93004511b47b8",
-    "note": "Format 86 changes the compiler. The retained proofs cover c0cee90 at format 85. Fresh repository, installed consumer and upstream proof is required before release."
+    "sha256": "69ab00cf699fcf0636b6997e995ae9debbbbedd56bad90cb34c110ae9d9b3108",
+    "note": "Format 87 changes the compiler. The retained proofs cover c0cee90 at format 85. Fresh repository, installed consumer and upstream proof is required before release."
   }
 }
