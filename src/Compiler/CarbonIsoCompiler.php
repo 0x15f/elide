@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Elide\Compiler;
 
 use Elide\Diagnostic;
+use Elide\Runtime\CarbonIsoPolicy;
 use Elide\Source\Definition;
 use Elide\Source\Metadata;
 use LogicException;
@@ -24,6 +25,8 @@ final class CarbonIsoCompiler
 
     private const CLASSES = ['Carbon\\Carbon' => '04c14b487d33a16b4b10b54504e8261938747e0e3b1942f4b23ff4d4bb378d36',
         'Carbon\\CarbonImmutable' => '0e3fff84071c3ee0f245ff82787fa81fb62c33679a1b2e74093475ed6a55f4d9'];
+
+    private const LARAVEL = ['349b50ba1ae2a00dc919a9fea2d7d1899f788c4800cfaaf2dc63c8ce3bb88eeb', 'a44878edff37bd10149b73b4572b70d70f3565b9fe999908dfdf052cc10e7278'];
 
     private const CONSTANTS = ['Carbon\\Constants\\UnitValue' => 'f1f6ae92f37618ce154ecec50b1a1fc9400144d4bf45c5f5de529a6a0424f511',
         'Carbon\\Constants\\Format' => '1fd12c2fe784ec59af0dd6c29573c12855982216ff417b372cdeb0b73055bfe4'];
@@ -62,36 +65,56 @@ final class CarbonIsoCompiler
             }
             Metadata::useClass($unit);
             $definitions = Definition::of($unit, $root);
-            foreach (self::CLASSES as $name => $hash) {
-                $class = new ReflectionClass($name);
-                if (! is_string($class->getFileName()) || ! is_file($class->getFileName()) || hash_file('sha256', $class->getFileName()) !== $hash) {
-                    throw new LogicException('Installed Carbon class source protocol is unsupported.');
-                }
-                $parent = $name === 'Carbon\\Carbon' ? 'DateTime' : 'DateTimeImmutable';
-                foreach (['getTimestamp', 'getOffset'] as $methodName) {
-                    $method = $class->getMethod($methodName);
-                    if (! $method->isInternal() || $method->getDeclaringClass()->getName() !== $parent) {
-                        throw new LogicException('Carbon native date state accessor is unsupported.');
+            $files = ['date' => $trait->getFileName(), 'converter' => $converter->getFileName()];
+            $classes = [];
+            foreach ([...self::CLASSES, 'Illuminate\\Support\\Carbon' => self::LARAVEL] as $name => $hash) {
+                $optional = $name === 'Illuminate\\Support\\Carbon';
+                try {
+                    $class = new ReflectionClass($name);
+                    $hashes = is_array($hash) ? $hash : [$hash];
+                    if (! is_string($class->getFileName()) || ! is_file($class->getFileName()) || ! in_array(hash_file('sha256', $class->getFileName()), $hashes, true)) {
+                        throw new LogicException('Installed Carbon class source protocol is unsupported.');
                     }
-                }
-                foreach ($class->getProperties(\ReflectionProperty::IS_PUBLIC) as $property) {
-                    if (! $property->isStatic()) {
-                        throw new LogicException('Carbon public property declarations require native formatting.');
+                    $base = CarbonIsoPolicy::CLASS_BASES[$name];
+                    $parent = $base === 'Carbon\\Carbon' ? 'DateTime' : 'DateTimeImmutable';
+                    foreach (CarbonIsoPolicy::NUMERIC_METHODS as $methodName => $source) {
+                        $method = $class->getMethod($methodName);
+                        if ($method->getDeclaringClass()->getName() !== $base || $method->getFileName() !== $files[$source]) {
+                            throw new LogicException('Carbon numeric method ownership is unsupported.');
+                        }
                     }
-                }
-                foreach (['year', 'second', 'micro'] as $property) {
-                    if ($class->hasProperty($property)) {
-                        throw new LogicException('Carbon numeric property shadows require native formatting.');
+                    foreach (['getTimestamp', 'getOffset'] as $methodName) {
+                        $method = $class->getMethod($methodName);
+                        if (! $method->isInternal() || $method->getDeclaringClass()->getName() !== $parent) {
+                            throw new LogicException('Carbon native date state accessor is unsupported.');
+                        }
                     }
-                }
-                foreach (['SECONDS_PER_MINUTE', 'MINUTES_PER_HOUR'] as $constantName) {
-                    $constant = $class->getReflectionConstant($constantName);
-                    if ($constant === false || $constant->getDeclaringClass()->getName() !== 'Carbon\\Constants\\UnitValue' || $constant->getValue() !== 60) {
-                        throw new LogicException('Carbon numeric unit constant overrides require native formatting.');
+                    foreach ($class->getProperties(\ReflectionProperty::IS_PUBLIC) as $property) {
+                        if (! $property->isStatic()) {
+                            throw new LogicException('Carbon public property declarations require native formatting.');
+                        }
                     }
+                    foreach (['year', 'second', 'micro'] as $property) {
+                        if ($class->hasProperty($property)) {
+                            throw new LogicException('Carbon numeric property shadows require native formatting.');
+                        }
+                    }
+                    foreach (['SECONDS_PER_MINUTE', 'MINUTES_PER_HOUR'] as $constantName) {
+                        $constant = $class->getReflectionConstant($constantName);
+                        if ($constant === false || $constant->getDeclaringClass()->getName() !== 'Carbon\\Constants\\UnitValue' || $constant->getValue() !== 60) {
+                            throw new LogicException('Carbon numeric unit constant overrides require native formatting.');
+                        }
+                    }
+                    $candidateDefinitions = Definition::of($class, $root);
+                    Metadata::useClass($class);
+                    $definitions += $candidateDefinitions;
+                    $classes[$name] = true;
+                } catch (LogicException|\ReflectionException $error) {
+                    if (! $optional) {
+                        throw $error;
+                    }
+                    $this->diagnostics[] = new Diagnostic('carbon-numeric-iso', 'fallback', $name, $error->getMessage());
                 }
-                $definitions += Definition::of($class, $root);
-                Metadata::useClass($class);
             }
             $plans = [];
             foreach (['YYYY', 'YYYYYY'] as $year) {
@@ -104,12 +127,12 @@ final class CarbonIsoCompiler
                 }
             }
             $prefix = <<<'CODE'
-static $__elideCarbonWarmed = false; static $__elideCarbonPolicies = []; static $__elideCarbonPlans = PLANS;
+static $__elideCarbonWarmed = false; static $__elideCarbonPolicies = []; static $__elideCarbonPlans = PLANS; static $__elideCarbonClasses = CLASSES;
 $__elideCarbonEligible = isset($__elideCarbonPlans[$format])
-    && \in_array($this::class, ['Carbon\\Carbon', 'Carbon\\CarbonImmutable'], true)
+    && isset($__elideCarbonClasses[$this::class])
     && \Elide\Runtime\CarbonIsoPolicy::parserReady()
     && \class_exists('Carbon\\Unit', false)
-    && ($__elideCarbonPolicies[$this::class] ??= \Elide\Runtime\CarbonIsoPolicy::accepts($this::class, DEFINITIONS))
+    && ($__elideCarbonPolicies[$this::class] ??= \Elide\Runtime\CarbonIsoPolicy::accepts($this::class, DEFINITIONS, FILES))
     && \mb_internal_encoding() === 'UTF-8'
     && ! \function_exists('Carbon\\Traits\\mb_strlen') && ! \function_exists('Carbon\\Traits\\mb_substr')
     && ! \function_exists('Carbon\\Traits\\preg_match') && ! \function_exists('Carbon\\Traits\\array_key_last')
@@ -131,7 +154,7 @@ if ($__elideCarbonWarmed && $__elideCarbonEligible && \Elide\Runtime\CarbonIsoPo
     return $result;
 }
 CODE;
-            $prefix = str_replace(['PLANS', 'DEFINITIONS'], [var_export($plans, true), var_export($definitions, true)], $prefix);
+            $prefix = str_replace(['PLANS', 'DEFINITIONS', 'FILES', 'CLASSES'], [var_export($plans, true), var_export($definitions, true), var_export($files, true), var_export($classes, true)], $prefix);
             $overlay = FrameworkTraitSource::render($trait, $root, 'isoFormat', $prefix, 'if ($__elideCarbonEligible) { $__elideCarbonWarmed = true; } ');
             $path = 'framework/CarbonDate.php';
             $this->diagnostics[] = new Diagnostic('carbon-numeric-iso', 'compiled', 'Carbon\\Traits\\Date::isoFormat', 'Four immutable numeric plans; cold parser/helper binding and all live token operations retained.');

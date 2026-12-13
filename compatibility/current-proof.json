@@ -2,7 +2,7 @@
   "format": 1,
   "status": "stale",
   "scope": "A current source support/release claim requires independent repository, installed application/extensions and upstream proofs for the exact current src/bin/composer.json inventory. Historical proofs remain valid for their recorded source commits.",
-  "reason": "Carbon PCRE ambient-state correctness guards and a new registered regression change the production/test inventory after f1317c6. Historical bounded f1317c6 evidence remains retained; fresh exact-source repository, installed and upstream proofs are required.",
+  "reason": "Carbon PCRE ambient-state correctness guards, native Laravel Carbon subclass plans for Eloquent date serialization, guarded Route exclusion metadata compilation and their registered regressions change the production/test inventory after f1317c6. Historical bounded f1317c6 evidence remains retained; fresh exact-source repository, installed and upstream proofs are required.",
   "required_runtime_pairs": [
     {
       "php": "8.5",

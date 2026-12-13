@@ -8,12 +8,16 @@ use ReflectionClass;
 
 final class CarbonIsoPolicy
 {
+    public const NUMERIC_METHODS = ['isoFormat' => 'date', 'getIsoUnits' => 'date', 'getPaddedUnit' => 'date', '__get' => 'date', 'get' => 'date', 'rawFormat' => 'converter', 'getOffsetString' => 'date', 'floorZeroPad' => 'date'];
+
+    public const CLASS_BASES = ['Carbon\\Carbon' => 'Carbon\\Carbon', 'Carbon\\CarbonImmutable' => 'Carbon\\CarbonImmutable', 'Illuminate\\Support\\Carbon' => 'Carbon\\Carbon'];
+
     public const ISO_PATTERN = '(O[YMDHhms]|[Hh]mm(ss)?|Mo|MM?M?M?|Do|DDDo|DD?D?D?|ddd?d?|do?|w[o|w]?|W[o|W]?|Qo?|YYYYYY|YYYYY|YYYY|YY?|N{1,5}|yo|y{1,4}|g{1,5}|G{1,5}|e|E|a|A|hh?|HH?|kk?|mm?|ss?|S{1,9}|x|X|zz?|ZZ?)';
 
     /** Class/source identities and immutable actual member ownership, never date state. */
-    public static function accepts(string $class, array $definitions): bool
+    public static function accepts(string $class, array $definitions, array $files = []): bool
     {
-        if (! \in_array($class, ['Carbon\\Carbon', 'Carbon\\CarbonImmutable'], true)) {
+        if (! isset(self::CLASS_BASES[$class], $files['date'], $files['converter']) || ! \is_string($files['date']) || ! \is_string($files['converter'])) {
             return false;
         }
         foreach (['mb_internal_encoding', 'mb_strlen', 'mb_substr', 'preg_match', 'array_key_last', 'array_pop', 'str_pad', 'abs', 'is_numeric', 'floor', 'get_object_vars', 'defined'] as $helper) {
@@ -26,7 +30,14 @@ final class CarbonIsoPolicy
             return false;
         }
         $reflection = new ReflectionClass($class);
-        $parent = $class === 'Carbon\\Carbon' ? 'DateTime' : 'DateTimeImmutable';
+        $base = self::CLASS_BASES[$class];
+        $parent = $base === 'Carbon\\Carbon' ? 'DateTime' : 'DateTimeImmutable';
+        foreach (self::NUMERIC_METHODS as $name => $source) {
+            $method = $reflection->getMethod($name);
+            if ($method->getDeclaringClass()->getName() !== $base || $method->getFileName() !== DefinitionPlan::frameworkFile($files[$source])) {
+                return false;
+            }
+        }
         foreach (['getTimestamp', 'getOffset'] as $name) {
             $method = $reflection->getMethod($name);
             if (! $method->isInternal() || $method->getDeclaringClass()->getName() !== $parent) {

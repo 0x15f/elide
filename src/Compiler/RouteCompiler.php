@@ -74,6 +74,12 @@ final class RouteCompiler
             $this->diagnostics[] = new Diagnostic('routes', 'fallback', $signature.'::fromAction', 'Installed signature/filter protocols are unsupported; native metadata retained.');
         }
 
+        $exclusions = new RouteExclusionCompiler;
+        $compiled = $exclusions->compile($classes, $root, $stockHelpers);
+        $result['files'] += $compiled['files'];
+        $result['map'] += $compiled['map'];
+        $this->diagnostics = [...$this->diagnostics, ...$exclusions->diagnostics];
+
         return $result;
     }
 }

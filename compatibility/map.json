@@ -19,9 +19,9 @@
     }
   ],
   "inventory": {
-    "composer_test_invocations": 138,
-    "synthetic_test_invocations": 137,
-    "unique_synthetic_scripts": 115,
+    "composer_test_invocations": 141,
+    "synthetic_test_invocations": 140,
+    "unique_synthetic_scripts": 117,
     "distribution_scripts": [
       "tests/distribution.php"
     ]
@@ -373,9 +373,10 @@
         "tests/model-storage-magic.php",
         "tests/model-storage-visibility.php",
         "tests/carbon-numeric-iso.php",
-        "tests/carbon-pcre-state.php"
+        "tests/carbon-pcre-state.php",
+        "tests/carbon-laravel-dates.php"
       ],
-      "boundary": "Live cast policies, custom pipelines, mutators, caches and unsupported storage remain guarded/native. Unreleased post-b22 source additionally specializes four fixed numeric Carbon isoFormat layouts (YYYY or YYYYYY, six-digit fractions, literal [Z] or offset Z) under the models pass. Only exact accepted Date/Converter trait, Carbon/CarbonImmutable class and Unit source hashes qualify; pure-trait loading preserves native source coordinates and rejects executable companion declarations/adaptations. Exact classes, already-loaded verified Unit, native internal helpers, UTF-8 and live namespace-helper absence guard warm execution; cold calls run the native parser. Live token operations remain native, with no date state cached. Public instance properties, invalid native C date state, unsupported formats/classes/source or helpers retain native behavior. Linked historical CI/upstream evidence predates this addition; fresh current-source proof and performance evidence remain required. Runtime native DateTime accessor ownership, absent declared year/second/micro shadows and known UnitValue/Format constant interfaces are required; unsupported time-unit constants and a live Carbon Traits padding constant retain native formatting, including same-file conditional trait declarations. Declared public non-static properties, including unrelated property hooks, reject the specialization before inspecting per-instance public values; dynamic public values and malformed native date state still fall back live. Warm numeric plans additionally require live error-free PCRE state and the exact supported backtrack, recursion and JIT settings; prior errors or changed settings retain the native parser and its observable error/message effects.",
+      "boundary": "Live cast policies, custom pipelines, mutators, caches and unsupported storage remain guarded/native. The models pass also specializes four fixed numeric Carbon isoFormat layouts (YYYY or YYYYYY, six-digit fractions, literal [Z] or offset Z) only under accepted Date/Converter traits, base Carbon classes, Unit and constant-interface source protocols. A known native Illuminate\\Support\\Carbon subclass may join these plans after its own complete source and metadata proof; unsupported Laravel subclass definitions leave base plans available. Eight numeric methods must retain the exact base Carbon declaring class and artifact-mapped Date/Converter file identities at compilation and actual runtime, including conditional child-trait declarations. DateFactory choices and arbitrary custom subclasses remain live/native. Native internal getTimestamp/getOffset ownership, absent declared year/second/micro shadows and known time-unit/pattern constants are required. Declared public non-static properties, including unrelated hooks, reject before per-instance public inspection; dynamic public values and malformed native C date state fall back live. UTF-8, native helpers, live namespace-helper and padding-constant absence, error-free PCRE state and exact supported PCRE limits/JIT settings guard warm execution; cold calls and unsupported context retain the native parser and observable errors/messages. Token operations remain live, with no date, locale, timezone, factory or model values cached. Pure-trait loading preserves native source coordinates and rejects executable companion declarations/adaptations. Linked historical CI/upstream evidence predates these additions; no new upstream Eloquent generated-execution or throughput claim is asserted. Fresh current-source compatibility and performance evidence remain required.",
       "provenance": [
         "candidate-ci",
         "prepared-alpha3-ci-77ff46c"
@@ -846,6 +847,36 @@
             "note": "Only the named route-signature helper invocation establishes generated execution; arbitrary action/controller optimization is not claimed."
           }
         ]
+      }
+    },
+    {
+      "id": "route-exclusion-metadata",
+      "title": "Guarded empty controller middleware-exclusion metadata",
+      "passes": [
+        "routes"
+      ],
+      "coverage": [
+        "unverified"
+      ],
+      "contracts": [
+        "framework.stock-helpers"
+      ],
+      "tests": [
+        "tests/route-exclusion-metadata.php"
+      ],
+      "boundary": "Unreleased source specializes only stable controller class/ancestor/method metadata with no attributes, retaining the native Route method frame. Exact SDK protocols and artifact-owned loaded definitions are required; no controller, route, service, attribute instance or application state is cached. Any attributes, unknown actions, cold dependencies, source substitutions and live Collection/Arr namespace helper overrides retain the complete native method. A Route loaded before activation stays native. Laravel 12 without the required attribute API/protocol and non-stock-helper mode retain native behavior. Registered differential fixtures cover bounded positive/fallback, autoload, source identity and artifact safety behavior; fresh exact-source repository/installed/upstream proof remains required.",
+      "provenance": [],
+      "upstream": {
+        "status": "unverified",
+        "suite": "routing",
+        "evidence": [],
+        "execution": [
+          "not_executed"
+        ],
+        "note": "No upstream generated-execution claim is established for this new negative attribute branch. Existing route-signature evidence concerns another generated method and is not inherited.",
+        "generated_classes": [],
+        "generated_methods": [],
+        "runtime_evidence": []
       }
     },
     {
@@ -4260,7 +4291,7 @@
   "current_proof": {
     "status": "stale",
     "matrix": "compatibility/current-proof.json",
-    "sha256": "0e98007ddf1f83c67b84c42a4825f4469c82add871eb70e2ed8cc217393fa943",
-    "note": "Production changed after the historical f1317c6 proof to preserve Carbon PCRE ambient state; fresh exact-source proof is required."
+    "sha256": "afaaf1b5bf99461533207c75d0ddbe4580a826a7080d6f88b4334f2598723d1e",
+    "note": "Production changed after historical f1317c6 proof to preserve Carbon PCRE effects, cover guarded native Laravel Carbon date serialization and compile bounded Route exclusion metadata; fresh exact-source proof is required."
   }
 }
