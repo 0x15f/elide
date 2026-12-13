@@ -1,0 +1,56 @@
+name: Octane release switch
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  switch:
+    name: In-flight release switch / ${{ matrix.extension }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        extension: [swoole, openswoole]
+    env:
+      OCTANE_EXTENSION: ${{ matrix.extension }}
+      WORK: ${{ github.workspace }}/octane-switch
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Freeze candidate and check the release-switch oracle
+        run: |
+          test "$(uname -m)" = x86_64
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir "$WORK" "$WORK/results"
+          git archive --format=zip HEAD > "$WORK/elide-candidate.zip"
+          echo "$GITHUB_SHA" > "$WORK/results/commit"
+          (cd "$WORK" && sha256sum elide-candidate.zip > results/archive.sha256)
+          python3 -B -m unittest discover -s benchmarks/octane -p 'test_switch*.py'
+          curl -fsSL https://getcomposer.org/download/2.11.4/composer.phar -o "$WORK/composer.phar"
+      - name: Prepare and verify two cached release directories
+        run: |
+          docker build --build-arg OCTANE_EXTENSION="$OCTANE_EXTENSION" --iidfile "$WORK/results/image" -f benchmarks/octane/Dockerfile.runtime benchmarks/octane
+          docker run --rm -v "$WORK:/work" -v "$PWD/benchmarks/octane:/scripts:ro" "$(cat "$WORK/results/image")" sh /scripts/switch/setup.sh "$GITHUB_SHA"
+      - name: Switch the symlink while the old request is blocked
+        timeout-minutes: 4
+        run: |
+          docker run --rm --network=none --read-only --tmpfs /tmp:rw,nosuid,nodev \
+            -v "$WORK:/work:ro" -v "$WORK/results:/work/results" \
+            -v "$WORK/apps/A/storage:/work/apps/A/storage" -v "$WORK/apps/B/storage:/work/apps/B/storage" \
+            -v "$PWD/benchmarks/octane:/scripts:ro" "$(cat "$WORK/results/image")" \
+            python3 -B /scripts/switch_worker.py exercise /work
+          python3 -B benchmarks/octane/switch_worker.py verify "$WORK"
+      - name: Retain each attempt and partial failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: octane-switch-${{ matrix.extension }}-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: error
+          path: |
+            ${{ env.WORK }}/results
+            ${{ env.WORK }}/runtime.json
+            ${{ env.WORK }}/setup-logs
+            ${{ env.WORK }}/releases.json
+            ${{ env.WORK }}/apps/*/composer.lock
