@@ -7,6 +7,13 @@ require dirname(__DIR__).'/vendor/autoload.php';
 use Elide\Compiler\ValidatorCompiler;
 use Elide\Support\Filesystem;
 
+function adversarialProgress(string $root): string
+{
+    $records = explode("\x1e", file_get_contents($root.'/progress.log'));
+
+    return end($records);
+}
+
 /** Bound child execution and preserve the last synthetic case if PHP stalls. */
 function adversarialChild(array $command, string $root, string $label, float $timeout = 30.0): string
 {
@@ -31,14 +38,14 @@ function adversarialChild(array $command, string $root, string $label, float $ti
                 proc_terminate($process, 9);
             }
             proc_close($process);
-            throw new RuntimeException($label.' adversarial child timed out after '.$timeout.'s; last progress: '.file_get_contents($root.'/progress.log').'; stderr: '.substr(file_get_contents($root.'/child-stderr.log'), -4096));
+            throw new RuntimeException($label.' adversarial child timed out after '.$timeout.'s; last progress: '.adversarialProgress($root).'; stderr: '.substr(file_get_contents($root.'/child-stderr.log'), -4096));
         }
         usleep(20000);
     }
     $error = file_get_contents($root.'/child-stderr.log');
     $output = file_get_contents($root.'/child-stdout.log');
     if ($exit !== 0 || $error !== '') {
-        throw new RuntimeException($label.' adversarial child failed: '.$error.'; last progress: '.file_get_contents($root.'/progress.log'));
+        throw new RuntimeException($label.' adversarial child failed: '.$error.'; last progress: '.adversarialProgress($root));
     }
 
     return $output;
@@ -66,6 +73,12 @@ try {
     }
     Filesystem::write($root.'/map.php', '<?php return '.var_export($result['map'], true).';');
     Filesystem::write($root.'/run.php', '<?php require '.var_export(dirname(__DIR__).'/vendor/autoload.php', true).';'.<<<'SOURCE'
+if (in_array('--expect-tracing', $argv, true)) {
+    $jit = function_exists('opcache_get_status') ? (opcache_get_status(false)['jit'] ?? []) : [];
+    if (empty($jit['on']) || ($jit['kind'] ?? null) !== 5) {
+        throw new RuntimeException('Validation child expected active tracing JIT.');
+    }
+}
 if ($argv[1] === 'compiled') { \Elide\Runtime\FrameworkOverlay::install(require __DIR__.'/map.php', __DIR__); }
 $runtimeWarnings = [];
 set_error_handler(static function ($severity, $message) use (&$runtimeWarnings) {
@@ -89,9 +102,26 @@ function state($validator) {
     }
     return [$out, $validator->errors()->toArray(), $validator->getData()];
 }
-file_put_contents(__DIR__.'/progress.log', 'bootstrap complete');
+// Keep one append-only stream. Reopening and truncating thousands of times
+// adds filesystem work and can erase the last completed record during a stall.
+$stream = fopen(__DIR__.'/progress.log', 'ab');
+$report = static function (string $stage) use ($stream): void {
+    fwrite($stream, "\x1e".$stage);
+};
+if (function_exists('pcntl_async_signals') && function_exists('pcntl_signal')) {
+    pcntl_async_signals(true);
+    pcntl_signal(SIGTERM, static function () {
+        // The parent still enforces its deadline even if PHP cannot dispatch the signal.
+        foreach (debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 16) as $frame) {
+            $name = str_starts_with($frame['function'], '{closure') ? '{closure}' : $frame['function'];
+            fwrite(STDERR, ($frame['class'] ?? '').($frame['type'] ?? '').$name.' at '.basename($frame['file'] ?? '').':'.($frame['line'] ?? 0)."\n");
+        }
+        exit(143);
+    });
+}
+$report('bootstrap complete');
 if (($argv[2] ?? '') === 'support-helper') {
-    file_put_contents(__DIR__.'/progress.log', 'support-helper');
+    $report('support-helper');
     eval('namespace Illuminate\\Support; function preg_split(...$arguments) { return ["Intercepted"]; }');
     $v = new \Illuminate\Validation\Validator($translator, ['x' => 'yes'], ['x' => 'required|string|min:1|max:3']);
     try { echo serialize([$v->passes(), $v->failed()]); }
@@ -120,18 +150,20 @@ $output = [];
 foreach ($cases as $index => [$data, $rules]) {
     foreach ([false, true] as $stop) {
         $progress = var_export(['index' => $index, 'stop' => $stop, 'data' => $data, 'rules' => $rules], true);
-        file_put_contents(__DIR__.'/progress.log', 'construct '.$progress);
+        $report('construct '.$progress);
         $validator = new \Illuminate\Validation\Validator($translator, $data, $rules);
         $validator->stopOnFirstFailure($stop);
         $afterStates = [];
         $validator->after(function ($v) use (&$afterStates) { $afterStates[] = state($v); });
         $entry = [];
         try {
-            file_put_contents(__DIR__.'/progress.log', 'first passes '.$progress);
+            $report('first passes '.$progress);
             $entry[] = $validator->passes();
+            $report('first state '.$progress);
             $entry[] = state($validator);
-            file_put_contents(__DIR__.'/progress.log', 'second passes '.$progress);
+            $report('second passes '.$progress);
             $entry[] = $validator->passes();
+            $report('second state '.$progress);
             $entry[] = state($validator);
             $entry[] = $afterStates;
         } catch (Throwable $error) {
@@ -141,7 +173,7 @@ foreach ($cases as $index => [$data, $rules]) {
     }
 }
 foreach (['mutate', 'message', 'extension', 'subclass'] as $mode) {
-    file_put_contents(__DIR__.'/progress.log', 'callback '.$mode);
+    $report('callback '.$mode);
     $class = $mode === 'subclass' ? AdversarialValidator::class : \Illuminate\Validation\Validator::class;
     $v = new $class($translator, ['x' => 'yes'], ['x' => 'required|string|min:1|max:3']);
     $log = [];
@@ -157,13 +189,22 @@ if ($argv[1] === 'compiled' && ! method_exists(\Illuminate\Validation\Validator:
 $output['runtime_warnings'] = $runtimeWarnings;
 echo base64_encode(serialize($output));
 SOURCE);
+    $php = [PHP_BINARY];
+    foreach (['opcache.enable_cli', 'opcache.file_update_protection', 'opcache.jit', 'opcache.jit_buffer_size'] as $key) {
+        if (($value = ini_get($key)) !== false) {
+            $php[] = '-d';
+            $php[] = $key.'='.$value;
+        }
+    }
+    $expect = ini_get('opcache.jit') === 'tracing' && ini_get('opcache.enable_cli') && ini_get('opcache.jit_buffer_size')
+        ? ['--expect-tracing'] : [];
     $outputs = [];
     foreach (['native', 'compiled'] as $mode) {
-        $outputs[$mode] = adversarialChild([PHP_BINARY, $root.'/run.php', $mode], $root, $mode);
+        $outputs[$mode] = adversarialChild([...$php, $root.'/run.php', $mode, ...$expect], $root, $mode);
     }
     $helperOutputs = [];
     foreach (['native', 'compiled'] as $mode) {
-        $helperOutputs[$mode] = adversarialChild([PHP_BINARY, $root.'/run.php', $mode, 'support-helper'], $root, $mode.' support-helper');
+        $helperOutputs[$mode] = adversarialChild([...$php, $root.'/run.php', $mode, 'support-helper', ...$expect], $root, $mode.' support-helper');
     }
     if ($helperOutputs['native'] !== $helperOutputs['compiled']) {
         throw new RuntimeException('Support helper mismatch: '.var_export($helperOutputs, true));
