@@ -19,6 +19,19 @@ def git(repo,*args):
 def exact_blob(repo,commit,path):
     require(re.fullmatch('[a-f0-9]{40}',commit) is not None,'Full Git commit required')
     return git(repo,'show',commit+':'+path)
+def merge_source_owners(native,stock):
+    owners={}
+    for mode,value in [('native',native),('stock',stock)]:
+        # PHP encodes an empty associative array as []; no other list is a map.
+        if type(value) is list and not value:value={}
+        require(type(value) is dict,'Malformed '+mode+' source-owner mapping')
+        require(mode!='stock' or bool(value),'Stock source-owner mapping is empty')
+        for name,digest in value.items():
+            require(type(name) is str and re.fullmatch(r'Elide\\(?:[A-Za-z_][A-Za-z0-9_]*\\)*[A-Za-z_][A-Za-z0-9_]*',name) is not None and not name.startswith('Elide\\Generated\\'),'Malformed '+mode+' source-owner class')
+            require(type(digest) is str and re.fullmatch('[a-f0-9]{64}',digest) is not None,'Malformed '+mode+' source-owner digest')
+            require(name not in owners or owners[name]==digest,'Conflicting source-owner digest: '+name)
+            owners[name]=digest
+    return owners,sorted(stock)
 def locked_packages(lock):
     packages=lock['packages']+lock.get('packages-dev',[])
     require(len({p['name'] for p in packages})==len(packages),'Duplicate locked dependency')
@@ -119,8 +132,8 @@ def main(a):
     require(rows['native']['response_hash']==rows['stock']['response_hash'],'Native/stock response streams differ')
     helper=run([str(a.php),*FLAGS,str(BASE/'helper-proof.php'),str(consumer),str(fixture),str(proof),str(proof/'canonical-helper37.json')],consumer,env,proof,'helper37')
     require(not helper.stderr,'Helper proof diagnostics');hp=json.loads(helper.stdout);require(hp['helper_count']==37 and hp['all_lowercase_fullname_literals'] is True,'Helper37 proof missing')
-    source_owners={**rows['native']['formal_startup']['frozen_elide_owners'],**rows['stock']['formal_startup']['frozen_elide_owners']}
-    record={'status':'UNTIMED-PREPARATION-PASS','experiment_id':a.experiment,'candidate_commit':candidate,'preregistration_commit':a.preregistration,'committed_plan_path':a.plan_path,'plan_path':str(proof/'plan.json'),'workflow_path':str(proof/'workflow.yml'),'frozen_root':str(consumer),'source_sdk_root':str(sdk),'canonical_originals_root':str(originals),'canonical_fixture_workload_path':str(fixture/'app/Workload.php'),'production_identity':{'git_root':str(repo),'files':identity},'elide_source_owners':source_owners,'expected_stock_owners':sorted(rows['stock']['formal_startup']['frozen_elide_owners']),'preparation_review':{'canonical_regions_verified':True,'native_and_stock_clockless_pass':True,'helper37_pass':True},'php_binary':str(a.php),'proof_files':{},'inventory_roots':{'consumer':str(consumer),'reference-fixture':str(fixture),'canonical-originals':str(originals)},'actual_timed_artifacts':'NOT YET GENERATED; generated only after separate approval and independently witnessed/retained','timing_executed':False}
+    source_owners,expected_stock_owners=merge_source_owners(rows['native']['formal_startup']['frozen_elide_owners'],rows['stock']['formal_startup']['frozen_elide_owners'])
+    record={'status':'UNTIMED-PREPARATION-PASS','experiment_id':a.experiment,'candidate_commit':candidate,'preregistration_commit':a.preregistration,'committed_plan_path':a.plan_path,'plan_path':str(proof/'plan.json'),'workflow_path':str(proof/'workflow.yml'),'frozen_root':str(consumer),'source_sdk_root':str(sdk),'canonical_originals_root':str(originals),'canonical_fixture_workload_path':str(fixture/'app/Workload.php'),'production_identity':{'git_root':str(repo),'files':identity},'elide_source_owners':source_owners,'expected_stock_owners':expected_stock_owners,'preparation_review':{'canonical_regions_verified':True,'native_and_stock_clockless_pass':True,'helper37_pass':True},'php_binary':str(a.php),'proof_files':{},'inventory_roots':{'consumer':str(consumer),'reference-fixture':str(fixture),'canonical-originals':str(originals)},'actual_timed_artifacts':'NOT YET GENERATED; generated only after separate approval and independently witnessed/retained','timing_executed':False}
     verify_regions(record)
     write(proof/'preparation-inputs.json',{'candidate':candidate,'composer_phar_sha256':sha(a.composer),'composer_phar_path':str(a.composer),'adapter_sha256':sha(pathlib.Path(__file__)),'helper_proof_sha256':sha(BASE/'helper-proof.php'),'runner_image_version':os.environ.get('ImageVersion'),'runner_image_os':os.environ.get('ImageOS'),'canonical_lock_sha256':sha(proof/'canonical-sdk-composer.lock'),'consumer_lock_sha256':sha(consumer/'composer.lock'),'reference_artifacts':snapshot(fixture/'.elide-stock')})
     record['proof_files']={p.name:str(p) for p in proof.iterdir() if p.is_file()}
