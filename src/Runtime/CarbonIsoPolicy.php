@@ -61,6 +61,26 @@ final class CarbonIsoPolicy
             && DefinitionPlan::accepts($owner, $definitions) && $constant->getValue() === $value;
     }
 
+    /** Preserve ambient PCRE state by declining prior errors and unsupported limits. */
+    public static function parserReady(): bool
+    {
+        static $native = null;
+        if ($native === null) {
+            $native = true;
+            foreach (['preg_last_error', 'ini_get'] as $name) {
+                if (! \function_exists($name) || ! (new \ReflectionFunction($name))->isInternal()) {
+                    $native = false;
+                    break;
+                }
+            }
+        }
+
+        return $native && \preg_last_error() === \PREG_NO_ERROR
+            && \ini_get('pcre.backtrack_limit') === '1000000'
+            && \ini_get('pcre.recursion_limit') === '100000'
+            && \ini_get('pcre.jit') === '1';
+    }
+
     /** Instance state stays live; crafted public properties and invalid C state remain native. */
     public static function timestamp(\DateTimeInterface $date): ?int
     {

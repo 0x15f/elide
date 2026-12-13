@@ -107,6 +107,7 @@ final class CarbonIsoCompiler
 static $__elideCarbonWarmed = false; static $__elideCarbonPolicies = []; static $__elideCarbonPlans = PLANS;
 $__elideCarbonEligible = isset($__elideCarbonPlans[$format])
     && \in_array($this::class, ['Carbon\\Carbon', 'Carbon\\CarbonImmutable'], true)
+    && \Elide\Runtime\CarbonIsoPolicy::parserReady()
     && \class_exists('Carbon\\Unit', false)
     && ($__elideCarbonPolicies[$this::class] ??= \Elide\Runtime\CarbonIsoPolicy::accepts($this::class, DEFINITIONS))
     && \mb_internal_encoding() === 'UTF-8'

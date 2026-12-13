@@ -1,0 +1,5 @@
+{
+    "package": "0x15f/elide",
+    "type": "patch",
+    "summary": "Preserve Carbon regex output and ambient PCRE error state with live native fallbacks for prior errors and unsupported parser settings."
+}

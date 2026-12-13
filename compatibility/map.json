@@ -19,9 +19,9 @@
     }
   ],
   "inventory": {
-    "composer_test_invocations": 137,
-    "synthetic_test_invocations": 136,
-    "unique_synthetic_scripts": 114,
+    "composer_test_invocations": 138,
+    "synthetic_test_invocations": 137,
+    "unique_synthetic_scripts": 115,
     "distribution_scripts": [
       "tests/distribution.php"
     ]
@@ -372,9 +372,10 @@
         "tests/model-primitive-cast.php",
         "tests/model-storage-magic.php",
         "tests/model-storage-visibility.php",
-        "tests/carbon-numeric-iso.php"
+        "tests/carbon-numeric-iso.php",
+        "tests/carbon-pcre-state.php"
       ],
-      "boundary": "Live cast policies, custom pipelines, mutators, caches and unsupported storage remain guarded/native. Unreleased post-b22 source additionally specializes four fixed numeric Carbon isoFormat layouts (YYYY or YYYYYY, six-digit fractions, literal [Z] or offset Z) under the models pass. Only exact accepted Date/Converter trait, Carbon/CarbonImmutable class and Unit source hashes qualify; pure-trait loading preserves native source coordinates and rejects executable companion declarations/adaptations. Exact classes, already-loaded verified Unit, native internal helpers, UTF-8 and live namespace-helper absence guard warm execution; cold calls run the native parser. Live token operations remain native, with no date state cached. Public instance properties, invalid native C date state, unsupported formats/classes/source or helpers retain native behavior. Linked historical CI/upstream evidence predates this addition; fresh current-source proof and performance evidence remain required. Runtime native DateTime accessor ownership, absent declared year/second/micro shadows and known UnitValue/Format constant interfaces are required; unsupported time-unit constants and a live Carbon Traits padding constant retain native formatting, including same-file conditional trait declarations. Declared public non-static properties, including unrelated property hooks, reject the specialization before inspecting per-instance public values; dynamic public values and malformed native date state still fall back live.",
+      "boundary": "Live cast policies, custom pipelines, mutators, caches and unsupported storage remain guarded/native. Unreleased post-b22 source additionally specializes four fixed numeric Carbon isoFormat layouts (YYYY or YYYYYY, six-digit fractions, literal [Z] or offset Z) under the models pass. Only exact accepted Date/Converter trait, Carbon/CarbonImmutable class and Unit source hashes qualify; pure-trait loading preserves native source coordinates and rejects executable companion declarations/adaptations. Exact classes, already-loaded verified Unit, native internal helpers, UTF-8 and live namespace-helper absence guard warm execution; cold calls run the native parser. Live token operations remain native, with no date state cached. Public instance properties, invalid native C date state, unsupported formats/classes/source or helpers retain native behavior. Linked historical CI/upstream evidence predates this addition; fresh current-source proof and performance evidence remain required. Runtime native DateTime accessor ownership, absent declared year/second/micro shadows and known UnitValue/Format constant interfaces are required; unsupported time-unit constants and a live Carbon Traits padding constant retain native formatting, including same-file conditional trait declarations. Declared public non-static properties, including unrelated property hooks, reject the specialization before inspecting per-instance public values; dynamic public values and malformed native date state still fall back live. Warm numeric plans additionally require live error-free PCRE state and the exact supported backtrack, recursion and JIT settings; prior errors or changed settings retain the native parser and its observable error/message effects.",
       "provenance": [
         "candidate-ci",
         "prepared-alpha3-ci-77ff46c"
@@ -4257,9 +4258,9 @@
     "note": "Separate exact-commit three-pair candidate archive evidence for real guard/policy/FormRequest, DB-free model binding/contextual attributes and synchronous event/job follow-ups. Counters prove only named controller metadata and event/job SDK branches; daemon, real DB transaction, cached boot and broad security completeness remain separate."
   },
   "current_proof": {
-    "status": "current",
+    "status": "stale",
     "matrix": "compatibility/current-proof.json",
-    "sha256": "c62de5306eb879b631c663d2f062f7ed02edbedc92afb5600e408bfb8e22a1f8",
-    "note": "Fresh exact-source f1317c6 bounded repository, installed and upstream evidence; unreleased post-alpha.4 source, not the published alpha.4 tag. Earlier source proofs remain historical."
+    "sha256": "0e98007ddf1f83c67b84c42a4825f4469c82add871eb70e2ed8cc217393fa943",
+    "note": "Production changed after the historical f1317c6 proof to preserve Carbon PCRE ambient state; fresh exact-source proof is required."
   }
 }
