@@ -147,14 +147,23 @@ foreach (['plain','alias','parameter','instance','scoped','singleton','nested','
     $cases[$scenario]=[$result,$c->observed,$c->state()];
 }
 $policy=(new ReflectionMethod(Container::class,'resolve'))->getStaticVariables()['__elideTransientPolicies']??[];
-echo json_encode([$cases,$policy], JSON_THROW_ON_ERROR);
+echo json_encode([$cases,$policy,(new ReflectionClass(Container::class))->getFileName(),opcache_get_status(false)['jit']['on']??false], JSON_THROW_ON_ERROR);
 SOURCE;
     Filesystem::write($root.'/probe.php', '<?php require '.var_export(dirname(__DIR__).'/vendor/autoload.php', true).';'.$source);
-    $cases = $policies = [];
-    foreach (['native', 'candidate', 'preloaded'] as $mode) {
+    $cases = $policies = $owners = [];
+    $jit = opcache_get_status(false)['jit']['on'] ?? false;
+    $variants = ['candidate', 'preloaded'];
+    if ($jit) {
+        $variants[] = 'fresh';
+    }
+    foreach (['native', ...$variants] as $mode) {
         $command = [PHP_BINARY];
         foreach (['opcache.enable_cli', 'opcache.file_update_protection', 'opcache.jit', 'opcache.jit_buffer_size'] as $key) {
-            array_push($command, '-d', $key.'='.ini_get($key));
+            $value = ini_get($key);
+            if ($jit && $key === 'opcache.file_update_protection') {
+                $value = $mode === 'fresh' ? '60' : '0';
+            }
+            array_push($command, '-d', $key.'='.$value);
         }
         $process = proc_open([...$command, $root.'/probe.php', $mode], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
         if (! is_resource($process)) {
@@ -168,10 +177,16 @@ SOURCE;
         if ($status !== 0 || $stderr !== '') {
             throw new RuntimeException("Transient $mode parity worker exited $status. ".$stderr.$stdout);
         }
-        [$cases[$mode], $policies[$mode]] = json_decode($stdout, true, flags: JSON_THROW_ON_ERROR);
+        [$cases[$mode], $policies[$mode], $owners[$mode], $workerJit] = json_decode($stdout, true, flags: JSON_THROW_ON_ERROR);
+        if ($workerJit !== $jit) {
+            throw new RuntimeException("Transient $mode worker JIT state changed.");
+        }
+    }
+    if ($jit && ($owners['fresh'] !== $owners['native'] || $policies['fresh'] !== [])) {
+        throw new RuntimeException('Fresh JIT worker did not use the native container.');
     }
     foreach ($cases['native'] as $name => $expected) {
-        foreach (['candidate', 'preloaded'] as $mode) {
+        foreach ($variants as $mode) {
             if ($cases[$mode][$name] !== $expected) {
                 throw new RuntimeException("$mode differs for $name ".json_encode([$expected, $cases[$mode][$name]]));
             }

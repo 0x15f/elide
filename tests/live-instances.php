@@ -107,13 +107,34 @@ $policies=$mode==='candidate'?((new ReflectionMethod(\Illuminate\Container\Conta
 echo json_encode(['framework_version'=>\Illuminate\Foundation\Application::VERSION,'results'=>$results,'policy_acceptance'=>$policies,'container_file'=>(new ReflectionClass(\Illuminate\Container\Container::class))->getFileName(),'runtime_ini'=>array_combine(['opcache.enable_cli','opcache.file_update_protection','opcache.jit','opcache.jit_buffer_size'],array_map(ini_get(...),['opcache.enable_cli','opcache.file_update_protection','opcache.jit','opcache.jit_buffer_size'])),'jit_enabled'=>(opcache_get_status(false)['jit']['enabled']??false),'closure_range'=>[(new ReflectionMethod(\Illuminate\Container\Container::class,'getClosure'))->getStartLine(),(new ReflectionMethod(\Illuminate\Container\Container::class,'getClosure'))->getEndLine()]],JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR),"\n";
 SOURCE);
     $runtimeIni = array_combine(['opcache.enable_cli', 'opcache.file_update_protection', 'opcache.jit', 'opcache.jit_buffer_size'], array_map(ini_get(...), ['opcache.enable_cli', 'opcache.file_update_protection', 'opcache.jit', 'opcache.jit_buffer_size']));
+    $jit = opcache_get_status(false)['jit']['on'] ?? false;
+    $protection = $runtimeIni['opcache.file_update_protection'];
+    if ($jit) {
+        // Positive activation and generated-branch assertions need cached scripts.
+        $runtimeIni['opcache.file_update_protection'] = '0';
+    }
     $runtimeFlags = '';
     foreach ($runtimeIni as $name => $value) {
         $runtimeFlags .= ' -d '.escapeshellarg($name.'='.$value);
     }
     $outputs = [];
-    foreach (['native', 'candidate'] as $mode) {
-        $command = escapeshellarg(PHP_BINARY).$runtimeFlags.' '.escapeshellarg($root.'/run.php').' '.$mode;
+    $modes = ['native', 'candidate'];
+    if ($jit && $compiled) {
+        // Repeat all behavior and hook checks with a fresh, uncached generated parent.
+        $modes[] = 'fresh';
+        if ($protection !== '0' && $protection !== '60') {
+            $modes[] = 'configured';
+        }
+    }
+    foreach ($modes as $mode) {
+        $workerIni = $runtimeIni;
+        $flags = $runtimeFlags;
+        if ($mode === 'fresh' || $mode === 'configured') {
+            $window = $mode === 'fresh' ? '60' : $protection;
+            $workerIni['opcache.file_update_protection'] = $window;
+            $flags .= ' -d '.escapeshellarg('opcache.file_update_protection='.$window);
+        }
+        $command = escapeshellarg(PHP_BINARY).$flags.' '.escapeshellarg($root.'/run.php').' '.($mode === 'native' ? 'native' : 'candidate');
         $process = proc_open($command, [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
         if (! is_resource($process)) {
             throw new RuntimeException('Could not start isolated parity worker.');
@@ -122,14 +143,15 @@ SOURCE);
         $stderr = stream_get_contents($pipes[2]);
         fclose($pipes[1]);
         fclose($pipes[2]);
-        if (proc_close($process) !== 0 || $stderr !== '') {
-            throw new RuntimeException('Parity worker failed: '.$stderr.' '.$stdout);
+        $status = proc_close($process);
+        if ($status !== 0 || $stderr !== '') {
+            throw new RuntimeException("Parity worker $mode failed ($status) ".$stderr.' '.$stdout);
         }
         $outputs[$mode] = json_decode($stdout, true, flags: JSON_THROW_ON_ERROR);
         if ($outputs[$mode]['framework_version'] !== Application::VERSION) {
             throw new RuntimeException('Parity worker framework version changed.');
         }
-        if ($outputs[$mode]['runtime_ini'] !== $runtimeIni || $outputs[$mode]['jit_enabled'] !== (opcache_get_status(false)['jit']['enabled'] ?? false)) {
+        if ($outputs[$mode]['runtime_ini'] !== $workerIni || $outputs[$mode]['jit_enabled'] !== (opcache_get_status(false)['jit']['enabled'] ?? false)) {
             throw new RuntimeException('Parity worker did not inherit OPcache/JIT settings.');
         }
     }
@@ -141,6 +163,22 @@ SOURCE);
     }
     if ($compiled && (($outputs['candidate']['policy_acceptance']['InspectApp'] ?? null) !== true || $outputs['candidate']['container_file'] !== $root.'/.elide/framework/Container.php')) {
         throw new RuntimeException('Live instance candidate did not activate: '.json_encode($outputs['candidate']['policy_acceptance']).' '.$outputs['candidate']['container_file']);
+    }
+    if ($jit && $compiled) {
+        $fresh = $outputs['fresh'];
+        if ($fresh['container_file'] !== $native->getFileName() || $fresh['policy_acceptance'] !== []
+            || ! $fresh['jit_enabled'] || $fresh['results'] !== $outputs['native']['results']) {
+            throw new RuntimeException('Uncached JIT container must retain native resolution and hook behavior.');
+        }
+        if (isset($outputs['configured'])) {
+            $configured = $outputs['configured'];
+            $expected = $configured['container_file'] === $native->getFileName() ? $fresh : $outputs['candidate'];
+            if ($configured['results'] !== $outputs['native']['results'] || $configured['policy_acceptance'] !== $expected['policy_acceptance']
+                || $configured['container_file'] !== $expected['container_file']) {
+                throw new RuntimeException('JIT container behavior changed under the configured file protection window.');
+            }
+        }
+        echo "Fresh JIT overlay fell back to native container with matching hook behavior.\n";
     }
     $applicationSource = file_get_contents((new ReflectionClass(Application::class))->getFileName());
     $applicationSource = str_replace('return isset($this->deferredServices[$service]);', '$GLOBALS["unsupportedDeferredChecks"] = ($GLOBALS["unsupportedDeferredChecks"] ?? 0) + 1; return isset($this->deferredServices[$service]);', $applicationSource, $changed);

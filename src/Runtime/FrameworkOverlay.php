@@ -35,6 +35,16 @@ final class FrameworkOverlay
     /** Called inside a generated pure-declaration file, immediately before its conditional class. */
     public static function prepare(string $class, array $original, array $traits, array $expected, array $interfaces = []): bool
     {
+        // PHP 8.5 tracing JIT can crash on a hooked Application property when
+        // its Container parent was too new for OPcache. Use the original parent
+        // in that mixed state, before declaring any generated class.
+        if ($class === 'Illuminate\Container\Container' && self::uncachedJitParent($original)) {
+            $source = self::source($original);
+            DefinitionPlan::framework($source, $source);
+            require_once $source;
+
+            return false;
+        }
         foreach ($traits as $trait) {
             if (! trait_exists($trait) || ! DefinitionPlan::accepts($trait, $expected)) {
                 $source = self::source($original);
@@ -59,6 +69,21 @@ final class FrameworkOverlay
         }
 
         return true;
+    }
+
+    private static function uncachedJitParent(array $original): bool
+    {
+        if (\in_array(\strtolower((string) \ini_get('opcache.jit')), ['', '0', 'off', 'disable'], true)) {
+            return false;
+        }
+
+        // Restricted OPcache APIs emit warnings even for status queries.
+        if (\ini_get('opcache.restrict_api') !== '' || ! \function_exists('opcache_is_script_cached') || ! \function_exists('opcache_get_status')) {
+            return true;
+        }
+
+        return ! \opcache_is_script_cached(DefinitionPlan::frameworkFile(self::source($original)))
+            && (\opcache_get_status(false)['jit']['on'] ?? false);
     }
 
     private static function source(array $source): string
