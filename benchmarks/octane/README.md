@@ -1,0 +1,24 @@
+# Elide versus rawdog on Octane
+
+This separate experiment measures replacing rawdog with Elide on PHP 8.5.13, Octane 2.27.0, Swoole 6.3.1, Laravel 13.46 and Carbon 3.15.2. It cannot settle the [original synthetic confirmation](../../tools/confirmation/plans/linux-formal-v1.json), which uses a different workload and baseline.
+
+The baseline runs stock Laravel with rawdog 0.1.0. The candidate uses the current Git archive of Elide without rawdog. Each of three ordinary single-argument DB::raw calls opts into direct expression construction. This skips facade mocks and connection overrides. The [fixture configuration](fixture/elide.php) enables other compiler passes too, so the comparison measures their combined effect.
+
+## Fixed design
+
+Run once from the published workflow commit on a fresh Ubuntu 24.04 x64 GitHub runner. Both arms use the same Docker image, shared dependency references, cached Laravel configuration, routes and events, identical SQLite data, one HTTP worker and one task worker, OPcache and tracing JIT with a 64 MiB buffer. Each sample gets a fresh container with only loopback networking. Startup and health probes are outside the timer.
+
+Use 20 pairs, alternating baseline first and candidate first. Each sample uses eight persistent HTTP connections, 256 warmups and 5,000 measured requests. The measured mix is 60% paginated 20-row Eloquent feeds with authors and dates, 20% individual article reads and 20% validated POSTs with scoped dependencies. The client checks every status and exact JSON body. Generation, per-worker counts, request identifiers, workload hashes, database bytes and loaded package checks guard against stale responses and cross-request state. A failed sample stops the run. Preserve failures and all observations without exclusions or replacement samples.
+
+Analyze only after all 40 samples succeed. For each pair divide baseline elapsed time by candidate elapsed time. Report the geometric mean of those ratios and a conservative one-sided 95% lower bound computed by subtracting 1.96 times the sample standard error from the mean log ratio before exponentiation. A lower bound above 1 supports improvement. A lower bound of at least 0.95 supports noninferiority at a 5% margin. That margin allows a small loss and does not prove equality.
+
+The client shares the VM with the worker. These are end-to-end loopback results for a synthetic read-heavy SQLite workload. OpenSwoole, production traffic, other databases and other worker counts need their own measurements.
+
+## Reproduction
+
+The [workflow](../../.github/workflows/octane-swoole.yml) contains the build and run commands. The archive comment pins the candidate Git commit. Both lockfiles are retained to identify any future dependency drift. To test the protocol and recompute a downloaded complete artifact, run these commands from the repository root.
+
+```sh
+python3 -B -m unittest discover -s benchmarks/octane
+python3 -B benchmarks/octane/analyze.py /path/to/artifact/results
+```
