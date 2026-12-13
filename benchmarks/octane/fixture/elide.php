@@ -10,6 +10,6 @@ return [
     ],
     'intrinsics' => [
         'framework.stock-helpers', 'graphs.stages', 'graphs.pure', 'graphs.instances',
-        'http.middleware', 'db.raw',
+        'http.middleware', 'rawdog.inline',
     ],
 ];

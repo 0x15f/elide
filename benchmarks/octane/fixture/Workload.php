@@ -65,7 +65,7 @@ final class FeedController
         if ($page < 1 || $page > 10) {
             abort(422);
         }
-        $rows = Article::query()->select(['id', 'author_id', 'title', 'published_at', 'expires_at', 'metadata'])->addSelect(DB::raw('length(title) AS title_length'))->with('author:id,name')->orderBy('id')->offset(($page - 1) * 20)->limit(20)->get()->toArray();
+        $rows = Article::query()->select(['id', 'author_id', 'title', 'published_at', 'expires_at', 'metadata'])->addSelect(\Rawdog\rawdog('length(title) AS title_length'))->with('author:id,name')->orderBy('id')->offset(($page - 1) * 20)->limit(20)->get()->toArray();
 
         return ['request' => $requestId, 'graph' => $graph->value(), 'page' => $page, 'data' => $rows];
     }
@@ -78,7 +78,7 @@ final class ItemController
         if ($scope->requestId !== $request->header('X-Bench-Request') || app(ScopeState::class) !== $scope) {
             throw new \RuntimeException('Octane scoped state leaked');
         }
-        $row = Article::query()->select(['id', 'author_id', 'title', 'published_at', 'expires_at', 'metadata'])->addSelect(DB::raw('length(title) AS title_length'))->with('author:id,name')->findOrFail($id);
+        $row = Article::query()->select(['id', 'author_id', 'title', 'published_at', 'expires_at', 'metadata'])->addSelect(\Rawdog\rawdog('length(title) AS title_length'))->with('author:id,name')->findOrFail($id);
 
         return ['request' => $scope->requestId, 'graph' => $graph->value(), 'data' => $row->toArray()];
     }
@@ -91,7 +91,7 @@ final class FrameworkController
         if ($scope->requestId !== $request->header('X-Bench-Request') || app(ScopeState::class) !== $scope) {
             throw new \RuntimeException('Octane scoped state leaked');
         }
-        $rows = DB::table('articles')->select('id')->addSelect(DB::raw('length(title) AS title_length'))->where('id', '<=', 3)->orderBy('id')->get()->map(fn ($r) => (array) $r)->all();
+        $rows = DB::table('articles')->select('id')->addSelect(\Rawdog\rawdog('length(title) AS title_length'))->where('id', '<=', 3)->orderBy('id')->get()->map(fn ($r) => (array) $r)->all();
 
         return ['request' => $scope->requestId, 'name' => $request->validated('name'), 'counts' => array_column($request->validated('items'), 'count'), 'graph' => $graph->value(), 'data' => $rows];
     }

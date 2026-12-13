@@ -2,7 +2,7 @@
 
 This separate experiment measures replacing rawdog with Elide on PHP 8.5.13, Octane 2.27.0, Swoole 6.3.1, Laravel 13.46 and Carbon 3.15.2. It cannot settle the [original synthetic confirmation](../../tools/confirmation/plans/linux-formal-v1.json), which uses a different workload and baseline.
 
-The baseline runs stock Laravel with rawdog 0.1.0. The candidate uses the current Git archive of Elide without rawdog. Each of three ordinary single-argument DB::raw calls opts into direct expression construction. This skips facade mocks and connection overrides. The [fixture configuration](fixture/elide.php) enables other compiler passes too, so the comparison measures their combined effect.
+The baseline runs stock Laravel with rawdog 0.1.0. The candidate uses the current Git archive of Elide without rawdog. Both arms start with byte-identical workload source containing three fully qualified `\Rawdog\rawdog` calls. The candidate opts into `rawdog.inline` for direct expression construction. Earlier Swoole experiments used `DB::raw` with `db.raw` in the candidate and the same rawdog baseline. Reproduce those experiments at their recorded commits. The [fixture configuration](fixture/elide.php) enables other compiler passes too, so the comparison measures their combined effect.
 
 ## Fixed design
 
@@ -13,6 +13,10 @@ Use 20 pairs, alternating baseline first and candidate first. Each sample uses e
 Analyze only after all 40 samples succeed. For each pair divide baseline elapsed time by candidate elapsed time. Report the geometric mean of those ratios and a conservative one-sided 95% lower bound computed by subtracting 1.96 times the sample standard error from the mean log ratio before exponentiation. A lower bound above 1 supports improvement. A lower bound of at least 0.95 supports noninferiority at a 5% margin. That margin allows a small loss and does not prove equality.
 
 The client shares the VM with the worker. These are end-to-end loopback results for a synthetic read-heavy SQLite workload. OpenSwoole, production traffic, other databases and other worker counts need their own measurements.
+
+## Selecting the runtime
+
+The workflow defaults to Swoole 6.3.1. Choose `openswoole` to build OpenSwoole 26.11.1 for a separate fixed sample. Each run uses the same extension in both arms and checks the extension version at setup and on every worker. Analyze OpenSwoole artifacts with `OCTANE_EXTENSION=openswoole python3 -B benchmarks/octane/analyze.py /path/to/artifact/results`. Keep the results separate by extension.
 
 ## Reproduction
 

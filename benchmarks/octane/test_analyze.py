@@ -3,9 +3,11 @@
 import hashlib
 import json
 import math
+import os
 import pathlib
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import analyze
 import client
@@ -17,6 +19,7 @@ def write(directory, filename, record):
 
 class AnalysisTests(unittest.TestCase):
     def setUp(self):
+        self.enterContext(patch.dict(os.environ, OCTANE_EXTENSION="swoole"))
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = pathlib.Path(tmp.name)
@@ -41,6 +44,22 @@ class AnalysisTests(unittest.TestCase):
             write(folder, "result.json", dict(
                 analyze.EXPECTED, elapsed_ns=seconds * 10**9, generation=f"23-{i:012x}"
             ))
+
+    def test_selected_extension_and_version(self):
+        with patch.dict(os.environ, OCTANE_EXTENSION="openswoole"):
+            with self.assertRaises(ValueError):
+                analyze.analyze(self.root)
+            for path in self.root.glob("*/*.json"):
+                if path.name in ("health.json", "after.json"):
+                    health = json.loads(path.read_text())
+                    del health["swoole"]
+                    health["openswoole"] = "26.11.1"
+                    write(path.parent, path.name, health)
+            self.assertEqual(analyze.analyze(self.root)["pairs"], 20)
+            health["openswoole"] = "26.11.0"
+            write(self.root / "19-elide", "after.json", health)
+            with self.assertRaises(ValueError):
+                analyze.analyze(self.root)
 
     def test_expected_body_hashes(self):
         for start, end, key in [(0, 256, "warmup_sha256"), (256, 5256, "response_sha256")]:

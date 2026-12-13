@@ -3,6 +3,7 @@
 import argparse
 import http.client
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -14,10 +15,14 @@ PORT = 18081
 def validate(health, arm):
     if arm not in ("rawdog", "elide"):
         raise ValueError("Invalid arm")
+    extension = os.environ.get("OCTANE_EXTENSION", "swoole")
+    version = {"swoole": "6.3.1", "openswoole": "26.11.1"}.get(extension)
+    if version is None:
+        raise ValueError("Unknown Octane extension")
     baseline = arm == "rawdog"
     expected = {
         "php": "8.5.13",
-        "swoole": "6.3.1",
+        extension: version,
         "octane": "v2.27.0",
         "rawdog_installed": baseline,
         "rawdog_function": baseline,

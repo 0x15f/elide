@@ -10,6 +10,7 @@ final class HealthController
 {
     public function __invoke(): array
     {
+        $extension = extension_loaded('openswoole') ? 'openswoole' : 'swoole';
         $status = opcache_get_status(false);
         $jit = $status['jit'] ?? [];
         $file = (new ReflectionClass(FeedController::class))->getFileName();
@@ -22,7 +23,7 @@ final class HealthController
 
         return [
             'php' => PHP_VERSION,
-            'swoole' => phpversion('swoole'),
+            $extension => phpversion($extension),
             'octane' => InstalledVersions::getPrettyVersion('laravel/octane'),
             'rawdog_installed' => InstalledVersions::isInstalled('0x15f/rawdog'),
             'rawdog_function' => function_exists('Rawdog\\rawdog'),

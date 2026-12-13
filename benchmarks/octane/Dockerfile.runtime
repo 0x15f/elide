@@ -1,20 +1,28 @@
 FROM php:8.5.13-cli@sha256:feab1da432e89e2de60c795400be1f4b00d6bc76f50c79c0692c186fa3cce0b1
 
+ARG OCTANE_EXTENSION=swoole
+ENV OCTANE_EXTENSION=$OCTANE_EXTENSION
+
 RUN apt-get update \
  && apt-get install -y --no-install-recommends $PHPIZE_DEPS libssl-dev libcurl4-openssl-dev ca-certificates curl unzip git python3 procps \
  && rm -rf /var/lib/apt/lists/* \
- && curl --retry 3 -fsSL https://pecl.php.net/get/swoole-6.3.1.tgz -o /tmp/swoole.tgz \
- && echo 'f0eec2603bb1a4225e3077f2e19eed70fc9b1ab11f595946553214ec917f4411  /tmp/swoole.tgz' | sha256sum -c - \
+ && case "$OCTANE_EXTENSION" in \
+      swoole) package=swoole-6.3.1; digest=f0eec2603bb1a4225e3077f2e19eed70fc9b1ab11f595946553214ec917f4411; curl_flag=--enable-swoole-curl ;; \
+      openswoole) package=openswoole-26.11.1; digest=0b3b05abfa1b57cc45fc303ec88c9eb33f5a4a90a7f7f125f960e009880d5f60; curl_flag=--enable-hook-curl ;; \
+      *) echo "Unknown Octane extension" >&2; exit 2 ;; \
+    esac \
+ && curl --retry 3 -fsSL "https://pecl.php.net/get/$package.tgz" -o /tmp/swoole.tgz \
+ && echo "$digest  /tmp/swoole.tgz" | sha256sum -c - \
  && mkdir /tmp/swoole-src && tar -xzf /tmp/swoole.tgz -C /tmp/swoole-src --strip-components=1 \
- && cd /tmp/swoole-src && phpize && ./configure --enable-swoole --enable-openssl --enable-swoole-curl \
- && make -j2 && make install && docker-php-ext-enable swoole \
+ && cd /tmp/swoole-src && phpize && ./configure "--enable-$OCTANE_EXTENSION" --enable-openssl "$curl_flag" \
+ && make -j2 && make install && docker-php-ext-enable "$OCTANE_EXTENSION" \
  && docker-php-ext-install pcntl \
  && rm -rf /tmp/swoole-src /tmp/swoole.tgz
 
 # Octane spawns the server in another PHP process. CLI flags alone don't reach that worker.
 RUN printf '%s\n' opcache.enable_cli=1 opcache.file_update_protection=0 \
       opcache.jit=tracing opcache.jit_buffer_size=64M > "$PHP_INI_DIR/conf.d/zz-benchmark.ini" \
- && php -r 'exit(PHP_VERSION === "8.5.13" && !PHP_ZTS && phpversion("swoole") === "6.3.1" && extension_loaded("pcntl") && extension_loaded("pdo_sqlite") && opcache_get_status(false)["jit"]["on"] ? 0 : 1);'
+ && php -r 'exit(PHP_VERSION === "8.5.13" && !PHP_ZTS && phpversion(getenv("OCTANE_EXTENSION")) === match (getenv("OCTANE_EXTENSION")) { "openswoole" => "26.11.1", "swoole" => "6.3.1" } && extension_loaded("pcntl") && extension_loaded("pdo_sqlite") && opcache_get_status(false)["jit"]["on"] ? 0 : 1);'
 
 COPY fixture/ /opt/octane/fixture/
 COPY setup.sh start.sh /opt/octane/

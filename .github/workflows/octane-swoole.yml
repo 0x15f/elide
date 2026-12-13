@@ -1,5 +1,13 @@
 name: Octane Swoole paired HTTP experiment
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      extension:
+        description: Native Octane extension
+        type: choice
+        required: true
+        default: swoole
+        options: [swoole, openswoole]
 permissions:
   contents: read
 jobs:
@@ -8,6 +16,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     env:
+      OCTANE_EXTENSION: ${{ inputs.extension }}
       WORK: ${{ github.workspace }}/octane-work
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -23,9 +32,9 @@ jobs:
           sha256sum "$WORK/elide-candidate.zip" > "$WORK/results/archive.sha256"
           python3 -B -m unittest discover -s benchmarks/octane
           curl -fsSL https://getcomposer.org/download/2.11.4/composer.phar -o "$WORK/composer.phar"
-      - name: Build Swoole and prepare both applications
+      - name: Build selected extension and prepare both applications
         run: |
-          docker build --iidfile "$WORK/results/image" -f benchmarks/octane/Dockerfile.runtime benchmarks/octane
+          docker build --build-arg OCTANE_EXTENSION="$OCTANE_EXTENSION" --iidfile "$WORK/results/image" -f benchmarks/octane/Dockerfile.runtime benchmarks/octane
           docker run --rm -v "$WORK:/work" "$(cat "$WORK/results/image")" sh /opt/octane/setup.sh "$GITHUB_SHA"
       - name: Run all pairs in fresh offline containers
         run: python3 -B benchmarks/octane/run.py "$WORK" "$(cat "$WORK/results/image")"
@@ -33,7 +42,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: octane-swoole-${{ github.run_id }}
+          name: octane-${{ inputs.extension }}-${{ github.run_id }}
           if-no-files-found: error
           path: |
             ${{ env.WORK }}/results

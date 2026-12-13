@@ -60,11 +60,10 @@ def create(arm, package):
         "config": {"allow-plugins": {}, "sort-packages": True},
     }
     source = (FIXTURE / "Workload.php").read_text()
-    if source.count("DB::raw(") != 3:
+    if source.count(r"\Rawdog\rawdog(") != 3:
         raise ValueError("Expected one expression in each route")
     if arm == "rawdog":
         manifest["require"]["0x15f/rawdog"] = "0.1.0"
-        source = source.replace("DB::raw(", r"\Rawdog\rawdog(")
     else:
         manifest["require"][package["name"]] = package["version"]
         manifest["repositories"] = [{"type": "package", "package": package}]
@@ -99,6 +98,9 @@ def pin():
 
 
 def check(commit):
+    workload = digest(FIXTURE / "Workload.php")
+    if any(digest(APPS / arm / "app/Workload.php") != workload for arm in ARMS):
+        raise ValueError("Application source changed before compilation")
     sets = {arm: {p["name"]: p for p in lock(arm)} for arm in ARMS}
     shared = sets["rawdog"].keys() & sets["elide"].keys()
     extras = {arm: sorted(sets[arm].keys() - shared) for arm in ARMS}
@@ -124,6 +126,7 @@ def check(commit):
                     raise ValueError(f"Installed source mismatch for {name}")
     dump(ROOT / "dependency-parity.json", {
         "status": "EXACT-SHARED-DEPENDENCY-PARITY",
+        "workload_sha256": workload,
         "common_packages": len(shared),
         "arm_specific": extras,
         "candidate_commit": commit,
