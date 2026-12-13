@@ -1,4 +1,4 @@
-"""Prepare a reproducible, untagged prerelease only in a new detached worktree."""
+"""Prepare a reproducible, untagged prerelease only in a new detached clone."""
 import argparse
 import json
 import os
@@ -16,11 +16,16 @@ def prepare(base, destination, version):
     require(re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+-(alpha|beta|rc)\.[1-9][0-9]*', version) is not None,
             'Only prerelease rehearsals are supported')
     require(not destination.exists() and not destination.is_relative_to(ROOT), 'Use a new external directory')
-    subprocess.run(['git', 'worktree', 'add', '-q', '--detach', destination, base], cwd=ROOT, check=True)
+    # Composer archives a linked worktree's .git pointer file. A full local
+    # clone keeps Git metadata in the excluded directory instead.
+    subprocess.run(['git', 'clone', '-q', '--no-hardlinks', '--no-checkout', ROOT, destination], check=True)
 
     def git(*args, **kwargs):
         return subprocess.check_output(['git', *args], cwd=destination, **kwargs).decode().strip()
 
+    git('remote', 'remove', 'origin')
+    git('checkout', '-q', '--detach', base)
+    require((destination / '.git').is_dir(), 'Expected private Git directory')
     require(git('rev-parse', 'HEAD') == base and git('rev-parse', '--abbrev-ref', 'HEAD') == 'HEAD',
             'Expected a detached checkout')
     compiler = destination / COMPILER

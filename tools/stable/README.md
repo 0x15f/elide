@@ -47,7 +47,7 @@ python3 -B tools/stable/verify.py --published --matrix --commit fd37cc58190e9729
 
 ## Rehearse the version change
 
-The manual workflow's optional `preview` setting runs the same four checks on a detached, untagged `1.0.0-rc.1` build. It uses the ordinary release tooling to consume pending changesets **in a separate worktree**. The only production difference allowed is the compiler version string. The rehearsal fails if release metadata disagrees, if there are no changesets or if the requested version would go backwards. It does not authorize a release.
+The manual workflow's optional `preview` setting runs the same four checks on a detached, untagged `1.0.0-rc.1` build. It uses the ordinary release tooling to consume pending changesets **in a separate local clone**. The only production difference allowed is the compiler version string. The rehearsal fails if release metadata disagrees, if there are no changesets or if the requested version would go backwards. It does not authorize a release.
 
 Reconstruct a specific test tree in a fresh checkout with Git history. Replace `base` with the full source commit used in the workflow to replay historical reports. Git creates a local detached commit using the parent timestamp and a fixed rehearsal identity. No branch or tag moves.
 
@@ -57,3 +57,5 @@ work=$(mktemp -d)
 preview=$(python3 -B tools/stable/prepare_preview.py "$base" "$work/preview" 1.0.0-rc.1)
 git diff "$base" "$preview" -- src bin composer.json
 ```
+
+[The initial preview](https://github.com/0x15f/elide/actions/runs/49076728991) failed the archive check on all three pairs before installation. Composer included the linked worktree's `.git` pointer. No scenario ran and no archive was published. The preview now uses a full local clone with its remote removed. The archive gate still rejects Git metadata.
