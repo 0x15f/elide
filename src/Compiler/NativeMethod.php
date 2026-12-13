@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace Elide\Compiler;
 
-use Elide\Source\Syntax;
 use LogicException;
 use PhpParser\Node;
-use PhpParser\NodeFinder;
 use PhpParser\NodeTraverser;
 use PhpParser\NodeVisitor\CloningVisitor;
 use PhpParser\NodeVisitorAbstract;
@@ -20,15 +18,14 @@ final class NativeMethod
     public static function read(string $class, string $name): Node\Stmt\ClassMethod
     {
         $reflection = new ReflectionMethod($class, $name);
-        $file = $reflection->getFileName();
-        if ($file === false) {
-            throw new LogicException('Native protocol requires source.');
-        }
-        $matches = (new NodeFinder)->find(Syntax::file($file), static fn (Node $node) => $node instanceof Node\Stmt\ClassMethod && $node->name->toString() === $reflection->getName() && $node->getStartLine() === $reflection->getStartLine() && $node->getEndLine() === $reflection->getEndLine());
-        if (count($matches) !== 1 || ! $matches[0] instanceof Node\Stmt\ClassMethod) {
+        // A renamed trait method can share its reflected lines with an unrelated SDK recipe.
+        $source = DefaultExpression::method($reflection);
+        if ($source->name->toString() !== $reflection->getName()
+            || $source->getStartLine() !== $reflection->getStartLine()
+            || $source->getEndLine() !== $reflection->getEndLine()) {
             throw new LogicException('Native method source is ambiguous.');
         }
-        $node = (new NodeTraverser(new CloningVisitor))->traverse([$matches[0]])[0];
+        $node = (new NodeTraverser(new CloningVisitor))->traverse([$source])[0];
         if (! $node instanceof Node\Stmt\ClassMethod) {
             throw new LogicException('Native method source is invalid.');
         }

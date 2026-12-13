@@ -4,31 +4,26 @@ declare(strict_types=1);
 
 namespace Elide\Compiler;
 
-use Elide\Source\Syntax;
+use LogicException;
 use PhpParser\Node;
-use PhpParser\NodeFinder;
 use PhpParser\NodeTraverser;
 use PhpParser\NodeVisitor\CloningVisitor;
 use PhpParser\NodeVisitorAbstract;
 use PhpParser\PrettyPrinter\Standard;
-use ReflectionMethod;
 
 /** A live bound() override is safe when the installed protocol calls it only for defaults. */
 final class ClassResolutionPolicy
 {
     public static function boundOnlyForDefaults(): bool
     {
-        $reflection = new ReflectionMethod('Illuminate\\Container\\Container', 'resolveClass');
-        $file = $reflection->getFileName();
-        if ($file === false) {
+        try {
+            $method = NativeMethod::read('Illuminate\\Container\\Container', 'resolveClass');
+        } catch (LogicException|\ReflectionException) {
             return false;
         }
-        $matches = (new NodeFinder)->find(Syntax::file($file), static fn (Node $node) => $node instanceof Node\Stmt\ClassMethod
-            && $node->name->toString() === 'resolveClass' && $node->getStartLine() === $reflection->getStartLine() && $node->getEndLine() === $reflection->getEndLine());
-        if (count($matches) !== 1 || ! $matches[0] instanceof Node\Stmt\ClassMethod || $matches[0]->stmts === null) {
+        if ($method->name->toString() !== 'resolveClass' || $method->stmts === null) {
             return false;
         }
-        $method = $matches[0];
         if (! $method->isProtected() || $method->isStatic() || $method->byRef || $method->attrGroups !== [] || $method->returnType !== null || ! in_array(count($method->params), [1, 2], true)) {
             return false;
         }
@@ -56,7 +51,7 @@ protected function resolveClass() {
     }
 }
 SOURCE;
-        $actual = self::canonical($matches[0]->stmts);
+        $actual = self::canonical($method->stmts);
         foreach ([$template, str_replace('$className ??=', '$className =', $template)] as $source) {
             foreach ([$source, str_replace(' && $this->findInContextualBindings($className) === null', '', $source)] as $variant) {
                 if ($actual === self::canonical(GeneratedSyntax::method($variant)->stmts ?? [])) {

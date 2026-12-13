@@ -5,9 +5,7 @@ declare(strict_types=1);
 namespace Elide\Compiler;
 
 use Elide\Source\Metadata;
-use Elide\Source\Syntax;
 use PhpParser\Node;
-use PhpParser\NodeFinder;
 use ReflectionClass;
 use ReflectionMethod;
 use ReflectionNamedType;
@@ -49,17 +47,17 @@ final class CallbackPolicy
                 return [];
             }
         }
-        foreach ((new NodeFinder)->findInstanceOf(Syntax::file($method->getFileName()), Node\Stmt\ClassMethod::class) as $node) {
-            if ($node->name->toString() !== $method->getName() || $node->getStartLine() !== $method->getStartLine() || $node->getEndLine() !== $method->getEndLine()) {
-                continue;
-            }
-            $statements = array_values(array_filter($node->stmts ?? [], static fn ($statement) => ! $statement instanceof Node\Stmt\Nop));
-            if (count($statements) === 1 && $statements[0] instanceof Node\Stmt\Foreach_
-                && $statements[0]->expr instanceof Node\Expr\Variable && $statements[0]->expr->name === $parameters[0]->getName()) {
-                Metadata::useClass($method->getDeclaringClass());
+        try {
+            $node = NativeMethod::read('Illuminate\\Container\\Container', $method->getName());
+        } catch (\LogicException|\ReflectionException) {
+            return [];
+        }
+        $statements = array_values(array_filter($node->stmts ?? [], static fn ($statement) => ! $statement instanceof Node\Stmt\Nop));
+        if (count($statements) === 1 && $statements[0] instanceof Node\Stmt\Foreach_
+            && $statements[0]->expr instanceof Node\Expr\Variable && $statements[0]->expr->name === $parameters[0]->getName()) {
+            Metadata::useClass($method->getDeclaringClass());
 
-                return ['owner' => $method->getDeclaringClass()->getName(), 'file' => $method->getFileName(), 'guards' => $guards];
-            }
+            return ['owner' => $method->getDeclaringClass()->getName(), 'file' => $method->getFileName(), 'guards' => $guards];
         }
 
         return [];

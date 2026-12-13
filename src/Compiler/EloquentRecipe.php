@@ -10,7 +10,6 @@ use LogicException;
 use PhpParser\Node;
 use PhpParser\NodeFinder;
 use PhpParser\NodeTraverser;
-use PhpParser\NodeVisitor\CloningVisitor;
 use PhpParser\NodeVisitorAbstract;
 use ReflectionClass;
 use ReflectionMethod;
@@ -46,13 +45,11 @@ final class EloquentRecipe
         if (count($namespaces) !== 1 || ! $namespaces[0] instanceof Node\Stmt\Namespace_ || $namespaces[0]->name === null) {
             throw new LogicException('Dispatch helper namespace could not be proven.');
         }
-        $matches = $finder->find($source, static fn ($node) => $node instanceof Node\Stmt\ClassMethod
-            && $node->name->toLowerString() === '__call' && $node->getStartLine() === $method->getStartLine());
-        if (count($matches) !== 1 || ! $matches[0] instanceof Node\Stmt\ClassMethod || count($matches[0]->params) !== 2 || $matches[0]->stmts === null) {
+        $copy = NativeMethod::read($class, '__call');
+        if (count($copy->params) !== 2 || $copy->stmts === null) {
             throw new LogicException('Eloquent dispatch source could not be proven.');
         }
-        $copy = (new NodeTraverser(new CloningVisitor))->traverse([$matches[0]])[0];
-        if (! $copy instanceof Node\Stmt\ClassMethod || $copy->stmts === null || ! $copy->params[0]->var instanceof Node\Expr\Variable
+        if (! $copy->params[0]->var instanceof Node\Expr\Variable
             || ! is_string($copy->params[0]->var->name)) {
             throw new LogicException('Eloquent dispatch parameter shape is unsupported.');
         }

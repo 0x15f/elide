@@ -7,6 +7,7 @@ namespace Elide\Compiler;
 use Elide\Source\Definition;
 use Elide\Source\Metadata;
 use Elide\Source\StableClass;
+use LogicException;
 use PhpParser\Node;
 use ReflectionClass;
 use ReflectionException;
@@ -67,7 +68,12 @@ SOURCE);
                 || $accessor->isDeprecated() || ($type !== null && (! $type instanceof ReflectionNamedType || $type->getName() !== 'string'))) {
                 continue;
             }
-            $method = NativeMethod::read($class->getName(), 'getFacadeAccessor');
+            // A trait alias can share its reflected name and line range with an unrelated method.
+            try {
+                $method = NativeMethod::read($class->getName(), 'getFacadeAccessor');
+            } catch (LogicException|ReflectionException) {
+                continue;
+            }
             if (count($method->stmts ?? []) !== 1 || ! $method->stmts[0] instanceof Node\Stmt\Return_
                 || ! $method->stmts[0]->expr instanceof Node\Scalar\String_) {
                 continue;
@@ -75,7 +81,9 @@ SOURCE);
             $key = var_export($method->stmts[0]->expr->value, true);
             $literal = var_export($class->getName(), true);
             $definition = var_export(Definition::of($class, $root), true);
-            $arms[] = $literal.' => (($__elideFacadeRoots['.$literal.'] ??= \\Elide\\Runtime\\DefinitionPlan::accepts('.$literal.', '.$definition.'))'
+            $arms[] = $literal.' => (($__elideFacadeRoots['.$literal.'] ??= '
+                .'\\function_exists(\'is_array\') && (new \\ReflectionFunction(\'is_array\'))->isInternal()'
+                .' && \\Elide\\Runtime\\DefinitionPlan::accepts('.$literal.', '.$definition.'))'
                 .' && \\is_array(static::$resolvedInstance) && isset(static::$resolvedInstance['.$key.'])'
                 .' ? static::$resolvedInstance['.$key.'] : static::getFacadeRoot())';
             Metadata::useClass($class);

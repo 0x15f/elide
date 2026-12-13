@@ -19,9 +19,9 @@
     }
   ],
   "inventory": {
-    "composer_test_invocations": 141,
-    "synthetic_test_invocations": 140,
-    "unique_synthetic_scripts": 117,
+    "composer_test_invocations": 142,
+    "synthetic_test_invocations": 141,
+    "unique_synthetic_scripts": 118,
     "distribution_scripts": [
       "tests/distribution.php"
     ]

@@ -158,11 +158,11 @@ final class NativeSerializerRecipe
         }
         $finder = new NodeFinder;
         $source = Syntax::file($file);
-        $node = $finder->findFirst($source, static fn (Node $node) => $node instanceof Node\Stmt\ClassMethod
-            && $node->name->toString() === $name && $node->getStartLine() === $method->getStartLine() && $node->getEndLine() === $method->getEndLine());
-        $namespace = $finder->findFirst($source, static fn (Node $node) => $node instanceof Node\Stmt\Namespace_
+        $node = NativeMethod::read($class, $name);
+        $namespaces = $finder->find($source, static fn (Node $node) => $node instanceof Node\Stmt\Namespace_
             && $node->getStartLine() <= $method->getStartLine() && $node->getEndLine() >= $method->getEndLine());
-        if (! $node instanceof Node\Stmt\ClassMethod || $node->stmts === null || ! $namespace instanceof Node\Stmt\Namespace_ || $namespace->name === null) {
+        if ($node->name->toString() !== $name || $node->stmts === null
+            || count($namespaces) !== 1 || ! $namespaces[0] instanceof Node\Stmt\Namespace_ || $namespaces[0]->name === null) {
             throw new LogicException('Installed serializer method source is unsupported.');
         }
         foreach ($node->params as $parameter) {
@@ -181,6 +181,6 @@ final class NativeSerializerRecipe
         }
         Metadata::useClass(new ReflectionClass($class));
 
-        return ['node' => (new NodeTraverser(new CloningVisitor))->traverse([$node])[0], 'namespace' => $namespace->name->toString(), 'strict' => Syntax::strictTypes($file)];
+        return ['node' => $node, 'namespace' => $namespaces[0]->name->toString(), 'strict' => Syntax::strictTypes($file)];
     }
 }

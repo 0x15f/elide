@@ -23,6 +23,11 @@ namespace FacadeRootsFixture;
 class Warm extends \Illuminate\Support\Facades\Facade {
     protected static function getFacadeAccessor() { return 'sample'; }
 }
+// The reflected alias points at the same lines as a different class's accessor.
+trait AccessorSource { protected static function key() { return 'sample'; } } class Neighbor { protected static function getFacadeAccessor() { return '1'; } }
+class Aliased extends Warm {
+    use AccessorSource { key as getFacadeAccessor; }
+}
 class Child extends Warm {}
 class Typed extends Warm {
     protected static function getFacadeAccessor(): string { return 'sample'; }
@@ -58,14 +63,14 @@ class Target {
 }
 SOURCE);
     require $root.'/Fixture.php';
-    $classes = ['Warm', 'Uncached', 'Typed', 'Legacy', 'Coerced', 'ByReference', 'DefaultArgument', 'Dynamic', 'RootOverride', 'ResolveOverride'];
+    $classes = ['Warm', 'Uncached', 'Typed', 'Aliased', 'Legacy', 'Coerced', 'ByReference', 'DefaultArgument', 'Dynamic', 'RootOverride', 'ResolveOverride'];
     $classes = array_map(static fn ($name) => 'FacadeRootsFixture\\'.$name, $classes);
     $statements = FacadeRootRecipe::statements($classes, $root);
     if (count($statements) !== 2) {
         throw new RuntimeException('No warm facade recipe emitted.');
     }
     $emitted = (new Standard)->prettyPrint($statements);
-    foreach (['Legacy', 'Coerced', 'ByReference', 'DefaultArgument', 'Dynamic', 'RootOverride', 'ResolveOverride'] as $excluded) {
+    foreach (['Aliased', 'Legacy', 'Coerced', 'ByReference', 'DefaultArgument', 'Dynamic', 'RootOverride', 'ResolveOverride'] as $excluded) {
         if (str_contains($emitted, var_export('FacadeRootsFixture\\'.$excluded, true).' =>')) {
             throw new RuntimeException('Custom facade resolution was optimized: '.$excluded);
         }
@@ -87,6 +92,16 @@ SOURCE);
 \Elide\Runtime\DefinitionPlan::sources([], __DIR__, __DIR__);
 require __DIR__.($argv[2] === 'substituted' ? '/Substituted.php' : '/Fixture.php');
 $GLOBALS['effects'] = [];
+if ($argv[2] === 'disabled' || $argv[2] === 'redefined') {
+    if ($argv[2] === 'redefined') {
+        function is_array(mixed $value): bool {
+            throw new RuntimeException('Userland is_array called by warm facade lookup.');
+        }
+    }
+    \FacadeRootsFixture\Warm::swap(new \FacadeRootsFixture\Target);
+    echo json_encode(\FacadeRootsFixture\Warm::greet(), JSON_THROW_ON_ERROR);
+    exit;
+}
 $app = new \Illuminate\Container\Container;
 $app->bind('sample', function () { $GLOBALS['effects'][] = 'factory'; return new \FacadeRootsFixture\Target; });
 \Illuminate\Support\Facades\Facade::setFacadeApplication($app);
@@ -120,6 +135,7 @@ for ($request = 1; $request <= 2; $request++) {
     $out[] = callFacade(\FacadeRootsFixture\Typed::class);
     $out[] = callFacade(\FacadeRootsFixture\Legacy::class);
     $out[] = callFacade(\FacadeRootsFixture\Coerced::class);
+    $out[] = callFacade(\FacadeRootsFixture\Aliased::class);
     $out[] = callFacade(\FacadeRootsFixture\ByReference::class);
     $out[] = callFacade(\FacadeRootsFixture\DefaultArgument::class);
 }
@@ -149,7 +165,7 @@ if ($argv[1] === 'compiled') {
         }
     }
     foreach ([
-        \FacadeRootsFixture\Legacy::class, \FacadeRootsFixture\Coerced::class, \FacadeRootsFixture\ByReference::class,
+        \FacadeRootsFixture\Aliased::class, \FacadeRootsFixture\Legacy::class, \FacadeRootsFixture\Coerced::class, \FacadeRootsFixture\ByReference::class,
         \FacadeRootsFixture\DefaultArgument::class, \FacadeRootsFixture\Dynamic::class, \FacadeRootsFixture\RootOverride::class,
         \FacadeRootsFixture\ResolveOverride::class, \FacadeRootsFixture\Child::class,
     ] as $excluded) {
@@ -158,10 +174,11 @@ if ($argv[1] === 'compiled') {
 }
 echo json_encode([$out, $GLOBALS['effects']], JSON_THROW_ON_ERROR);
 SOURCE);
-    foreach (['ordinary', 'substituted'] as $scenario) {
+    foreach (['ordinary', 'substituted', 'disabled', 'redefined'] as $scenario) {
+        $options = in_array($scenario, ['disabled', 'redefined'], true) ? ['-d', 'disable_functions=is_array'] : [];
         $results = [];
         foreach (['native', 'compiled'] as $mode) {
-            $process = proc_open([PHP_BINARY, $root.'/run.php', $mode, $scenario], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+            $process = proc_open([PHP_BINARY, ...$options, $root.'/run.php', $mode, $scenario], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
             $results[$mode] = stream_get_contents($pipes[1]);
             $error = stream_get_contents($pipes[2]);
             fclose($pipes[1]);
