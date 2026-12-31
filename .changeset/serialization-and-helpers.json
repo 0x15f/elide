@@ -1,5 +1,0 @@
-{
-    "package": "0x15f/elide",
-    "type": "patch",
-    "summary": "Compile warm scalar serialization and recursion checks for eligible Laravel 13 models. Keep custom rawdog argument-count helpers on their native path."
-}

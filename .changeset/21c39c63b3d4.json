@@ -1,5 +1,0 @@
-{
-    "package": "0x15f/elide",
-    "type": "patch",
-    "summary": "Specialize live container instance returns and stock validation helper checks while retaining guarded native fallbacks."
-}

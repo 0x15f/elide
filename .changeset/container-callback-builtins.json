@@ -1,5 +1,0 @@
-{
-    "package": "0x15f/elide",
-    "type": "patch",
-    "summary": "Use native container callbacks when PHP functions needed only by the callback shortcut are disabled or replaced."
-}

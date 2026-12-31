@@ -2,7 +2,7 @@
   "format": 1,
   "status": "current",
   "scope": "A current source support/release claim requires independent repository, installed application/extensions and upstream proofs for the exact current src/bin/composer.json inventory. Historical proofs remain valid for their recorded source commits.",
-  "reason": "Repository, installed-package and upstream checks passed for unreleased source 0a7cbc8, artifact format 97. The earlier Laravel 12 strict compilation failures on 80a2ad4 and d5c4c86 remain separate. This evidence covers the tested behaviors only.",
+  "reason": "Repository, installed-package and upstream checks passed for versioned 0.1.0-alpha.5 rehearsal source a0964f9 on rehearsal/alpha5-a0964f9, artifact format 97. Its Git tree d9207622556205dd823c6b1bbda46c400075a81d matches release proposal 73d29254a70fe9063c3bcdd772ab6a70eb878c49. This evidence covers the rehearsal only. Native skips, warnings and shared failures remain recorded. Scope is limited to the tested combinations and behaviors.",
   "required_runtime_pairs": [
     {
       "php": "8.5",
@@ -23,44 +23,44 @@
   ],
   "proofs": {
     "repository_ci": {
-      "source_commit": "0a7cbc8cb3a50ee45583b406433e9c68d504712f",
-      "evidence": "compatibility/evidence/ci49079339510-tests.json",
-      "sha256": "df2540bf67d6fddde92556af050a344d43667cbf49ef60634c65314f324bcc8c"
+      "source_commit": "a0964f9b459cbafdfa03a7f3300d727e4de003a9",
+      "evidence": "compatibility/evidence/ci49124016466-tests.json",
+      "sha256": "701ff2dd5d07a8689c17a1dbe5592b101a4639e23bbe1e71c3768a786c0d66b0"
     },
     "installed_extensions": {
-      "source_commit": "0a7cbc8cb3a50ee45583b406433e9c68d504712f",
-      "evidence": "compatibility/installed-current-0a7cbc8.json",
-      "sha256": "2ae66f6ed3c7dbd5287ada73f8ad31fc7c23947167d517fed3430706b8ca3586"
+      "source_commit": "a0964f9b459cbafdfa03a7f3300d727e4de003a9",
+      "evidence": "compatibility/installed-current-a0964f9.json",
+      "sha256": "dc715215b5fa5bca2308d38c69122f8624aa256122675212d85ec71fa1ea5eeb"
     },
     "upstream": {
-      "source_commit": "0a7cbc8cb3a50ee45583b406433e9c68d504712f",
+      "source_commit": "a0964f9b459cbafdfa03a7f3300d727e4de003a9",
       "reports": [
         {
-          "evidence": "tools/upstream-tests/results/ci49079338639-php8.5-laravel12-full.json",
-          "sha256": "074900689d98d8ddf734df071cf2e9032755f3d27596419aed6184a9d753c00b",
+          "evidence": "tools/upstream-tests/results/ci49124016434-php8.5-laravel12-full.json",
+          "sha256": "7d11c665e251e20efac7d29fb21cef5adae10eb9cacdcd4fd4489fe5b8e2829c",
           "php": "8.5",
           "laravel": "12",
           "scope": "full",
           "instrumented": true,
           "retained_evidence": {
             "full-elide.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/full/original/full-elide.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/full/original/full-elide.activation.json.gz",
               "compression": "gzip",
-              "sha256": "e85a94baa6d492894afdeff0b56f09362cbca2e464c642ceddd347fcfc1c888f",
-              "size_bytes": 3180,
-              "original_sha256": "d8e8fe975b1e2b9265cfbf82235f0aadc728414f1d7807d26166e5c4602ba56c",
+              "sha256": "6cf78b080b862bff370c43cf33bf9f5b819c4517110100b926615712b4034078",
+              "size_bytes": 3181,
+              "original_sha256": "cb0189758e29fcf146bf0bdfaaf36f056885f07473e7237cb2b3988335b1fdb2",
               "original_size_bytes": 18815
             },
             "full-elide.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/full/original/full-elide.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/full/original/full-elide.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "9d460fe14cb15a72023ebeabf232aed8143259904e2abf5bf8b78cd8857b8019",
-              "size_bytes": 284923,
-              "original_sha256": "ee6a7a99189610b27cf8b4f5779b8f30f83bf39be14ae2d20e8c60ad9da880c5",
+              "sha256": "d7db5e6a40b9b08c0b91b15e8c44de861ce18ff0ae6512e755a24d64076ee4d7",
+              "size_bytes": 285314,
+              "original_sha256": "e615a3ad550b6f8b6453b2103f2e9bd32a73a110523a54f0e6bf56ba1fe77ca2",
               "original_size_bytes": 4866167
             },
             "full-elide.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/full/original/full-elide.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/full/original/full-elide.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -68,31 +68,31 @@
               "original_size_bytes": 0
             },
             "full-elide.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/full/original/full-elide.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/full/original/full-elide.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "c10749ec62e22dd2a373a3e597d1f5cd87349b32d6b398c6fd1710dbfe07f997",
-              "size_bytes": 1773,
-              "original_sha256": "99ac5285b4bac2ff1ddfedf2fa8ae8ae3428def7672bcc7949eaf537f5033476",
+              "sha256": "c77f1c1b38f70911276605a17ee9168e031fb423dc58f078fe6b836eef55a128",
+              "size_bytes": 1772,
+              "original_sha256": "3623e98872878b4d7c71e9bc4769d2391915565c13a3161a27613efead156f22",
               "original_size_bytes": 19411
             },
             "full-native.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/full/original/full-native.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/full/original/full-native.activation.json.gz",
               "compression": "gzip",
-              "sha256": "97038cfee362624f60a73545d9f2d14e1bc79addaba7665f5c741267b8cb39e7",
-              "size_bytes": 754,
-              "original_sha256": "c3ff671eb714edcb31c0958fb729dac0e941a41fdc78d3cc265bc0cd5c5cf65f",
+              "sha256": "087366b24639b5ba7e0776132518be7cb689bc1a40fb29823c0c109664efd664",
+              "size_bytes": 753,
+              "original_sha256": "6eaaac84d34b566ba72126284580c919e82bff9d636e5c8ec404c3f4929dc36e",
               "original_size_bytes": 2324
             },
             "full-native.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/full/original/full-native.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/full/original/full-native.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "76e94d61a77abd50a8a41c3298c3da4d1a9b654506d5df2edfae76eddd4607f4",
-              "size_bytes": 284772,
-              "original_sha256": "6d94aefe43fef502f0b17aa4d667917cb3b5f687451aeeb2475e7ac8579d3311",
+              "sha256": "622124468fd65a6ec4fd37a99929dfa378d5d248d3295617402f412aa2674e65",
+              "size_bytes": 285026,
+              "original_sha256": "7585ddc217250385e1d1ac9e63a09a9d95e55b88ceb1404a448e24bd963f067f",
               "original_size_bytes": 4866167
             },
             "full-native.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/full/original/full-native.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/full/original/full-native.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -100,49 +100,49 @@
               "original_size_bytes": 0
             },
             "full-native.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/full/original/full-native.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/full/original/full-native.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "78e9fc44e3a31db9aee8aaf9a07f563021d2bc1b97f8aa29d6684d9881bc1229",
-              "size_bytes": 1773,
-              "original_sha256": "eba5a7c2b6d63ddab698ca5f537563cf9c6084bd6bbd0d4df734bcd84d717839",
+              "sha256": "acee7e1cbc186e3cf0469068657cc9ba744ac6375ea5a65832acd02f9bea4edc",
+              "size_bytes": 1774,
+              "original_sha256": "1bf883f857cad0d957886788b2810b81fc1fa34a84408ce1468929c999ffc51b",
               "original_size_bytes": 19411
             },
             "results.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/full/original/results.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/full/original/results.json.gz",
               "compression": "gzip",
-              "sha256": "4f38baabeecccdd835ca1216821e13983a578427fd49f81d0ddb27fa440e664e",
-              "size_bytes": 285615,
-              "original_sha256": "02ee01216d521b949e4b732fb8ee26839c5a515088c7e37e6952455a7a451cd9",
+              "sha256": "5619010c70b067d9a43b6016ccbb79e7823046185d8c3deb277d3c1e9c217848",
+              "size_bytes": 285604,
+              "original_sha256": "8e7d8607b48496f9503ef48924790f5d6c616dde0aba27a2561291b775e9021a",
               "original_size_bytes": 5495539
             }
           }
         },
         {
-          "evidence": "tools/upstream-tests/results/ci49079338639-php8.5-laravel12-production-selected.json",
-          "sha256": "b46b3ad4f08a208989af42e5365d357c503f81e90d5346539b639eec14fb037d",
+          "evidence": "tools/upstream-tests/results/ci49124016434-php8.5-laravel12-production-selected.json",
+          "sha256": "ae408ca9a43cc9dfaec970aef3643f3a946eab22ee8333ed3d294eda4c6f54c5",
           "php": "8.5",
           "laravel": "12",
           "scope": "selected",
           "instrumented": false,
           "retained_evidence": {
             "container-elide.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/container-elide.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/container-elide.activation.json.gz",
               "compression": "gzip",
-              "sha256": "28162dc3f6193b1e5e38c6b9ad4e7981e2fefe6e605a8eff0cfbda5777def385",
+              "sha256": "1cdbc8f1297a0121933e27da8c0a3513a25f8233ebab8e6d5a96d2db93ed2ebe",
               "size_bytes": 737,
-              "original_sha256": "4b0f0920b7161a62aa0a55594f343e667e2606307c7e3aa96eaa17c3c1f82e52",
+              "original_sha256": "0151d796d3d52517018746d3443fd2678751da47c8dd9f4fc36c9af6dd53c5f9",
               "original_size_bytes": 2161
             },
             "container-elide.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/container-elide.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/container-elide.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "5003ac643569e5c8cd6ecafb9ca98da594f447123cc94fca2bc012abb9482800",
-              "size_bytes": 4522,
-              "original_sha256": "0f194d4e9af19b185418a8175d811a89f4a94c5df25002346cda06d5f7852aab",
+              "sha256": "70bf6504e927cc9568dfaf13025dc8b8020ae3d583e6070ecf9f07377ec37011",
+              "size_bytes": 4521,
+              "original_sha256": "bf72480c551151c20454ab68360c48b34e030e7dfe174bc1007221edfac7e5d5",
               "original_size_bytes": 60885
             },
             "container-elide.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/container-elide.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/container-elide.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -150,31 +150,31 @@
               "original_size_bytes": 0
             },
             "container-elide.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/container-elide.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/container-elide.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "16a8bc0e1a614a7d6e0546836ca6f09ded90a51c3098e76081199200a8ad4b24",
+              "sha256": "c1749a5d907e264fd4b841e0fbbd89e1cd0767e10ffc62f45083b2f399190216",
               "size_bytes": 254,
-              "original_sha256": "92aaca3aef76789dd528f7708f75ee7b6f73f1389de7e1e563b159828344e10d",
+              "original_sha256": "9a0f43e22087d35e502da5be03ed1fa9813be421bc6c8f5722be552875fc48de",
               "original_size_bytes": 556
             },
             "container-native.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/container-native.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/container-native.activation.json.gz",
               "compression": "gzip",
-              "sha256": "3f67dc3fd34ab05dca79e64e656dd0b5a92ffbb19cde5863e7ed323d7eb01234",
-              "size_bytes": 731,
-              "original_sha256": "6083580956eef8417b0fb75414d4bb0effa1d2d993d56a249fb6c1b1e55b310c",
+              "sha256": "fb2f59442be7ac58f5dadc8dafbe8821c1594cad0ea92e22e3b5317c99218dff",
+              "size_bytes": 733,
+              "original_sha256": "b17e9f66470c21e1d20dbd303a8c68b28c357511a0c6f39d9d374ff14bfc5b10",
               "original_size_bytes": 2116
             },
             "container-native.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/container-native.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/container-native.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "2c2c7d3f9817f8c7f747c67d48acf3dbe68d42cb5b92f933ece2f709c3c298d4",
-              "size_bytes": 4533,
-              "original_sha256": "b21bc9884c08274b676037392246c5bc19a49a63fe89b78c9cf80cb4201e9ee0",
+              "sha256": "db6850b20f26c3c47ce73d62017f4a84abd25aa1118dbe1d38985b43618ad71e",
+              "size_bytes": 4535,
+              "original_sha256": "38b41407f735266d933843e6f53e01a4aaffb4d0196b500f0c62697f17900904",
               "original_size_bytes": 60885
             },
             "container-native.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/container-native.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/container-native.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -182,31 +182,31 @@
               "original_size_bytes": 0
             },
             "container-native.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/container-native.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/container-native.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "2ef103b0355497cf27870f4fc50aaace2bdf13c39207b1bcad32cc4d1f76bcb0",
+              "sha256": "c1749a5d907e264fd4b841e0fbbd89e1cd0767e10ffc62f45083b2f399190216",
               "size_bytes": 254,
-              "original_sha256": "53e8d53956b8a5888a9b5e75bd5e828471fc80be836b37b64662a8e92a730cdd",
+              "original_sha256": "9a0f43e22087d35e502da5be03ed1fa9813be421bc6c8f5722be552875fc48de",
               "original_size_bytes": 556
             },
             "pipeline-elide.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/pipeline-elide.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/pipeline-elide.activation.json.gz",
               "compression": "gzip",
-              "sha256": "284b1427f44a4ecdea8f8fc9e90add703b55a1c2b0cf84d2df386978a05ea1b5",
-              "size_bytes": 731,
-              "original_sha256": "6a4a598d20dddc9cec2942b90d6bd764a4c6a18fc69eab41558e951ef5f74a12",
+              "sha256": "aac1361bc2fe54b48b64ff85fc19725cf4721129b4909eb39003d566dd90206f",
+              "size_bytes": 733,
+              "original_sha256": "62eb199644c60f932126abd9f11645b5082cba84ab446f3754004a7869a2eedd",
               "original_size_bytes": 2354
             },
             "pipeline-elide.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/pipeline-elide.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/pipeline-elide.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "9249c35901660669263b3b02861128b8b036941894ef6b0e492f7b8a2bde39ca",
-              "size_bytes": 938,
-              "original_sha256": "6a34b2bea35b91045c5bb648a2e4550f87dd761cfdf70f54f583ed38d062395b",
+              "sha256": "380e95ba9bb3d2879fe88c1f6649492c1b9bc85c98d9902684a446eb609e94b3",
+              "size_bytes": 935,
+              "original_sha256": "3fefca8642f80b348cd8786e5e4d02ea62a3c28640fc16a0f03d39e405f4d427",
               "original_size_bytes": 7917
             },
             "pipeline-elide.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/pipeline-elide.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/pipeline-elide.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -214,31 +214,31 @@
               "original_size_bytes": 0
             },
             "pipeline-elide.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/pipeline-elide.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/pipeline-elide.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "07d5f6f62718d1fd68c59d9ca1a298643a067c30df27c06adcf22fee97ae94e6",
-              "size_bytes": 226,
-              "original_sha256": "447888caa2272b945271a129e78e3f9e64c8182d695e81391a1f14f9e5874846",
+              "sha256": "a8f8a3fb2203d16aa84f5aa498215226537c2f1fd091612df6c82889bf5fb290",
+              "size_bytes": 225,
+              "original_sha256": "62a787c9eb030e2332889b95ae7c660c054da869fda0201fe337d124309502a6",
               "original_size_bytes": 310
             },
             "pipeline-native.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/pipeline-native.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/pipeline-native.activation.json.gz",
               "compression": "gzip",
-              "sha256": "bf124a37cbf9f7adec9af45a1ed39d0c08ac7e58e211526ad09c4ca5f2c76150",
-              "size_bytes": 732,
-              "original_sha256": "be2f9ad21f5392223d826cf3b3053b3847e94e0dd6b131a2f2d88177c19493c8",
+              "sha256": "94f7ef7ccea9f1fe477347af90b686d22e731b1db280b5c01059c6372221a2bb",
+              "size_bytes": 734,
+              "original_sha256": "81b76d10bfca2f6dfcde4d8bf5c03130e275370cbe71f20f8a16ee9c853d111a",
               "original_size_bytes": 2269
             },
             "pipeline-native.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/pipeline-native.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/pipeline-native.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "050d0d4e498ad261cb607f70f52c840a73428ad8cb2a794ade9870afe21aaca1",
-              "size_bytes": 938,
-              "original_sha256": "7d6ea46763b79206073be100e942b99cd7a7c52cb43dc31295bf7a983179cc1f",
+              "sha256": "4016fc5d8d0637940d65afed02af85c3706e245ff77119b8b5adf2d40de72752",
+              "size_bytes": 945,
+              "original_sha256": "4d8c5297f1d328f792d3ec566397691e1c7f4a97a2db4ad4162e148712a1a1ae",
               "original_size_bytes": 7917
             },
             "pipeline-native.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/pipeline-native.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/pipeline-native.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -246,39 +246,39 @@
               "original_size_bytes": 0
             },
             "pipeline-native.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/pipeline-native.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/pipeline-native.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "923ffe4bdf21cd760d47d923529917fbfd38ed456686e1059c47de1c308ea7ad",
+              "sha256": "160cc365b828a5c3bca24156cb8e1ceb16f0f87f65940b19444f0accf6d06c42",
               "size_bytes": 225,
-              "original_sha256": "edec0d09e7a929bc6c706112f2a4a6cb8bdddd664fd9c3b8a7442b95394072a7",
+              "original_sha256": "b7f3e2c7afa8ca7693d59978e59183ac249543199617ade43604cb98bd94d7ae",
               "original_size_bytes": 310
             },
             "results.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/results.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/results.json.gz",
               "compression": "gzip",
-              "sha256": "186b9e4ae7a7055a5fdf07e5d1855c675430debf6a631a3010c62f4999550ff1",
-              "size_bytes": 80568,
-              "original_sha256": "18b24695a8059c66a4696e156b8e72dc14e44f138788fe2499ca44668f981015",
+              "sha256": "b0e18a8b6a4182eb3d18d485927c37008de8d3222ea126d52587298e2409096c",
+              "size_bytes": 80570,
+              "original_sha256": "93a82ee8aa326339bfc179624687ae5535bc377271369e5ac452349fc4a164fc",
               "original_size_bytes": 1520840
             },
             "routing-elide.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/routing-elide.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/routing-elide.activation.json.gz",
               "compression": "gzip",
-              "sha256": "43fa9e065c11c1b345886c24fec411aa36d87d61db8d6176931521afec02eb89",
-              "size_bytes": 740,
-              "original_sha256": "59703f5fe6e6a632a8984cfe501682944d255853a7c218fc841b6bfcc7e7f91f",
+              "sha256": "bea6fd2bc1c6532956c8fc180d5580eb8a4b34d56436e6cbbad5ab431e5302d2",
+              "size_bytes": 742,
+              "original_sha256": "e8659f1b1b0ce3664b4f2695ea4fc3a997e0327c996d95793fe68a7fd1818382",
               "original_size_bytes": 2258
             },
             "routing-elide.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/routing-elide.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/routing-elide.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "084e28f52647d3f889a4cd0a0804a5f5138b35078733fb8bc43b37a458e887e9",
-              "size_bytes": 7991,
-              "original_sha256": "87056aea4910ccb8bcc2d46a97cc99e4517ef1393e146104bcb85abef5bda66a",
+              "sha256": "1c097b03221bf625f4a0a2b4b7d7e5a8d23465454faec647aecc2616d024973d",
+              "size_bytes": 7978,
+              "original_sha256": "565935b7116e3eb62a7a70757f81add180d2f7dd4311c7e9318ccfc89604a030",
               "original_size_bytes": 127666
             },
             "routing-elide.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/routing-elide.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/routing-elide.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -286,31 +286,31 @@
               "original_size_bytes": 0
             },
             "routing-elide.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/routing-elide.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/routing-elide.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "2f0de701b2a610775c27a27f35e9dbd7cb03b8e8f582353f73d4e2ab758a0c09",
-              "size_bytes": 975,
-              "original_sha256": "8b083f32695777a058622b4d2ff491fb83f1aac4a5bc9c966a35ac68f866b603",
+              "sha256": "1b5471daefbeca5202ceedf8bdf0105eb69fc311ffc98cfd64c5a5170e0646a8",
+              "size_bytes": 976,
+              "original_sha256": "6f0e6f6c732510cd2c74dbdc22c6e8a111f29959e4a17b3ff5576c62e63a072a",
               "original_size_bytes": 20788
             },
             "routing-native.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/routing-native.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/routing-native.activation.json.gz",
               "compression": "gzip",
-              "sha256": "357b9b22b5707916b22ccae61a78b5921620281c3885b7242ef18401a177b3e3",
-              "size_bytes": 738,
-              "original_sha256": "bb3ffd6b14d6d99237ee939870c72c046b33aa41ed164338ac3d714181448215",
+              "sha256": "43cd807cea85d73779d760a1e9d9e496aebc6230ca2f431468b55b9b1bf587ce",
+              "size_bytes": 739,
+              "original_sha256": "2da3cfe4ee43bb0c6c986dc16eba16d2ec4c9551475e6a73cfdd9c93b9dbe634",
               "original_size_bytes": 2191
             },
             "routing-native.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/routing-native.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/routing-native.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "50c2ee47d3497c65c9dc0aed02685dfcfd5494b559a4f90f4b6e0f3d0be55f7e",
-              "size_bytes": 7962,
-              "original_sha256": "97efb30ba1c0ebae119329c4b666e3a477fd6016749ba83e2ae265d9a1c7930e",
+              "sha256": "4723dff164d257b096acd86fea27f4d6f66caa59a21fa5e4decddb93d217a1cc",
+              "size_bytes": 7968,
+              "original_sha256": "2a37ab3341e730a4941d7453ff836bd2bcdb58a69ff0e230f089111c248f8b71",
               "original_size_bytes": 125766
             },
             "routing-native.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/routing-native.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/routing-native.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -318,31 +318,31 @@
               "original_size_bytes": 0
             },
             "routing-native.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/routing-native.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/routing-native.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "6ba23b1bb9218d23ada677f82978ad94cac5323e1aaeaf4a2537eb6528ea9975",
-              "size_bytes": 954,
-              "original_sha256": "efb6379e1679bb85d63b66db6371101b7c429e1cc48b238e0a39f9775a660407",
+              "sha256": "c13832d9e01e9e250ecee9e3ecaa6b4b1dc35187570acd616c60d49bb421b35a",
+              "size_bytes": 955,
+              "original_sha256": "dbfd7283f8d0d456984b4810abf63e7680aea5dd58314680538721c840520195",
               "original_size_bytes": 18888
             },
             "support-elide.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/support-elide.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/support-elide.activation.json.gz",
               "compression": "gzip",
-              "sha256": "c4a14e1664978ab2bdcc140531d4dcab95e008cac26f650536c3237077c9473f",
-              "size_bytes": 731,
-              "original_sha256": "8e6ea1761889941c0a8be523f48c372535b541f2a2fc88fd1fec7bb04d69c387",
+              "sha256": "7248ffdcdac983bfc24d4b74a6651764a5011630ca114fa94a3962044ca63532",
+              "size_bytes": 733,
+              "original_sha256": "dfd29524eb503c9c4daa11665f3eabf1546757f53e0e9cc316a4fc762d75afdf",
               "original_size_bytes": 2354
             },
             "support-elide.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/support-elide.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/support-elide.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "4bdaf9e35f8dc4b2af1ad24297810699921e292282cdd0de5db6ef3a5f7d2d90",
-              "size_bytes": 36179,
-              "original_sha256": "cf4aa8e70806e2dec67e07be255bea57d9ed52f186f23cbd2b0111e02a238d13",
+              "sha256": "a1914dfe7d48e7313bc843dd3368b1dab9cbacbed40fc16f7a69ae6484268db4",
+              "size_bytes": 36248,
+              "original_sha256": "388cdd88e419d7d741148922cf22cd7febc0e9a5292e3e50f52c94be55a26970",
               "original_size_bytes": 699222
             },
             "support-elide.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/support-elide.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/support-elide.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -350,31 +350,31 @@
               "original_size_bytes": 0
             },
             "support-elide.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/support-elide.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/support-elide.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "3d8ab136f5a108ccffef2c423ab65946b82f202ca4583ac4a1cb5d5c0a9b2a85",
-              "size_bytes": 507,
-              "original_sha256": "485f9825dedcb93e88110cf74c2319ac743c501300639ed523d55b30bc678a6d",
+              "sha256": "fb261a26140ed9557b2b7c20cf6325f17e93ce38d4662c22c9921fdfff11862e",
+              "size_bytes": 506,
+              "original_sha256": "4f186db9a3844924bbdbe3518b27b95ea6474af94d77889c80825a303f6d62ad",
               "original_size_bytes": 3036
             },
             "support-native.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/support-native.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/support-native.activation.json.gz",
               "compression": "gzip",
-              "sha256": "aa658f28fa52317ad9c734d6d1a4b1d545232a6b9aec6834d6b9e0f09f9cd612",
-              "size_bytes": 733,
-              "original_sha256": "2a0f5cddb24379a5e3acc1b4a43605b1c2c78ea6afbe3f9a1385ffdbeed689b4",
+              "sha256": "392b07d54c6aa7054109686a167bb4a9a59bd1debb94410ed83c7c55aeebd85f",
+              "size_bytes": 734,
+              "original_sha256": "ef3f837ed7173ba3e7f916e686f81ec825024f240521be5b2500f557b663f577",
               "original_size_bytes": 2269
             },
             "support-native.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/support-native.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/support-native.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "850465c143ca7d19167f94b114deabe94d3972d109d14790b8ee8d00a8780f1f",
-              "size_bytes": 35952,
-              "original_sha256": "71a17a223415c6474187f39468192f020021d6825ca3ae1039bc2115a686b0a8",
+              "sha256": "ff3e01703fac362d8aebe76d3d0d2c1c00d96cc67f0f6656a32654b77a1c5ca5",
+              "size_bytes": 36079,
+              "original_sha256": "e6c6a91c292a058e480e206659f90d4e902ae5bea03081c9e2f725a7bdb08f78",
               "original_size_bytes": 699222
             },
             "support-native.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/support-native.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/support-native.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -382,31 +382,31 @@
               "original_size_bytes": 0
             },
             "support-native.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/support-native.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/support-native.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "040cfadf7f07145e6b8b900aa295608ffd079e357d441d149943b10d51fe68ca",
+              "sha256": "e81d848f4f2ed26ea21830468056bb19610d254310e2628a0f4214467130c5d8",
               "size_bytes": 507,
-              "original_sha256": "1ed4c66c25cbbe2fc9cfc07362e55dd52883a9263ee9b272d378439fd1d74aeb",
+              "original_sha256": "857ed7819a95d434248d4e9f535a1d1315276ac83793fc505d6f48e517f851d9",
               "original_size_bytes": 3036
             },
             "validation-elide.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/validation-elide.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/validation-elide.activation.json.gz",
               "compression": "gzip",
-              "sha256": "b1bc6177523c27790c0fdf4fce584e355d37fab2954b3456055bc1559a658533",
-              "size_bytes": 741,
-              "original_sha256": "6a4eee6023aa8c19bbbe893a5e8e4916443f9de061496bca62d192b5cbee60d2",
+              "sha256": "5fa584f7b0834dff2ca430460fb38de4e91d2674949087bf7240f3938522fe70",
+              "size_bytes": 742,
+              "original_sha256": "6ced9f0f5f35389b313df84c481b10ead1cd53e60ea5ee8b32ee06c927102d40",
               "original_size_bytes": 2154
             },
             "validation-elide.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/validation-elide.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/validation-elide.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "309ecc60684afaa83de17560cd6418ce47addf5f49275ab484559a8c9ffb7b0e",
-              "size_bytes": 19115,
-              "original_sha256": "5e19678f4700c39ecdd28425b8ceeadaaae69f7a7e66bf5a8ab4d216c1a93413",
+              "sha256": "22ac3b60e7277c033351f0b75ee8b47fe45ef6e2784f1ddd57ae1d12300de807",
+              "size_bytes": 19243,
+              "original_sha256": "5ce48d52222fd1fde0a7f1b0533f3149a41deadeca028a553344570560b0d985",
               "original_size_bytes": 431026
             },
             "validation-elide.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/validation-elide.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/validation-elide.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -414,31 +414,31 @@
               "original_size_bytes": 0
             },
             "validation-elide.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/validation-elide.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/validation-elide.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "c2d748c8b1d2fabe534390df5d04e930b9ba51d2ec0ae37f94a6f49ef3be8abe",
-              "size_bytes": 436,
-              "original_sha256": "7811282869cc34891f508fb26d1253c1e759778321f14d706aa1646aa7f1c766",
+              "sha256": "7b7f6dcb008e84375f4091e8bcb51eac28d87f9fd73a59b4aaa0f51a9ecf572f",
+              "size_bytes": 437,
+              "original_sha256": "7a1b918f9a3ee6d0d37a49f83b35da3f8ebde30e22dee10c2c47369368fed28f",
               "original_size_bytes": 1982
             },
             "validation-native.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/validation-native.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/validation-native.activation.json.gz",
               "compression": "gzip",
-              "sha256": "0c1b09437394b49b911b0c27f0ebd1efef1e5bd98abe7f505fb0fb7288a355be",
-              "size_bytes": 728,
-              "original_sha256": "49cddd5b4f0aad8c0d539562717217cd980c0a7c478c9b6194ae748ff4bed6e8",
+              "sha256": "53f39014a0a969d0825ccd317f7cc1ebea14e1a6e6223ef38f07d838191bf5c4",
+              "size_bytes": 730,
+              "original_sha256": "0c8adb294f8d9b2d715a7013831cd51b32e3eaef287f4cbadd938ee26a074422",
               "original_size_bytes": 2119
             },
             "validation-native.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/validation-native.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/validation-native.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "642186bc5d8cca534affb79acb7fc500be35ebf326be95d524e34ccb35c509c9",
-              "size_bytes": 19148,
-              "original_sha256": "71f92ecd792906e905f88be053860fe254c699a1de410033044172bd47343d3b",
+              "sha256": "09b00bdef4a4851067f4ac6e0c2891c48957ac9b816c1ddbbd45f8cadf8e000e",
+              "size_bytes": 19216,
+              "original_sha256": "9dfb87ab545b54081553fbff7c94026decd3245118a9034b7bf73edfd81c54fc",
               "original_size_bytes": 431026
             },
             "validation-native.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/validation-native.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/validation-native.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -446,41 +446,41 @@
               "original_size_bytes": 0
             },
             "validation-native.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l12/production-selected/original/validation-native.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l12/production-selected/original/validation-native.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "ea090d35e02bbcddaffdf63e4bae15a97efbc7b9ee6be4b7a6a6046a7c0566ca",
-              "size_bytes": 438,
-              "original_sha256": "ea833899b006898928b77e6374a72829581b1740da7054459dc5fb0015bea411",
+              "sha256": "f51bb835474db9136843f56048c687b2bdbe7c2b283eda257d7bd8e02de0fb5a",
+              "size_bytes": 437,
+              "original_sha256": "94743abe90cd5d8ce5e3932e85e442fe3f70354159046a08d04ac045afbee0a0",
               "original_size_bytes": 1982
             }
           }
         },
         {
-          "evidence": "tools/upstream-tests/results/ci49079338639-php8.5-laravel13-full.json",
-          "sha256": "fe4cbdc8da29a6b2fbc809703fdb9133d3ab32752c4b78d3655c6df869bf0cfc",
+          "evidence": "tools/upstream-tests/results/ci49124016434-php8.5-laravel13-full.json",
+          "sha256": "fc6c7bfa11b25bfb5eb33d5d5bf6074367f3cf424b8c5c8e1982660d36718843",
           "php": "8.5",
           "laravel": "13",
           "scope": "full",
           "instrumented": true,
           "retained_evidence": {
             "full-elide.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/full/original/full-elide.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/full/original/full-elide.activation.json.gz",
               "compression": "gzip",
-              "sha256": "b82b954563c62fce08f987756c923c549f92d3535898fced91335fad37ee9462",
-              "size_bytes": 3359,
-              "original_sha256": "05fc236d777e406f3cd7c9884892862a58de7047178f451c06a4a502ade291fc",
+              "sha256": "af119917cb10c94bad512de8b112bce64d03510361983453635a75617c1ec7c2",
+              "size_bytes": 3358,
+              "original_sha256": "ac59294c342ee68c6484c2f5ce81c2fb33bab786a91b902d19e1f8eb8a89d490",
               "original_size_bytes": 20529
             },
             "full-elide.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/full/original/full-elide.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/full/original/full-elide.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "26a1a0af3f1124b21d946c9b1cc5f0572bf9762ee8a0f980b6094e14db099f11",
-              "size_bytes": 354576,
-              "original_sha256": "4df81a4ef27481c94bc484b99a9ec4a0c2724aec84df124c41919590b182f1f7",
+              "sha256": "7e3525330231f27683e0d31a3c794b8cfea046252fcfda2a4d159daba6f386c2",
+              "size_bytes": 357013,
+              "original_sha256": "031f0d8ddca09ac678ab895b9dc1e582b83218011aaf2902e2f695666689a5da",
               "original_size_bytes": 6023701
             },
             "full-elide.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/full/original/full-elide.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/full/original/full-elide.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -488,31 +488,31 @@
               "original_size_bytes": 0
             },
             "full-elide.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/full/original/full-elide.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/full/original/full-elide.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "1b6ee907470ae1831f418e5fffaa29251cecb0cefe2b05ed19e80f06719842d6",
-              "size_bytes": 1925,
-              "original_sha256": "e9062390f7995311ec4b350af07a4889bc3431b45a413b3770d2bf0b20a6cfa7",
+              "sha256": "de57e3a3947c06dc3708cc703c82fcb288fc03dda206e029db0104be1f85a1c7",
+              "size_bytes": 1924,
+              "original_sha256": "49140a97605fb610e0daf8ad34dc8daf9db182c7ecbff56b0ac6f51950534b53",
               "original_size_bytes": 23924
             },
             "full-native.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/full/original/full-native.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/full/original/full-native.activation.json.gz",
               "compression": "gzip",
-              "sha256": "8026ae67f94bf6a58db4a7eb171d4f60789a834653e23ef9c4ce5ab6b6540403",
-              "size_bytes": 785,
-              "original_sha256": "b2fcc75b2f894821e93f9472f18cb7139bb4869d857d3ea94affa470844d2c01",
+              "sha256": "80a962e77f6b1dcee4fbb084843e1502f3e3363a85f96ae513e370af7ba1d881",
+              "size_bytes": 783,
+              "original_sha256": "29d79365614c0e635752ee621921ba4dc8c40d8ac41e060a069e6076f5f78bc4",
               "original_size_bytes": 2633
             },
             "full-native.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/full/original/full-native.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/full/original/full-native.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "ec3817a6dfc00373fb77bdec07cb97dd361f249c47431da7f86f685ec7201c70",
-              "size_bytes": 354880,
-              "original_sha256": "33822ca26437b48ad2eec124b99fe5e41ba9256f20d9a4e1179c7f63c243bc22",
+              "sha256": "9060bc0d6c309c77f59bbf5c5495efb67f2b994f8fd6b6ae8bdf63955c5332b3",
+              "size_bytes": 356862,
+              "original_sha256": "fd0072bb15539b01cd7b668de931a6429ea3110685fd075406da3c60b5b05ea8",
               "original_size_bytes": 6023701
             },
             "full-native.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/full/original/full-native.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/full/original/full-native.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -520,49 +520,49 @@
               "original_size_bytes": 0
             },
             "full-native.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/full/original/full-native.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/full/original/full-native.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "02a92e92ac1d0bfb2e9e83f4a8b7bf4e41ad2e65445c88f04f38da9153d083d5",
-              "size_bytes": 1922,
-              "original_sha256": "578689afd2e8e694d613c6cbb126af1babb58b478791bdb05deee0386fba5273",
+              "sha256": "2f270cefb6ffb12fb202804eb866329727f676609b5d08b4d9e957693d404e49",
+              "size_bytes": 1923,
+              "original_sha256": "61afe706f339732089acbb656f6b496653097c870df849377d0154335a668093",
               "original_size_bytes": 23924
             },
             "results.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/full/original/results.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/full/original/results.json.gz",
               "compression": "gzip",
-              "sha256": "0151190fd331d236a723f31fb702ecaba77d8ccadea8b4fd1979aaa459c6bcac",
-              "size_bytes": 367533,
-              "original_sha256": "701731742fae5ff873804fbc4b283a764b74d74a3011b3b21354da0dcee32c33",
+              "sha256": "9c425cfbba4cb28705ba7723148839426a968a5407fe70525869661ca24a1d76",
+              "size_bytes": 367529,
+              "original_sha256": "ce5ba6cefd2e8ac8759c7adf8d70da46880e8a429000e940cc7cd6a57ad77011",
               "original_size_bytes": 6873103
             }
           }
         },
         {
-          "evidence": "tools/upstream-tests/results/ci49079338639-php8.5-laravel13-production-selected.json",
-          "sha256": "183b246346f06daa47f8a6b463befd68b140358fabf79674938012c3dd0d86c6",
+          "evidence": "tools/upstream-tests/results/ci49124016434-php8.5-laravel13-production-selected.json",
+          "sha256": "4c4e695292a19335c808726197346e03039265df8507626ed0638b75281b4720",
           "php": "8.5",
           "laravel": "13",
           "scope": "selected",
           "instrumented": false,
           "retained_evidence": {
             "container-elide.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/container-elide.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/container-elide.activation.json.gz",
               "compression": "gzip",
-              "sha256": "75d5a4a6398aa24bf536686809453ca7f7cce4da0dd54268944425933588fe54",
+              "sha256": "88e8d493769f252ed8596b98a38c79af2c1dc9345f6e1b001d4c522678f37c69",
               "size_bytes": 768,
-              "original_sha256": "c3cdeb72f77706ff5fbb415e712108978ab8bc9b92d9ffaee3b6d8092792816b",
+              "original_sha256": "1155b1395f709d32514daf84c1520baff3e32ec0e52bfb6aeae36f1d23c80b58",
               "original_size_bytes": 2477
             },
             "container-elide.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/container-elide.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/container-elide.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "26ac2924dbd5e9f11a9dbdb54678c2aff6199e36c88cf76c04d2f9f4a9c587b8",
-              "size_bytes": 4834,
-              "original_sha256": "11038d7892ddbc7e50339ff4f6f3b89759c525ce4196017a25c294e1b0e74700",
+              "sha256": "12163c7a0fee186da4184645782ec827227bc0bccfe7f3634b4d6acbfb1310c5",
+              "size_bytes": 4878,
+              "original_sha256": "2a33216804a2af4f4172aa53f90c58b7c50a68b2a3819a57d0037c5140b972bd",
               "original_size_bytes": 66358
             },
             "container-elide.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/container-elide.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/container-elide.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -570,31 +570,31 @@
               "original_size_bytes": 0
             },
             "container-elide.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/container-elide.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/container-elide.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "3e1de17d8931f61f9590bfb566b545b153fd1d498ea98d1803b46f71ad62cc98",
-              "size_bytes": 253,
-              "original_sha256": "c429f8b3127c48a402e06a17b14931125c333a0dc9c891f4a7f16ea8e0a14592",
+              "sha256": "3beed7c0504f44ea2b0898edae9eadaef450af17f4bdb65a9c7b11dc9eb00873",
+              "size_bytes": 252,
+              "original_sha256": "d5df9ab55fc7fa94cb22de8d38dd4a3a703b00f337b83d9e872a75a650dc2573",
               "original_size_bytes": 555
             },
             "container-native.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/container-native.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/container-native.activation.json.gz",
               "compression": "gzip",
-              "sha256": "12ce6e578fce398ed0afb3065f3d863c3a33876870f4f00d11672033ee844fa3",
+              "sha256": "5b2996f1bde633028912b01ea143e37c6038e98190859e884d15b4c32bd022ed",
               "size_bytes": 767,
-              "original_sha256": "fd44745200405e4e121a3635294749e2c9bab245a59e455089ba376caa546792",
+              "original_sha256": "b6c7c74d33e209d0413da0b82f1a6f179b16a2ce0305b21b1dc1b7bcddc06b2a",
               "original_size_bytes": 2410
             },
             "container-native.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/container-native.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/container-native.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "ad25762acfa5e7e3a00d0d43983a63801441c064febac47b04d7ae92bd53ca6a",
-              "size_bytes": 4862,
-              "original_sha256": "8ffc6af5d7f3aebdbfcab8811c5c1b72eca7777ee910b6dc9ec2471da5780355",
+              "sha256": "b7e14fbf39e02ecb0f7699ea00995b8711653bccc576cfb2bf85e4d1d40a7fd0",
+              "size_bytes": 4864,
+              "original_sha256": "8259781184823c6953d825a81d88c2dad9fb5422ff5c1bd97d540aeb3a06e518",
               "original_size_bytes": 66358
             },
             "container-native.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/container-native.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/container-native.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -602,31 +602,31 @@
               "original_size_bytes": 0
             },
             "container-native.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/container-native.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/container-native.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "500641c6837ee413d0636f6c41351c70b1a0882bdc987357cdafbfc6cde0310c",
+              "sha256": "c5b6670deafe1d02446cc6b3cb76b781f0e6fed58b50af6bcf90a0a63c0435e2",
               "size_bytes": 252,
-              "original_sha256": "a6b403b3efa2b82f7e8cd0d75c88287884951da58788a162d39b72cdd10d8b25",
+              "original_sha256": "4898863f3c5ae0a2a1e10d287a50ca402d70d32a1fd6fac3bb1c7d3fbd866bb4",
               "original_size_bytes": 555
             },
             "pipeline-elide.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/pipeline-elide.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/pipeline-elide.activation.json.gz",
               "compression": "gzip",
-              "sha256": "a7b40de8d73aaa1ea41bdab6e0651067118422798fb3426ded866c1c1133b099",
-              "size_bytes": 762,
-              "original_sha256": "fb75f54d31d8e4884f1b4316f4ffed8189537dbc399e0e224e6911a016a05dc3",
+              "sha256": "42191bb6285e3ea6cb12c2b9e29fa2bdfffd1737b00563cde3479fc93e1ef752",
+              "size_bytes": 763,
+              "original_sha256": "f485525efde4077132137e38c1a16b3c3999535be48f8dff2975926b4630a553",
               "original_size_bytes": 2277
             },
             "pipeline-elide.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/pipeline-elide.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/pipeline-elide.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "432feac6a60474fc0740b88fa8caf1605ebb44f05c22666f5b540861e2309991",
-              "size_bytes": 863,
-              "original_sha256": "bacf3d41693319c51812f5407e78263ed7a85a2f75b3f293061ee46329a1c7e7",
+              "sha256": "52b1a4a6d65f6d9aadefa1dae809e8f079d7f83c32ff4575ba053257a15f21ed",
+              "size_bytes": 866,
+              "original_sha256": "e6a343afc1fc92f1a7b72601f5cb9b60ebd3a18d3be539f35d3631c77df54020",
               "original_size_bytes": 6917
             },
             "pipeline-elide.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/pipeline-elide.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/pipeline-elide.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -634,31 +634,31 @@
               "original_size_bytes": 0
             },
             "pipeline-elide.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/pipeline-elide.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/pipeline-elide.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "a12ac0d1b5b962e36a4a6f728d8646667136a6daaaba15cbe8d83660aa5e0405",
+              "sha256": "4655c3781577144b792b738132f5b97a15ed289fdd5fc4d99ad3a30924939a96",
               "size_bytes": 224,
-              "original_sha256": "b88959796b0b8a3b3ebb92a9a5ff7d5626117556886dcb8f6ffc683fe7407491",
+              "original_sha256": "51e6d2e14e57a79600a0e21d217b15296a82129cd2257d96233a166753af5569",
               "original_size_bytes": 309
             },
             "pipeline-native.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/pipeline-native.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/pipeline-native.activation.json.gz",
               "compression": "gzip",
-              "sha256": "80b06742096fb39d519c1ad4de185e43ef21bc73d51f26086a664bcf85b4da5c",
-              "size_bytes": 747,
-              "original_sha256": "cd3ebc49e7bff938bac0a39fa8eedec00de7e032fff5f12f2698d9fafb892836",
+              "sha256": "307237f30f8fabd49e499c1511477ce04a0bf2bafb03e0679fa0055a271470e2",
+              "size_bytes": 748,
+              "original_sha256": "c70271fe4d59d1cb63d7fd6c093e6760502fb4a47c0974207ff8dd766d3e5a12",
               "original_size_bytes": 2260
             },
             "pipeline-native.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/pipeline-native.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/pipeline-native.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "14c35a0edc6267a156c3e75563d7e81a9dbf17d7309ea1a0b7b266c1a13eecf3",
-              "size_bytes": 857,
-              "original_sha256": "679035c3b18c94174f1347c9d108f8664a75dd244e3761d479be681b3847098b",
+              "sha256": "396bc3a2473a202c442a6f67e27875e375cb88004978b003a737f07f5211624b",
+              "size_bytes": 860,
+              "original_sha256": "07a2f1af1445242194100a0666e4e0924ffed164816ebf1696e5cad5fa86cb7e",
               "original_size_bytes": 6917
             },
             "pipeline-native.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/pipeline-native.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/pipeline-native.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -666,39 +666,39 @@
               "original_size_bytes": 0
             },
             "pipeline-native.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/pipeline-native.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/pipeline-native.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "d434dbe8d1553ba5bfa921fab3bf440441ba9a6bfe3bc34d65d7e4909be7152b",
+              "sha256": "4655c3781577144b792b738132f5b97a15ed289fdd5fc4d99ad3a30924939a96",
               "size_bytes": 224,
-              "original_sha256": "5e0692691b8fadefb810a57f4f26cb7124a20252780c06562ee8c91e267efa6d",
+              "original_sha256": "51e6d2e14e57a79600a0e21d217b15296a82129cd2257d96233a166753af5569",
               "original_size_bytes": 309
             },
             "results.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/results.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/results.json.gz",
               "compression": "gzip",
-              "sha256": "9af347c243abc77b3305903d8d8d773ac18bccd950148a850744aa0782be24c1",
-              "size_bytes": 88106,
-              "original_sha256": "1058977425d1e283756fe5328bfdd29b0a0923aea7e349e41aee51a9e39d14c2",
+              "sha256": "87f040beeb7b55658a1da0132d194d6ae7328de25a7ef86682052712a7748583",
+              "size_bytes": 88115,
+              "original_sha256": "4886c66d850254410712a607f961c508b28b302493da582c6773c3e59676ed00",
               "original_size_bytes": 1686157
             },
             "routing-elide.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/routing-elide.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/routing-elide.activation.json.gz",
               "compression": "gzip",
-              "sha256": "7db8e154c0604e04e10bf60c1a7c500476639024f223af3e90ed1bdfe9483b6c",
+              "sha256": "ec4cfc3387062c43ebc68a7cbf280d043c3ec28ea21ae3be84c0d53245994568",
               "size_bytes": 775,
-              "original_sha256": "faa58cd76f2fc5a41091d9844afcfdf0c8cf3414da4d100575cb1a3fcce51243",
+              "original_sha256": "23f01bb9f05b4055527c058e6199e4d3b0a9ce54673b6edc6ecfc7678c0977d6",
               "original_size_bytes": 2588
             },
             "routing-elide.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/routing-elide.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/routing-elide.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "4fc642288e0288ed00a0f21789d1254608480196645bb79f1c275d7c6747ee2b",
-              "size_bytes": 8296,
-              "original_sha256": "120f93e7aa1c29a08266967e155a9dbdde0768a13620180a707b328517dbb4db",
+              "sha256": "04d53a15ef98119c48c179f305449852c18e29c4257032d59bd0b8156487587c",
+              "size_bytes": 8310,
+              "original_sha256": "49afea5d3f9aac5be9523b86490524e0f79467e4e93835cbcc7ddf1f0fdfa3ac",
               "original_size_bytes": 119392
             },
             "routing-elide.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/routing-elide.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/routing-elide.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -706,31 +706,31 @@
               "original_size_bytes": 0
             },
             "routing-elide.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/routing-elide.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/routing-elide.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "04ff8908c1a12ae21d5587f18557ff54983bb02e6ddf828172739a7d09018258",
+              "sha256": "0f4760a3e9cc08ef52ffb17d13d37c447640fc53704011766497e8468b5e649f",
               "size_bytes": 278,
-              "original_sha256": "93595fcbc7d2ac145be44bc3c6b1c1942fd279d9037991688894546a6f9c31dc",
+              "original_sha256": "3d751e050abcac5d416f325c69cad39099be40d2e8530d46a65f3c6f9f3dc50b",
               "original_size_bytes": 797
             },
             "routing-native.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/routing-native.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/routing-native.activation.json.gz",
               "compression": "gzip",
-              "sha256": "57bf8aa7d7fc64cede1698bdf7aec221b7566809857ff532ed7573606cd04bc8",
-              "size_bytes": 774,
-              "original_sha256": "2420e3579a46561691cce3057b269677b171f1f9bf701e8ccce8b5c4f44938e8",
+              "sha256": "1f106885fcf58dcdf035fadce8823c1541cd557e293568533ccbaa17d07cbab0",
+              "size_bytes": 775,
+              "original_sha256": "5cd475c0bbac1333e2d6a2be1919f2edfcbba5940fab8540e949d921c0dd3d02",
               "original_size_bytes": 2500
             },
             "routing-native.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/routing-native.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/routing-native.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "41ed528defedd685ba831e4556609dd40e319f3172d9ff8cf6f952a31c3bbe64",
-              "size_bytes": 8375,
-              "original_sha256": "e66918730929b9ada86a3d0456c1e02e3df87b2479b45f6c637cfc92b9399a3b",
+              "sha256": "3d2ab4a54ef22ee5e5b35d939f1819de5e67a811d732b184d6b29a7dea4eb7fe",
+              "size_bytes": 8288,
+              "original_sha256": "1cc5ab0310d3fc273c6970d392772a6499d4fa8e477763eb4973e847cc9577fb",
               "original_size_bytes": 119392
             },
             "routing-native.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/routing-native.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/routing-native.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -738,31 +738,31 @@
               "original_size_bytes": 0
             },
             "routing-native.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/routing-native.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/routing-native.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "68e8deb02fd68fbf222f0c159b2d359d01f35204fc2efbd44d196ef0f1d63037",
+              "sha256": "e29cd1045d37024fb1817c6e6bbea451dab2106b4d404192f220fc5be0783426",
               "size_bytes": 278,
-              "original_sha256": "9e1ef92358e7500eb5d4d13f3ae3e9aa2c3c6ccbb2b5cce587e4cdb527348b00",
+              "original_sha256": "748b81d84cf5c56b0ebe38da3fe2e5e3b99528fe45ccfed8b0ac4dfafa7511f5",
               "original_size_bytes": 797
             },
             "support-elide.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/support-elide.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/support-elide.activation.json.gz",
               "compression": "gzip",
-              "sha256": "50fa5a6fdbdc6293eb06aa15351129aaf1c1aaca8a6e5ec566360bc259e0914e",
-              "size_bytes": 769,
-              "original_sha256": "292e4094e61f5770aff03bcc838bb33bf9cca8b4b013d059f965bea5e94530d1",
+              "sha256": "cb4d643a577153ae9afa097b55929e797de0365743a0c6b61618bfc4089a0bb8",
+              "size_bytes": 768,
+              "original_sha256": "b53a967fdf711884b680e31ad2dbc24dc82c0b9a86fc4e3b6a5d37e99b752a76",
               "original_size_bytes": 2477
             },
             "support-elide.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/support-elide.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/support-elide.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "a9753901f34f9ac60f7a7b474ee069abef0bdc55a8fe8d5f3452376110949154",
-              "size_bytes": 40331,
-              "original_sha256": "fcb285fbf02a3943f295edf40e8579feb50de4672753c2c8591a0c2658df1d38",
+              "sha256": "65435a3011b94ab18c115e981e8e9c2e499cacbbaaf353ca16e38be0fc5a4cff",
+              "size_bytes": 40642,
+              "original_sha256": "91bbd8a24dd496a1817a5ad73ad6e1fc5cfe3c65dde946cc941f4d3e36f6bc05",
               "original_size_bytes": 794045
             },
             "support-elide.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/support-elide.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/support-elide.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -770,31 +770,31 @@
               "original_size_bytes": 0
             },
             "support-elide.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/support-elide.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/support-elide.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "69724f75159a17e32951debabb0e0afc5b27ecdff16511e20c81050fa28882f5",
+              "sha256": "4a7bbb4bebccbdb2f7e5299dd4da5cd53ee51b9214239c2d0ea1c1e45e2294cf",
               "size_bytes": 534,
-              "original_sha256": "554b918cdfec524315ae9509275183a81b237e534e0b0d115a0080f15d5b522b",
+              "original_sha256": "1119e9955041b53150b7c8f8e67cdf8618198d090ba08c2b66ef93e02dd23cdb",
               "original_size_bytes": 3440
             },
             "support-native.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/support-native.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/support-native.activation.json.gz",
               "compression": "gzip",
-              "sha256": "e52f26eb372dfb74a475b462e0e65e9432594d7d3b2e4981bd144e6027fe95a7",
-              "size_bytes": 766,
-              "original_sha256": "ed16abc9c0dae51c11e8c221a790bd4dc680b38dadb1c27339ab81972f7657ec",
+              "sha256": "23a814775c3dcb635cb23ee0105335fefabe81fa355afba28d8c312202d12abe",
+              "size_bytes": 767,
+              "original_sha256": "af29b91bf413ef672e4b2c2237df353608320b4dfce10bdaca9ac3973c421b94",
               "original_size_bytes": 2410
             },
             "support-native.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/support-native.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/support-native.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "50b9fdf78bd9edf8207560e7d2463f944751d22cb6e3b3233ceda087542d60b5",
-              "size_bytes": 40300,
-              "original_sha256": "7d30998937c8141f75091a25ed043e921edd78802a4ffa9e402eed67bbe8f6a8",
+              "sha256": "ba8fbbe6b3feb7d17b68fdb21a0035a1e0d9da1983465fa5c66f4df2c71b208c",
+              "size_bytes": 40755,
+              "original_sha256": "5b84e1e889c3d1c723d471f25001e409950542bd0a2098286eb69b96b0786996",
               "original_size_bytes": 794045
             },
             "support-native.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/support-native.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/support-native.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -802,31 +802,31 @@
               "original_size_bytes": 0
             },
             "support-native.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/support-native.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/support-native.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "5229c87a6bfc7a80476556eef890f5142c4418427876e14e125d7c518d6fee83",
+              "sha256": "96585476e542b762ba8d8632cb667e7256114416118a39ff4efd7a09df0b142d",
               "size_bytes": 534,
-              "original_sha256": "248fb0172311a4a3ed08f61583847c61bbd1f060007881edb1b30143688cc05a",
+              "original_sha256": "00ebb16f9dbaa9b7072a5fbf1a1d20637b6f13328b71b4fce7baa45077720a40",
               "original_size_bytes": 3440
             },
             "validation-elide.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/validation-elide.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/validation-elide.activation.json.gz",
               "compression": "gzip",
-              "sha256": "b81e3cfb77fd000caed97fa41ddf1ad27993b4c1ebf5aafdde077100c082f29f",
-              "size_bytes": 767,
-              "original_sha256": "9da50344930cd6887afa7bc7565782baec004a4c52f81a1a0bf6f4be3dd1088f",
+              "sha256": "6e9435f04b055b68365c10764f3082c552a6b8eff9445a3bebb7ca5c37980206",
+              "size_bytes": 768,
+              "original_sha256": "b12f175275a62feca742362fe938dfd2ff9eb84f0877ed3790be9969e133dc6e",
               "original_size_bytes": 2373
             },
             "validation-elide.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/validation-elide.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/validation-elide.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "7831a8bda28de57f0e9b1f350f1bb407321c89afb111984f6fac61174ee96beb",
-              "size_bytes": 21541,
-              "original_sha256": "0de027856ec6d6074c71b3449efd238b55f6dfeb98732e734a12010bd18d00ee",
+              "sha256": "c6ae698c7b7112bd640e55a44f506d168e6931edc8046aafb5c15eccd7876f73",
+              "size_bytes": 21813,
+              "original_sha256": "e004383d8eada195ca5f070276d2487daef953fe7cdb835f8150274bb182eedf",
               "original_size_bytes": 504690
             },
             "validation-elide.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/validation-elide.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/validation-elide.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -834,31 +834,31 @@
               "original_size_bytes": 0
             },
             "validation-elide.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/validation-elide.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/validation-elide.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "fa88cffbbb1d70adbdd2bcfc17d3043212b72d3e844a68c58a3d9ae2193daf95",
-              "size_bytes": 396,
-              "original_sha256": "18d7a8b45ab213f5d1ae677731339831425c5cc7ffbc254854a9bed7e3075ce4",
+              "sha256": "c32182c0ce5e29cf6f9f789039833dc1457cff65a2ad3a2a3a9b5996afe4cc24",
+              "size_bytes": 394,
+              "original_sha256": "de4b3900f4e025551e969945d657f87498c96f5bb805415bb3fa889affa855cb",
               "original_size_bytes": 2178
             },
             "validation-native.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/validation-native.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/validation-native.activation.json.gz",
               "compression": "gzip",
-              "sha256": "1c408d6143215f96b02d024981a761c3da6190574cbcc78021897d4bed061c60",
+              "sha256": "7587c7125c2e9f04ac358f2b9157036ecf67fbe3c7cc439987d4575d34a827d0",
               "size_bytes": 756,
-              "original_sha256": "904ca5f223f30abb1a6562047e3997aa37ed71507cddb511d2f5b959188cb189",
+              "original_sha256": "33cc06441242c85ebe2f9835bb5c620a47e709bc2e5714845d43454291936792",
               "original_size_bytes": 2338
             },
             "validation-native.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/validation-native.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/validation-native.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "c1ff048438ed96d14205a04801c90dd55e3f7d25eba36efd449556b26b60f182",
-              "size_bytes": 21489,
-              "original_sha256": "b31fb7dad349ef51b29f9675e0ae46da455a3a87c63e169214a5c48ca69ebca3",
+              "sha256": "b5a436826cee54352afef1791528412047b705563f8c1298e4a3cbd0e6a1f8d2",
+              "size_bytes": 21781,
+              "original_sha256": "5277960f7c16ebdf07c704753c204179b2756e8c6c80fb9b177bebc391e5c0ec",
               "original_size_bytes": 504690
             },
             "validation-native.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/validation-native.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/validation-native.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -866,41 +866,41 @@
               "original_size_bytes": 0
             },
             "validation-native.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php85-l13/production-selected/original/validation-native.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php85-l13/production-selected/original/validation-native.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "568c80c8a567f2f5b06d670af6fd220628bc6a16ce2fa87ccb27f950efaa99a8",
+              "sha256": "a66b1a13da7ac21faa7df8c7578e20aaf1fb44c50bac9928757984edaaab21d9",
               "size_bytes": 394,
-              "original_sha256": "7b440bfcedbad118676724c5739f80df805bc13d5338d8606280a5a8c8785ae0",
+              "original_sha256": "d5728bd883642e1df0118fe49bea624d941bb64cb6ee008adf9837dcf13a8454",
               "original_size_bytes": 2178
             }
           }
         },
         {
-          "evidence": "tools/upstream-tests/results/ci49079338639-php8.6-laravel13-full.json",
-          "sha256": "d9812d17278bf8e6c02e76dc3557d85155608a58a89a997878def49dd02aa368",
+          "evidence": "tools/upstream-tests/results/ci49124016434-php8.6-laravel13-full.json",
+          "sha256": "90544abfe52e370d65c87a278e1666d2fb347bcdc0fe11fe3d6dbf628ed86765",
           "php": "8.6",
           "laravel": "13",
           "scope": "full",
           "instrumented": true,
           "retained_evidence": {
             "full-elide.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/full/original/full-elide.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/full/original/full-elide.activation.json.gz",
               "compression": "gzip",
-              "sha256": "f7d6baa7987892cf2e7944f92b0fa99a8b232ec15f3157d821b6677ba2bfe2b2",
-              "size_bytes": 3360,
-              "original_sha256": "955c6ab0c5be6f7c27f2c048583d58be604a6286fe00047a7ef309415e1d3d37",
+              "sha256": "1d6446106bad8ee907318cc2fe36182ad2cb1561e816e1c9ba5e6ecba07b3a56",
+              "size_bytes": 3359,
+              "original_sha256": "65ada2f3752d04bc93d6c4ba6a8cda2e18349c19a9dd4ba4d03a95de5f6de216",
               "original_size_bytes": 20528
             },
             "full-elide.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/full/original/full-elide.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/full/original/full-elide.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "7ce232b01ea734e0eb84d2cefa5bfaff327ab51666425c9db13340320604d487",
-              "size_bytes": 358149,
-              "original_sha256": "f2860a70dee2a4911733cdb51812e3fd0bdcbf3dddea0888b707bfd84286c790",
+              "sha256": "2cd7888f33af591c7d2b143c6a3659b71adab4e5e32754cca9ace5534a01821b",
+              "size_bytes": 357397,
+              "original_sha256": "ff39523cfbbe405a8edc41958e7561173985a04c04146eb49bfd2b005753f2e2",
               "original_size_bytes": 6023701
             },
             "full-elide.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/full/original/full-elide.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/full/original/full-elide.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -908,31 +908,31 @@
               "original_size_bytes": 0
             },
             "full-elide.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/full/original/full-elide.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/full/original/full-elide.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "309e521fe34e98d59ccda3d195dd8445e7159f39663badeea2978a5fec52e186",
-              "size_bytes": 1926,
-              "original_sha256": "5cf38ce9cc74ddeb2e905a0b6959b908e71dd6354e54552e2586e596dc5c8651",
+              "sha256": "e50d12196e93ecfec3f433a0776343bc3ae2765b292ba3f13f6fd9464540e77c",
+              "size_bytes": 1927,
+              "original_sha256": "b2a361721a374a0a4bcd34208fb73369cee2c8c9d0c87ac2acc97a2f1f1635ba",
               "original_size_bytes": 23923
             },
             "full-native.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/full/original/full-native.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/full/original/full-native.activation.json.gz",
               "compression": "gzip",
-              "sha256": "63697cfcaca04c588c1378fb5a436928a06261198f52271d48c6133025511c23",
-              "size_bytes": 781,
-              "original_sha256": "dec20d112a9737e8a2411de070b034b47599494689a7081a0d9c28b78f5107fa",
+              "sha256": "d094301d83b5819f6bc6da9a7e5ab5f1590dab27c812a22b5b84b205254a0600",
+              "size_bytes": 784,
+              "original_sha256": "4a672f5781acc1fd50a1723875427bb73f38bf4060f896fbf3a3a32e16779d6b",
               "original_size_bytes": 2632
             },
             "full-native.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/full/original/full-native.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/full/original/full-native.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "d3344c6dcb9da4a1e68d1ce43ec94637c4c2e6e784d83289b7f17007c0114ce7",
-              "size_bytes": 357875,
-              "original_sha256": "a63fdf246d1f600a08481c390a6de47eaae30f5517707b1b565dac7588da1d22",
+              "sha256": "a264e5fe88d4e725f1951af1870d8225b45536cc13db16f1a98ed6af54e5f00f",
+              "size_bytes": 357379,
+              "original_sha256": "ebacf826ae01136b087777c3e6335d4455dd2168a2504e37ee748e7db6a8e4bf",
               "original_size_bytes": 6023701
             },
             "full-native.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/full/original/full-native.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/full/original/full-native.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -940,49 +940,49 @@
               "original_size_bytes": 0
             },
             "full-native.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/full/original/full-native.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/full/original/full-native.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "825b1d2b08f4d2b5d689c80a7aa1a454edb4ebbf1a114ec1130295a2924d8034",
-              "size_bytes": 1927,
-              "original_sha256": "fd20bc7720a19a9f825d7054b0c7d869d87c0b20b6ee2b3e6207fb1cca92bca2",
+              "sha256": "74e5743489c222e740e6d368855e4add7e9fd7f3faa2792ccde23c94198a20f4",
+              "size_bytes": 1928,
+              "original_sha256": "a58325331695532e8a3ea31212362d146ed99eaf350c10d8233250376bf26e35",
               "original_size_bytes": 23923
             },
             "results.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/full/original/results.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/full/original/results.json.gz",
               "compression": "gzip",
-              "sha256": "1cb842b771eeaa824e5a9df9cb27bc5c36ea35105e314941bb3af6d0744a7b1c",
-              "size_bytes": 367532,
-              "original_sha256": "649ce4afeb84ad6584f0e08dd3d63721c44a57484186377384f127419cff3ddf",
+              "sha256": "6524c9c4bc566f01999dfcbeaf1090bd044356f8322af4ed452698adc84c6436",
+              "size_bytes": 367531,
+              "original_sha256": "c1ac683bae3c28b6ecc2fea6683816621a7172c249772ce1de86ee239bdb8d21",
               "original_size_bytes": 6873100
             }
           }
         },
         {
-          "evidence": "tools/upstream-tests/results/ci49079338639-php8.6-laravel13-production-selected.json",
-          "sha256": "8c80ab8ac8d7c11917ef9a74d9a64d9dc4e75b6e650afc6282ce6b08c16f9d5d",
+          "evidence": "tools/upstream-tests/results/ci49124016434-php8.6-laravel13-production-selected.json",
+          "sha256": "33fda3f836e34745867566b6c7eae5da9192b11f2826c9dbda336ab2b87d17ff",
           "php": "8.6",
           "laravel": "13",
           "scope": "selected",
           "instrumented": false,
           "retained_evidence": {
             "container-elide.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/container-elide.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/container-elide.activation.json.gz",
               "compression": "gzip",
-              "sha256": "948a54bd5446aca2156ccaa213aad4b4368a5bbf5b6617f2be7848d76ab5d0a9",
-              "size_bytes": 769,
-              "original_sha256": "03f072b3bd3aaa1ba518e009cb4d0ebe2b56a885431984356a93b449916d1d15",
+              "sha256": "b46a5238baaec10665feced57975f3cc963e7049ee9da5d093d2f64b052170f8",
+              "size_bytes": 768,
+              "original_sha256": "e14b64b643a8b80456e8de8f6e908e8e7413c9b499967bc6097b12a5d6d9881a",
               "original_size_bytes": 2476
             },
             "container-elide.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/container-elide.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/container-elide.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "132796067ab74397e7d88d08b4d3dee84807e90ee098c8e054885213de0937b2",
-              "size_bytes": 4885,
-              "original_sha256": "d5a397af909d52658d0577382cb263a0c89301813c41deb8a27c2b30a4f6c425",
+              "sha256": "257ba3eeaf1993761a318d9500ca19331bdf04be1f754a49bc3fcae194cbd58d",
+              "size_bytes": 4888,
+              "original_sha256": "be1eaffee8dd087c50482fec0ee43cb25e725a6608162df60484cbb8e57f4df6",
               "original_size_bytes": 66358
             },
             "container-elide.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/container-elide.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/container-elide.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -990,31 +990,31 @@
               "original_size_bytes": 0
             },
             "container-elide.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/container-elide.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/container-elide.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "58ebc369b2d1f76c36e27303e2adfe4c894daaa552bc0f5611dd904ccbad456b",
+              "sha256": "e9aab944d12889f3e0f6d5c46ec4701c292456e1b6eccc86c4ed38ce07d634f8",
               "size_bytes": 251,
-              "original_sha256": "0060dfd7e9f857919b41d6b9936145a0f616bb6c5f98a04ac7be7e07193963d7",
+              "original_sha256": "be29e22d63f9f18213228bb49fbdc0d565ddda91afc8e22181e27ba53cacefcd",
               "original_size_bytes": 554
             },
             "container-native.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/container-native.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/container-native.activation.json.gz",
               "compression": "gzip",
-              "sha256": "74303e382fbbb323e5143ba4ac21dec4cca3860f05eaefd79ba6ae10532ab8e9",
+              "sha256": "55eca1f8b33b85d723a167aa178ec7aadfc59b14c42e10e9327cf01985d34f21",
               "size_bytes": 767,
-              "original_sha256": "118514a1e4f65e79fef2370706c85d9d9102d6345e85ae8e7a822ddfb938c799",
+              "original_sha256": "c044ed86f45bc1c6cd45d7c4e5fb36a30947ac1994c752dd02572e68a006b634",
               "original_size_bytes": 2409
             },
             "container-native.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/container-native.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/container-native.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "94e267951037fcf27f5b6876939a13b32be19474fc7e9edf24d2d510da0ff7e5",
-              "size_bytes": 4873,
-              "original_sha256": "66b89ef75dfc5f7a9cd072676e5dfbf1c6d4a3b51cf01a260e8816cdbb06fd28",
+              "sha256": "3e3908fc20879a4ea34411f8d8faf5e347bdf0e0dfe602e7065139f16c754ca8",
+              "size_bytes": 4891,
+              "original_sha256": "c8ee937855218d6e6975649e315bb2242ef8ac5d0f0da6695e66f034f1bff414",
               "original_size_bytes": 66358
             },
             "container-native.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/container-native.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/container-native.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -1022,31 +1022,31 @@
               "original_size_bytes": 0
             },
             "container-native.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/container-native.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/container-native.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "5dd3b719bcd97f2c3b89b8b19d44766510ef2d8e13c617506b6b97f20d23f7c9",
-              "size_bytes": 251,
-              "original_sha256": "099c4ae4db768cc9e95b016047c01f1c1a047734dda2bdbe65dbe3b888b02f35",
+              "sha256": "fbb0275a75ed7d34e744a3e22bfe98a237c6cfc058279bd120a89e832b6f3f4f",
+              "size_bytes": 252,
+              "original_sha256": "e44e6e982e6ede6d31dffd7cc8d7661e40350206d47088e4c7999a8ededd591b",
               "original_size_bytes": 554
             },
             "pipeline-elide.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/pipeline-elide.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/pipeline-elide.activation.json.gz",
               "compression": "gzip",
-              "sha256": "bc2e7328fdcfe7574b13fb6b699eb9eb423f574fba128fb070186d98c78e3923",
+              "sha256": "fc26bb2e28186078488613693f1edd068c59e8fb182aa37216d05bfb7f4417eb",
               "size_bytes": 763,
-              "original_sha256": "a784df2cbad5a5b36fead170188c255ea0d64bd27a19f4f93caca626a49eb190",
+              "original_sha256": "b818d154a77328d7cbbc67bfa687c02cfeae1ec751346459eddd8ab128194687",
               "original_size_bytes": 2276
             },
             "pipeline-elide.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/pipeline-elide.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/pipeline-elide.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "da606bdd222a477f1f88a98a2f771ff69a02f3dc67c71e5b8be44f4415eb3b11",
-              "size_bytes": 863,
-              "original_sha256": "e46a5762203953909b92e3c899e2861a6a5316e5ac7963565ac3a0145387d7b2",
+              "sha256": "9cc03a65c572f1bb64c7e412c70523c6854263b6c95b81a8b958c52a093441e2",
+              "size_bytes": 861,
+              "original_sha256": "3650e4cc994617d04393af7a74ac4a200dd8721d011b53eea0efd1b87edf2d0e",
               "original_size_bytes": 6917
             },
             "pipeline-elide.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/pipeline-elide.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/pipeline-elide.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -1054,7 +1054,7 @@
               "original_size_bytes": 0
             },
             "pipeline-elide.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/pipeline-elide.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/pipeline-elide.stdout.log.gz",
               "compression": "gzip",
               "sha256": "0defbc6538b73d41d36b9a838731266422c17f2fc1c0550dd347bb109fa77f05",
               "size_bytes": 223,
@@ -1062,23 +1062,23 @@
               "original_size_bytes": 308
             },
             "pipeline-native.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/pipeline-native.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/pipeline-native.activation.json.gz",
               "compression": "gzip",
-              "sha256": "0f04b5376b8c5112313970278f8df5a96769a9bf5e9774a26924cb28bb5fc6ae",
+              "sha256": "c99d736f9f898b12314f04edbad2e7a0d6600bf20896f83b2e6d9522c3e9b272",
               "size_bytes": 747,
-              "original_sha256": "5802a8fcd4df6950c95e5b151e3d133266e1d2958fcb90fedb71e9373af83c3d",
+              "original_sha256": "99163f00131b67f83d268d21248b05b2ad10d70618ab23b88facef5d051d798e",
               "original_size_bytes": 2259
             },
             "pipeline-native.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/pipeline-native.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/pipeline-native.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "cba7ae6b0d526188412a6e02f4891fc3a4369ecd6160e2ee521cd99f3272aa5f",
-              "size_bytes": 856,
-              "original_sha256": "4e04aba816ac947ae9775088b207f36b9b42e941458c512489264e6ca635efbb",
+              "sha256": "1bc16fabf853a0d00187e84a8b39c1382f5da5710966254c07547b8f824cc42a",
+              "size_bytes": 865,
+              "original_sha256": "2f7b9f15de1826ee8d2540036e301e10ef343fcfe824b006eaf103fe3872f17b",
               "original_size_bytes": 6917
             },
             "pipeline-native.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/pipeline-native.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/pipeline-native.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -1086,7 +1086,7 @@
               "original_size_bytes": 0
             },
             "pipeline-native.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/pipeline-native.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/pipeline-native.stdout.log.gz",
               "compression": "gzip",
               "sha256": "0defbc6538b73d41d36b9a838731266422c17f2fc1c0550dd347bb109fa77f05",
               "size_bytes": 223,
@@ -1094,31 +1094,31 @@
               "original_size_bytes": 308
             },
             "results.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/results.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/results.json.gz",
               "compression": "gzip",
-              "sha256": "031b1f7acd35cf2f82776156d50b20ab23bf3a8e86ccd8d2a8d62f06bd6ee6f7",
-              "size_bytes": 88119,
-              "original_sha256": "6fa1a3f7e4cf272a8bd00d32e139f7bf5ffa6bdb947875c9106100d7c5631e1a",
+              "sha256": "ae84ca89a37b252f6f71da69582140f1d5c21b7ef3718820b3e070a06e6397c6",
+              "size_bytes": 88112,
+              "original_sha256": "1c2d409f6883c3175308291f709fdd3059a80872b335931fd81db927277f5a0c",
               "original_size_bytes": 1686146
             },
             "routing-elide.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/routing-elide.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/routing-elide.activation.json.gz",
               "compression": "gzip",
-              "sha256": "0f9b5dedfd42b99b6d90e9ccf66efa05ad44007a8362421d001fb476b0ffb17a",
-              "size_bytes": 776,
-              "original_sha256": "0aab507ed6fb0e231a47fc2113dd406d3063c64cfd907e75edbab1f1d97fce0c",
+              "sha256": "ba76d6b22b934b5db06d0cb1255be1baccf0e48b592d672583cc4a793a480a3f",
+              "size_bytes": 774,
+              "original_sha256": "483a4e34212ff0ca40965798261fcf3f356f965dc524a5ed877c6288e0ddee36",
               "original_size_bytes": 2587
             },
             "routing-elide.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/routing-elide.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/routing-elide.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "621b5388db765ba55985737e73df8ef1fcbb0195c7f11f8e1286da361aad2cae",
-              "size_bytes": 8338,
-              "original_sha256": "9177ccced42f4ee733ec1e459399854863ddbe044bf7917df3cf1f456472e1d2",
+              "sha256": "bd2d84f6a55c67662695458ff3d56ff98264a958dd1056f14a53f705ff88e33e",
+              "size_bytes": 8318,
+              "original_sha256": "9bab87366292ef65e28389700ccbf6f06bab41500124ffe4f14b0c81980823ab",
               "original_size_bytes": 119392
             },
             "routing-elide.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/routing-elide.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/routing-elide.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -1126,63 +1126,63 @@
               "original_size_bytes": 0
             },
             "routing-elide.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/routing-elide.stdout.log.gz",
-              "compression": "gzip",
-              "sha256": "bff2a09e1973077d56b29912da8204a8bbe5caef77a78f410739981b160f7a6f",
-              "size_bytes": 277,
-              "original_sha256": "788ed3748bfce4777be783987a070273b16b512317dd88c7377b9768e4bca7b0",
-              "original_size_bytes": 796
-            },
-            "routing-native.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/routing-native.activation.json.gz",
-              "compression": "gzip",
-              "sha256": "7278c0943315c6f3781a7bd3712a4c3cd4d00f3556d00e4cb3284f3da08958dc",
-              "size_bytes": 774,
-              "original_sha256": "bb7a7fd40d696f8b7da13068525e1ac5bfb9a57cb776a04d50bd76d4a557bd23",
-              "original_size_bytes": 2499
-            },
-            "routing-native.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/routing-native.junit.xml.gz",
-              "compression": "gzip",
-              "sha256": "4a6f65a7a4d2b03ef50363a838bbcd691cee32c3483c84f542a0ebc0b044f852",
-              "size_bytes": 8338,
-              "original_sha256": "29feeeedd86b2736f50c89013a76984a37d4d2695bd501b828133781cbdb5a10",
-              "original_size_bytes": 119392
-            },
-            "routing-native.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/routing-native.stderr.log.gz",
-              "compression": "gzip",
-              "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
-              "size_bytes": 20,
-              "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-              "original_size_bytes": 0
-            },
-            "routing-native.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/routing-native.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/routing-elide.stdout.log.gz",
               "compression": "gzip",
               "sha256": "54a95e3e51b20345d3d032d62f97b172d7f50dcd9f71ebbe59abfd1a2b189554",
               "size_bytes": 277,
               "original_sha256": "6e176f0e07783564c7b120457c29d3114d36fe49c55cc279346a4372b857ad3f",
               "original_size_bytes": 796
             },
-            "support-elide.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/support-elide.activation.json.gz",
+            "routing-native.activation.json": {
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/routing-native.activation.json.gz",
               "compression": "gzip",
-              "sha256": "a9a588e29619b7dee40936df54b7403f1730bd50590fb5eeea0766541826acfd",
-              "size_bytes": 767,
-              "original_sha256": "6bc4f705bcf69535c05463f45cb2ed6751cc9069ec3dbb023b6c31eddfe67af4",
+              "sha256": "71adc8a6d677c4f54ab6ef5ad2187db14f66349f949d90ee2482542e49a9eb3b",
+              "size_bytes": 773,
+              "original_sha256": "0b73475b957ffbe8246104fc661164c0eb1e8895ecf558bf4bbc5d40ca71291a",
+              "original_size_bytes": 2499
+            },
+            "routing-native.junit.xml": {
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/routing-native.junit.xml.gz",
+              "compression": "gzip",
+              "sha256": "812a472e2a4c8e1934aab784595a60718ef57d8405343c30b35743a19f9f089e",
+              "size_bytes": 8337,
+              "original_sha256": "963916a2061e07915bbef05365549d50e25b8d3178a4fe8916e2da6f9f483571",
+              "original_size_bytes": 119392
+            },
+            "routing-native.stderr.log": {
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/routing-native.stderr.log.gz",
+              "compression": "gzip",
+              "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+              "size_bytes": 20,
+              "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "original_size_bytes": 0
+            },
+            "routing-native.stdout.log": {
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/routing-native.stdout.log.gz",
+              "compression": "gzip",
+              "sha256": "7bd70e0d07ea6eb8198f508873856ee7f8b64e06fa399b892d127bb4a778bc7f",
+              "size_bytes": 278,
+              "original_sha256": "969108dd2e93e190fd956015c05d1d391f7c8a92834df77ad25865b80f9ebfa2",
+              "original_size_bytes": 796
+            },
+            "support-elide.activation.json": {
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/support-elide.activation.json.gz",
+              "compression": "gzip",
+              "sha256": "f5c74f982dc8bd4aa70efd6d90ed35a02b01dc29e2a3c24a9bb8a3ab8bb20b23",
+              "size_bytes": 768,
+              "original_sha256": "7f7ce586ef48cfb5a86f14440cc194754f61ac717eef842fba0d423651a1e80e",
               "original_size_bytes": 2476
             },
             "support-elide.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/support-elide.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/support-elide.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "e0b94bbcd833c2ad89cc727312574c331aaa0247aef75e75acf6d528de34e3d8",
-              "size_bytes": 40680,
-              "original_sha256": "7960887570e2ab23f300092bc4e81155c92f552f8d1306dff3f6c60fbe894189",
+              "sha256": "7110ce1c15d85dfaa8edc6e047397d6cadfb8a4098838fce1b4d5498ea0e320a",
+              "size_bytes": 40671,
+              "original_sha256": "7042674c930be921fa7b93cf99462649c95b1311603f5d3dc1cfd2e267a07887",
               "original_size_bytes": 794045
             },
             "support-elide.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/support-elide.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/support-elide.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -1190,31 +1190,31 @@
               "original_size_bytes": 0
             },
             "support-elide.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/support-elide.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/support-elide.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "db736214c858b89ad7288ca67991c37efec942815d92bdf1da06d8efcc634c2e",
+              "sha256": "ca67c36d4c8b4e658b28a5ec362ef428f40eab420afbb01c630fb0266240acf6",
               "size_bytes": 533,
-              "original_sha256": "9828db7906b6e165e7dddedda451f669b6f03676292265a90c208b4e2cfd7287",
+              "original_sha256": "62780d55199015e413a0ebe84944b0ce2ec0c87fa2eb8136eea28dbbfd20220f",
               "original_size_bytes": 3439
             },
             "support-native.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/support-native.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/support-native.activation.json.gz",
               "compression": "gzip",
-              "sha256": "686bd81415812da0bbad248a1f0396b284032f76479b95f696d50ba12f0dfad7",
-              "size_bytes": 768,
-              "original_sha256": "eafbbf2fa8f1bf44db27db7727505bfbb5019d9cda1ef5fa81a4d41cf34d4a96",
+              "sha256": "9579c4206ac61fe77a7c81fb443ab2159a554cec34af23b9238cdf7167150fdb",
+              "size_bytes": 766,
+              "original_sha256": "3e7cf92551def0eae3f3eb2e00e3a46c161c64f6c8fd1ef11d5990cb2f7c678b",
               "original_size_bytes": 2409
             },
             "support-native.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/support-native.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/support-native.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "7acf2882c41f9fbe8a095f7d7b7e13b14e3a2281eea4d3fb3c79b32a594ac22c",
-              "size_bytes": 40709,
-              "original_sha256": "99836384f449f7b40ef90108bd07df26bd452248ff5adde0a80a30b6086ff4c4",
+              "sha256": "7cd4b42891a77e12ec7b110de53562a2a6028b3628648383f9f8a919f8207970",
+              "size_bytes": 40718,
+              "original_sha256": "6acb3e54fb08be2b5be8cf7e22b0edd572cc68b4f67afad19b12034aaafa7075",
               "original_size_bytes": 794045
             },
             "support-native.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/support-native.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/support-native.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -1222,31 +1222,31 @@
               "original_size_bytes": 0
             },
             "support-native.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/support-native.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/support-native.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "22ed3ea55c7418940a7505c0982752ec1d79801591a1e5e41c3fd7ed92cc88fe",
+              "sha256": "4ed71323a556d5890d3a77e54e6d789af6770604a8155a06438321b9710598d2",
               "size_bytes": 533,
-              "original_sha256": "1d26c66c4023ea57c9a1c20dc89bccc08cee9a7c49b731644b906827de6fb790",
+              "original_sha256": "b2aa2cfebeb5e902d3a97710864a6bf530a6fc5175de0b6fb15ba08af6737a73",
               "original_size_bytes": 3439
             },
             "validation-elide.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/validation-elide.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/validation-elide.activation.json.gz",
               "compression": "gzip",
-              "sha256": "53b4a0acde3ec3f996f720570f3f6cdc56a93aa1631acb0357ad6978141da59b",
-              "size_bytes": 768,
-              "original_sha256": "40262cd76f4341450abc3bf7130de25a033b5e9f7ecab6fc929d710c7efde7e2",
+              "sha256": "f0865e0d2cd87912468fd1471b068c9835669cbe7c58f13ecc14feb4ec8ff002",
+              "size_bytes": 767,
+              "original_sha256": "7d2415b75f25ca0ed3533aa1968ed5876e052b6b8a991c5de9c0b9a465936d29",
               "original_size_bytes": 2372
             },
             "validation-elide.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/validation-elide.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/validation-elide.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "bfad3881a69cb7b9a0a5fc7a09bac54f8b42b946d4d7c4bfbcfe60a78d89e2b0",
-              "size_bytes": 21851,
-              "original_sha256": "0a7609bd8e40f6e799af4c81a02d891b9d6d82a14ece103f57780cbc34c0ac29",
+              "sha256": "ca42027be010732dbc4a9c52b71a6acb2d9ff88923b4deb2c45808ef51d367a5",
+              "size_bytes": 21822,
+              "original_sha256": "3b84bf3a0b3452c6e0dc11278d086768b882755007583f9b92bfbcf775619a24",
               "original_size_bytes": 504690
             },
             "validation-elide.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/validation-elide.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/validation-elide.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -1254,31 +1254,31 @@
               "original_size_bytes": 0
             },
             "validation-elide.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/validation-elide.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/validation-elide.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "8eb0740baa1d5537b7e8202906a2c002c9d591d9293a8f1096d46f7278c7c2bd",
+              "sha256": "9cf0fdb1d965c4de03d7bf7fb3679be0e3d1e9fcdca63f153592dedbf4066787",
               "size_bytes": 393,
-              "original_sha256": "13960d1097aea3d3204c123c26fb82f7f75748e76cf04c1eb37e9c2e774b96d1",
+              "original_sha256": "411f51e678992cceb81ef1b9ba1e02a50fb198c1faa450bb433cafd936fa7a89",
               "original_size_bytes": 2177
             },
             "validation-native.activation.json": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/validation-native.activation.json.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/validation-native.activation.json.gz",
               "compression": "gzip",
-              "sha256": "3aac82c77dd1d95782fc73ba9bb53ef8ca0c249b05451f4c80340bb09d2dcd1f",
-              "size_bytes": 757,
-              "original_sha256": "e097dde496d85b66285107315b96272ddae9615d8db82610e2e79c925fc193b8",
+              "sha256": "3e39c9db57832b3b246b7de43d5b16121ed605b11c2dc4a5d7c3c8d864e83995",
+              "size_bytes": 756,
+              "original_sha256": "0710e3a0099b176a38fbc605a2449fed237b6b5e8de08f77f138df58fd129b20",
               "original_size_bytes": 2337
             },
             "validation-native.junit.xml": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/validation-native.junit.xml.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/validation-native.junit.xml.gz",
               "compression": "gzip",
-              "sha256": "c00fb25aeae322e85e96f326373b2411516d54204fca83b271a122176472fa9f",
-              "size_bytes": 21754,
-              "original_sha256": "d8abc0568c7a087ba528c12e717f2714461402b49ebf339c6abca7ee76b38bcb",
+              "sha256": "4a3b86e1a871a15e4a161816a4c782e5da0ce1346f138133290b762f0c21d201",
+              "size_bytes": 21831,
+              "original_sha256": "59df4b01909d2fb7768785ece69877f80a7cf7c13bdab7e145c129851946d76f",
               "original_size_bytes": 504690
             },
             "validation-native.stderr.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/validation-native.stderr.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/validation-native.stderr.log.gz",
               "compression": "gzip",
               "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
               "size_bytes": 20,
@@ -1286,11 +1286,11 @@
               "original_size_bytes": 0
             },
             "validation-native.stdout.log": {
-              "evidence": "tools/upstream-tests/results/ci49079338639/php86-l13/production-selected/original/validation-native.stdout.log.gz",
+              "evidence": "tools/upstream-tests/results/ci49124016434/php86-l13/production-selected/original/validation-native.stdout.log.gz",
               "compression": "gzip",
-              "sha256": "18309c3670f8f23e34b5559bdfeabd1822b08e36fe216e4e8f74b574694bd5e5",
+              "sha256": "05862ced76c701653b1f5b3220c820d1210f34276ab86cc542e33b27ab5e791b",
               "size_bytes": 393,
-              "original_sha256": "1efd44292646eaddd838ecdd4040b35be386be47dcd41f038b14d46e5ddb9fa5",
+              "original_sha256": "73332d8c4d3fddf10c12ab21f6021143d0d5c6e6e33ab965e5b21592b05a78aa",
               "original_size_bytes": 2177
             }
           }

@@ -1,5 +1,0 @@
-{
-    "package": "0x15f/elide",
-    "type": "patch",
-    "summary": "Avoid empty constructor argument packs, redundant reindexing of plain method calls and temporary callbacks when scanning bound controller parameters. Preserve native dispatch when an SDK helper override is detected."
-}

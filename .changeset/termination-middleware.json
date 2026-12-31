@@ -1,5 +1,0 @@
-{
-    "package": "0x15f/elide",
-    "type": "patch",
-    "summary": "Skip unused parameter parsing for plain HTTP middleware names after native parser warmup. Preserve fresh termination-time middleware gathering, resolution, callbacks and dispatch."
-}

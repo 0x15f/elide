@@ -1,5 +1,0 @@
-{
-    "package": "0x15f/elide",
-    "type": "patch",
-    "summary": "Compile guarded empty controller middleware-exclusion metadata while retaining native attribute, helper, source and preloaded-class fallbacks."
-}

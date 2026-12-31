@@ -1,5 +1,0 @@
-{
-    "package": "0x15f/elide",
-    "type": "patch",
-    "summary": "Use Laravel's original container when an active JIT cannot cache the generated parent, avoiding a PHP crash observed with hooked application properties."
-}

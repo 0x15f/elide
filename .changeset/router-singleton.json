@@ -1,5 +1,0 @@
-{
-    "package": "0x15f/elide",
-    "type": "patch",
-    "summary": "Compile flat route middleware on supported Laravel 12 and 13 SDKs, skip verified empty and single-item sorts and preserve custom collection helpers and priority comparisons."
-}

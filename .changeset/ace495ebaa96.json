@@ -1,5 +1,0 @@
-{
-    "package": "0x15f/elide",
-    "type": "patch",
-    "summary": "Verify method ownership before specializing facade accessors and framework methods. Keep native facade lookup for ambiguous trait aliases and unavailable or replaced is_array. Rebuild generated artifacts for format 96."
-}

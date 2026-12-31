@@ -681,25 +681,25 @@
     }
   ],
   "release_scenarios": {
-    "commit": "0a7cbc8cb3a50ee45583b406433e9c68d504712f",
+    "commit": "a0964f9b459cbafdfa03a7f3300d727e4de003a9",
     "manifests": [
       {
         "php": "8.5",
         "laravel": "12",
-        "path": "tools/stable/results/ci49079339525/8.5-12.77.0/manifest.json",
-        "sha256": "b18166d760a27529b843aee16f723216b84f3ff5fe379fdf10eeed6fd6e4a260"
+        "path": "tools/stable/results/ci49124021498/8.5-12.77.0/manifest.json",
+        "sha256": "c2a138305d55f7954fd3c02463996b6fa2117df2c2adf0dd3f7a4868ab60a87c"
       },
       {
         "php": "8.5",
         "laravel": "13",
-        "path": "tools/stable/results/ci49079339525/8.5-13.46.0/manifest.json",
-        "sha256": "7f9a46bfc583bf9b52b4eaf2e867a3ace106ff7a35fabe843ba2baddaa001a67"
+        "path": "tools/stable/results/ci49124021498/8.5-13.46.0/manifest.json",
+        "sha256": "fdd6a80517771d8d157b298b77d33ada8ba828ab5d2fdb78f7ec089da7c963bd"
       },
       {
         "php": "8.6",
         "laravel": "13",
-        "path": "tools/stable/results/ci49079339525/8.6-13.46.0/manifest.json",
-        "sha256": "f48c05f6dbf2bdc2369437896e7bb6a273e4ae7032b2076bf442d8e3b656fccb"
+        "path": "tools/stable/results/ci49124021498/8.6-13.46.0/manifest.json",
+        "sha256": "5523bca81e1e455ceb759e688b0d518a373b98cd52ff34e351cc2b6098e666e0"
       }
     ]
   }

@@ -1,5 +1,0 @@
-{
-    "package": "0x15f/elide",
-    "type": "patch",
-    "summary": "Compile numeric ISO plans for verified native Laravel Carbon dates while preserving live DateFactory and custom-subclass fallbacks."
-}
